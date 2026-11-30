@@ -40,9 +40,16 @@ public final class Money {
     private static final String COIN_VALUE_CLASS = "io.github.lightman314.lightmanscurrency.api.money.value.builtin.CoinValue";
     private static boolean lcBroken;
 
+    private static final String HANDLER = "io.github.lightman314.lightmanscurrency.api.capability.money.IMoneyHandler";
+    private static final String VIEWER = "io.github.lightman314.lightmanscurrency.api.money.value.holder.IMoneyViewer";
+    private static final String MONEY_VALUE = "io.github.lightman314.lightmanscurrency.api.money.value.MoneyValue";
+    private static final String MONEY_VIEW = "io.github.lightman314.lightmanscurrency.api.money.value.MoneyView";
+
+    // メソッドは公開されている型（インターフェースや親クラス）から取る。中身のクラスが非公開だと呼べないため
     private static Object holder(ServerPlayer p) throws Exception {
-        Object api = Class.forName(API).getMethod("getApi").invoke(null);
-        return api.getClass().getMethod("GetPlayersMoneyHandler", net.minecraft.world.entity.player.Player.class).invoke(api, p);
+        Class<?> apiClass = Class.forName(API);
+        Object api = apiClass.getMethod("getApi").invoke(null);
+        return apiClass.getMethod("GetPlayersMoneyHandler", net.minecraft.world.entity.player.Player.class).invoke(api, p);
     }
 
     private static Object value(long copper) throws Exception {
@@ -50,16 +57,15 @@ public final class Money {
     }
 
     private static long coreValue(Object moneyValue) throws Exception {
-        return (long) moneyValue.getClass().getMethod("getCoreValue").invoke(moneyValue);
+        return (long) Class.forName(MONEY_VALUE).getMethod("getCoreValue").invoke(moneyValue);
     }
 
     private static boolean isEmpty(Object moneyValue) throws Exception {
-        return (boolean) moneyValue.getClass().getMethod("isEmpty").invoke(moneyValue);
+        return (boolean) Class.forName(MONEY_VALUE).getMethod("isEmpty").invoke(moneyValue);
     }
 
-    private static java.lang.reflect.Method find(Object o, String name, int params) {
-        for (java.lang.reflect.Method m : o.getClass().getMethods()) if (m.getName().equals(name) && m.getParameterCount() == params) return m;
-        throw new IllegalStateException(name);
+    private static java.lang.reflect.Method handlerMethod(String name) throws Exception {
+        return Class.forName(HANDLER).getMethod(name, Class.forName(MONEY_VALUE), boolean.class);
     }
 
     /** 持ち物＋財布のお金（銅コインいくつ分か）。うまくいかなければ -1 */
@@ -67,9 +73,10 @@ public final class Money {
         if (lcBroken) return -1;
         try {
             Object h = holder(p);
-            Object view = find(h, "getStoredMoney", 0).invoke(h);
-            String unique = (String) value(1).getClass().getMethod("getUniqueName").invoke(value(1));
-            Object v = view.getClass().getMethod("valueOf", String.class).invoke(view, unique);
+            Object view = Class.forName(VIEWER).getMethod("getStoredMoney").invoke(h);
+            Object one = value(1);
+            String unique = (String) Class.forName(MONEY_VALUE).getMethod("getUniqueName").invoke(one);
+            Object v = Class.forName(MONEY_VIEW).getMethod("valueOf", String.class).invoke(view, unique);
             return coreValue(v);
         } catch (Throwable e) {
             lcBroken = true;
@@ -83,12 +90,13 @@ public final class Money {
         if (lcBroken) return -1;
         try {
             Object h = holder(p);
-            java.lang.reflect.Method extract = find(h, "extractMoney", 2);
+            java.lang.reflect.Method extract = handlerMethod("extractMoney");
             if (!isEmpty(extract.invoke(h, value(copper), true))) return 1;
             Object rest = extract.invoke(h, value(copper), false);
             return isEmpty(rest) ? 0 : 1;
         } catch (Throwable e) {
             lcBroken = true;
+            com.chigusa.jsncraft.JsnCraft.LOGGER.warn("[jsn-Craft] ライトマンの財布から払えないので、持ち物のコインだけ使います: {}", e.toString());
             return -1;
         }
     }
@@ -98,12 +106,13 @@ public final class Money {
         if (lcBroken) return false;
         try {
             Object h = holder(p);
-            Object rest = find(h, "insertMoney", 2).invoke(h, value(copper), false);
+            Object rest = handlerMethod("insertMoney").invoke(h, value(copper), false);
             long left = coreValue(rest);
             if (left > 0) giveCopperItems(p, left);
             return true;
         } catch (Throwable e) {
             lcBroken = true;
+            com.chigusa.jsncraft.JsnCraft.LOGGER.warn("[jsn-Craft] ライトマンの財布に入れられないので、持ち物にコインで渡します: {}", e.toString());
             return false;
         }
     }
