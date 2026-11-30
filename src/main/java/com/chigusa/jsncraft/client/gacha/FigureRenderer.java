@@ -21,7 +21,7 @@ import java.util.Map;
 
 /** フィギュア：台の上に、そのモンスターを小さくして立たせる */
 public class FigureRenderer implements BlockEntityRenderer<FigureBlockEntity> {
-    private static final Map<EntityType<?>, Entity> CACHE = new HashMap<>();
+    private static final Map<String, Entity> CACHE = new HashMap<>();
     private static ClientLevel cacheLevel;
 
     public FigureRenderer(BlockEntityRendererProvider.Context ctx) {}
@@ -35,9 +35,11 @@ public class FigureRenderer implements BlockEntityRenderer<FigureBlockEntity> {
         }
         EntityType<?> type = FigureItem.type(id);
         if (type == null) return null;
-        return CACHE.computeIfAbsent(type, t -> {
+        String variant = FigureItem.variant(id);
+        return CACHE.computeIfAbsent(id, k -> {
             try {
-                Entity e = t.create(mc.level);
+                Entity e = type.create(mc.level);
+                if (e != null && !variant.isEmpty()) Variants.apply(e, variant);
                 if (e instanceof LivingEntity le) {
                     le.setYRot(0);
                     le.yBodyRot = 0;

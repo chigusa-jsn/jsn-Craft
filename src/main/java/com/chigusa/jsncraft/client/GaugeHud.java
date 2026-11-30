@@ -77,12 +77,25 @@ public final class GaugeHud {
         gauge(g, font, rx, 0, colW, "MP", ResourceSyncPayload.clientMana, maxMana, 0xFF3A7BD8, 0xFF142A5A);
         gauge(g, font, 0, ROW, colW, "ST", ResourceSyncPayload.clientStamina, maxSt, 0xFFE0C23A, 0xFF5A4A14);
         gauge(g, font, rx, ROW, colW, "満腹", p.getFoodData().getFoodLevel(), 20, 0xFFE0802A, 0xFF5A3014);
+        saturation(g, font, rx, ROW, colW, p.getFoodData().getSaturationLevel());
 
         // 防御力は、HPの左に小さく
         String armor = "防御 " + p.getArmorValue();
         g.drawString(font, armor, -font.width(armor) - 4, 1, 0xFFB0C4DE, true);
 
         g.pose().popPose();
+    }
+
+    /** 隠れ満腹度：満腹ゲージの下のほうに金色の細い帯と、右はしに「+5.2」 */
+    private static void saturation(GuiGraphics g, Font font, int x, int y, int w, float sat) {
+        int bx = x + LABEL_W, bw = w - LABEL_W;
+        float ratio = Math.max(0, Math.min(1, sat / 20F));
+        if (ratio > 0) {
+            g.fill(bx, y + BAR_H - 3, bx + Math.round(bw * ratio), y + BAR_H, 0xFFFFE680);
+            g.fill(bx, y + BAR_H - 3, bx + Math.round(bw * ratio), y + BAR_H - 2, 0xFFFFF6C0);
+        }
+        String t = "+" + String.format("%.1f", sat);
+        g.drawString(font, t, x + w + 3, y + 1, 0xFFFFE680, true);
     }
 
     private static void gauge(GuiGraphics g, Font font, int x, int y, int w, String label, float value, float max, int color, int back) {

@@ -107,7 +107,7 @@ public final class DexPages {
                 else g.drawCenteredString(font, "?", cx + (CELL - 2) / 2, cy + 5, 0x666677);
                 if (hover) {
                     tip = new ArrayList<>();
-                    tip.add(f.have() ? Component.literal("フィギュア：").append(name(f.id())).withStyle(COLOR[r], ChatFormatting.BOLD)
+                    tip.add(f.have() ? Component.literal("フィギュア：").append(FigureItem.label(f.id())).withStyle(COLOR[r], ChatFormatting.BOLD)
                             : Component.literal("？？？").withStyle(ChatFormatting.DARK_GRAY));
                     tip.add(Component.literal("No." + (i + 1) + "  ").withStyle(ChatFormatting.GRAY).append(Component.literal(RARITY[r]).withStyle(COLOR[r])));
                     if (!f.have()) tip.add(Component.literal("フィギュアガチャで出る。持つと登録される").withStyle(ChatFormatting.DARK_GRAY));

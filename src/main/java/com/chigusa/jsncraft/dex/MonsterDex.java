@@ -142,7 +142,7 @@ public final class MonsterDex {
             if (id.isEmpty() || !d.figure(id)) continue;
             EntityType<?> t = FigureItem.type(id);
             p.displayClientMessage(Component.literal("フィギュア図鑑に登録：").withStyle(ChatFormatting.LIGHT_PURPLE)
-                    .append(t == null ? Component.literal(id) : t.getDescription().copy().withStyle(ChatFormatting.WHITE)), true);
+                    .append(t == null ? Component.literal(id) : FigureItem.label(id).copy().withStyle(ChatFormatting.WHITE)), true);
             any = true;
         }
         if (any) {

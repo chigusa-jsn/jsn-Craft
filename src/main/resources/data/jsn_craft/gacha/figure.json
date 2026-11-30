@@ -90,6 +90,26 @@
       {
         "figure": "minecraft:creeper",
         "weight": 1
+      },
+      {
+        "figure": "minecraft:rabbit#white",
+        "weight": 1
+      },
+      {
+        "figure": "minecraft:rabbit#black",
+        "weight": 1
+      },
+      {
+        "figure": "minecraft:rabbit#gold",
+        "weight": 1
+      },
+      {
+        "figure": "minecraft:rabbit#salt",
+        "weight": 1
+      },
+      {
+        "figure": "minecraft:sheep#black",
+        "weight": 1
       }
     ],
     [
@@ -188,6 +208,66 @@
       {
         "figure": "minecraft:pillager",
         "weight": 1
+      },
+      {
+        "figure": "minecraft:cat#black",
+        "weight": 1
+      },
+      {
+        "figure": "minecraft:cat#red",
+        "weight": 1
+      },
+      {
+        "figure": "minecraft:cat#siamese",
+        "weight": 1
+      },
+      {
+        "figure": "minecraft:cat#british_shorthair",
+        "weight": 1
+      },
+      {
+        "figure": "minecraft:cat#persian",
+        "weight": 1
+      },
+      {
+        "figure": "minecraft:cat#ragdoll",
+        "weight": 1
+      },
+      {
+        "figure": "minecraft:cat#white",
+        "weight": 1
+      },
+      {
+        "figure": "minecraft:parrot#blue",
+        "weight": 1
+      },
+      {
+        "figure": "minecraft:parrot#green",
+        "weight": 1
+      },
+      {
+        "figure": "minecraft:parrot#yellow_blue",
+        "weight": 1
+      },
+      {
+        "figure": "minecraft:parrot#gray",
+        "weight": 1
+      },
+      {
+        "figure": "minecraft:frog#warm",
+        "weight": 1
+      },
+      {
+        "figure": "minecraft:frog#cold",
+        "weight": 1
+      },
+      {
+        "figure": "minecraft:sheep#pink",
+        "weight": 1
+      },
+      {
+        "figure": "minecraft:rabbit#white_splotched",
+        "weight": 1
       }
     ],
     [
@@ -282,6 +362,34 @@
       {
         "figure": "jsn_craft:pet_hawk",
         "weight": 1
+      },
+      {
+        "figure": "minecraft:cat#calico",
+        "weight": 1
+      },
+      {
+        "figure": "minecraft:cat#jellie",
+        "weight": 1
+      },
+      {
+        "figure": "minecraft:cat#all_black",
+        "weight": 1
+      },
+      {
+        "figure": "minecraft:fox#snow",
+        "weight": 1
+      },
+      {
+        "figure": "minecraft:axolotl#wild",
+        "weight": 1
+      },
+      {
+        "figure": "minecraft:axolotl#gold",
+        "weight": 1
+      },
+      {
+        "figure": "minecraft:axolotl#cyan",
+        "weight": 1
       }
     ],
     [
@@ -347,6 +455,10 @@
       },
       {
         "figure": "jsn_craft:pet_wind_cat",
+        "weight": 1
+      },
+      {
+        "figure": "minecraft:axolotl#blue",
         "weight": 1
       }
     ],

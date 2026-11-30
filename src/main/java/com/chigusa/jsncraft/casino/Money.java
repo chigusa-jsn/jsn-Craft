@@ -33,9 +33,87 @@ public final class Money {
         return BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath(LC, COINS[i]));
     }
 
-    /** 持っているお金（チップの枚数で。ライトマンなら銅コインの端数は切り捨て） */
+    // ================= ライトマンのお金の窓口（財布の中のコインも数える） =================
+    // コンパイル時にライトマンがなくても動くように、名前で呼び出す
+
+    private static final String API = "io.github.lightman314.lightmanscurrency.api.money.MoneyAPI";
+    private static final String COIN_VALUE_CLASS = "io.github.lightman314.lightmanscurrency.api.money.value.builtin.CoinValue";
+    private static boolean lcBroken;
+
+    private static Object holder(ServerPlayer p) throws Exception {
+        Object api = Class.forName(API).getMethod("getApi").invoke(null);
+        return api.getClass().getMethod("GetPlayersMoneyHandler", net.minecraft.world.entity.player.Player.class).invoke(api, p);
+    }
+
+    private static Object value(long copper) throws Exception {
+        return Class.forName(COIN_VALUE_CLASS).getMethod("fromNumber", String.class, long.class).invoke(null, "main", copper);
+    }
+
+    private static long coreValue(Object moneyValue) throws Exception {
+        return (long) moneyValue.getClass().getMethod("getCoreValue").invoke(moneyValue);
+    }
+
+    private static boolean isEmpty(Object moneyValue) throws Exception {
+        return (boolean) moneyValue.getClass().getMethod("isEmpty").invoke(moneyValue);
+    }
+
+    private static java.lang.reflect.Method find(Object o, String name, int params) {
+        for (java.lang.reflect.Method m : o.getClass().getMethods()) if (m.getName().equals(name) && m.getParameterCount() == params) return m;
+        throw new IllegalStateException(name);
+    }
+
+    /** 持ち物＋財布のお金（銅コインいくつ分か）。うまくいかなければ -1 */
+    private static long lcCopper(ServerPlayer p) {
+        if (lcBroken) return -1;
+        try {
+            Object h = holder(p);
+            Object view = find(h, "getStoredMoney", 0).invoke(h);
+            String unique = (String) value(1).getClass().getMethod("getUniqueName").invoke(value(1));
+            Object v = view.getClass().getMethod("valueOf", String.class).invoke(view, unique);
+            return coreValue(v);
+        } catch (Throwable e) {
+            lcBroken = true;
+            com.chigusa.jsncraft.JsnCraft.LOGGER.warn("[jsn-Craft] ライトマンの財布が読めないので、持ち物のコインだけ使います: {}", e.toString());
+            return -1;
+        }
+    }
+
+    /** 持ち物＋財布から払う。0: 払えた、1: 足りない、-1: 窓口が使えない */
+    private static int lcPay(ServerPlayer p, long copper) {
+        if (lcBroken) return -1;
+        try {
+            Object h = holder(p);
+            java.lang.reflect.Method extract = find(h, "extractMoney", 2);
+            if (!isEmpty(extract.invoke(h, value(copper), true))) return 1;
+            Object rest = extract.invoke(h, value(copper), false);
+            return isEmpty(rest) ? 0 : 1;
+        } catch (Throwable e) {
+            lcBroken = true;
+            return -1;
+        }
+    }
+
+    /** 持ち物か財布に入れる（入りきらなければ足元に落とす）。うまくいけば true */
+    private static boolean lcGive(ServerPlayer p, long copper) {
+        if (lcBroken) return false;
+        try {
+            Object h = holder(p);
+            Object rest = find(h, "insertMoney", 2).invoke(h, value(copper), false);
+            long left = coreValue(rest);
+            if (left > 0) giveCopperItems(p, left);
+            return true;
+        } catch (Throwable e) {
+            lcBroken = true;
+            return false;
+        }
+    }
+
+    /** 持っているお金（チップの枚数で。ライトマンなら銅コインの端数は切り捨て。財布の中も数える） */
     public static long walletInChips(ServerPlayer p) {
-        if (hasLightman()) return copper(p.getInventory()) / COPPER_PER_CHIP;
+        if (hasLightman()) {
+            long c = lcCopper(p);
+            return (c >= 0 ? c : copper(p.getInventory())) / COPPER_PER_CHIP;
+        }
         return (long) p.getInventory().countItem(Items.EMERALD) * CHIPS_PER_EMERALD;
     }
 
@@ -53,6 +131,9 @@ public final class Money {
         if (chips <= 0) return true;
         Inventory inv = p.getInventory();
         if (hasLightman()) {
+            int r = lcPay(p, chips * COPPER_PER_CHIP);
+            if (r == 0) return true;
+            if (r == 1) return false;
             long cost = chips * COPPER_PER_CHIP, have = copper(inv);
             if (have < cost) return false;
             // いったんコインを全部とって、おつりを大きいコインから返す
@@ -60,7 +141,7 @@ public final class Money {
                 ItemStack s = inv.getItem(i);
                 for (int c = 0; c < COINS.length; c++) if (!s.isEmpty() && s.is(coin(c))) inv.setItem(i, ItemStack.EMPTY);
             }
-            giveCopper(p, have - cost);
+            giveCopperItems(p, have - cost);
             return true;
         }
         if (chips % CHIPS_PER_EMERALD != 0) return false;
@@ -81,7 +162,7 @@ public final class Money {
     public static boolean give(ServerPlayer p, long chips) {
         if (chips <= 0) return true;
         if (hasLightman()) {
-            giveCopper(p, chips * COPPER_PER_CHIP);
+            if (!lcGive(p, chips * COPPER_PER_CHIP)) giveCopperItems(p, chips * COPPER_PER_CHIP);
             return true;
         }
         if (chips % CHIPS_PER_EMERALD != 0) return false;
@@ -89,7 +170,7 @@ public final class Money {
         return true;
     }
 
-    private static void giveCopper(ServerPlayer p, long copper) {
+    private static void giveCopperItems(ServerPlayer p, long copper) {
         for (int c = COINS.length - 1; c >= 0 && copper > 0; c--) {
             long n = copper / COIN_VALUE[c];
             if (n > 0) {
