@@ -25,7 +25,7 @@ public final class PachiService {
     }
 
     public static Machine machineOf(CasinoGame g) {
-        return g == CasinoGame.PACHI_TROPICAL ? Machine.TROPICAL : Machine.CROWN;
+        return g == CasinoGame.PACHI_TROPICAL ? Machine.TROPICAL : g == CasinoGame.PACHI_TEMPLE ? Machine.TEMPLE : Machine.CROWN;
     }
 
     private static CompoundTag data(ServerPlayer p, Machine m) {
@@ -36,8 +36,12 @@ public final class PachiService {
 
     private static boolean near(ServerPlayer p, BlockPos pos, Machine m) {
         if (p.blockPosition().distSqr(pos) > 64) return false;
-        return p.level().getBlockState(pos).getBlock() instanceof CasinoBlock b && b.game != null && (b.game == CasinoGame.PACHI_CROWN || b.game == CasinoGame.PACHI_TROPICAL)
+        return p.level().getBlockState(pos).getBlock() instanceof CasinoBlock b && b.game != null && isPachi(b.game)
                 && machineOf(b.game) == m;
+    }
+
+    public static boolean isPachi(CasinoGame g) {
+        return g == CasinoGame.PACHI_CROWN || g == CasinoGame.PACHI_TROPICAL || g == CasinoGame.PACHI_TEMPLE;
     }
 
     public static void open(ServerPlayer p, CasinoGame g) {
@@ -87,19 +91,23 @@ public final class PachiService {
                 if (m == Machine.CROWN) {
                     if (y < m.big * luck) newHeld = 1;
                     else if (y < (m.big + m.reg) * luck) newHeld = 2;
+                } else if (m == Machine.TEMPLE) {
+                    if (y < Machine.TEMPLE_GOD * luck) newHeld = 1;
+                    else if (y < (Machine.TEMPLE_GOD + Machine.TEMPLE_GAME) * luck) newHeld = 2;
                 } else {
                     int mode = d.getInt("mode");
                     if (y < Machine.tropicalBonus(mode) * luck) newHeld = r.nextDouble() < m.bigShare ? 1 : 2;
                 }
                 // 天井：ボーナスなしで 350 ゲームに来たら必ず当たる（クラウンはBIG、トロピカルはそのあと天国）
-                if (newHeld == 0 && d.getInt("games") + 1 >= Machine.CEILING) {
-                    newHeld = m == Machine.CROWN ? 1 : (r.nextDouble() < m.bigShare ? 1 : 2);
+                if (newHeld == 0 && d.getInt("games") + 1 >= m.ceiling()) {
+                    newHeld = m == Machine.CROWN ? 1 : m == Machine.TEMPLE ? 2 : (r.nextDouble() < m.bigShare ? 1 : 2);
                     d.putBoolean("ceiling", true);
                 }
                 if (newHeld > 0) {
                     d.putInt("held", newHeld);
                     // ランプ：レバーで光る（先ペカ）か、3つ目を止めたら光る（後ペカ）
-                    if (r.nextInt(4) == 0) d.putInt("lamp", 1 + r.nextInt(4));
+                    if (m == Machine.TEMPLE) { /* ランプなし（神の気配だけ出す） */ }
+                    else if (r.nextInt(4) == 0) d.putInt("lamp", 1 + r.nextInt(4));
                     else d.putBoolean("lampAfter", true);
                 }
             }
@@ -158,7 +166,9 @@ public final class PachiService {
                     d.putInt(type == 1 ? "big" : "reg", d.getInt(type == 1 ? "big" : "reg") + 1);
                     d.putInt("games", 0);
                     event = 4;
+                    d.putInt("chain", 1);
                     if (type == 1 && m == Machine.TROPICAL) d.putInt("mode", Machine.MODE_NORMAL);
+                    if (type == 1 && m == Machine.TEMPLE) d.putInt("stock", d.getInt("stock") + Machine.TEMPLE_STOCK);
                 }
                 default -> pay += Machine.pay(w.role(), inBonus);
             }
@@ -183,6 +193,20 @@ public final class PachiService {
                     d.putInt("modeGames", 0);
                 }
                 d.putBoolean("ceiling", false);
+                if (m == Machine.TEMPLE) {
+                    // GOD GAME の継続：ストックがあれば必ず、なければ 66%
+                    boolean next = d.getInt("stock") > 0 || p.getRandom().nextDouble() < Machine.TEMPLE_CHAIN;
+                    if (d.getInt("stock") > 0) d.putInt("stock", d.getInt("stock") - 1);
+                    if (next) {
+                        d.putInt("bonus", 2);
+                        d.putInt("bonusOut", 0);
+                        d.putInt("reg", d.getInt("reg") + 1);
+                        d.putInt("chain", d.getInt("chain") + 1);
+                        event = 6;
+                    } else {
+                        d.putInt("chain", 0);
+                    }
+                }
             }
         }
         if (pay > 0) Chips.give(p, pay);
@@ -197,8 +221,14 @@ public final class PachiService {
     private static Machine machineAt(ServerPlayer p, BlockPos pos) {
         if (p.blockPosition().distSqr(pos) > 64) return null;
         if (!(p.level().getBlockState(pos).getBlock() instanceof CasinoBlock b)) return null;
-        if (b.game != CasinoGame.PACHI_CROWN && b.game != CasinoGame.PACHI_TROPICAL) return null;
+        if (!isPachi(b.game)) return null;
         return machineOf(b.game);
+    }
+
+    /** 黄金神殿はランプの代わりに「ストック数×2 ＋ 持ち越し中なら1」を送る（連チャン数は 1000 の位） */
+    private static int lamp(Machine m, CompoundTag d) {
+        if (m != Machine.TEMPLE) return d.getInt("lamp");
+        return d.getInt("chain") * 1000 + d.getInt("stock") * 2 + (d.getInt("held") > 0 ? 1 : 0);
     }
 
     private static void send(ServerPlayer p, Machine m, CompoundTag d, int event, int payout, int lines) {
@@ -207,7 +237,7 @@ public final class PachiService {
         int bonus = d.getInt("bonus");
         int target = bonus == 1 ? m.bigOut : bonus == 2 ? m.regOut : 0;
         PacketDistributor.sendToPlayer(p, new PachiPayloads.State(m.ordinal(), event, Chips.count(p), Math.max(1, d.getInt("bet")),
-                s[0], s[1], s[2], d.getBoolean("inGame"), d.getInt("lamp"), bonus, d.getInt("bonusOut"), target,
+                s[0], s[1], s[2], d.getBoolean("inGame"), lamp(m, d), bonus, d.getInt("bonusOut"), target,
                 d.getInt("games"), d.getInt("big"), d.getInt("reg"), d.getBoolean("replay"), payout, lines));
         if (event == 3) p.displayClientMessage(Component.literal("チップが足りないよ（両替機でチップを買ってね）"), true);
     }

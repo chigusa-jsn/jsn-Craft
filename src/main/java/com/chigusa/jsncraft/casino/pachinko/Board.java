@@ -16,11 +16,11 @@ public final class Board {
     /** 結果 */
     public static final int OUT = 0, HESO = 1, LEFT = 2, RIGHT = 3, ATTACKER = 4, DENCHU = 5;
     /** ポケット：x0, x1, y */
-    public static final double[][] POCKET = {{0, 0, 0}, {97.5, 102.5, 150}, {30, 40, 175}, {178, 186, 175}, {156, 186, 195}, {170, 176, 150}};
+    public static final double[][] POCKET = {{0, 0, 0}, {94.5, 105.5, 150}, {30, 40, 175}, {178, 186, 175}, {156, 186, 195}, {170, 176, 150}};
 
     /** 真ん中の液晶（玉ははね返る） */
     /** 液晶の上に乗った玉が、ステージから真ん中に落ちる確率 */
-    public static final double STAGE = 0.4;
+    public static final double STAGE = 0.7;
     public static final double LCD_X0 = 64, LCD_Y0 = 50, LCD_X1 = 136, LCD_Y1 = 114;
 
     public static final List<double[]> PEGS = makePegs();
@@ -45,8 +45,8 @@ public final class Board {
                 p.add(new double[]{x, y});
             }
         }
-        p.add(new double[]{95.5, 143});   // 命釘
-        p.add(new double[]{104.5, 143});
+        p.add(new double[]{93.5, 143});   // 命釘
+        p.add(new double[]{106.5, 143});
         for (double[] c : new double[][]{{40, 125}, {160, 125}}) {   // 風車
             for (int a = 0; a < 360; a += 90) p.add(new double[]{c[0] + 4 * StrictMath.cos(StrictMath.toRadians(a)), c[1] + 4 * StrictMath.sin(StrictMath.toRadians(a))});
         }

@@ -185,6 +185,7 @@ public final class ModTabs {
                 out.accept(com.chigusa.jsncraft.casino.ModCasino.SLOT_MACHINE_ITEM.get());
                 out.accept(com.chigusa.jsncraft.casino.ModCasino.PACHI_CROWN_ITEM.get());
                 out.accept(com.chigusa.jsncraft.casino.ModCasino.PACHI_TROPICAL_ITEM.get());
+                out.accept(com.chigusa.jsncraft.casino.ModCasino.PACHI_TEMPLE_ITEM.get());
                 out.accept(com.chigusa.jsncraft.casino.ModCasino.PACHINKO_ITEM.get());
                 for (var m : com.chigusa.jsncraft.gacha.ModGacha.MACHINE_ITEMS) out.accept(m.get());
                 out.accept(com.chigusa.jsncraft.wheel.ModWheel.WHEEL_ITEM.get());

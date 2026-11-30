@@ -1,5 +1,7 @@
 """ガチャガチャ：絵・モデル・レシピ・名前・中身（data/jsn_craft/gacha/standard.json）"""
-import json, os
+import json, os, sys
+sys.path.insert(0, os.path.dirname(__file__))
+import pixfont
 from PIL import Image, ImageDraw
 
 R = os.path.join(os.path.dirname(__file__), "..", "src/main/resources")
@@ -42,7 +44,7 @@ for kid, (jn, en, body, dark, light, label) in KINDS.items():
     B, BD, BL = hx(body), hx(dark), hx(light)
     def lower(d, im):
         d.rectangle([0, 0, 31, 31], fill=B); d.rectangle([0, 0, 31, 1], fill=BL); d.rectangle([0, 30, 31, 31], fill=BD)
-        d.rectangle([4, 3, 27, 9], fill=WHITE); d.text((6, 1), label, fill=BD)
+        d.rectangle([4, 3, 27, 9], fill=WHITE); pixfont.draw(im.load(), 16, 4, label, BD)
         d.ellipse([9, 11, 22, 24], fill=hx("#e0e0e8")); d.ellipse([11, 13, 20, 22], fill=hx("#b8b8c8")); d.rectangle([10, 17, 21, 18], fill=hx("#404050"))
         d.rectangle([24, 12, 28, 14], fill=hx("#f0d040"))
         d.rectangle([9, 25, 22, 30], fill=hx("#301018")); d.rectangle([10, 26, 21, 29], fill=hx("#180810"))

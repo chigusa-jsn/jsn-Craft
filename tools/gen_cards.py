@@ -1,5 +1,7 @@
 """カード：一覧（CardList.java）・絵・モデル・バインダーの枠・名前など"""
-import json, os
+import json, os, sys
+sys.path.insert(0, os.path.dirname(__file__))
+import pixfont
 from PIL import Image, ImageDraw
 
 ROOT = os.path.join(os.path.dirname(__file__), "..")
@@ -93,10 +95,10 @@ wj(f"{R}/data/curios/tags/item/card_binder.json", {"values": ["jsn_craft:card_bi
 
 # カードマシン（ブロック）
 def tex(name, draw):
-    im = Image.new("RGBA", (32, 32), (0, 0, 0, 0)); draw(ImageDraw.Draw(im)); save(im, f"{A}/textures/block/gacha/{name}.png")
+    im = Image.new("RGBA", (32, 32), (0, 0, 0, 0)); dd = ImageDraw.Draw(im); dd.im_pixels = im.load(); draw(dd); save(im, f"{A}/textures/block/gacha/{name}.png")
 def cm_front(d):
     d.rectangle([0, 0, 31, 31], fill=hx("#2a3a8a")); d.rectangle([0, 0, 31, 2], fill=hx("#5a7af0"))
-    d.rectangle([3, 4, 28, 9], fill=hx("#f0f0ff")); d.text((5, 3), "CARDS", fill=hx("#2a3a8a"))
+    d.rectangle([3, 4, 28, 9], fill=hx("#f0f0ff")); pixfont.draw(d.im_pixels, 16, 4, "CARDS", hx("#2a3a8a"))
     for i, c in enumerate(FR):
         x = 3 + (i % 3) * 9; y = 12 + (i // 3) * 9
         d.rectangle([x, y, x + 6, y + 7], fill=hx(c)); d.rectangle([x + 1, y + 1, x + 5, y + 6], fill=hx("#20202a"))

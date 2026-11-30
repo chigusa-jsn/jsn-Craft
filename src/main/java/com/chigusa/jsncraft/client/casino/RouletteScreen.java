@@ -155,6 +155,15 @@ public class RouletteScreen extends Screen {
             int col = n == 0 ? 0xFF1A9A3A : Roulette.isRed(n) ? 0xFFC01818 : 0xFF181818;
             int px = cx + (int) Math.round(Math.cos(a) * (R - 3)), py = cy + (int) Math.round(Math.sin(a) * (R - 3));
             g.fill(px - 3, py - 3, px + 4, py + 4, col);
+            // マスの内側に、小さく数字
+            double tr = R - 13;
+            float tx = cx + (float) (Math.cos(a) * tr), ty = cy + (float) (Math.sin(a) * tr);
+            String label = String.valueOf(n);
+            g.pose().pushPose();
+            g.pose().translate(tx, ty, 0);
+            g.pose().scale(0.5F, 0.5F, 1F);
+            g.drawString(font, label, -font.width(label) / 2, -4, n == 0 ? 0xFF7CFF9A : Roulette.isRed(n) ? 0xFFFF8A8A : 0xFFFFFFFF, true);
+            g.pose().popPose();
         }
         // ボール
         double ba = ballAngle(pt) + wa - Math.PI / 2;

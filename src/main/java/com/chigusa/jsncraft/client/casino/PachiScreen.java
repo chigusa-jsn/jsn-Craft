@@ -51,6 +51,10 @@ public class PachiScreen extends Screen {
         for (int i = 0; i < 3; i++) reelPos[i] = 3 + i * 5;
     }
 
+    private boolean temple() {
+        return machine == Machine.TEMPLE;
+    }
+
     private boolean crown() {
         return machine == Machine.CROWN;
     }
@@ -135,12 +139,15 @@ public class PachiScreen extends Screen {
             }
         }
         boolean lampWasOff = old == null || old.lamp() == 0;
-        if (s.lamp() > 0 && lampWasOff && old != null) {
+        if (temple()) {
+            // 神の気配：持ち越しが始まったら一度だけ鳴らす
+            if ((s.lamp() & 1) == 1 && (old == null || (old.lamp() & 1) == 0) && old != null) CasinoUi.sound(SoundEvents.BEACON_ACTIVATE, 1.4F);
+        } else if (s.lamp() > 0 && lampWasOff && old != null) {
             lampOnTick = ticks;
             CasinoUi.sound(SoundEvents.AMETHYST_BLOCK_CHIME, 1.6F);
             CasinoUi.sound(SoundEvents.NOTE_BLOCK_BELL.value(), 2.0F);
         }
-        if (s.event() == 2 || s.event() == 4 || s.event() == 5) {
+        if (s.event() == 2 || s.event() == 4 || s.event() == 5 || s.event() == 6) {
             if (!s.inGame()) pendingResult = s;
         }
     }
@@ -244,7 +251,19 @@ public class PachiScreen extends Screen {
 
     private void showResult(PachiPayloads.State s) {
         winLines = s.wins();
-        if (s.event() == 4) {
+        if (temple() && s.event() == 4) {
+            message = s.bonus() == 1 ? "§6§l✦ 神揃い ✦ §e+ストック" + Machine.TEMPLE_STOCK : "§d§lGOD GAME 突入！";
+            flashTicks = s.bonus() == 1 ? 120 : 60;
+            CasinoUi.sound(SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, 1.0F);
+            if (s.bonus() == 1) CasinoUi.sound(SoundEvents.END_PORTAL_SPAWN, 1.2F);
+        } else if (s.event() == 6) {
+            message = "§d§lGOD GAME 継続！ §f" + (s.lamp() / 1000) + "連";
+            flashTicks = 40;
+            CasinoUi.sound(SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, 1.3F);
+        } else if (temple() && s.event() == 5) {
+            message = "§eGOD GAME 終了";
+            CasinoUi.sound(SoundEvents.PLAYER_LEVELUP, 1.0F);
+        } else if (s.event() == 4) {
             message = s.bonus() == 1 ? "§6§lBIG BONUS！" : "§b§lREGULAR BONUS！";
             flashTicks = 60;
             CasinoUi.sound(SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, 1.0F);
@@ -266,16 +285,16 @@ public class PachiScreen extends Screen {
     @Override
     public void render(GuiGraphics g, int mx, int my, float pt) {
         renderTransparentBackground(g);
-        int frame = crown() ? 0xFF1A2A6A : 0xFF0A5A4A;
+        int frame = temple() ? 0xFF1A0A2A : crown() ? 0xFF1A2A6A : 0xFF0A5A4A;
         g.fill(left - 3, top - 3, left + W + 3, top + H + 3, 0xFF0A0A10);
         g.fill(left - 2, top - 2, left + W + 2, top + H + 2, CasinoUi.GOLD);
         g.fill(left, top, left + W, top + H, frame);
-        g.fill(left + 4, top + 4, left + W - 4, top + H - 4, crown() ? 0xFF22348A : 0xFF0E7A62);
+        g.fill(left + 4, top + 4, left + W - 4, top + H - 4, temple() ? 0xFF2A1240 : crown() ? 0xFF22348A : 0xFF0E7A62);
 
         // 看板
-        String title = crown() ? "§e§l♛ ピカッとクラウン ♛" : "§f§l☀ トロピカル・ドキドキ ☀";
+        String title = temple() ? "§6§l✦ 黄金神殿 ✦" : crown() ? "§e§l♛ ピカッとクラウン ♛" : "§f§l☀ トロピカル・ドキドキ ☀";
         g.drawCenteredString(font, title, left + 116, top + 10, 0xFFFFFF);
-        if (!crown()) drawTropicalLamps(g, pt);
+        if (!crown() && !temple()) drawTropicalLamps(g, pt);
 
         // リール
         int rx = left + 16, ry = top + 34, rw = CW * 3 + 12, rh = CH * 3;
@@ -324,11 +343,13 @@ public class PachiScreen extends Screen {
         g.drawString(font, state != null && state.replay() ? "§bリプレイ" : "§f" + (state != null && state.bonus() > 0 ? 3 : bet) + "枚（" + lines + "ライン）", ix + 50, iy + 12, 0xFFFFFF);
         if (state != null) {
             g.drawString(font, "§7ゲーム数", ix, iy + 28, 0xFFFFFF);
-            g.drawString(font, "§f" + state.games() + " §8/ 天井" + Machine.CEILING, ix + 50, iy + 28, 0xFFFFFF);
-            g.drawString(font, "§6BIG §f" + state.big() + "  §bREG §f" + state.reg(), ix, iy + 40, 0xFFFFFF);
+            g.drawString(font, "§f" + state.games() + " §8/ 天井" + machine.ceiling(), ix + 50, iy + 28, 0xFFFFFF);
+            g.drawString(font, temple() ? "§6神揃い §f" + state.big() + "  §dGOD §f" + state.reg() : "§6BIG §f" + state.big() + "  §bREG §f" + state.reg(), ix, iy + 40, 0xFFFFFF);
+            if (temple() && (state.lamp() % 1000) / 2 > 0) g.drawString(font, "§eストック §f" + (state.lamp() % 1000) / 2, ix, iy + 50, 0xFFFFFF);
+            if (temple() && state.bonus() == 0 && (state.lamp() & 1) == 1 && (ticks / 10) % 2 == 0) g.drawString(font, "§d神の気配…", ix, iy + 70, 0xFFFFFF);
             if (state.bonus() > 0) {
                 boolean blink = (ticks / 6) % 2 == 0;
-                g.drawString(font, (state.bonus() == 1 ? "§6§lBIG" : "§b§lREG") + (blink ? " §e★" : ""), ix, iy + 58, 0xFFFFFF);
+                g.drawString(font, (temple() ? (state.bonus() == 1 ? "§6§l神揃い" : "§d§lGOD GAME " + Math.max(1, state.lamp() / 1000) + "連") : state.bonus() == 1 ? "§6§lBIG" : "§b§lREG") + (blink ? " §e★" : ""), ix, iy + 58, 0xFFFFFF);
                 g.drawString(font, "§f" + state.bonusOut() + " / " + state.bonusTarget() + " 枚", ix, iy + 70, 0xFFFFFF);
             }
         }

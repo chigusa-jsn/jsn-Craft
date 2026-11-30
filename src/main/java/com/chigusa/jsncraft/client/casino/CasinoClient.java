@@ -19,6 +19,7 @@ public final class CasinoClient {
             case SLOT -> new SlotScreen(p.pos());
             case PACHI_CROWN -> new PachiScreen(p.pos(), com.chigusa.jsncraft.casino.pachi.Machine.CROWN);
             case PACHI_TROPICAL -> new PachiScreen(p.pos(), com.chigusa.jsncraft.casino.pachi.Machine.TROPICAL);
+            case PACHI_TEMPLE -> new PachiScreen(p.pos(), com.chigusa.jsncraft.casino.pachi.Machine.TEMPLE);
             case ROULETTE -> new RouletteScreen(p.pos());
             case BLACKJACK -> new BlackjackScreen(p.pos());
             case POKER -> new PokerScreen(p.pos());
