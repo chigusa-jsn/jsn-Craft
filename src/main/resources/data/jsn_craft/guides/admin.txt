@@ -1,0 +1,195 @@
+§l運営ガイド§r
+
+OP（管理者）向けのコマンドと、依頼の作り方。
+
+§1目次§0
+1 職業
+2 NPCを置く
+3 依頼を作る
+4 ワープ
+5 ログインボーナス
+6 パーティー
+7 ダンジョン
+8 アスレチック
+---
+§1§l1 職業§r
+
+/job info
+自分の職業
+/job list
+職業の一覧
+/job change 職業ID
+転職（テスト用）
+/job addxp life 数
+/job addxp combat 数
+経験値を足す
+---
+/job title 人 肩書
+肩書を付ける
+/job title 人 clear
+肩書を外す
+/job resetboard life
+/job resetboard combat
+ボードのリセット
+/job gauge mana 数
+/job gauge stamina 数
+---
+§1§l2 NPCを置く§r
+
+§2受付嬢§0（依頼）
+/summon jsn_craft:receptionist
+
+§2転職の神官§0
+/summon jsn_craft:job_master
+
+スポーンエッグもあります。
+片付け：クリエイティブでしゃがんで殴る
+---
+§1§l3 依頼を作る§r
+
+/quest new
+エディターを開く
+/quest list
+作った依頼の一覧（クリックで編集・停止・削除）
+/quest edit ID
+/quest toggle ID
+一時停止⇔再開
+/quest delete ID
+---
+§1エディターの使い方§0
+・題名と説明を入れる
+・種類：通常／職業／特別
+・くり返し：1回／毎日／何度でも
+・目標：壊す・倒す・納品・Lv
+ボタンを押すと一覧から選べる。✋は手に持っている物
+---
+・報酬：アイテム（4種まで）、職業経験値、肩書
+・選択報酬（候補から選ぶ）もOK
+・報酬を「？？？」で隠せる
+・開始・終了はカレンダーから。なし＝いつでも
+・保存した瞬間に、全員の一覧に出ます
+---
+§1データパックでも作れる§0
+
+data/名前/jsn_quests/
+にJSONを置いて
+/reload
+
+書き方は GitHub の README を見てね。
+---
+§1§l4 ワープ§r
+
+ワープのモニュメントを置くと、その場所がワープ地点に（OPだけ置ける）。
+金床で名前を付けてから置くと、その名前に。
+真ん中を壊すと全体と登録が消える。
+---
+/warp
+一覧を開く
+/warp add 名前
+今いる場所を登録
+/warp remove 名前
+/warp rename 名前 新しい名前
+/warp cost 名前 金額
+使用料（0で無料）
+---
+/warp up 名前
+/warp down 名前
+一覧の並び順
+/warp list
+/warp dimname
+ワールドの一覧
+/warp dimname ID 表示名
+プレイヤー一覧などに出る名前
+/warp dimname ID reset
+---
+§1§l5 ログインボーナス§r
+
+/bonus
+カレンダー
+/bonus edit
+編集画面。9マスにアイテムを置く（持ち物はへらない）。お金・日数・連続のおまけも
+/bonus again
+自分の今日の分をもう一度
+/bonus reset_file
+最初の中身に戻す
+---
+§1§l6 パーティー§r
+
+/party invite 名前
+/party accept
+/party decline
+/party leave
+/party kick 名前
+/party
+メンバーを見る
+---
+§1§l7 ダンジョン§r
+
+/pd
+メイン画面
+/pd help
+コマンドの説明
+/pd npc 名前
+受付の村人を置く
+/pd workshop
+作業場へ
+/pd exit
+作業場から出る
+---
+/pd create "名前" 広さ 高さ
+区画を作る
+/pd setstart
+スタート地点
+/pd setgoal 半径
+ゴール地点
+/pd clear all
+/pd clear boss
+/pd clear goal
+クリア条件
+---
+/pd info
+公開できるか確認
+/pd publish
+公開（直したらもう一度）
+/pd unpublish
+/pd list
+/pd goto "名前"
+/pd rename "名前"
+/pd rooms
+部屋の使用状況
+---
+/pd ranking reset 名前
+/pd export 名前
+/pd import ファイル名
+
+製作メニュー（Pキーか /pd）からも、ほとんど同じことができます。
+---
+§1ダンジョンのブロック§0
+・敵の出現ブロック：右クリックでモブ・数・出る距離・ボス
+・ゴールブロック
+・報酬チェスト：難易度ごとのクリア報酬
+・§2宝箱§0：攻略中に開けると中身が入っている（自動）
+---
+・§2ボス部屋の扉§0：ボスが出ると閉まる。ボスには「出る距離」を付けてね
+・§2買い戻しの祭壇§0：カオスでなくした物をお金で買い戻す。町に置こう
+---
+§1§l8 アスレチック§r
+
+スタート・チェックポイント・ゴールの床を置く。
+金床で名前を付けたスタートがコースの名前に。
+
+/athletic rename 名前
+近くのコースの名前
+/athletic reset
+近くのコースのランキングを消す
+---
+§1§l説明本§r
+
+/guide
+遊び方ガイド
+/guide admin
+この本
+
+本の中身は
+data/jsn_craft/guides/
+の文字ファイルです。
