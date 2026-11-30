@@ -926,5 +926,6 @@
   "item.jsn_craft.elixir_xp": "経験値の薬",
   "block.jsn_craft.warp_monument": "ワープのモニュメント",
   "item.jsn_craft.warp_monument": "ワープのモニュメント",
-  "item.jsn_craft.warp_crystal": "ワープのクリスタル"
+  "item.jsn_craft.warp_crystal": "ワープのクリスタル",
+  "item.jsn_craft.giant_fertilizer": "巨大化の肥料"
 }

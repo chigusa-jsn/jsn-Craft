@@ -30,6 +30,8 @@ public final class ModFarming {
     public static final DeferredItem<FertileBoneMealItem> FERTILE_BONE_MEAL = ModEntities.ITEMS.register("fertile_bone_meal",
             () -> new FertileBoneMealItem(new Item.Properties().rarity(Rarity.UNCOMMON)));
 
+    public static final DeferredItem<GiantFertilizerItem> GIANT_FERTILIZER = ModEntities.ITEMS.register("giant_fertilizer",
+            () -> new GiantFertilizerItem(new Item.Properties().rarity(Rarity.EPIC).stacksTo(16)));
     public static final DeferredBlock<GiantCropBlock> GIANT_CROP = ModCooking.BLOCKS.register("giant_crop",
             () -> new GiantCropBlock(BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).strength(1.0F).sound(SoundType.CROP).noOcclusion()));
 

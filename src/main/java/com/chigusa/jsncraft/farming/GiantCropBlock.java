@@ -82,6 +82,11 @@ public class GiantCropBlock extends Block {
 
     /** 豊穣の土の上の作物（pos）を中心に、3×3 が実った同じ作物なら巨大作物にする */
     public static boolean tryForm(ServerLevel level, BlockPos center) {
+        return tryForm(level, center, true);
+    }
+
+    /** needSoil = false なら、豊穣の土でなくてもよい（巨大化の肥料） */
+    public static boolean tryForm(ServerLevel level, BlockPos center, boolean needSoil) {
         BlockState st = level.getBlockState(center);
         GiantKind kind = GiantKind.of(st.getBlock());
         if (kind == null) return false;
@@ -90,7 +95,7 @@ public class GiantCropBlock extends Block {
             BlockPos p = center.offset(dx, 0, dz);
             BlockState s = level.getBlockState(p);
             if (s.getBlock() != st.getBlock() || !(s.getBlock() instanceof net.minecraft.world.level.block.CropBlock c) || !c.isMaxAge(s)) return false;
-            if (!(level.getBlockState(p.below()).getBlock() instanceof com.chigusa.jsncraft.forestry.SoilBlock soil) || soil.grade < 2) return false;
+            if (needSoil && (!(level.getBlockState(p.below()).getBlock() instanceof com.chigusa.jsncraft.forestry.SoilBlock soil) || soil.grade < 2)) return false;
             rank = Math.max(rank, CropRanks.at(level, p));
         }
         for (int dx = -1; dx <= 1; dx++) for (int dz = -1; dz <= 1; dz++) {

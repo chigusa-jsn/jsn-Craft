@@ -95,6 +95,7 @@ public final class ModTabs {
                 out.accept(com.chigusa.jsncraft.forestry.ModForestry.LEAF_MOLD_ITEM.get());
                 out.accept(com.chigusa.jsncraft.forestry.ModForestry.RICH_SOIL_ITEM.get());
                 out.accept(com.chigusa.jsncraft.farming.ModFarming.FERTILE_BONE_MEAL.get());
+                out.accept(com.chigusa.jsncraft.farming.ModFarming.GIANT_FERTILIZER.get());
                 out.accept(com.chigusa.jsncraft.farming.ModFarming.CROSSBREED_ITEM.get());
                 all(out, com.chigusa.jsncraft.farming.ModFarming.GOLDEN);
                 all(out, com.chigusa.jsncraft.tools.ModTools.TOOLS);
