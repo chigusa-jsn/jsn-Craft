@@ -261,6 +261,9 @@ public final class FarmingService {
         BlockPos pos = event.getPos();
         BlockState st = level.getBlockState(pos);
         ItemStack held = player.getMainHandItem();
+        // 肥料や骨粉を持っているときは、収穫せずにそのアイテムを使う
+        if (held.getItem() instanceof GiantFertilizerItem || held.getItem() instanceof FertileBoneMealItem
+                || held.is(net.minecraft.world.item.Items.BONE_MEAL)) return;
 
         if (held.getItem() instanceof HoeItem) {
             SkillDefinition till = SkillService.passive(player, "wide_till");
