@@ -84,4 +84,14 @@ public final class LeafEvents {
     }
 
     private LeafEvents() {}
+
+    /** 腐葉土・豊穣の土を鍬で耕そうとしたら、使い方を教える（耕さずに種を植える土） */
+    @net.neoforged.bus.api.SubscribeEvent
+    public static void onHoeSoil(net.neoforged.neoforge.event.entity.player.PlayerInteractEvent.RightClickBlock event) {
+        if (!(event.getItemStack().getItem() instanceof net.minecraft.world.item.HoeItem)) return;
+        if (!(event.getLevel().getBlockState(event.getPos()).getBlock() instanceof SoilBlock)) return;
+        if (event.getEntity() instanceof net.minecraft.server.level.ServerPlayer p)
+            p.displayClientMessage(net.minecraft.network.chat.Component.literal("この土は耕さなくていいよ。そのまま種や苗を植えてね")
+                    .withStyle(net.minecraft.ChatFormatting.GREEN), true);
+    }
 }
