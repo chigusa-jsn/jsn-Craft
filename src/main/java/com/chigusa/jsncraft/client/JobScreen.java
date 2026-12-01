@@ -62,6 +62,11 @@ public class JobScreen extends Screen {
     @Nullable private String picksFor;
     private int choiceX = -1000, choiceY = -1000;
     private int questScroll;
+    /** 受けられる依頼の絞り込み：0=全部 1=特別 2=職業 3=通常（開き直しても覚えておく） */
+    private static int questFilter;
+    private static final String CHIPS = "\u0000chips";
+    private static final String[] FILTER_CAT = {"", "special", "job", "normal"};
+    private static final String[] FILTER_NAME = {"全部", "特別", "職業", "通常"};
     private double panX, panY;
     /** ボードの拡大率（マウスホイールで変える） */
     private float zoom = 1.0F;
@@ -638,10 +643,62 @@ public class JobScreen extends Screen {
         y += 4;
         rows.add(new Row(y, null, "受けられる依頼"));
         y += ROW_H;
+        rows.add(new Row(y, null, CHIPS));
+        y += ROW_H + 3;
         any = false;
-        for (QuestView q : quests()) if (q.isAvailable()) { rows.add(new Row(y, q, null)); y += ROW_H; any = true; }
+        for (QuestView q : quests()) if (q.isAvailable() && filterOk(q)) { rows.add(new Row(y, q, null)); y += ROW_H; any = true; }
         if (!any) rows.add(new Row(y, null, "  なし"));
         return rows;
+    }
+
+    private static boolean filterOk(QuestView q) {
+        if (questFilter == 0) return true;
+        String c = FILTER_CAT[questFilter];
+        return c.equals("normal") ? !q.category().equals("special") && !q.category().equals("job") : q.category().equals(c);
+    }
+
+    private int countAvailable(int f) {
+        int n = 0;
+        for (QuestView q : quests()) {
+            if (!q.isAvailable()) continue;
+            int keep = questFilter;
+            questFilter = f;
+            if (filterOk(q)) n++;
+            questFilter = keep;
+        }
+        return n;
+    }
+
+    /** 絞り込みボタンの左右の位置（[x0, x1] × 4） */
+    private int[] chipBounds(int listL) {
+        int[] w = new int[4];
+        int total = 0;
+        for (int i = 0; i < 4; i++) { w[i] = font.width(chipLabel(i)) + 6; total += w[i]; }
+        int gap = Math.max(1, (LIST_W - 2 - total) / 3);
+        int[] out = new int[8];
+        int x = listL;
+        for (int i = 0; i < 4; i++) { out[i * 2] = x; out[i * 2 + 1] = x + w[i]; x += w[i] + gap; }
+        return out;
+    }
+
+    private String chipLabel(int i) {
+        String full = FILTER_NAME[i] + countAvailable(i);
+        return font.width(FILTER_NAME[0] + "99" + FILTER_NAME[1] + "99" + FILTER_NAME[2] + "99" + FILTER_NAME[3] + "99") + 24 <= LIST_W - 2 ? full
+                : (i == 0 ? "全" : FILTER_NAME[i].substring(0, 1)) + countAvailable(i);
+    }
+
+    private void renderChips(GuiGraphics g, int listL, int y, int mouseX, int mouseY) {
+        int[] b = chipBounds(listL);
+        for (int i = 0; i < 4; i++) {
+            boolean on = questFilter == i;
+            boolean hover = mouseX >= b[i * 2] && mouseX < b[i * 2 + 1] && mouseY >= y - 2 && mouseY < y + ROW_H;
+            int col = i == 0 ? 0xFFFFFF : categoryColor(FILTER_CAT[i]);
+            g.fill(b[i * 2], y - 2, b[i * 2 + 1], y + ROW_H, on ? 0xFF3A3A5A : hover ? 0xFF2A2A40 : 0xFF1A1A28);
+            if (on) {
+                g.fill(b[i * 2], y + ROW_H - 1, b[i * 2 + 1], y + ROW_H, 0xFF000000 | col);
+            }
+            g.drawString(font, chipLabel(i), b[i * 2] + 3, y, on ? col : 0x888899);
+        }
     }
 
     private void renderQuests(GuiGraphics g, int mouseX, int mouseY) {
@@ -652,6 +709,10 @@ public class JobScreen extends Screen {
         g.enableScissor(listL, listT, listR, listB);
         QuestView selected = selectedQuest();
         for (Row r : questRows()) {
+            if (CHIPS.equals(r.header())) {
+                renderChips(g, listL, r.y(), mouseX, mouseY);
+                continue;
+            }
             if (r.header() != null) {
                 g.drawString(font, r.header(), listL, r.y(), 0x8888AA);
                 continue;
@@ -761,6 +822,22 @@ public class JobScreen extends Screen {
         int listL = left + 6, listT = top + 30, listR = left + 6 + LIST_W, listB = top + panelH - 4;
         if (mouseX < listL || mouseX >= listR || mouseY < listT || mouseY >= listB) return false;
         for (Row r : questRows()) {
+            if (CHIPS.equals(r.header()) && mouseY >= r.y() - 2 && mouseY < r.y() + ROW_H) {
+                int[] b = chipBounds(listL);
+                for (int i = 0; i < 4; i++) {
+                    if (mouseX >= b[i * 2] && mouseX < b[i * 2 + 1]) {
+                        questFilter = i;
+                        QuestView cur = selectedQuest();
+                        if (cur != null && cur.isAvailable() && !filterOk(cur)) {
+                            for (QuestView q : quests()) if (q.isAvailable() && filterOk(q)) { selectedQuest = q.id(); break; }
+                        }
+                        net.minecraft.client.Minecraft.getInstance().getSoundManager().play(
+                                net.minecraft.client.resources.sounds.SimpleSoundInstance.forUI(net.minecraft.sounds.SoundEvents.UI_BUTTON_CLICK, 1.0F));
+                        return true;
+                    }
+                }
+                return true;
+            }
             if (r.quest() != null && mouseY >= r.y() - 2 && mouseY < r.y() + ROW_H - 2) {
                 selectedQuest = r.quest().id();
                 return true;
