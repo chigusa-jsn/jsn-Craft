@@ -47,6 +47,49 @@ public final class PhoneBridge {
         }
     }
 
+    // ---------------- スマホチェスト・通知（掲示板から使う） ----------------
+    private static Method depositMethod, notifyMethod;
+    private static boolean triedChest;
+
+    private static void findChest() {
+        if (triedChest) return;
+        triedChest = true;
+        if (!ModList.get().isLoaded("jsn_phone")) return;
+        try {
+            Class<?> api = Class.forName("com.chigusa.jsnphone.PhoneApi");
+            depositMethod = api.getMethod("deposit", net.minecraft.server.MinecraftServer.class, java.util.UUID.class, net.minecraft.world.item.ItemStack.class);
+            notifyMethod = api.getMethod("notify", ServerPlayer.class, String.class, String.class, String.class);
+        } catch (Throwable ignored) {
+        }
+    }
+
+    /** スマホチェストが使えるか（jsn-Phone の新しい版が入っているか） */
+    public static boolean hasPhone() {
+        findChest();
+        return depositMethod != null;
+    }
+
+    /** スマホチェストに届ける。入らなかった分（jsn-Phone がなければ全部）を返す */
+    public static net.minecraft.world.item.ItemStack deposit(net.minecraft.server.MinecraftServer server, java.util.UUID to, net.minecraft.world.item.ItemStack stack) {
+        findChest();
+        if (depositMethod == null) return stack;
+        try {
+            return (net.minecraft.world.item.ItemStack) depositMethod.invoke(null, server, to, stack);
+        } catch (Throwable t) {
+            return stack;
+        }
+    }
+
+    /** スマホに通知を出す（jsn-Phone がなければ何もしない） */
+    public static void notify(ServerPlayer p, String title, String text) {
+        findChest();
+        if (notifyMethod == null) return;
+        try {
+            notifyMethod.invoke(null, p, "bulletin", title, text);
+        } catch (Throwable ignored) {
+        }
+    }
+
     // ---------------- カジノの記録（プレイヤーのデータに残す） ----------------
     private static CompoundTag casino(ServerPlayer p) {
         CompoundTag root = p.getPersistentData();

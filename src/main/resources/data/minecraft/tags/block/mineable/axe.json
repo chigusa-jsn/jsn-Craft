@@ -14,6 +14,7 @@
     "jsn_craft:chinchiro_table",
     "jsn_craft:sawmill",
     "jsn_craft:crossbreed_table",
-    "jsn_craft:rod_table"
+    "jsn_craft:rod_table",
+    "jsn_craft:bulletin_board"
   ]
 }

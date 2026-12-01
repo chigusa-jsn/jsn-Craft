@@ -129,6 +129,7 @@ public final class ModTabs {
                 out.accept(ModEnchanting.ALTAR_ITEM.get());
                 out.accept(com.chigusa.jsncraft.enchanting.SelectEnchant.TABLE_ITEM.get());
                 out.accept(com.chigusa.jsncraft.warp.Monuments.ITEM.get());
+                out.accept(com.chigusa.jsncraft.bulletin.Bulletin.ITEM.get());
                 out.accept(ModEnchanting.RUNE_BOOK.get());
             });
 
