@@ -64,6 +64,11 @@ public final class ModTabs {
                 out.accept(ModEntities.RECEPTIONIST_EGG.get());
                 out.accept(ModEntities.JOB_MASTER_EGG.get());
                 out.accept(ModEntities.OBLIVION_ORB.get());
+                out.accept(com.chigusa.jsncraft.warp.Monuments.ITEM.get());
+                out.accept(com.chigusa.jsncraft.bulletin.Bulletin.ITEM.get());
+                out.accept(com.chigusa.jsncraft.house.Houses.kit("cabin", "小さな小屋"));
+                out.accept(com.chigusa.jsncraft.house.Houses.kit("brick", "レンガの家"));
+                out.accept(com.chigusa.jsncraft.house.Houses.kit("wood", "木の家"));
             });
 
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> FISHING = tab("fishing", "jsn-Craft：釣り",
@@ -128,11 +133,6 @@ public final class ModTabs {
             () -> new ItemStack(ModEnchanting.ALTAR_ITEM.get()), out -> {
                 out.accept(ModEnchanting.ALTAR_ITEM.get());
                 out.accept(com.chigusa.jsncraft.enchanting.SelectEnchant.TABLE_ITEM.get());
-                out.accept(com.chigusa.jsncraft.warp.Monuments.ITEM.get());
-                out.accept(com.chigusa.jsncraft.bulletin.Bulletin.ITEM.get());
-                out.accept(com.chigusa.jsncraft.house.Houses.kit("cabin", "小さな小屋"));
-                out.accept(com.chigusa.jsncraft.house.Houses.kit("brick", "レンガの家"));
-                out.accept(com.chigusa.jsncraft.house.Houses.kit("wood", "木の家"));
                 out.accept(ModEnchanting.RUNE_BOOK.get());
             });
 
