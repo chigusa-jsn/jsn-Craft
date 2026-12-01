@@ -1,0 +1,38 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "KEK",
+    "GBG",
+    "KDK"
+  ],
+  "key": {
+    "G": {
+      "item": "minecraft:glass_pane"
+    },
+    "B": {
+      "tag": "minecraft:beds"
+    },
+    "D": {
+      "tag": "minecraft:wooden_doors"
+    },
+    "K": {
+      "item": "minecraft:bricks"
+    },
+    "E": {
+      "item": "minecraft:emerald_block"
+    }
+  },
+  "result": {
+    "id": "jsn_craft:house_kit",
+    "count": 1,
+    "components": {
+      "minecraft:custom_data": {
+        "jsn_house": {
+          "id": "brick",
+          "name": "レンガの家"
+        }
+      }
+    }
+  }
+}

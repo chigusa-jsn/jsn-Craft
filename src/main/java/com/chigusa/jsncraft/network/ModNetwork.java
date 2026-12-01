@@ -115,6 +115,8 @@ public final class ModNetwork {
                 (p, c) -> c.enqueueWork(() -> {
                     if (c.player() instanceof ServerPlayer sp) com.chigusa.jsncraft.warp.Warps.go(sp, p.index());
                 }));
+        registrar.playToClient(com.chigusa.jsncraft.house.HousePreviewPayload.TYPE, com.chigusa.jsncraft.house.HousePreviewPayload.STREAM_CODEC,
+                (p, c) -> c.enqueueWork(() -> com.chigusa.jsncraft.client.HousePreview.receive(p)));
         registrar.playToClient(com.chigusa.jsncraft.bulletin.BulletinPayloads.State.TYPE, com.chigusa.jsncraft.bulletin.BulletinPayloads.State.STREAM_CODEC,
                 (p, c) -> c.enqueueWork(() -> com.chigusa.jsncraft.client.BulletinScreen.receive(p)));
         registrar.playToServer(com.chigusa.jsncraft.bulletin.BulletinPayloads.Action.TYPE, com.chigusa.jsncraft.bulletin.BulletinPayloads.Action.STREAM_CODEC,

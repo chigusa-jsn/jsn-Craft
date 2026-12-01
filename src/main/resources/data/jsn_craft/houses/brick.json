@@ -1,0 +1,157 @@
+{
+ "name": "レンガの家",
+ "description": "赤レンガの2階建て。1階は作業台・かまど・チェスト、2階はベッド2つと本棚",
+ "size": [
+  9,
+  12,
+  8
+ ],
+ "palette": {
+  ".": "minecraft:air",
+  "a": "minecraft:barrel[facing=up,open=false]",
+  "b": "minecraft:bookshelf",
+  "c": "minecraft:bricks",
+  "d": "minecraft:chest[facing=south,type=single,waterlogged=false]",
+  "e": "minecraft:crafting_table",
+  "f": "minecraft:dark_oak_stairs[facing=north,half=bottom,shape=straight]",
+  "g": "minecraft:dark_oak_stairs[facing=south,half=bottom,shape=straight]",
+  "h": "minecraft:furnace[facing=south,lit=false]",
+  "i": "minecraft:glass_pane",
+  "j": "minecraft:ladder[facing=north,waterlogged=false]",
+  "k": "minecraft:lantern[hanging=true,waterlogged=false]",
+  "l": "minecraft:oak_door[facing=south,half=lower,hinge=left,open=false,powered=false]",
+  "m": "minecraft:oak_door[facing=south,half=upper,hinge=left,open=false,powered=false]",
+  "n": "minecraft:oak_fence",
+  "o": "minecraft:oak_planks",
+  "p": "minecraft:oak_pressure_plate",
+  "q": "minecraft:oak_stairs[facing=east,half=bottom,shape=straight]",
+  "r": "minecraft:oak_stairs[facing=west,half=bottom,shape=straight]",
+  "s": "minecraft:potted_red_tulip",
+  "t": "minecraft:red_bed[facing=south,part=foot,occupied=false]",
+  "u": "minecraft:red_bed[facing=south,part=head,occupied=false]",
+  "v": "minecraft:spruce_planks",
+  "w": "minecraft:stone_bricks"
+ },
+ "layers": [
+  [
+   "wwwwwwwww",
+   "wooooooow",
+   "wooooooow",
+   "wooooooow",
+   "wooooooow",
+   "wooooooow",
+   "wooooooow",
+   "wwwwwwwww"
+  ],
+  [
+   "wccclcccw",
+   "ceh....dc",
+   "c......ac",
+   "c.......c",
+   "c.......c",
+   "c...qnr.c",
+   "cj......c",
+   "wcccccccw"
+  ],
+  [
+   "wcicmcicw",
+   "c.......c",
+   "c.......c",
+   "i.......i",
+   "i.......i",
+   "c....p..c",
+   "cj......c",
+   "wcicccicw"
+  ],
+  [
+   "wcccccccw",
+   "c.......c",
+   "c.......c",
+   "c...k...c",
+   "c.......c",
+   "c.......c",
+   "cj......c",
+   "wcccccccw"
+  ],
+  [
+   "wwwwwwwww",
+   "wvvvvvvvw",
+   "wvvvvvvvw",
+   "wvvvvvvvw",
+   "wvvvvvvvw",
+   "wvvvvvvvw",
+   "wjvvvvvvw",
+   "wwwwwwwww"
+  ],
+  [
+   "wcccccccw",
+   "cbb....dc",
+   "c.......c",
+   "c.......c",
+   "c.....ttc",
+   "c.....uuc",
+   "c..s....c",
+   "wcccccccw"
+  ],
+  [
+   "wcicicicw",
+   "c.......c",
+   "c.......c",
+   "i.......i",
+   "i.......i",
+   "c.......c",
+   "c.......c",
+   "wcicccicw"
+  ],
+  [
+   "wcccccccw",
+   "c.......c",
+   "c.......c",
+   "c...k...c",
+   "c.......c",
+   "c.......c",
+   "c.......c",
+   "wcccccccw"
+  ],
+  [
+   "ggggggggg",
+   "c.......c",
+   "c.......c",
+   "c.......c",
+   "c.......c",
+   "c.......c",
+   "c.......c",
+   "fffffffff"
+  ],
+  [
+   ".........",
+   "ggggggggg",
+   "c.......c",
+   "c.......c",
+   "c.......c",
+   "c.......c",
+   "fffffffff",
+   "........."
+  ],
+  [
+   ".........",
+   ".........",
+   "ggggggggg",
+   "c...k...c",
+   "c.......c",
+   "fffffffff",
+   ".........",
+   "........."
+  ],
+  [
+   ".........",
+   ".........",
+   ".........",
+   "ggggggggg",
+   "fffffffff",
+   ".........",
+   ".........",
+   "........."
+  ]
+ ]
+}

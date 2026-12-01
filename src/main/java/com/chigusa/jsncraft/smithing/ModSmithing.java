@@ -98,6 +98,7 @@ public final class ModSmithing {
         com.chigusa.jsncraft.loginbonus.LoginBonusEditMenu.init();
         com.chigusa.jsncraft.warp.Warps.init();
         com.chigusa.jsncraft.bulletin.Bulletin.init();
+        com.chigusa.jsncraft.house.Houses.init();
     }
 
     private ModSmithing() {}

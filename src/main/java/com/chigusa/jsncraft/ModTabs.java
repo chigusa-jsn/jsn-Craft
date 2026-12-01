@@ -130,6 +130,9 @@ public final class ModTabs {
                 out.accept(com.chigusa.jsncraft.enchanting.SelectEnchant.TABLE_ITEM.get());
                 out.accept(com.chigusa.jsncraft.warp.Monuments.ITEM.get());
                 out.accept(com.chigusa.jsncraft.bulletin.Bulletin.ITEM.get());
+                out.accept(com.chigusa.jsncraft.house.Houses.kit("cabin", "小さな小屋"));
+                out.accept(com.chigusa.jsncraft.house.Houses.kit("brick", "レンガの家"));
+                out.accept(com.chigusa.jsncraft.house.Houses.kit("wood", "木の家"));
                 out.accept(ModEnchanting.RUNE_BOOK.get());
             });
 

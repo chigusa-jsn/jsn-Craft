@@ -1,0 +1,158 @@
+{
+ "name": "木の家",
+ "description": "丸太の柱と板材の2階建て。あたたかい雰囲気",
+ "size": [
+  9,
+  12,
+  8
+ ],
+ "palette": {
+  ".": "minecraft:air",
+  "a": "minecraft:barrel[facing=up,open=false]",
+  "b": "minecraft:bookshelf",
+  "c": "minecraft:chest[facing=south,type=single,waterlogged=false]",
+  "d": "minecraft:cobblestone",
+  "e": "minecraft:crafting_table",
+  "f": "minecraft:furnace[facing=south,lit=false]",
+  "g": "minecraft:glass_pane",
+  "h": "minecraft:ladder[facing=north,waterlogged=false]",
+  "i": "minecraft:lantern[hanging=true,waterlogged=false]",
+  "j": "minecraft:light_blue_bed[facing=south,part=foot,occupied=false]",
+  "k": "minecraft:light_blue_bed[facing=south,part=head,occupied=false]",
+  "l": "minecraft:oak_fence",
+  "m": "minecraft:oak_log[axis=y]",
+  "n": "minecraft:oak_planks",
+  "o": "minecraft:oak_pressure_plate",
+  "p": "minecraft:oak_stairs[facing=east,half=bottom,shape=straight]",
+  "q": "minecraft:oak_stairs[facing=west,half=bottom,shape=straight]",
+  "r": "minecraft:potted_blue_orchid",
+  "s": "minecraft:spruce_door[facing=south,half=lower,hinge=left,open=false,powered=false]",
+  "t": "minecraft:spruce_door[facing=south,half=upper,hinge=left,open=false,powered=false]",
+  "u": "minecraft:spruce_planks",
+  "v": "minecraft:spruce_stairs[facing=north,half=bottom,shape=straight]",
+  "w": "minecraft:spruce_stairs[facing=south,half=bottom,shape=straight]",
+  "x": "minecraft:stripped_oak_log[axis=x]"
+ },
+ "layers": [
+  [
+   "ddddddddd",
+   "duuuuuuud",
+   "duuuuuuud",
+   "duuuuuuud",
+   "duuuuuuud",
+   "duuuuuuud",
+   "duuuuuuud",
+   "ddddddddd"
+  ],
+  [
+   "mnnnsnnnm",
+   "nef....cn",
+   "n......an",
+   "n.......n",
+   "n.......n",
+   "n...plq.n",
+   "nh......n",
+   "mnnnnnnnm"
+  ],
+  [
+   "mngntngnm",
+   "n.......n",
+   "n.......n",
+   "g.......g",
+   "g.......g",
+   "n....o..n",
+   "nh......n",
+   "mngnnngnm"
+  ],
+  [
+   "mnnnnnnnm",
+   "n.......n",
+   "n.......n",
+   "n...i...n",
+   "n.......n",
+   "n.......n",
+   "nh......n",
+   "mnnnnnnnm"
+  ],
+  [
+   "xxxxxxxxx",
+   "xuuuuuuux",
+   "xuuuuuuux",
+   "xuuuuuuux",
+   "xuuuuuuux",
+   "xuuuuuuux",
+   "xhuuuuuux",
+   "xxxxxxxxx"
+  ],
+  [
+   "mnnnnnnnm",
+   "nbb....cn",
+   "n.......n",
+   "n.......n",
+   "n.....jjn",
+   "n.....kkn",
+   "n..r....n",
+   "mnnnnnnnm"
+  ],
+  [
+   "mngngngnm",
+   "n.......n",
+   "n.......n",
+   "g.......g",
+   "g.......g",
+   "n.......n",
+   "n.......n",
+   "mngnnngnm"
+  ],
+  [
+   "mnnnnnnnm",
+   "n.......n",
+   "n.......n",
+   "n...i...n",
+   "n.......n",
+   "n.......n",
+   "n.......n",
+   "mnnnnnnnm"
+  ],
+  [
+   "wwwwwwwww",
+   "n.......n",
+   "n.......n",
+   "n.......n",
+   "n.......n",
+   "n.......n",
+   "n.......n",
+   "vvvvvvvvv"
+  ],
+  [
+   ".........",
+   "wwwwwwwww",
+   "n.......n",
+   "n.......n",
+   "n.......n",
+   "n.......n",
+   "vvvvvvvvv",
+   "........."
+  ],
+  [
+   ".........",
+   ".........",
+   "wwwwwwwww",
+   "n...i...n",
+   "n.......n",
+   "vvvvvvvvv",
+   ".........",
+   "........."
+  ],
+  [
+   ".........",
+   ".........",
+   ".........",
+   "wwwwwwwww",
+   "vvvvvvvvv",
+   ".........",
+   ".........",
+   "........."
+  ]
+ ]
+}

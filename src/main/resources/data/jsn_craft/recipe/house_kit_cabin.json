@@ -1,0 +1,38 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "LPL",
+    "GBG",
+    "LDL"
+  ],
+  "key": {
+    "G": {
+      "item": "minecraft:glass_pane"
+    },
+    "B": {
+      "tag": "minecraft:beds"
+    },
+    "D": {
+      "tag": "minecraft:wooden_doors"
+    },
+    "L": {
+      "tag": "minecraft:logs"
+    },
+    "P": {
+      "tag": "minecraft:planks"
+    }
+  },
+  "result": {
+    "id": "jsn_craft:house_kit",
+    "count": 1,
+    "components": {
+      "minecraft:custom_data": {
+        "jsn_house": {
+          "id": "cabin",
+          "name": "小さな小屋"
+        }
+      }
+    }
+  }
+}
