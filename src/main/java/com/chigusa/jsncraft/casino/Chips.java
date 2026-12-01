@@ -4,10 +4,18 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
 
-/** カジノチップ（1・10・100・1000）を数える・払う・渡す。 */
+/**
+ * カジノチップ（1・10・100・1000）を数える・払う・渡す。
+ * スマホの中のチップ（{@link ChipBank}）も合わせて数え、払うときはスマホの中から先に使う。
+ */
 public final class Chips {
 
     public static long count(ServerPlayer p) {
+        return itemCount(p) + ChipBank.get(p.server).balance(p.getUUID());
+    }
+
+    /** 持ち物の実物のチップだけ */
+    public static long itemCount(ServerPlayer p) {
         Inventory inv = p.getInventory();
         long sum = 0;
         for (int i = 0; i < inv.getContainerSize(); i++) {
@@ -20,17 +28,58 @@ public final class Chips {
     /** n 枚ぶん払う（大きいチップはくずして、おつりを返す）。足りなければ false */
     public static boolean take(ServerPlayer p, long n) {
         if (n <= 0) return true;
-        long have = count(p);
-        if (have < n) return false;
+        if (count(p) < n) return false;
+        ChipBank bank = ChipBank.get(p.server);
+        long inBank = bank.balance(p.getUUID());
+        long fromBank = Math.min(inBank, n);
+        bank.set(p.getUUID(), inBank - fromBank);
+        n -= fromBank;
+        if (n <= 0) return true;
+        long have = itemCount(p);
         Inventory inv = p.getInventory();
         for (int i = 0; i < inv.getContainerSize(); i++) {
             if (inv.getItem(i).getItem() instanceof ChipItem) inv.setItem(i, ItemStack.EMPTY);
         }
-        give(p, have - n);
+        giveItems(p, have - n);
         return true;
     }
 
+    /** 渡す。「勝ったチップはスマホに入れる」にしている人はスマホの中へ */
     public static void give(ServerPlayer p, long n) {
+        if (n <= 0) return;
+        ChipBank bank = ChipBank.get(p.server);
+        if (bank.auto(p.getUUID())) {
+            bank.set(p.getUUID(), bank.balance(p.getUUID()) + n);
+            return;
+        }
+        giveItems(p, n);
+    }
+
+    /** 持ち物のチップを全部スマホに入れる。入れた枚数を返す */
+    public static long charge(ServerPlayer p) {
+        long have = itemCount(p);
+        if (have <= 0) return 0;
+        Inventory inv = p.getInventory();
+        for (int i = 0; i < inv.getContainerSize(); i++) {
+            if (inv.getItem(i).getItem() instanceof ChipItem) inv.setItem(i, ItemStack.EMPTY);
+        }
+        ChipBank bank = ChipBank.get(p.server);
+        bank.set(p.getUUID(), bank.balance(p.getUUID()) + have);
+        return have;
+    }
+
+    /** スマホの中から n 枚を実物にする */
+    public static boolean withdraw(ServerPlayer p, long n) {
+        ChipBank bank = ChipBank.get(p.server);
+        long b = bank.balance(p.getUUID());
+        if (n <= 0 || n > b) return false;
+        bank.set(p.getUUID(), b - n);
+        giveItems(p, n);
+        return true;
+    }
+
+    /** 実物のチップで渡す（大きいチップから） */
+    public static void giveItems(ServerPlayer p, long n) {
         for (int i = ModCasino.CHIPS.size() - 1; i >= 0 && n > 0; i--) {
             ChipItem c = ModCasino.CHIPS.get(i).get();
             long k = n / c.value;

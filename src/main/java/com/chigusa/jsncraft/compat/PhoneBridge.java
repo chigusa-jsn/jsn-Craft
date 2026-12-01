@@ -63,6 +63,33 @@ public final class PhoneBridge {
         if (won >= bet * 10 && won >= 50) t.putLong("jackpots", t.getLong("jackpots") + 1);
     }
 
+    // ---------------- スマホの「チップ」アプリ ----------------
+    /** action: get / charge（持ち物を全部入れる）/ withdraw（amount 枚を実物に）/ auto（amount=1 でオン） */
+    public static String chips(ServerPlayer p, String action, long amount) {
+        JsonObject o = new JsonObject();
+        com.chigusa.jsncraft.casino.ChipBank bank = com.chigusa.jsncraft.casino.ChipBank.get(p.server);
+        switch (action) {
+            case "charge" -> {
+                long n = Chips.charge(p);
+                if (n > 0) {
+                    o.addProperty("msg", String.format("%,d 枚をスマホに入れたよ", n));
+                    if (!bank.auto(p.getUUID())) bank.setAuto(p.getUUID(), true);   // はじめて入れたら、勝ち分もスマホへ
+                } else o.addProperty("error", "持ち物にチップがないよ");
+            }
+            case "withdraw" -> {
+                if (Chips.withdraw(p, amount)) o.addProperty("msg", String.format("%,d 枚を引き出したよ", amount));
+                else o.addProperty("error", "スマホの中のチップが足りないよ");
+            }
+            case "auto" -> bank.setAuto(p.getUUID(), amount == 1);
+            default -> {}
+        }
+        o.addProperty("bank", bank.balance(p.getUUID()));
+        o.addProperty("items", Chips.itemCount(p));
+        o.addProperty("auto", bank.auto(p.getUUID()));
+        p.containerMenu.broadcastChanges();
+        return o.toString();
+    }
+
     // ---------------- スマホのアプリに渡す情報（JSONの文字） ----------------
     public static String info(ServerPlayer p) {
         JsonObject o = new JsonObject();
