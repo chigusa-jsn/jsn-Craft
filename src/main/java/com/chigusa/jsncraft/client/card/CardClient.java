@@ -24,5 +24,34 @@ public final class CardClient {
         }));
     }
 
+    /** 装備中のバインダーを開く（キー・スマホのカードアプリから）。つけていなければ false */
+    public static boolean openEquipped() {
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.player == null) return false;
+        if (com.chigusa.jsncraft.card.CardService.equippedBinder(mc.player).isEmpty()) {
+            mc.player.displayClientMessage(net.minecraft.network.chat.Component.literal("§cカードバインダーを装備していないよ（Curiosの「カードバインダー」の枠）"), true);
+            return false;
+        }
+        mc.setScreen(new BinderScreen(null));
+        return true;
+    }
+
+    public static final net.minecraft.client.KeyMapping BINDER_KEY = new net.minecraft.client.KeyMapping(
+            "key.jsn_craft.card_binder", org.lwjgl.glfw.GLFW.GLFW_KEY_U, "key.categories.jsn_craft");
+
+    @SubscribeEvent
+    public static void keys(net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent e) {
+        e.register(BINDER_KEY);
+    }
+
+    @EventBusSubscriber(modid = JsnCraft.MODID, value = Dist.CLIENT)
+    public static final class Tick {
+        @SubscribeEvent
+        public static void tick(net.neoforged.neoforge.client.event.ClientTickEvent.Post e) {
+            Minecraft mc = Minecraft.getInstance();
+            while (BINDER_KEY.consumeClick()) if (mc.screen == null) openEquipped();
+        }
+    }
+
     private CardClient() {}
 }

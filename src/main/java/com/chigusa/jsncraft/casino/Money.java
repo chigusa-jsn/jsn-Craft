@@ -101,6 +101,24 @@ public final class Money {
         }
     }
 
+    /** 財布から払えるか（払わずに確かめる）。0: 払える、1: 足りない、-1: 窓口が使えない */
+    private static int lcCanPay(ServerPlayer p, long copper) {
+        if (lcBroken) return -1;
+        try {
+            Object h = holder(p);
+            return isEmpty(handlerMethod("extractMoney").invoke(h, value(copper), true)) ? 0 : 1;
+        } catch (Throwable e) {
+            return -1;
+        }
+    }
+
+    private static void takeAllCoins(Inventory inv) {
+        for (int i = 0; i < inv.getContainerSize(); i++) {
+            ItemStack s = inv.getItem(i);
+            for (int c = 0; c < COINS.length; c++) if (!s.isEmpty() && s.is(coin(c))) inv.setItem(i, ItemStack.EMPTY);
+        }
+    }
+
     /** 持ち物か財布に入れる（入りきらなければ足元に落とす）。うまくいけば true */
     private static boolean lcGive(ServerPlayer p, long copper) {
         if (lcBroken) return false;
@@ -117,11 +135,11 @@ public final class Money {
         }
     }
 
-    /** 持っているお金（チップの枚数で。ライトマンなら銅コインの端数は切り捨て。財布の中も数える） */
+    /** 持っているお金（チップの枚数で。ライトマンなら銅コインの端数は切り捨て）。持ち物のコイン＋財布の中 */
     public static long walletInChips(ServerPlayer p) {
         if (hasLightman()) {
-            long c = lcCopper(p);
-            return (c >= 0 ? c : copper(p.getInventory())) / COPPER_PER_CHIP;
+            long c = lcCopper(p);   // ライトマンの窓口は財布の中だけを数えるので、持ち物のコインは別に足す
+            return (Math.max(0, c) + copper(p.getInventory())) / COPPER_PER_CHIP;
         }
         return (long) p.getInventory().countItem(Items.EMERALD) * CHIPS_PER_EMERALD;
     }
@@ -140,16 +158,16 @@ public final class Money {
         if (chips <= 0) return true;
         Inventory inv = p.getInventory();
         if (hasLightman()) {
-            int r = lcPay(p, chips * COPPER_PER_CHIP);
-            if (r == 0) return true;
-            if (r == 1) return false;
             long cost = chips * COPPER_PER_CHIP, have = copper(inv);
-            if (have < cost) return false;
-            // いったんコインを全部とって、おつりを大きいコインから返す
-            for (int i = 0; i < inv.getContainerSize(); i++) {
-                ItemStack s = inv.getItem(i);
-                for (int c = 0; c < COINS.length; c++) if (!s.isEmpty() && s.is(coin(c))) inv.setItem(i, ItemStack.EMPTY);
+            if (have < cost) {
+                // 持ち物のコインで足りない分は財布から（先に払えるか確かめる）
+                long rest = cost - have;
+                if (lcCanPay(p, rest) != 0 || lcPay(p, rest) != 0) return false;
+                takeAllCoins(inv);
+                return true;
             }
+            // 持ち物のコインで払う：いったん全部とって、おつりを大きいコインから返す
+            takeAllCoins(inv);
             giveCopperItems(p, have - cost);
             return true;
         }

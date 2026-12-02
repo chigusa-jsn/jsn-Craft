@@ -88,7 +88,7 @@ public final class CardService {
 
     public static void action(ServerPlayer p, CardPayloads.Action a) {
         InteractionHand hand = a.hand() == 1 ? InteractionHand.OFF_HAND : InteractionHand.MAIN_HAND;
-        ItemStack held = p.getItemInHand(hand);
+        ItemStack held = a.hand() == 2 ? equippedBinder(p) : p.getItemInHand(hand);
         var inv = p.getInventory();
         switch (a.kind()) {
             case 0 -> {   // アルバムに全部しまう
@@ -179,13 +179,22 @@ public final class CardService {
                     p.displayClientMessage(Component.literal("§cスティーブとの交換は1人1回までだよ"), true);
                     return;
                 }
+                for (CardList.Card c : CardList.COLLECT) m.merge(c.id(), -1, Integer::sum);   // 全種類1枚ずつと交換
+                CardAlbumItem.setCards(held, m);
                 give(p, CardItem.of("steve"));
-                p.sendSystemMessage(Component.literal("§b§l✦ アルバムコンプリート！ §f特別なカード「スティーブ」をもらった！ §7（全能力 +10%）"));
+                p.sendSystemMessage(Component.literal("§b§l✦ アルバムコンプリート！ §f全種類1枚ずつと交換で、特別なカード「スティーブ」をもらった！ §7（全能力 +10%）"));
                 PhoneBridge.news(p, p.getName().getString() + " がカードアルバムをコンプリートして「スティーブ」を手に入れた！", "casino");
                 p.level().playSound(null, p.blockPosition(), SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundSource.PLAYERS, 1F, 1F);
             }
             default -> {}
         }
+    }
+
+    /** Curios の「カードバインダー」の枠につけているバインダー（なければ空） */
+    public static ItemStack equippedBinder(net.minecraft.world.entity.LivingEntity e) {
+        return top.theillusivec4.curios.api.CuriosApi.getCuriosInventory(e)
+                .flatMap(h -> h.findFirstCurio(st -> st.getItem() instanceof CardBinderItem))
+                .map(top.theillusivec4.curios.api.SlotResult::stack).orElse(ItemStack.EMPTY);
     }
 
     private static boolean takeOne(ServerPlayer p, String id) {

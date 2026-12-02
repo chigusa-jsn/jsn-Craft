@@ -33,13 +33,15 @@ public class BinderScreen extends Screen {
         this.hand = hand;
     }
 
+    /** hand が null なら、装備中（Curios の枠）のバインダーを開く */
     private ItemStack binder() {
         var p = Minecraft.getInstance().player;
-        return p == null ? ItemStack.EMPTY : p.getItemInHand(hand);
+        if (p == null) return ItemStack.EMPTY;
+        return hand == null ? com.chigusa.jsncraft.card.CardService.equippedBinder(p) : p.getItemInHand(hand);
     }
 
     private void send(int kind, String card) {
-        PacketDistributor.sendToServer(new CardPayloads.Action(hand == InteractionHand.OFF_HAND ? 1 : 0, kind, card));
+        PacketDistributor.sendToServer(new CardPayloads.Action(hand == null ? 2 : hand == InteractionHand.OFF_HAND ? 1 : 0, kind, card));
     }
 
     @Override
@@ -83,7 +85,7 @@ public class BinderScreen extends Screen {
         super.render(g, mx, my, pt);
         g.fill(left, top, left + W, top + H, 0xF01E1630);
         g.renderOutline(left, top, W, H, 0xFF9080C0);
-        g.drawString(font, "§l装備用バインダー", left + 10, top + 8, 0xFFD0C0FF);
+        g.drawString(font, "§l装備用バインダー" + (hand == null ? " §7(装備中)" : ""), left + 10, top + 8, 0xFFD0C0FF);
         // プリセットのタブ
         int act = CardBinderItem.active(binder());
         for (int i = 0; i < CardBinderItem.PRESETS; i++) {

@@ -931,5 +931,6 @@
   "item.jsn_craft.giant_fertilizer": "巨大化の肥料",
   "block.jsn_craft.bulletin_board": "掲示板",
   "item.jsn_craft.house_kit": "家キット",
-  "key.jsn_craft.nameplate": "頭の上の表示の切り替え"
+  "key.jsn_craft.nameplate": "頭の上の表示の切り替え",
+  "key.jsn_craft.card_binder": "装備中のカードバインダーを開く"
 }

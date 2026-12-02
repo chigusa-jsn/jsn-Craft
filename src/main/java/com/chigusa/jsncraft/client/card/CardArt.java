@@ -99,7 +99,7 @@ public final class CardArt {
         if (!owned) {
             t.add(Component.literal("§8？？？"));
             t.add(Component.literal(CardStats.FMT[c.rarity()] + (c.special() ? "✦" : "★".repeat(c.rarity() + 1)) + " " + CardStats.RARITY[c.rarity()]));
-            if (c.special()) t.add(Component.literal("§8アルバムをコンプリートすると交換できる（1人1回）"));
+            if (c.special()) t.add(Component.literal("§8アルバムをコンプリートすると、全種類1枚ずつと交換できる（1人1回）"));
             return t;
         }
         t.add(Component.literal(CardStats.FMT[c.rarity()]).append(CardItem.name(c)));

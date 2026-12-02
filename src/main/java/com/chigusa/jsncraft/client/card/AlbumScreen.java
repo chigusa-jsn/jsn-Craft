@@ -119,8 +119,8 @@ public class AlbumScreen extends Screen {
         next.active = page < pages() - 1;
         if (dupe.visible && dupe.isHovered()) tip = List.of(Component.literal("§eダブったノーマル " + com.chigusa.jsncraft.card.CardService.DUPE_COST + " 枚で、ノーマルパックを1つ開ける"),
                 Component.literal("§7各カード1枚は残るよ。出たカードはアルバムに入る"));
-        if (steve.visible && steve.isHovered()) tip = List.of(Component.literal("§bコンプリートおめでとう！"), Component.literal("§f特別なカード「スティーブ」（全能力 +10%）と交換"),
-                Component.literal("§71人1回まで。アルバムのカードはなくならないよ"));
+        if (steve.visible && steve.isHovered()) tip = List.of(Component.literal("§bコンプリートおめでとう！"), Component.literal("§fアルバムのカード（全種類1枚ずつ）と、特別なカード「スティーブ」（全能力 +10%）を交換"),
+                Component.literal("§c全種類のカードを1枚ずつ使うよ §7（1人1回まで）"));
         if (tip != null) g.renderComponentTooltip(font, tip, mx, my);
     }
 
