@@ -121,7 +121,14 @@ public final class HolySpells {
     }
 
     static void healTo(ServerPlayer p, ServerPlayer target, float amount) {
+        float before = target.getHealth();
         target.heal(amount);
+        // 回復した分だけ職業の経験値（体力が満タンの人を回復しても入らない）。10回復ごとに、味方なら多め・自分なら少なめ
+        float healed = target.getHealth() - before;
+        if (healed > 0.01F) {
+            String who = target == p ? "self" : "ally";
+            com.chigusa.jsncraft.job.JobService.onAction(p, r -> r.action().equals("heal") && r.target().equals(who), healed / 10.0);
+        }
         ServerLevel level = p.serverLevel();
         level.sendParticles(ParticleTypes.HEART, target.getX(), target.getY() + 2.0, target.getZ(), 3, 0.3, 0.2, 0.3, 0);
         level.sendParticles(GOLD_DUST, target.getX(), target.getY() + 1, target.getZ(), 10, 0.4, 0.6, 0.4, 0);

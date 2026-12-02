@@ -15,6 +15,16 @@
   ],
   "xp": [
     {
+      "action": "heal",
+      "target": "ally",
+      "xp": 8
+    },
+    {
+      "action": "heal",
+      "target": "self",
+      "xp": 3
+    },
+    {
       "action": "kill_entity",
       "target": "minecraft:creeper",
       "xp": 24

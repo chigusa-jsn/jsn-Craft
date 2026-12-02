@@ -9,6 +9,16 @@
   "skill_points_per_level": 2,
   "xp": [
     {
+      "action": "heal",
+      "target": "ally",
+      "xp": 6
+    },
+    {
+      "action": "heal",
+      "target": "self",
+      "xp": 2
+    },
+    {
       "action": "kill_entity",
       "target": "minecraft:creeper",
       "xp": 15
