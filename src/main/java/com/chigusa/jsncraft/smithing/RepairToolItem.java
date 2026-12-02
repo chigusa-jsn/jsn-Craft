@@ -101,6 +101,13 @@ public class RepairToolItem extends Item {
                 + Math.round(Durability.ratio(target) * 100) + "%）", ChatFormatting.GREEN);
     }
 
+    /** まだ直す余地があるか */
+    private boolean needs(ItemStack st) {
+        if (kind == Kind.PLATE) return !Durability.broken(st) && Durability.plate(st) < plateHits();
+        boolean br = Durability.broken(st);
+        return br ? level >= 2 : Durability.ratio(st) < Durability.KIT_CAP;
+    }
+
     private static boolean say(Player p, String msg, ChatFormatting c) {
         p.displayClientMessage(Component.literal(msg).withStyle(c), true);
         return true;
@@ -110,18 +117,44 @@ public class RepairToolItem extends Item {
     public boolean overrideStackedOnOther(ItemStack tool, Slot slot, ClickAction action, Player player) {
         if (action != ClickAction.SECONDARY) return false;
         ItemStack target = slot.getItem();
-        if (!fits(target)) return false;
+        if (target.isEmpty() || target.getItem() instanceof RepairToolItem) return false;
+        if (!fits(target)) {
+            // 持ち物の画面では下の文字が見えにくいので、音でも知らせる
+            if (Durability.isGear(target)) {
+                wrongTarget(player);
+                return true;
+            }
+            return false;
+        }
+        int before = tool.getCount();
         apply(player, tool, target);
+        if (!player.level().isClientSide && tool.getCount() == before)
+            player.level().playSound(null, player.blockPosition(), SoundEvents.VILLAGER_NO, SoundSource.PLAYERS, 0.5F, 1.2F);
         slot.setChanged();
         return true;
+    }
+
+    /** 合わない物に使ったとき：何なら直せるかを教える */
+    private void wrongTarget(Player player) {
+        if (player.level().isClientSide) return;
+        player.level().playSound(null, player.blockPosition(), SoundEvents.VILLAGER_NO, SoundSource.PLAYERS, 0.5F, 1.2F);
+        say(player, switch (kind) {
+            case KIT -> "修理キットは防具・盾・エリトラ・釣り竿用。武器と道具は砥石で直そう";
+            case WHETSTONE -> "砥石は武器・道具用。防具は修理キットで直そう";
+            case PLATE -> "当て板は防具だけに付けられるよ";
+            case HONE -> "研ぎ澄ましは近接武器だけに使えるよ";
+        }, ChatFormatting.GRAY);
     }
 
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack tool = player.getItemInHand(hand);
         ItemStack target = ItemStack.EMPTY;
+        ItemStack other = player.getItemInHand(Durability.otherHand(hand));
         if (kind == Kind.WHETSTONE || kind == Kind.HONE) {
-            target = player.getItemInHand(Durability.otherHand(hand));
+            target = other;
+        } else if (fits(other) && needs(other)) {
+            target = other;   // もう片方の手に持っている物（盾・釣り竿・防具など）を先に直す
         } else {
             double best = Double.MAX_VALUE;
             for (EquipmentSlot s : EquipmentSlot.values()) {
@@ -141,7 +174,9 @@ public class RepairToolItem extends Item {
             }
         }
         if (target.isEmpty() || !fits(target)) {
-            if (!level.isClientSide) say(player, kind == Kind.WHETSTONE || kind == Kind.HONE ? "もう片方の手に武器か道具を持とう" : "直せる防具がない", ChatFormatting.GRAY);
+            if (!target.isEmpty() && Durability.isGear(target)) wrongTarget(player);
+            else if (!level.isClientSide) say(player, kind == Kind.WHETSTONE || kind == Kind.HONE ? "もう片方の手に武器か道具を持とう"
+                    : "直せる物がないよ（着ている防具か、もう片方の手の盾・釣り竿などを直す）", ChatFormatting.GRAY);
             return InteractionResultHolder.fail(tool);
         }
         apply(player, tool, target);
@@ -167,7 +202,9 @@ public class RepairToolItem extends Item {
             tip.add(Component.literal(Math.round(Durability.KIT_CAP * 100) + "% まで。それより上は鍛冶師の鍛冶台で").withStyle(ChatFormatting.DARK_GRAY));
             tip.add(Component.literal("鍛冶師が使うと 1.4 倍").withStyle(ChatFormatting.DARK_GRAY));
         }
-        tip.add(Component.literal("持って、直したい物の上で右クリック").withStyle(ChatFormatting.DARK_AQUA));
+        tip.add(Component.literal("持ち物の画面：持って、直したい物の上で右クリック").withStyle(ChatFormatting.DARK_AQUA));
+        tip.add(Component.literal(kind == Kind.WHETSTONE || kind == Kind.HONE ? "手に持って右クリック：もう片方の手の武器・道具に使う"
+                : "手に持って右クリック：もう片方の手の物 → なければ着ている防具に使う").withStyle(ChatFormatting.DARK_AQUA));
         for (var c : SmithingService.CRAFTS) {
             if (c.output().get() == this) {
                 tip.add(Component.literal("作り方：鍛冶台の素材の枠に ").withStyle(ChatFormatting.DARK_GRAY)
