@@ -141,6 +141,31 @@ public final class PartyManager {
         }
     }
 
+    // ---------------- ほかのMOD（パーティーダンジョン）から ----------------
+
+    /** member を leader のパーティーに入れる（招待なし）。パーティーダンジョンでパーティーを組んだときに呼ばれる */
+    public static void link(ServerPlayer leader, ServerPlayer member) {
+        if (leader == member) return;
+        Party party = BY_MEMBER.get(leader.getUUID());
+        if (party != null && BY_MEMBER.get(member.getUUID()) == party) return;
+        if (party != null && party.members.size() >= MAX_MEMBERS) return;
+        if (BY_MEMBER.containsKey(member.getUUID())) leave(member.getUUID(), member.getName().getString(), member.server);   // 別のパーティーからは抜ける
+        if (party == null) {
+            party = new Party();
+            party.members.add(leader.getUUID());
+            BY_MEMBER.put(leader.getUUID(), party);
+        }
+        party.members.add(member.getUUID());
+        BY_MEMBER.put(member.getUUID(), party);
+        tell(party, member.server, Component.literal(member.getName().getString() + " がパーティーに参加しました（ダンジョンのパーティー）").withStyle(ChatFormatting.GREEN));
+        sync(party, member.server);
+    }
+
+    /** パーティーから抜ける（パーティーダンジョンで抜けたとき） */
+    public static void unlink(ServerPlayer player) {
+        if (BY_MEMBER.containsKey(player.getUUID())) leave(player);
+    }
+
     public static void onLogout(ServerPlayer player) {
         INVITES.remove(player.getUUID());
         leave(player.getUUID(), player.getName().getString(), player.server);
