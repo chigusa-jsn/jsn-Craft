@@ -32,6 +32,16 @@ final class Variants {
                 for (Parrot.Variant t : Parrot.Variant.values()) if (t.getSerializedName().equals(v)) pa.setVariant(t);
             } else if (e instanceof Rabbit ra) {
                 for (Rabbit.Variant t : Rabbit.Variant.values()) if (t.getSerializedName().equals(v)) ra.setVariant(t);
+            } else if (e instanceof net.minecraft.world.entity.animal.Wolf wolf) {
+                reg.registryOrThrow(Registries.WOLF_VARIANT).getHolder(ResourceKey.create(Registries.WOLF_VARIANT, ResourceLocation.withDefaultNamespace(v)))
+                        .ifPresent(wolf::setVariant);
+            } else if (e instanceof net.minecraft.world.entity.animal.Panda panda) {
+                net.minecraft.world.entity.animal.Panda.Gene g = net.minecraft.world.entity.animal.Panda.Gene.byName(v);
+                panda.setMainGene(g);
+                panda.setHiddenGene(g);
+            } else if (e instanceof net.minecraft.world.entity.animal.MushroomCow cow) {
+                for (net.minecraft.world.entity.animal.MushroomCow.MushroomType t : net.minecraft.world.entity.animal.MushroomCow.MushroomType.values())
+                    if (t.getSerializedName().equals(v)) cow.setVariant(t);
             } else if (e instanceof Sheep sh) {
                 DyeColor c = DyeColor.byName(v, null);
                 if (c != null) sh.setColor(c);

@@ -84,6 +84,15 @@ public class BinderScreen extends Screen {
         g.fill(left, top, left + W, top + H, 0xF01E1630);
         g.renderOutline(left, top, W, H, 0xFF9080C0);
         g.drawString(font, "§l装備用バインダー", left + 10, top + 8, 0xFFD0C0FF);
+        // プリセットのタブ
+        int act = CardBinderItem.active(binder());
+        for (int i = 0; i < CardBinderItem.PRESETS; i++) {
+            int bx = presetX(i), by = top + 5;
+            boolean hover = mx >= bx && mx < bx + 16 && my >= by && my < by + 13;
+            g.fill(bx, by, bx + 16, by + 13, i == act ? 0xFF9080C0 : hover ? 0xFF4A4070 : 0xFF2A2440);
+            g.drawCenteredString(font, (i == act ? "§f§l" : "§7") + (i + 1), bx + 8, by + 3, 0xFFFFFF);
+        }
+        g.drawString(font, "§8プリセット", presetX(0) - 4 - font.width("プリセット"), top + 8, 0xFFFFFF);
         List<String> in = CardBinderItem.cards(binder());
         List<Component> tip = null;
         for (int i = 0; i < CardBinderItem.SLOTS; i++) {
@@ -123,7 +132,13 @@ public class BinderScreen extends Screen {
             CardList.Card c = Cards.get(cand.get(i).getKey());
             CardArt.draw(g, c, x, y, CW, CH, true, ticks);
             int n = cand.get(i).getValue();
-            if (n > 1) g.drawString(font, "×" + n, x + 3, y + 3, 0xFFFFFF);
+            if (n > 1) {   // 持っている数（モブの絵より手前に）
+                g.pose().pushPose();
+                g.pose().translate(0, 0, 400);
+                g.fill(x + 2, y + 2, x + 4 + font.width("×" + n), y + 11, 0xC0000000);
+                g.drawString(font, "×" + n, x + 3, y + 3, 0xFFFFFF);
+                g.pose().popPose();
+            }
             if (mx >= x && mx < x + CW && my >= y && my < y + CH && my >= top + 102) {
                 g.fill(x, y, x + CW, y + CH, 0x30FFFFFF);
                 tip = CardArt.tooltip(c, n, true);
@@ -135,8 +150,22 @@ public class BinderScreen extends Screen {
         if (tip != null) g.renderComponentTooltip(font, tip, mx, my);
     }
 
+    private int presetX(int i) {
+        return left + W - 10 - (CardBinderItem.PRESETS - i) * 18;
+    }
+
     @Override
     public boolean mouseClicked(double mx, double my, int button) {
+        for (int i = 0; i < CardBinderItem.PRESETS; i++) {
+            int bx = presetX(i), by = top + 5;
+            if (mx >= bx && mx < bx + 16 && my >= by && my < by + 13) {
+                if (i != CardBinderItem.active(binder())) {
+                    send(5, String.valueOf(i));
+                    Minecraft.getInstance().getSoundManager().play(net.minecraft.client.resources.sounds.SimpleSoundInstance.forUI(net.minecraft.sounds.SoundEvents.BOOK_PAGE_TURN, 1.2F));
+                }
+                return true;
+            }
+        }
         List<String> in = CardBinderItem.cards(binder());
         for (int i = 0; i < in.size(); i++) {
             int x = left + 10 + i * (CW + 4), y = top + 22;

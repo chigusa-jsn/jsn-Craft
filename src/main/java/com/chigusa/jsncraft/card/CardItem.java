@@ -36,9 +36,19 @@ public class CardItem extends Item {
     }
 
     public static Component name(CardList.Card c) {
-        ResourceLocation rl = ResourceLocation.tryParse(c.entity());
-        Component mob = rl != null && BuiltInRegistries.ENTITY_TYPE.containsKey(rl) ? BuiltInRegistries.ENTITY_TYPE.get(rl).getDescription() : Component.literal(c.id());
-        return mob;
+        if (!c.name().isEmpty()) return Component.literal(c.name());
+        if (c.item()) {
+            ResourceLocation rl = ResourceLocation.tryParse(c.entity().substring(5));
+            return rl != null && BuiltInRegistries.ITEM.containsKey(rl) ? BuiltInRegistries.ITEM.get(rl).getDescription() : Component.literal(c.id());
+        }
+        return com.chigusa.jsncraft.gacha.FigureItem.label(c.entity());
+    }
+
+    /** アイテムのカードの絵に使うアイテム */
+    public static ItemStack icon(CardList.Card c) {
+        if (!c.item()) return ItemStack.EMPTY;
+        ResourceLocation rl = ResourceLocation.tryParse(c.entity().substring(5));
+        return rl != null && BuiltInRegistries.ITEM.containsKey(rl) ? new ItemStack(BuiltInRegistries.ITEM.get(rl)) : ItemStack.EMPTY;
     }
 
     @Override
@@ -52,7 +62,7 @@ public class CardItem extends Item {
     public void appendHoverText(ItemStack stack, TooltipContext ctx, List<Component> tip, TooltipFlag flag) {
         CardList.Card c = def(stack);
         if (c == null) return;
-        tip.add(Component.literal(CardStats.FMT[c.rarity()] + "★".repeat(c.rarity() + 1) + " " + CardStats.RARITY[c.rarity()]));
+        tip.add(Component.literal(CardStats.FMT[c.rarity()] + (c.special() ? "✦" : "★".repeat(c.rarity() + 1)) + " " + CardStats.RARITY[c.rarity()]));
         tip.add(Component.literal("§aバインダーに入れると：" + CardStats.describe(c.stat(), CardStats.amount(c))));
         tip.add(Component.literal("§8アルバムにしまって集めよう"));
     }

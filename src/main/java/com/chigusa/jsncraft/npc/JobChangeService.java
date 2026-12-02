@@ -57,7 +57,7 @@ public final class JobChangeService {
             player.sendSystemMessage(Component.literal("✦ ").withStyle(ChatFormatting.GOLD)
                     .append(Component.literal(def.type().displayName() + "ジョブを ")).append(def.name().copy())
                     .append(Component.literal(" に転職しました！").withStyle(ChatFormatting.GOLD)));
-            player.level().playSound(null, player.blockPosition(), SoundEvents.PLAYER_LEVELUP, SoundSource.PLAYERS, 0.8F, 1.4F);
+            player.playNotifySound(SoundEvents.PLAYER_LEVELUP, SoundSource.PLAYERS, 0.8F, 1.4F);
             player.serverLevel().sendParticles(net.minecraft.core.particles.ParticleTypes.TOTEM_OF_UNDYING,
                     player.getX(), player.getY() + 1, player.getZ(), 30, 0.4, 0.8, 0.4, 0.2);
         }

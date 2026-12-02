@@ -15,7 +15,7 @@
   "item.jsn_craft.job_master_spawn_egg": "転職の神官のスポーンエッグ",
   "item.jsn_craft.oblivion_orb": "忘却の宝珠",
   "attribute.name.jsn_craft.skill_damage": "スキルダメージ",
-  "attribute.name.jsn_craft.cooldown_reduction": "待ち時間短縮",
+  "attribute.name.jsn_craft.cooldown_reduction": "クールタイム短縮",
   "attribute.name.jsn_craft.stamina_cost_reduction": "消費ST軽減",
   "attribute.name.jsn_craft.damage_reduction": "被ダメージ軽減",
   "attribute.name.jsn_craft.lifesteal": "吸血",
@@ -930,5 +930,6 @@
   "item.jsn_craft.warp_crystal": "ワープのクリスタル",
   "item.jsn_craft.giant_fertilizer": "巨大化の肥料",
   "block.jsn_craft.bulletin_board": "掲示板",
-  "item.jsn_craft.house_kit": "家キット"
+  "item.jsn_craft.house_kit": "家キット",
+  "key.jsn_craft.nameplate": "頭の上の表示の切り替え"
 }

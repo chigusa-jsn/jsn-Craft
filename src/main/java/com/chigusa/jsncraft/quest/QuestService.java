@@ -154,7 +154,7 @@ public final class QuestService {
         player.sendSystemMessage(Component.literal("依頼「").withStyle(ChatFormatting.AQUA)
                 .append(def.title().copy())
                 .append(Component.literal("」を報告しました！ 報酬は受付嬢から受け取ってください").withStyle(ChatFormatting.AQUA)));
-        player.level().playSound(null, player.blockPosition(), SoundEvents.EXPERIENCE_ORB_PICKUP, SoundSource.PLAYERS, 0.6F, 1.2F);
+        player.playNotifySound(SoundEvents.EXPERIENCE_ORB_PICKUP, SoundSource.PLAYERS, 0.6F, 1.2F);   // 自分だけに聞こえる
         sendList(player);
         return null;
     }
@@ -209,7 +209,7 @@ public final class QuestService {
         com.chigusa.jsncraft.compat.PhoneBridge.news(player, player.getName().getString() + " が依頼「" + def.title().getString() + "」を達成！", "dungeon");
         player.sendSystemMessage(Component.literal("★ 依頼「").withStyle(ChatFormatting.GOLD)
                 .append(def.title().copy()).append(Component.literal("」を達成しました！").withStyle(ChatFormatting.GOLD)));
-        player.level().playSound(null, player.blockPosition(), SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundSource.PLAYERS, 0.6F, 1.0F);
+        player.playNotifySound(SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundSource.PLAYERS, 0.6F, 1.0F);   // 自分だけに聞こえる
         sendList(player);
         return null;
     }

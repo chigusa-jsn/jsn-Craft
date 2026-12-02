@@ -17,12 +17,16 @@ public final class ModKeys {
 
     public static final KeyMapping OPEN_MENU = new KeyMapping(
             "key.jsn_craft.open_menu", GLFW.GLFW_KEY_K, "key.categories.jsn_craft");
+    /** 頭の上の表示（名前・職業・肩書）を切り替える */
+    public static final KeyMapping NAMEPLATE = new KeyMapping(
+            "key.jsn_craft.nameplate", GLFW.GLFW_KEY_N, "key.categories.jsn_craft");
 
     @EventBusSubscriber(modid = JsnCraft.MODID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
     public static final class Register {
         @SubscribeEvent
         public static void onRegisterKeys(RegisterKeyMappingsEvent event) {
             event.register(OPEN_MENU);
+            event.register(NAMEPLATE);
         }
     }
 
@@ -35,6 +39,9 @@ public final class ModKeys {
                 if (mc.player != null && mc.screen == null) {
                     PacketDistributor.sendToServer(OpenMenuPayload.INSTANCE);
                 }
+            }
+            while (NAMEPLATE.consumeClick()) {
+                if (mc.player != null && mc.screen == null) NameplateRenderer.cycle();
             }
         }
     }

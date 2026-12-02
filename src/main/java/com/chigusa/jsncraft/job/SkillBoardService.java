@@ -323,7 +323,7 @@ public final class SkillBoardService {
                 case "power_pct" -> "威力 " + signed(e.amount() * 100) + "%";
                 case "power" -> "効果 " + (Math.abs(e.amount()) < 1 ? signed(e.amount() * 100) + "%" : signed(e.amount()));
                 case "radius" -> "範囲 " + signed(e.amount());
-                case "cooldown" -> "待ち時間 " + signed(e.amount()) + "秒";
+                case "cooldown" -> "クールタイム " + signed(e.amount()) + "秒";
                 case "stamina" -> "消費ST " + signed(e.amount());
                 case "amplifier" -> "回数 " + signed(e.amount());
                 case "duration" -> "時間 " + signed(e.amount()) + "秒";

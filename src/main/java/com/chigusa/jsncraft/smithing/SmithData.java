@@ -32,7 +32,10 @@ public final class SmithData {
                 || item instanceof ProjectileWeaponItem
                 || item instanceof com.chigusa.jsncraft.weapon.StaffItem
                 || item instanceof com.chigusa.jsncraft.weapon.JobSpearItem
-                || item instanceof com.chigusa.jsncraft.weapon.DaggerItem) sb.append('W');
+                || item instanceof com.chigusa.jsncraft.weapon.DaggerItem
+                || item instanceof com.chigusa.jsncraft.weapon.WhipItem
+                || item instanceof com.chigusa.jsncraft.weapon.GauntletItem
+                || item instanceof com.chigusa.jsncraft.weapon.CardDeckItem) sb.append('W');
         if (item instanceof ArmorItem) sb.append('A');
         if (item instanceof DiggerItem) sb.append('T');
         if (item instanceof net.minecraft.world.item.ShieldItem) sb.append('S');

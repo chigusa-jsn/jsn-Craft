@@ -22,7 +22,9 @@ public final class CardService {
     /** パック：値段（チップ＝鉄コイン）と、レア度の確率、最後の1枚の最低レア度 */
     public static final int[] PRICE = {20, 100};
     public static final String[] PACK = {"ノーマルパック", "プレミアムパック"};
-    static final double[][] RATES = {{60, 28, 9, 2.5, 0.5}, {0, 50, 35, 12, 3}};
+    static final double[][] RATES = {{64, 26, 8.3, 1.5, 0.2}, {0, 56, 35, 7.8, 1.2}};
+    /** ダブったノーマル何枚で、ノーマルパック1つと交換できるか */
+    public static final int DUPE_COST = 50;
     static final int[] LAST_MIN = {1, 2};
     public static final int PER_PACK = 5;
 
@@ -31,18 +33,10 @@ public final class CardService {
         int k = req.pack() == 1 ? 1 : 0;
         List<String> got = new ArrayList<>();
         if (Money.pay(p, PRICE[k])) {
-            double luck = CasinoLuck.edge(p);
-            for (int i = 0; i < PER_PACK; i++) {
-                int r = rarity(p, RATES[k], luck);
-                if (i == PER_PACK - 1) r = Math.max(r, LAST_MIN[k]);
-                final int rr = r;
-                List<CardList.Card> pool = CardList.ALL.stream().filter(c -> c.rarity() == rr).toList();
-                CardList.Card c = pool.get(p.getRandom().nextInt(pool.size()));
+            for (CardList.Card c : roll(p, k)) {
                 got.add(c.id());
                 ItemStack s = CardItem.of(c.id());
                 if (!p.getInventory().add(s)) p.drop(s, false);
-                if (c.rarity() >= 3)
-                    PhoneBridge.news(p, p.getName().getString() + " がカードパックから" + CardStats.RARITY[c.rarity()] + "「" + CardItem.name(c).getString() + "」を当てた！", "casino");
             }
             CasinoLuck.played(p, PRICE[k], 0);
             p.level().playSound(null, p.blockPosition(), SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 1F, 1.2F);
@@ -50,6 +44,33 @@ public final class CardService {
             p.displayClientMessage(Component.literal("お金が足りないよ"), true);
         }
         PacketDistributor.sendToPlayer(p, new CardPayloads.Pack(got, Money.walletInChips(p)));
+    }
+
+    /** パック1つ分（5枚）を引く */
+    static List<CardList.Card> roll(ServerPlayer p, int k) {
+        double luck = CasinoLuck.edge(p);
+        List<CardList.Card> out = new ArrayList<>();
+        for (int i = 0; i < PER_PACK; i++) {
+            int r = rarity(p, RATES[k], luck);
+            if (i == PER_PACK - 1) r = Math.max(r, LAST_MIN[k]);
+            final int rr = r;
+            List<CardList.Card> pool = CardList.COLLECT.stream().filter(c -> c.rarity() == rr).toList();
+            CardList.Card c = pool.get(p.getRandom().nextInt(pool.size()));
+            out.add(c);
+            if (c.rarity() >= 3)
+                PhoneBridge.news(p, p.getName().getString() + " がカードパックから" + CardStats.RARITY[c.rarity()] + "「" + CardItem.name(c).getString() + "」を当てた！", "casino");
+        }
+        return out;
+    }
+
+    /** アルバムの中の、ダブっているノーマルの枚数（1枚は残す） */
+    public static int spareNormals(Map<String, Integer> album) {
+        int n = 0;
+        for (var e : album.entrySet()) {
+            CardList.Card c = Cards.get(e.getKey());
+            if (c != null && c.rarity() == 0) n += Math.max(0, e.getValue() - 1);
+        }
+        return n;
     }
 
     private static int rarity(ServerPlayer p, double[] rates, double luck) {
@@ -107,6 +128,61 @@ public final class CardService {
                 if (!cs.remove(a.card())) return;
                 CardBinderItem.setCards(held, cs);
                 give(p, CardItem.of(a.card()));
+            }
+            case 4 -> {   // ダブったノーマル50枚で、ノーマルパック1つ（アルバムに直接入る）
+                if (!(held.getItem() instanceof CardAlbumItem)) return;
+                Map<String, Integer> m = CardAlbumItem.cards(held);
+                if (spareNormals(m) < DUPE_COST) {
+                    p.displayClientMessage(Component.literal("§cダブったノーマルが " + DUPE_COST + " 枚いるよ（いま " + spareNormals(m) + " 枚）"), true);
+                    return;
+                }
+                int need = DUPE_COST;
+                while (need > 0) {   // たくさんダブっているカードから使う
+                    String best = null;
+                    int bestN = 1;
+                    for (var e : m.entrySet()) {
+                        CardList.Card c = Cards.get(e.getKey());
+                        if (c != null && c.rarity() == 0 && e.getValue() > bestN) {
+                            best = e.getKey();
+                            bestN = e.getValue();
+                        }
+                    }
+                    if (best == null) break;
+                    m.merge(best, -1, Integer::sum);
+                    need--;
+                }
+                StringBuilder sb = new StringBuilder();
+                for (CardList.Card c : roll(p, 0)) {
+                    m.merge(c.id(), 1, Integer::sum);
+                    if (sb.length() > 0) sb.append("、");
+                    sb.append(CardStats.FMT[c.rarity()]).append(CardItem.name(c).getString()).append("§f");
+                }
+                CardAlbumItem.setCards(held, m);
+                p.sendSystemMessage(Component.literal("§eダブったノーマル " + DUPE_COST + " 枚でパックを開けた！ §f" + sb + " §7（アルバムに入ったよ）"));
+                p.level().playSound(null, p.blockPosition(), SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 1F, 1.2F);
+            }
+            case 5 -> {   // バインダーのプリセットを切り替える
+                if (!(held.getItem() instanceof CardBinderItem)) return;
+                try {
+                    CardBinderItem.switchTo(held, Integer.parseInt(a.card()));
+                } catch (NumberFormatException ignored) {
+                }
+            }
+            case 6 -> {   // コンプリートしたアルバムで、スティーブと交換（1人1回）
+                if (!(held.getItem() instanceof CardAlbumItem)) return;
+                Map<String, Integer> m = CardAlbumItem.cards(held);
+                for (CardList.Card c : CardList.COLLECT) if (m.getOrDefault(c.id(), 0) <= 0) {
+                    p.displayClientMessage(Component.literal("§cアルバムをコンプリートすると交換できるよ"), true);
+                    return;
+                }
+                if (!SpecialCards.claim(p)) {
+                    p.displayClientMessage(Component.literal("§cスティーブとの交換は1人1回までだよ"), true);
+                    return;
+                }
+                give(p, CardItem.of("steve"));
+                p.sendSystemMessage(Component.literal("§b§l✦ アルバムコンプリート！ §f特別なカード「スティーブ」をもらった！ §7（全能力 +10%）"));
+                PhoneBridge.news(p, p.getName().getString() + " がカードアルバムをコンプリートして「スティーブ」を手に入れた！", "casino");
+                p.level().playSound(null, p.blockPosition(), SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundSource.PLAYERS, 1F, 1F);
             }
             default -> {}
         }

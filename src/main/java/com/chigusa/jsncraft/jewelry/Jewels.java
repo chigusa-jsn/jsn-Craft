@@ -42,7 +42,7 @@ public final class Jewels {
             new Kind(0, "ring", "指輪", "ring", add(Attributes.ATTACK_DAMAGE, 0.4, "攻撃力")),
             new Kind(1, "necklace", "首飾り", "necklace", add(ModAttributes.MAX_MANA, 5, "最大マナ")),
             new Kind(2, "bracelet", "腕輪", "bracelet", add(Attributes.ARMOR, 1, "防御力")),
-            new Kind(3, "earring", "耳飾り", "earring", pct(ModAttributes.COOLDOWN_REDUCTION, 0.01, "待ち時間短縮")),
+            new Kind(3, "earring", "耳飾り", "earring", pct(ModAttributes.COOLDOWN_REDUCTION, 0.01, "クールタイム短縮")),
             new Kind(4, "charm", "お守り", "charm", add(Attributes.LUCK, 0.5, "幸運")));
 
     // ================= 台座（金属のランク） =================
@@ -97,7 +97,7 @@ public final class Jewels {
             new Unique(4, "phoenix_charm", "不死鳥のお守り", 4, () -> Items.TOTEM_OF_UNDYING, 1, () -> Items.BLAZE_ROD, 8, 35,
                     "totem", "倒れそうになっても一度だけ助かる（10分に1回）", List.of(add(Attributes.MAX_HEALTH, 4, "最大HP"))),
             new Unique(5, "echo_earring", "残響の耳飾り", 3, () -> Items.ECHO_SHARD, 4, () -> ModJewelry.MOON_SILVER.get(), 2, 45,
-                    "", "", List.of(pct(ModAttributes.COOLDOWN_REDUCTION, 0.1, "待ち時間短縮"), pct(ModAttributes.CAST_SPEED, 0.1, "詠唱の速さ"))),
+                    "", "", List.of(pct(ModAttributes.COOLDOWN_REDUCTION, 0.1, "クールタイム短縮"), pct(ModAttributes.CAST_SPEED, 0.1, "詠唱の速さ"))),
             new Unique(6, "dragon_necklace", "竜息の首飾り", 1, () -> Items.DRAGON_BREATH, 8, () -> ModJewelry.STAR_SILVER.get(), 2, 60,
                     "", "", List.of(pct(ModAttributes.MAGIC_POWER, 0.2, "魔法の威力"), add(ModAttributes.MAX_MANA, 40, "最大マナ"))),
             new Unique(7, "sovereign_ring", "覇者の指輪", 0, () -> Items.NETHER_STAR, 1, () -> ModJewelry.STAR_SILVER.get(), 2, 70,
@@ -118,7 +118,7 @@ public final class Jewels {
             new Unique(14, "titan_bracelet", "巨人の腕輪", 2, () -> Items.GOLDEN_APPLE, 4, () -> ModJewelry.MOON_SILVER.get(), 2, 40,
                     "", "", List.of(add(Attributes.MAX_HEALTH, 20, "最大HP"), add(ModAttributes.HP_REGEN, 0.5, "HP回復/秒"))),
             new Unique(15, "star_earring", "星詠みの耳飾り", 3, () -> Items.ECHO_SHARD, 8, () -> ModJewelry.STAR_SILVER.get(), 2, 65,
-                    "", "", List.of(pct(ModAttributes.COOLDOWN_REDUCTION, 0.15, "待ち時間短縮"), pct(ModAttributes.MAGIC_POWER, 0.15, "魔法の威力"), add(ModAttributes.MAX_MANA, 30, "最大マナ"))),
+                    "", "", List.of(pct(ModAttributes.COOLDOWN_REDUCTION, 0.15, "クールタイム短縮"), pct(ModAttributes.MAGIC_POWER, 0.15, "魔法の威力"), add(ModAttributes.MAX_MANA, 30, "最大マナ"))),
             new Unique(16, "world_tree_charm", "世界樹のお守り", 4, () -> Items.ENCHANTED_GOLDEN_APPLE, 1, () -> ModJewelry.STAR_SILVER.get(), 3, 85,
                     "", "", List.of(add(Attributes.MAX_HEALTH, 50, "最大HP"), add(ModAttributes.HP_REGEN, 1.0, "HP回復/秒"))));
 

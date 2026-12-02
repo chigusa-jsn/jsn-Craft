@@ -681,7 +681,7 @@
       "x": 2.0,
       "y": 2,
       "name": {
-        "text": "待ち時間短縮 III"
+        "text": "クールタイム短縮 III"
       },
       "icon": "minecraft:clock",
       "cost": 2,
@@ -1209,7 +1209,7 @@
       "x": 1.0,
       "y": 4,
       "name": {
-        "text": "待ち時間短縮 IV"
+        "text": "クールタイム短縮 IV"
       },
       "icon": "minecraft:clock",
       "cost": 2,

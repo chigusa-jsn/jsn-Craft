@@ -18,7 +18,7 @@ import java.util.Map;
 /** ルーレット：盤の上でボールが回り、止まった数字で配当。かけは左クリックで置く・右クリックで外す。 */
 public class RouletteScreen extends Screen {
     private static final int W = 340, H = 228, CELL = 14;
-    private static final int[] CHIP_VALUES = {1, 5, 10, 50, 100};
+    private static final int[] CHIP_VALUES = {1, 5, 10, 50, 100, 500, 1000, 5000, 10000};
     private static final int SPIN_TICKS = 100;
 
     private final BlockPos pos;

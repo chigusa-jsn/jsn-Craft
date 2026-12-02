@@ -28,7 +28,16 @@ public final class CardArt {
         int artH = h - 16;
         int top = 0xFF000000 | mix(col, 0x202030, 0.75F), bot = 0xFF101018;
         g.fillGradient(x + 3, y + 3, x + w - 3, y + 3 + artH - 3, top, bot);
-        if (owned) {
+        if (owned && c.item()) {
+            // アイテムのカード：アイテムを大きく描く
+            var stack = CardItem.icon(c);
+            float sc = Math.min(artH - 8, w - 8) / 16F;
+            g.pose().pushPose();
+            g.pose().translate(x + w / 2F - 8 * sc, y + 3 + (artH - 3) / 2F - 8 * sc, 50);
+            g.pose().scale(sc, sc, 1);
+            g.renderItem(stack, 0, 0);
+            g.pose().popPose();
+        } else if (owned) {
             Entity e = FigureRendererAccess.entity(c.entity());
             if (e instanceof LivingEntity le) {
                 float big = Math.max(le.getBbHeight(), le.getBbWidth());
@@ -56,6 +65,10 @@ public final class CardArt {
                 le.yHeadRotO = oho;
                 le.setYRot(oy);
             }
+            if (c.special()) {   // 特別なカード：虹色に光るふち
+                int hue = java.awt.Color.HSBtoRGB((ticks % 60) / 60F, 0.6F, 1F);
+                g.renderOutline(x + 1, y + 1, w - 2, h - 2, 0xFF000000 | hue);
+            }
             if (c.rarity() >= 3) {
                 // キラキラ
                 for (int i = 0; i < 4; i++) {
@@ -69,7 +82,7 @@ public final class CardArt {
         }
         // 下：星と名前
         var f = Minecraft.getInstance().font;
-        String stars = "★".repeat(c.rarity() + 1);
+        String stars = c.special() ? "✦ SPECIAL ✦" : "★".repeat(c.rarity() + 1);
         g.pose().pushPose();
         g.pose().translate(x + w / 2F, y + h - 13, 0);
         g.pose().scale(0.5F, 0.5F, 1);
@@ -85,11 +98,12 @@ public final class CardArt {
         List<Component> t = new ArrayList<>();
         if (!owned) {
             t.add(Component.literal("§8？？？"));
-            t.add(Component.literal(CardStats.FMT[c.rarity()] + "★".repeat(c.rarity() + 1) + " " + CardStats.RARITY[c.rarity()]));
+            t.add(Component.literal(CardStats.FMT[c.rarity()] + (c.special() ? "✦" : "★".repeat(c.rarity() + 1)) + " " + CardStats.RARITY[c.rarity()]));
+            if (c.special()) t.add(Component.literal("§8アルバムをコンプリートすると交換できる（1人1回）"));
             return t;
         }
         t.add(Component.literal(CardStats.FMT[c.rarity()]).append(CardItem.name(c)));
-        t.add(Component.literal(CardStats.FMT[c.rarity()] + "★".repeat(c.rarity() + 1) + " " + CardStats.RARITY[c.rarity()]));
+        t.add(Component.literal(CardStats.FMT[c.rarity()] + (c.special() ? "✦" : "★".repeat(c.rarity() + 1)) + " " + CardStats.RARITY[c.rarity()]));
         t.add(Component.literal("§a" + CardStats.describe(c.stat(), CardStats.amount(c))));
         if (count > 0) t.add(Component.literal("§7持っている数：" + count));
         return t;

@@ -18,7 +18,7 @@ import java.util.concurrent.ConcurrentHashMap;
  * 5枚配る → 残したいカードを選ぶ → 残り引き直し → 役で配当。カードは 0〜51（÷13 マーク、%13 ランク 0=A）
  */
 public final class VideoPoker {
-    public static final int[] BETS = {1, 5, 10, 50, 100};
+    public static final int[] BETS = {1, 5, 10, 50, 100, 500, 1000, 5000, 10000};
     /** 役：0=なし 1=ジャックス以上の1ペア 2=ツーペア 3=スリーカード 4=ストレート 5=フラッシュ 6=フルハウス 7=フォーカード 8=ストレートフラッシュ 9=ロイヤル */
     public static final String[] NAMES = {"役なし", "ジャックス・オア・ベター", "ツーペア", "スリーカード", "ストレート", "フラッシュ", "フルハウス", "フォーカード",
             "ストレートフラッシュ", "ロイヤルストレートフラッシュ"};

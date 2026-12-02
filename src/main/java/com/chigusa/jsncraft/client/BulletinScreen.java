@@ -286,6 +286,8 @@ public class BulletinScreen extends AbstractContainerScreen<BulletinMenu> {
                 if (mx >= ix && mx < ix + 16 && my >= iy && my < iy + 16) hoverStack = v.rewards().get(i);
             }
             if (v.chips() > 0) g.drawString(font, "§6チップ " + String.format("%,d", v.chips()) + " 枚", x + DX + 2, dy + (v.rewards().isEmpty() ? 2 : 18), 0xFFFFFF, false);
+            if (v.mine()) g.drawString(font, "§9自分の依頼（ほかの人が納品します）", x + DX + 2, y + 116, 0xFFFFFF, false);
+            else if (have(v) < v.count()) g.drawString(font, "§c品物を" + v.count() + "個そろえると納品できるよ", x + DX + 2, y + 116, 0xFFFFFF, false);
         }
         if (!hoverStack.isEmpty()) g.renderTooltip(font, hoverStack, mx, my);
     }

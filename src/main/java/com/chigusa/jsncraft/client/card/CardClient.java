@@ -20,7 +20,7 @@ public final class CardClient {
         ModCards.openBinder = h -> Minecraft.getInstance().setScreen(new BinderScreen(h));
         event.enqueueWork(() -> ItemProperties.register(ModCards.CARD.get(), ResourceLocation.fromNamespaceAndPath(JsnCraft.MODID, "card_rarity"), (stack, level, e, seed) -> {
             CardList.Card c = CardItem.def(stack);
-            return c == null ? 0 : c.rarity() / 4F;
+            return c == null ? 0 : Math.min(4, c.rarity()) / 4F;
         }));
     }
 

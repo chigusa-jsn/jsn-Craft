@@ -24,6 +24,12 @@
     "jsn_craft:obsidian_gauntlets",
     "jsn_craft:netherite_gauntlets",
     "jsn_craft:moon_silver_gauntlets",
-    "jsn_craft:star_silver_gauntlets"
+    "jsn_craft:star_silver_gauntlets",
+    "jsn_craft:paper_cards",
+    "jsn_craft:iron_cards",
+    "jsn_craft:gold_cards",
+    "jsn_craft:netherite_cards",
+    "jsn_craft:moon_silver_cards",
+    "jsn_craft:star_silver_cards"
   ]
 }

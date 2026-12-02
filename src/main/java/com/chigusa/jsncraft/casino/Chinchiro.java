@@ -18,7 +18,7 @@ import java.util.concurrent.ConcurrentHashMap;
  * 負けたときに最大5倍払うので、始めるときにかけの5倍を預かり、使わなかった分は返す。
  */
 public final class Chinchiro {
-    public static final int[] BETS = {1, 5, 10, 50, 100};
+    public static final int[] BETS = {1, 5, 10, 50, 100, 500, 1000, 5000, 10000};
     public static final int DEPOSIT = 5;
 
     static final class Game {

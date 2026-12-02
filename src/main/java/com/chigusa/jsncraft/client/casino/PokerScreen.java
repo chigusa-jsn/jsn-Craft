@@ -16,6 +16,7 @@ public class PokerScreen extends Screen {
     private static final int W = 300, H = 214, CW = 40, CHh = 56;
     private static final String[] RANKS = {"A", "2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K"};
     private static final String[] SUITS = {"♠", "♥", "♦", "♣"};
+    private static final String[] SUIT_COLORS = {"§0", "§c", "§9", "§2"};
 
     private final BlockPos pos;
     private int left, top, betIndex = 0, hold, ticks, flipTick = -100;
@@ -139,7 +140,7 @@ public class PokerScreen extends Screen {
             } else {
                 g.fill(x, y, x + CW, y + CHh, 0xFFF8F4EA);
                 int suit = card / 13;
-                String c = suit == 1 || suit == 2 ? "§c" : "§0";
+                String c = SUIT_COLORS[suit];   // 4色：♠黒 ♥赤 ♦青 ♣緑（クラブとスペードを見分けやすく）
                 g.drawString(font, c + "§l" + RANKS[card % 13], x + 3, y + 3, 0xFFFFFF, false);
                 g.pose().pushPose();
                 g.pose().translate(x + CW / 2F, y + CHh / 2F - 6, 0);

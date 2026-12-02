@@ -35,7 +35,7 @@ public final class ModAttributes {
 
     /** スキルで与えるダメージ +○%（0.05 = 5%） */
     public static final DeferredHolder<Attribute, Attribute> SKILL_DAMAGE = register("skill_damage", 0, 0, 10);
-    /** スキルの待ち時間 -○%（最大50%） */
+    /** スキルのクールタイム -○%（最大50%） */
     public static final DeferredHolder<Attribute, Attribute> COOLDOWN_REDUCTION = register("cooldown_reduction", 0, 0, 0.5);
     /** スキルの消費ST -○%（最大50%） */
     public static final DeferredHolder<Attribute, Attribute> STAMINA_COST_REDUCTION = register("stamina_cost_reduction", 0, 0, 0.5);

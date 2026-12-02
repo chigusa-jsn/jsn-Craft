@@ -93,7 +93,7 @@ public final class Elixirs {
         type("arcane", "魔力増強薬", "魔導の香", () -> Items.AMETHYST_SHARD, 20, 0xB070F0, "buff", 0, 180,
                 pct(ModAttributes.MAGIC_POWER, 0.15, "魔法の威力"), add(ModAttributes.MANA_REGEN, 1, "マナ回復/秒"));
         type("focus", "集中薬", "集中の香", crop("coffee"), 20, 0x6A4020, "buff", 0, 180,
-                pct(ModAttributes.COOLDOWN_REDUCTION, 0.1, "待ち時間短縮"), pct(ModAttributes.CAST_SPEED, 0.1, "詠唱の速さ"));
+                pct(ModAttributes.COOLDOWN_REDUCTION, 0.1, "クールタイム短縮"), pct(ModAttributes.CAST_SPEED, 0.1, "詠唱の速さ"));
         // ---- 生活 ----
         type("miner", "採掘の薬", "採掘の香", () -> Items.RAW_COPPER, 15, 0xC08040, "buff", 0, 300,
                 mult(Attributes.BLOCK_BREAK_SPEED, 0.3, "掘る速さ"), pct(ModAttributes.MINING_FORTUNE, 0.2, "採掘の幸運"));

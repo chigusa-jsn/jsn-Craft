@@ -79,7 +79,7 @@ public final class JobService {
                 player.sendSystemMessage(Component.literal("  スキルポイント 残り " + SkillBoardService.pointsAvailable(def, prog)
                         + "（Kキーでスキルボード）").withStyle(ChatFormatting.AQUA));
             }
-            player.level().playSound(null, player.blockPosition(), SoundEvents.PLAYER_LEVELUP, SoundSource.PLAYERS, 0.75F, 1.0F);
+            player.playNotifySound(SoundEvents.PLAYER_LEVELUP, SoundSource.PLAYERS, 0.75F, 1.0F);
             sync(player);
             SkillBoardService.sendSnapshot(player, false);
             com.chigusa.jsncraft.skill.SkillService.onLevelUp(player, jobId, oldLevel, prog.level);

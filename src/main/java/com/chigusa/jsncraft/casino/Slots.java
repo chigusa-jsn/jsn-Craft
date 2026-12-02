@@ -14,7 +14,7 @@ public final class Slots {
     public static final int BERRY = 5, BONE = 6;
     /** 宝石（7・ダイヤ・エメラルド）ばかりでバラバラ */
     public static final int MIXED_GEMS = 15;
-    public static final int[] BETS = {1, 5, 10, 50, 100};
+    public static final int[] BETS = {1, 5, 10, 50, 100, 500, 1000, 5000, 10000};
 
     static int roll(RandomSource r) {
         int total = 0;

@@ -39,9 +39,46 @@ public final class NameplateRenderer {
     /** 文字の大きさ（バニラの名札は 0.025） */
     private static final float SCALE = 0.02F;
 
+    /** 表示のしかた：0=全部 1=名前だけ（職業・肩書を隠す） 2=全部隠す。Nキーで切り替え、config/jsn_craft_nameplate.txt に覚える */
+    private static int mode = -1;
+    private static final String[] MODE_NAME = {"全部表示", "名前だけ", "全部かくす"};
+
+    private static java.nio.file.Path file() {
+        return Minecraft.getInstance().gameDirectory.toPath().resolve("config").resolve("jsn_craft_nameplate.txt");
+    }
+
+    private static int mode() {
+        if (mode < 0) {
+            mode = 0;
+            try {
+                if (java.nio.file.Files.exists(file())) mode = Math.max(0, Math.min(2, Integer.parseInt(java.nio.file.Files.readString(file()).trim())));
+            } catch (Exception ignored) {
+            }
+        }
+        return mode;
+    }
+
+    public static void cycle() {
+        mode = (mode() + 1) % 3;
+        try {
+            java.nio.file.Files.createDirectories(file().getParent());
+            java.nio.file.Files.writeString(file(), String.valueOf(mode));
+        } catch (Exception ignored) {
+        }
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.player != null) mc.player.displayClientMessage(Component.literal("§b頭の上の表示：§f" + MODE_NAME[mode] + " §7（" + ModKeys.NAMEPLATE.getTranslatedKeyMessage().getString() + "キーで切り替え）"), true);
+    }
+
+    /** バニラの名札（プレイヤーの名前）も「全部かくす」ときは出さない */
+    @SubscribeEvent
+    public static void onNameTag(net.neoforged.neoforge.client.event.RenderNameTagEvent event) {
+        if (mode() == 2 && event.getEntity() instanceof Player) event.setCanRender(net.neoforged.neoforge.common.util.TriState.FALSE);
+    }
+
     @SubscribeEvent
     public static void onRenderLiving(RenderLivingEvent.Post<?, ?> event) {
         if (!(event.getEntity() instanceof Player player)) return;
+        if (mode() != 0) return;
 
         JobSyncPayload info = ClientJobCache.get(player.getId());
         if (info == null) return;

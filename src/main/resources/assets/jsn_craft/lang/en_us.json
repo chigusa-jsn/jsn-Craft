@@ -930,5 +930,6 @@
   "item.jsn_craft.warp_crystal": "Warp Crystal",
   "item.jsn_craft.giant_fertilizer": "Giant Fertilizer",
   "block.jsn_craft.bulletin_board": "Bulletin Board",
-  "item.jsn_craft.house_kit": "House Kit"
+  "item.jsn_craft.house_kit": "House Kit",
+  "key.jsn_craft.nameplate": "Toggle Nameplates"
 }

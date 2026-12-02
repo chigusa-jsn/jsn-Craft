@@ -91,7 +91,7 @@ public final class Runes {
         add("mana", "魔力", "WBA", Items.PRISMARINE_CRYSTALS, 3, 1, l -> "最大マナ +" + 10 * l);
         add("meditation", "瞑想", "WBA", Items.GLOW_BERRIES, 3, 5, l -> "マナ回復 +" + pct(0.4 * l) + "/秒");
         add("arcane", "魔導", "WBA", Items.AMETHYST_SHARD, 3, 10, l -> "魔法（スキル）の威力 +" + 6 * l + "%");
-        add("resonance", "共鳴", "WBA", Items.CLOCK, 3, 15, l -> "スキルの待ち時間 -" + 3 * l + "%");
+        add("resonance", "共鳴", "WBA", Items.CLOCK, 3, 15, l -> "スキルのクールタイム -" + 3 * l + "%");
         add("chant", "詠唱", "WBA", Items.BOOK, 3, 20, l -> "ため（詠唱）時間 -" + 8 * l + "%");
         add("mercy", "慈愛", "WBA", Items.GLISTERING_MELON_SLICE, 3, 25, l -> "回復スキルの回復量 +" + 8 * l + "%");
         // ---- なんでも ----

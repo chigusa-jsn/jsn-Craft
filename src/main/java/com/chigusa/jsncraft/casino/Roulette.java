@@ -19,7 +19,7 @@ public final class Roulette {
     /** 盤の並び（ヨーロピアン） */
     public static final int[] WHEEL = {0, 32, 15, 19, 4, 21, 2, 25, 17, 34, 6, 27, 13, 36, 11, 30, 8, 23, 10, 5, 24, 16, 33, 1, 20, 14, 31, 9, 22, 18, 29, 7, 28, 12, 35, 3, 26};
     private static final int[] REDS = {1, 3, 5, 7, 9, 12, 14, 16, 18, 19, 21, 23, 25, 27, 30, 32, 34, 36};
-    public static final int MAX_TOTAL = 10_000;
+    public static final int MAX_TOTAL = 100_000;
     private static final Map<UUID, Long> NEXT = new ConcurrentHashMap<>();
 
     public static boolean isRed(int n) {

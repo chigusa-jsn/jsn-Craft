@@ -50,7 +50,8 @@ public class CardAlbumItem extends Item {
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext ctx, List<Component> tip, TooltipFlag flag) {
         Map<String, Integer> c = cards(stack);
-        tip.add(Component.literal("§7集めた種類：§f" + c.size() + " / " + CardList.ALL.size()));
+        long got = CardList.COLLECT.stream().filter(x -> c.containsKey(x.id())).count();
+        tip.add(Component.literal("§7集めた種類：§f" + got + " / " + CardList.COLLECT.size()));
         tip.add(Component.literal("§8右クリックで開く"));
     }
 }

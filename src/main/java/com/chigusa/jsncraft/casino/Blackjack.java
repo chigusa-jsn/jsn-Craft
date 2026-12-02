@@ -17,7 +17,7 @@ import java.util.concurrent.ConcurrentHashMap;
  * ディーラーはソフト17で止まる。ブラックジャックは 1.5倍。ダブル・スプリット（1回）あり。
  */
 public final class Blackjack {
-    public static final int[] BETS = {1, 5, 10, 50, 100, 500};
+    public static final int[] BETS = {1, 5, 10, 50, 100, 500, 1000, 5000, 10000};
     public static final int ACT_DEAL = 0, ACT_HIT = 1, ACT_STAND = 2, ACT_DOUBLE = 3, ACT_SPLIT = 4;
     /** 結果：0=まだ 1=勝ち 2=負け 3=引き分け 4=ブラックジャック */
     public static final int R_NONE = 0, R_WIN = 1, R_LOSE = 2, R_PUSH = 3, R_BJ = 4;

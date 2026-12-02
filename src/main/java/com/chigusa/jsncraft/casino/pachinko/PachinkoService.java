@@ -181,11 +181,12 @@ public final class PachinkoService {
                 s.reach = true;
             } else {
                 int b = 1 + r.nextInt(9), c = 1 + r.nextInt(9);
+                // 画面では 左 → 右 → 真ん中 の順に止まるので、リーチは「左と右がそろう」こと
                 boolean reach = r.nextInt(6) == 0;   // はずれでもリーチになることがある
-                if (reach) { b = a; c = a % 9 + 1; }
-                if (a == b && b == c) c = a % 9 + 1;
+                if (reach) { c = a; b = a % 9 + 1; }
+                if (a == b && b == c) b = a % 9 + 1;
                 s.digits = a * 100 + b * 10 + c;
-                s.reach = a == b;
+                s.reach = a == c;
             }
             boolean fast = electric(d);
             s.spinTotal = s.spin = (fast ? 30 : 90) + (s.reach ? 80 : 0);

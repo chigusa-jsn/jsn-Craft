@@ -59,7 +59,7 @@ public class TitleTicketItem extends Item {
             JobService.data(sp).setTitle(t);
             JobService.sync(sp);
             sp.sendSystemMessage(Component.literal(had ? "肩書を《" + t + "》にしたよ" : "肩書《" + t + "》を手に入れた！").withStyle(net.minecraft.ChatFormatting.GOLD));
-            level.playSound(null, sp.blockPosition(), SoundEvents.PLAYER_LEVELUP, SoundSource.PLAYERS, 0.6F, 1.5F);
+            sp.playNotifySound(SoundEvents.PLAYER_LEVELUP, SoundSource.PLAYERS, 0.6F, 1.5F);
             if (!had) s.shrink(1);
         }
         return InteractionResultHolder.sidedSuccess(s, level.isClientSide);

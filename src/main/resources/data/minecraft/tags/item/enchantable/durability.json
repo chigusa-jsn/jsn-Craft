@@ -351,6 +351,12 @@
     "jsn_craft:gambler_3_feet",
     "jsn_craft:gambler_4_feet",
     "jsn_craft:gambler_5_feet",
-    "jsn_craft:gambler_6_feet"
+    "jsn_craft:gambler_6_feet",
+    "jsn_craft:paper_cards",
+    "jsn_craft:iron_cards",
+    "jsn_craft:gold_cards",
+    "jsn_craft:netherite_cards",
+    "jsn_craft:moon_silver_cards",
+    "jsn_craft:star_silver_cards"
   ]
 }

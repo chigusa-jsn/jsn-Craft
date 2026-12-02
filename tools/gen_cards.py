@@ -14,38 +14,87 @@ def wj(path, obj):
     with open(path, "w", encoding="utf-8") as f: json.dump(obj, f, ensure_ascii=False, indent=2); f.write("\n")
 
 # (モンスター, 能力)
+# (ID, 見た目, 能力, 名前) 見た目：モブのID（#色違い）か item:アイテムのID。名前が None ならゲームの名前を使う
+def m(mob, stat, name=None, cid=None): return (cid or mob.replace("#", "_"), "minecraft:" + mob, stat, name)
+def it(item, stat, name=None): return ("item_" + item, "item:minecraft:" + item, stat, name)
 CARDS = [
  # ノーマル
- [("chicken", "speed"), ("pig", "health"), ("cow", "health"), ("sheep", "armor"), ("rabbit", "speed"), ("cod", "stamina"), ("salmon", "stamina"),
-  ("squid", "mana"), ("bat", "crit"), ("zombie", "attack"), ("skeleton", "crit"), ("spider", "speed"), ("creeper", "attack"), ("slime", "regen"),
-  ("husk", "armor"), ("drowned", "mana"), ("silverfish", "fortune"), ("frog", "luck"), ("bee", "steal"), ("fox", "luck")],
+ [m("chicken", "speed"), m("pig", "health"), m("cow", "health"), m("sheep", "armor"), m("rabbit", "speed"), m("cod", "stamina"), m("salmon", "stamina"),
+  m("squid", "mana"), m("bat", "crit"), m("zombie", "attack"), m("skeleton", "crit"), m("spider", "speed"), m("creeper", "attack"), m("slime", "regen"),
+  m("husk", "armor"), m("drowned", "mana"), m("silverfish", "fortune"), m("frog", "luck"), m("bee", "steal"), m("fox", "luck"),
+  m("cave_spider", "speed"), m("endermite", "crit"), m("tadpole", "regen"), m("tropical_fish", "luck"), m("pufferfish", "guard"),
+  m("zombie_villager", "health"), m("stray", "crit"), m("bogged", "attack"), m("donkey", "stamina"), m("mule", "stamina"),
+  m("armadillo", "armor"), m("camel", "stamina"), m("ocelot", "speed"), m("trader_llama", "stamina"), m("wandering_trader", "xp"),
+  m("sheep#black", "armor", "ヒツジ（黒）"), m("sheep#brown", "armor", "ヒツジ（茶色）"), m("sheep#lime", "armor", "ヒツジ（黄緑）"),
+  m("sheep#light_blue", "armor", "ヒツジ（水色）"), m("sheep#orange", "armor", "ヒツジ（オレンジ）"),
+  m("rabbit#white", "speed", "ウサギ（白）"), m("rabbit#black", "speed", "ウサギ（黒）"),
+  m("frog#warm", "luck", "カエル（白）"), m("frog#cold", "luck", "カエル（緑）")],
  # レア
- [("wolf", "attack"), ("cat", "luck"), ("parrot", "xp"), ("turtle", "armor"), ("axolotl", "regen"), ("goat", "kbres"), ("llama", "stamina"),
-  ("horse", "speed"), ("enderman", "critdmg"), ("witch", "magic"), ("pillager", "crit"), ("blaze", "skill"), ("magma_cube", "guard"),
-  ("ghast", "magic"), ("phantom", "cdr"), ("guardian", "heal")],
+ [m("wolf", "attack"), m("cat", "luck"), m("parrot", "xp"), m("turtle", "armor"), m("axolotl", "regen"), m("goat", "kbres"), m("llama", "stamina"),
+  m("horse", "speed"), m("enderman", "critdmg"), m("witch", "magic"), m("pillager", "crit"), m("blaze", "skill"), m("magma_cube", "guard"),
+  m("ghast", "magic"), m("phantom", "cdr"), m("guardian", "heal"),
+  m("zombified_piglin", "attack"), m("vex", "cdr"), m("dolphin", "speed"), m("skeleton_horse", "speed"), m("zombie_horse", "health"),
+  m("cat#siamese", "luck", "ネコ（シャム）"), m("cat#calico", "luck", "ネコ（三毛）"), m("cat#persian", "xp", "ネコ（ペルシャ）"), m("cat#ragdoll", "xp", "ネコ（ラグドール）"),
+  m("wolf#ashen", "attack", "オオカミ（アッシュ）"), m("wolf#black", "critdmg", "オオカミ（黒）"), m("wolf#rusty", "attack", "オオカミ（さび色）"),
+  m("wolf#snowy", "critdmg", "オオカミ（雪）"), m("parrot#blue", "xp", "オウム（青）"), m("parrot#green", "xp", "オウム（緑）"),
+  m("axolotl#gold", "regen", "ウーパールーパー（金）"), m("axolotl#cyan", "regen", "ウーパールーパー（水色）"), m("fox#snow", "luck", "キツネ（雪）"),
+  m("sheep#pink", "luck", "ヒツジ（ピンク）"), m("rabbit#salt", "speed", "ウサギ（ごま塩）"), m("rabbit#white_splotched", "speed", "ウサギ（白黒ぶち）"),
+  it("diamond", "fortune"), it("emerald", "xp"), it("name_tag", "luck"), it("saddle", "speed"), it("spyglass", "crit"), it("goat_horn", "kbres"),
+  it("nautilus_shell", "mana"), it("golden_apple", "regen"), it("ender_pearl", "speed")],
  # スーパーレア
- [("iron_golem", "guard"), ("snow_golem", "heal"), ("villager", "xp"), ("piglin_brute", "attack"), ("evoker", "magic"), ("vindicator", "critdmg"),
-  ("ravager", "health"), ("shulker", "armor"), ("allay", "luck"), ("sniffer", "fortune"), ("strider", "stamina"), ("breeze", "speed")],
+ [m("iron_golem", "guard"), m("snow_golem", "heal"), m("villager", "xp"), m("piglin_brute", "attack"), m("evoker", "magic"), m("vindicator", "critdmg"),
+  m("ravager", "health"), m("shulker", "armor"), m("allay", "luck"), m("sniffer", "fortune"), m("strider", "stamina"), m("breeze", "speed"),
+  m("zoglin", "attack"), m("giant", "health", "ジャイアント"),
+  m("wolf#spotted", "critdmg", "オオカミ（ぶち）"), m("wolf#striped", "attack", "オオカミ（しま）"), m("wolf#chestnut", "attack", "オオカミ（くり色）"),
+  m("wolf#woods", "critdmg", "オオカミ（森）"), m("cat#jellie", "luck", "ネコ（ジェリー）"), m("cat#all_black", "crit", "ネコ（黒）"),
+  it("totem_of_undying", "health"), it("trident", "attack"), it("echo_shard", "magic"), it("heart_of_the_sea", "mana"), it("recovery_compass", "luck"),
+  it("wither_skeleton_skull", "steal"), it("ancient_debris", "fortune"), it("netherite_ingot", "armor"), it("breeze_rod", "speed"),
+  it("trial_key", "luck"), it("sniffer_egg", "fortune"), it("music_disc_pigstep", "xp")],
  # ウルトラレア
- [("wither_skeleton", "steal"), ("elder_guardian", "heal"), ("mooshroom", "regen"), ("panda", "luck"), ("polar_bear", "health"),
-  ("glow_squid", "mana"), ("hoglin", "boss"), ("piglin", "fortune")],
+ [m("wither_skeleton", "steal"), m("elder_guardian", "heal"), m("mooshroom", "regen"), m("panda", "luck"), m("polar_bear", "health"),
+  m("glow_squid", "mana"), m("hoglin", "boss"), m("piglin", "fortune"),
+  m("mooshroom#brown", "regen", "ムーシュルーム（茶色）"), m("panda#brown", "luck", "パンダ（茶色）"), m("rabbit#evil", "critdmg", "キラーバニー"),
+  m("axolotl#blue", "luck", "ウーパールーパー（青）"),
+  it("elytra", "speed"), it("beacon", "skill"), it("conduit", "mana"), it("enchanted_golden_apple", "health"), it("mace", "critdmg"),
+  it("heavy_core", "kbres"), it("ominous_trial_key", "luck"), it("dragon_head", "attack"), it("end_crystal", "magic")],
  # レジェンド
- [("warden", "guard"), ("ender_dragon", "boss"), ("wither", "skill"), ("illusioner", "cdr")],
+ [m("warden", "guard"), m("ender_dragon", "boss"), m("wither", "skill"), m("illusioner", "cdr"), it("nether_star", "skill"), it("dragon_egg", "guard")],
 ]
+# 特別（パックからは出ない）：アルバムをコンプリートすると1人1回だけ交換できる
+SPECIAL = [("steve", "item:minecraft:player_head", "all", "スティーブ")]
 lines = []
 for r, lst in enumerate(CARDS):
-    for mob, stat in lst:
-        lines.append(f'            new Card("{mob}", "minecraft:{mob}", {r}, "{stat}")')
+    for cid, ent, stat, name in lst:
+        lines.append(f'            new Card("{cid}", "{ent}", {r}, "{stat}", "{name or ""}")')
+for cid, ent, stat, name in SPECIAL:
+    lines.append(f'            new Card("{cid}", "{ent}", 5, "{stat}", "{name}")')
+ids = [l.split('"')[1] for l in lines]
+assert len(ids) == len(set(ids)), "IDがかぶっている"
 java = f'''package com.chigusa.jsncraft.card;
 
 import java.util.List;
 
 /** カードの一覧（tools/gen_cards.py で作る。手で直さない） */
 public final class CardList {{
-    public record Card(String id, String entity, int rarity, String stat) {{}}
+    /**
+     * entity：モブのID（"minecraft:cat#siamese" のように色違いも）か、"item:minecraft:elytra" のようなアイテム。
+     * rarity：0 ノーマル〜4 レジェンド、5 は特別（パックからは出ない）。name：空ならゲームの名前
+     */
+    public record Card(String id, String entity, int rarity, String stat, String name) {{
+        public boolean item() {{
+            return entity.startsWith("item:");
+        }}
+
+        public boolean special() {{
+            return rarity >= 5;
+        }}
+    }}
 
     public static final List<Card> ALL = List.of(
 {",\n".join(lines)});
+
+    /** 集める対象（特別なカードはのぞく） */
+    public static final List<Card> COLLECT = ALL.stream().filter(c -> !c.special()).toList();
 
     private CardList() {{}}
 }}
@@ -131,4 +180,4 @@ NAMES = {"ja_jp": {"block.jsn_craft.card_machine": "カードマシン", "item.j
                    "item.jsn_craft.card_album": "Card Album", "curios.identifier.card_binder": "Card Binder"}}
 for lang, add in NAMES.items():
     p = f"{A}/lang/{lang}.json"; dd = json.load(open(p, encoding="utf-8")); dd.update(add); wj(p, dd)
-print("cards", sum(len(x) for x in CARDS))
+print("cards", sum(len(x) for x in CARDS), [len(x) for x in CARDS])

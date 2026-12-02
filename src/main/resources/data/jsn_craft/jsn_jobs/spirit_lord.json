@@ -444,7 +444,7 @@
       "x": -1.5,
       "y": 1,
       "name": {
-        "text": "待ち時間短縮 II"
+        "text": "クールタイム短縮 II"
       },
       "icon": "minecraft:clock",
       "cost": 1,
@@ -1243,7 +1243,7 @@
       "x": -2.0,
       "y": 4,
       "name": {
-        "text": "待ち時間短縮 IV"
+        "text": "クールタイム短縮 IV"
       },
       "icon": "minecraft:clock",
       "cost": 1,
@@ -1847,7 +1847,7 @@
       "x": -2.5,
       "y": 5,
       "name": {
-        "text": "待ち時間短縮 V"
+        "text": "クールタイム短縮 V"
       },
       "icon": "minecraft:clock",
       "cost": 2,
@@ -1981,7 +1981,7 @@
       "x": -4.5,
       "y": -1,
       "name": {
-        "text": "待ち時間短縮 V"
+        "text": "クールタイム短縮 V"
       },
       "icon": "minecraft:clock",
       "cost": 2,
@@ -2678,7 +2678,7 @@
       "x": -4.5,
       "y": 3,
       "name": {
-        "text": "待ち時間短縮 VI"
+        "text": "クールタイム短縮 VI"
       },
       "icon": "minecraft:clock",
       "cost": 2,
@@ -3483,7 +3483,7 @@
       "x": -4.0,
       "y": 6,
       "name": {
-        "text": "待ち時間短縮 VII"
+        "text": "クールタイム短縮 VII"
       },
       "icon": "minecraft:clock",
       "cost": 2,
@@ -3590,7 +3590,7 @@
       "x": -6.5,
       "y": 1,
       "name": {
-        "text": "待ち時間短縮 VII"
+        "text": "クールタイム短縮 VII"
       },
       "icon": "minecraft:clock",
       "cost": 3,

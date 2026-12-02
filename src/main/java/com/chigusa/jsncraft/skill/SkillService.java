@@ -95,7 +95,7 @@ public final class SkillService {
     }
 
     /**
-     * ボードの「技の強化」パネルと、待ち時間短縮・消費ST軽減を反映したスキルの中身。
+     * ボードの「技の強化」パネルと、クールタイム短縮・消費ST軽減を反映したスキルの中身。
      * 元の設定は変えずに、強化済みのコピーを返す。
      */
     public static SkillDefinition effective(ServerPlayer player, ResourceLocation id, SkillDefinition s) {
@@ -119,11 +119,9 @@ public final class SkillService {
 
     // ---------------- 発動 ----------------
 
-    /** スキルバーのページ数：魔法職（魔導士・精霊の術師）は3ページ、ほかは1ページ */
+    /** スキルバーのページ数：どの職業も3ページ（5枠×3。Gキーで切り替え） */
     public static int pages(ServerPlayer player) {
-        ResourceLocation combat = JobService.data(player).getJob(com.chigusa.jsncraft.job.JobType.COMBAT);
-        if (combat != null && java.util.Set.of("mage", "archmage", "elementalist", "spirit_lord", "healer", "saint").contains(combat.getPath())) return 3;
-        return 1;
+        return 3;
     }
 
     public static int usableSlots(ServerPlayer player) {
@@ -153,7 +151,7 @@ public final class SkillService {
         }
         long ready = d.readyAt.getOrDefault(id.toString(), 0L);
         if (now < ready) {
-            player.displayClientMessage(Component.literal("待ち時間 あと " + String.format("%.1f", (ready - now) / 20.0) + " 秒")
+            player.displayClientMessage(Component.literal("クールタイム あと " + String.format("%.1f", (ready - now) / 20.0) + " 秒")
                     .withStyle(ChatFormatting.GRAY), true);
             return;
         }

@@ -17,6 +17,7 @@ public class BlackjackScreen extends Screen {
     private static final int W = 300, H = 210, CW = 22, CHh = 30;
     private static final String[] RANKS = {"A", "2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K"};
     private static final String[] SUITS = {"♠", "♥", "♦", "♣"};
+    private static final String[] SUIT_COLORS = {"§0", "§c", "§9", "§2"};
 
     private final BlockPos pos;
     private int left, top, betIndex = 1, ticks;
@@ -101,7 +102,7 @@ public class BlackjackScreen extends Screen {
         }
         g.fill(x, y, x + CW, y + CHh, 0xFFF8F4EA);
         int suit = card / 13;
-        String c = suit == 1 || suit == 2 ? "§c" : "§0";
+        String c = SUIT_COLORS[suit];   // 4色：♠黒 ♥赤 ♦青 ♣緑（クラブとスペードを見分けやすく）
         g.drawString(font, c + RANKS[card % 13], x + 2, y + 2, 0xFFFFFF, false);
         g.drawCenteredString(font, c + SUITS[suit], x + CW / 2, y + CHh / 2 - 1, 0xFFFFFF);
     }
