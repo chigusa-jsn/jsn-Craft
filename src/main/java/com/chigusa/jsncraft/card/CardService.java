@@ -25,6 +25,79 @@ public final class CardService {
     static final double[][] RATES = {{64, 26, 8.3, 1.5, 0.2}, {0, 56, 35, 7.8, 1.2}};
     /** ダブったノーマル何枚で、ノーマルパック1つと交換できるか */
     public static final int DUPE_COST = 50;
+    /** ダブり交換のポイント（100でノーマルパック1つ）：ノーマル50枚・レア25枚・スーパーレア10枚・ウルトラレア4枚・レジェンド1枚 */
+    public static final int[] TRADE_POINT = {2, 4, 10, 25, 100, 0};
+    public static final int TRADE_PACK = 100, TRADE_MAX_PACKS = 3;
+
+    /** 持っている数（持ち物のカード＋持ち物にあるアルバムの中） */
+    public static Map<String, Integer> owned(net.minecraft.world.entity.player.Player p) {
+        Map<String, Integer> m = new java.util.HashMap<>();
+        var inv = p.getInventory();
+        for (int i = 0; i < inv.getContainerSize(); i++) {
+            ItemStack s = inv.getItem(i);
+            CardList.Card c = CardItem.def(s);
+            if (c != null) m.merge(c.id(), s.getCount(), Integer::sum);
+            if (s.getItem() instanceof CardAlbumItem) CardAlbumItem.cards(s).forEach((k, v) -> m.merge(k, v, Integer::sum));
+        }
+        return m;
+    }
+
+    /** ダブったカードをパックと交換（各カード1枚は残す） */
+    public static void trade(ServerPlayer p, CardPayloads.Trade req) {
+        if (p.blockPosition().distSqr(req.pos()) > 64 || !(p.level().getBlockState(req.pos()).getBlock() instanceof CasinoBlock b) || b.game != CasinoGame.CARD) return;
+        Map<String, Integer> want = new java.util.HashMap<>();
+        for (String id : req.ids()) want.merge(id, 1, Integer::sum);
+        Map<String, Integer> have = owned(p);
+        int points = 0;
+        for (var e : want.entrySet()) {
+            CardList.Card c = Cards.get(e.getKey());
+            if (c == null || c.special() || e.getValue() > have.getOrDefault(e.getKey(), 0) - 1) {
+                p.displayClientMessage(Component.literal("§cダブっていないカードがまざっているよ"), true);
+                PacketDistributor.sendToPlayer(p, new CardPayloads.Pack(List.of(), Money.walletInChips(p)));
+                return;
+            }
+            points += TRADE_POINT[c.rarity()] * e.getValue();
+        }
+        int packs = Math.min(TRADE_MAX_PACKS, points / TRADE_PACK);
+        if (packs <= 0) {
+            p.displayClientMessage(Component.literal("§cポイントが足りないよ（" + points + " / " + TRADE_PACK + "）"), true);
+            PacketDistributor.sendToPlayer(p, new CardPayloads.Pack(List.of(), Money.walletInChips(p)));
+            return;
+        }
+        for (var e : want.entrySet()) removeCards(p, e.getKey(), e.getValue());
+        List<String> got = new ArrayList<>();
+        for (int k = 0; k < packs; k++) {
+            for (CardList.Card c : roll(p, 0)) {
+                got.add(c.id());
+                give(p, CardItem.of(c.id()));
+            }
+        }
+        p.level().playSound(null, p.blockPosition(), SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 1F, 1.2F);
+        PacketDistributor.sendToPlayer(p, new CardPayloads.Pack(got, Money.walletInChips(p)));
+    }
+
+    /** カードを n 枚とる（持ち物のカードから先に、次にアルバムから） */
+    private static void removeCards(ServerPlayer p, String id, int n) {
+        var inv = p.getInventory();
+        for (int i = 0; i < inv.getContainerSize() && n > 0; i++) {
+            ItemStack s = inv.getItem(i);
+            if (s.getItem() instanceof CardItem && CardItem.id(s).equals(id)) {
+                int t = Math.min(n, s.getCount());
+                s.shrink(t);
+                n -= t;
+            }
+        }
+        for (int i = 0; i < inv.getContainerSize() && n > 0; i++) {
+            ItemStack s = inv.getItem(i);
+            if (!(s.getItem() instanceof CardAlbumItem)) continue;
+            Map<String, Integer> m = CardAlbumItem.cards(s);
+            int t = Math.min(n, m.getOrDefault(id, 0));
+            if (t <= 0) continue;
+            m.merge(id, -t, Integer::sum);
+            CardAlbumItem.setCards(s, m);
+            n -= t;
+        }
+    }
     static final int[] LAST_MIN = {1, 2};
     public static final int PER_PACK = 5;
 
@@ -44,6 +117,11 @@ public final class CardService {
             p.displayClientMessage(Component.literal("お金が足りないよ"), true);
         }
         PacketDistributor.sendToPlayer(p, new CardPayloads.Pack(got, Money.walletInChips(p)));
+    }
+
+    /** パックの確率（表示用） */
+    public static double[] rates(int k) {
+        return RATES[k].clone();
     }
 
     /** パック1つ分（5枚）を引く */

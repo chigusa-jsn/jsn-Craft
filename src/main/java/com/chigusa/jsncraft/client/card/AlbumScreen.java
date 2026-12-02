@@ -47,8 +47,9 @@ public class AlbumScreen extends Screen {
         addRenderableWidget(Button.builder(Component.literal("全部しまう"), b -> send(0, ""))
                 .tooltip(net.minecraft.client.gui.components.Tooltip.create(Component.literal("持ち物のカードを全部アルバムにしまう")))
                 .bounds(left + W - 80, top + H - 26, 70, 18).build());
-        dupe = addRenderableWidget(Button.builder(Component.literal("ダブり交換"), b -> send(4, ""))
+        dupe = addRenderableWidget(Button.builder(Component.literal("ダブり交換"), b -> {})
                 .bounds(left + 106, top + H - 26, 120, 18).build());
+        dupe.active = false;
         steve = addRenderableWidget(Button.builder(Component.literal("§b✦ スティーブと交換"), b -> send(6, ""))
                 .bounds(left + 106, top + H - 26, 120, 18).build());
     }
@@ -78,12 +79,12 @@ public class AlbumScreen extends Screen {
         int got = 0;
         for (int v : byR) got += v;
         boolean complete = got >= CardList.COLLECT.size();
+        if (!complete) g.drawString(font, "§8ダブったカードは、カードマシンの「交換」でパックにできるよ", left + 10, top + H - 38, 0xFFFFFF);
         String done = "集めた種類 " + got + " / " + CardList.COLLECT.size() + "（" + (got * 100 / Math.max(1, CardList.COLLECT.size())) + "%）";
         int spare = com.chigusa.jsncraft.card.CardService.spareNormals(have);
         dupe.visible = !complete;
         steve.visible = complete;
-        dupe.active = spare >= com.chigusa.jsncraft.card.CardService.DUPE_COST;
-        dupe.setMessage(Component.literal("ダブり交換 " + Math.min(spare, 999) + "/" + com.chigusa.jsncraft.card.CardService.DUPE_COST));
+        dupe.visible = false;
         g.drawString(font, "§e" + done, left + W - 10 - font.width(done), top + 8, 0xFFFFFF);
         int sx = left + 10;
         for (int r = 0; r < 5; r++) {
@@ -117,8 +118,6 @@ public class AlbumScreen extends Screen {
         g.drawCenteredString(font, (page + 1) + " / " + pages(), left + 55, top + H - 21, 0xFFFFFF);
         prev.active = page > 0;
         next.active = page < pages() - 1;
-        if (dupe.visible && dupe.isHovered()) tip = List.of(Component.literal("§eダブったノーマル " + com.chigusa.jsncraft.card.CardService.DUPE_COST + " 枚で、ノーマルパックを1つ開ける"),
-                Component.literal("§7各カード1枚は残るよ。出たカードはアルバムに入る"));
         if (steve.visible && steve.isHovered()) tip = List.of(Component.literal("§bコンプリートおめでとう！"), Component.literal("§fアルバムのカード（全種類1枚ずつ）と、特別なカード「スティーブ」（全能力 +10%）を交換"),
                 Component.literal("§c全種類のカードを1枚ずつ使うよ §7（1人1回まで）"));
         if (tip != null) g.renderComponentTooltip(font, tip, mx, my);

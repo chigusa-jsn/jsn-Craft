@@ -20,7 +20,7 @@ public final class CardPayloads {
     public record Pack(List<String> cards, long wallet) implements CustomPacketPayload {
         public static final Type<Pack> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(JsnCraft.MODID, "card_pack"));
         public static final StreamCodec<ByteBuf, Pack> STREAM_CODEC = StreamCodec.composite(
-                ByteBufCodecs.STRING_UTF8.apply(ByteBufCodecs.list(16)), Pack::cards, ByteBufCodecs.VAR_LONG, Pack::wallet, Pack::new);
+                ByteBufCodecs.STRING_UTF8.apply(ByteBufCodecs.list(20)), Pack::cards, ByteBufCodecs.VAR_LONG, Pack::wallet, Pack::new);
         @Override public Type<? extends CustomPacketPayload> type() { return TYPE; }
     }
 
@@ -29,6 +29,14 @@ public final class CardPayloads {
         public static final Type<Action> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(JsnCraft.MODID, "card_action"));
         public static final StreamCodec<ByteBuf, Action> STREAM_CODEC = StreamCodec.composite(
                 ByteBufCodecs.VAR_INT, Action::hand, ByteBufCodecs.VAR_INT, Action::kind, ByteBufCodecs.stringUtf8(64), Action::card, Action::new);
+        @Override public Type<? extends CustomPacketPayload> type() { return TYPE; }
+    }
+
+    /** ダブったカードをパックと交換（カードマシンで）。ids は使うカード（同じIDを枚数分） */
+    public record Trade(BlockPos pos, List<String> ids) implements CustomPacketPayload {
+        public static final Type<Trade> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(JsnCraft.MODID, "card_trade"));
+        public static final StreamCodec<ByteBuf, Trade> STREAM_CODEC = StreamCodec.composite(BlockPos.STREAM_CODEC, Trade::pos,
+                ByteBufCodecs.stringUtf8(64).apply(ByteBufCodecs.list(512)), Trade::ids, Trade::new);
         @Override public Type<? extends CustomPacketPayload> type() { return TYPE; }
     }
 

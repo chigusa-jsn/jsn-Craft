@@ -28,6 +28,10 @@ public final class CasinoNetwork {
                 (p, c) -> c.enqueueWork(() -> {
                     if (c.player() instanceof ServerPlayer sp) com.chigusa.jsncraft.card.CardService.buy(sp, p);
                 }));
+        r.playToServer(com.chigusa.jsncraft.card.CardPayloads.Trade.TYPE, com.chigusa.jsncraft.card.CardPayloads.Trade.STREAM_CODEC,
+                (p, c) -> c.enqueueWork(() -> {
+                    if (c.player() instanceof ServerPlayer sp) com.chigusa.jsncraft.card.CardService.trade(sp, p);
+                }));
         r.playToServer(com.chigusa.jsncraft.card.CardPayloads.Action.TYPE, com.chigusa.jsncraft.card.CardPayloads.Action.STREAM_CODEC,
                 (p, c) -> c.enqueueWork(() -> {
                     if (c.player() instanceof ServerPlayer sp) com.chigusa.jsncraft.card.CardService.action(sp, p);

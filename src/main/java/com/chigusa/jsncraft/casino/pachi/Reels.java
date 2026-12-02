@@ -37,7 +37,7 @@ public final class Reels {
                 case BELL -> new int[]{Reels.BELL, Reels.BELL, Reels.BELL};
                 case MELON -> new int[]{Reels.MELON, Reels.MELON, Reels.MELON};
                 case BIG -> new int[]{Reels.SEVEN, Reels.SEVEN, Reels.SEVEN};
-                case REG -> new int[]{Reels.SEVEN, Reels.SEVEN, Reels.BAR};
+                case REG -> new int[]{Reels.BAR, Reels.BAR, Reels.BAR};   // BAR・BAR・BAR でREG（7・7・BAR だとBARがそろってもはずれに見えたため）
                 default -> null;
             };
         }
