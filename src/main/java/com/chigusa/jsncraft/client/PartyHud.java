@@ -37,12 +37,14 @@ public final class PartyHud {
         if (others == 0) return;
 
         Font font = mc.font;
-        int totalH = (int) (others * ENTRY_H * SCALE);
+        // 人数が多いときは、画面に収まるよう小さくする
+        float sc = Math.min(SCALE, g.guiHeight() * 0.75F / (others * ENTRY_H));
+        int totalH = (int) (others * ENTRY_H * sc);
         int y0 = g.guiHeight() / 2 - totalH / 2;
 
         g.pose().pushPose();
         g.pose().translate(4, y0, 0);
-        g.pose().scale(SCALE, SCALE, 1F);
+        g.pose().scale(sc, sc, 1F);
 
         int y = 0;
         for (Member m : members) {

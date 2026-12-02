@@ -87,8 +87,8 @@ public class BulletinScreen extends AbstractContainerScreen<BulletinMenu> {
         addRenderableWidget(Button.builder(Component.literal("依頼を出す"), b -> setTab(1)).bounds(x + 80, y + 4, 70, 14).build());
         pickTab = addRenderableWidget(Button.builder(Component.literal("受け取り"), b -> setTab(2)).bounds(x + 154, y + 4, 96, 14).build());
         // 一覧
-        deliverBtn = add(listBtns, Button.builder(Component.literal("§l納品する"), b -> act(BulletinPayloads.DELIVER)).bounds(x + DX, y + 126, 58, 16).build());
-        cancelBtn = add(listBtns, Button.builder(Component.literal("取り下げ"), b -> act(BulletinPayloads.CANCEL)).bounds(x + DX + 60, y + 126, 58, 16).build());
+        deliverBtn = add(listBtns, Button.builder(Component.literal("§l納品する"), b -> act(BulletinPayloads.DELIVER)).bounds(x + DX, y + 129, 58, 16).build());
+        cancelBtn = add(listBtns, Button.builder(Component.literal("取り下げ"), b -> act(BulletinPayloads.CANCEL)).bounds(x + DX + 60, y + 129, 58, 16).build());
         // 出す：個数
         int[] cs = {-64, -8, -1, 1, 8, 64};
         for (int i = 0; i < cs.length; i++) {
@@ -196,6 +196,7 @@ public class BulletinScreen extends AbstractContainerScreen<BulletinMenu> {
             slotBox(g, sx, sy);
         }
         if (tab == 1) for (int i = 0; i < BulletinMenu.REWARD_SLOTS; i++) slotBox(g, x + BulletinMenu.REWARD_X + i * 18 - 1, y + BulletinMenu.REWARD_Y - 1);
+        if (tab == 0 && sel() != null) paper(g, x + DX - 2, y + 24, x + imageWidth - 6, y + 146, false);   // 依頼の詳細の紙（ボタンより奥に）
     }
 
     private static void slotBox(GuiGraphics g, int x, int y) {
@@ -258,7 +259,6 @@ public class BulletinScreen extends AbstractContainerScreen<BulletinMenu> {
         g.disableScissor();
         View v = sel();
         if (v != null) {
-            paper(g, x + DX - 2, y + 24, x + imageWidth - 6, y + 146, false);
             int dy = y + 28;
             g.renderItem(v.wanted(), x + DX + 2, dy);
             g.drawString(font, "§0§l" + font.plainSubstrByWidth(v.wanted().getHoverName().getString(), 90), x + DX + 22, dy, 0xFFFFFF, false);
@@ -277,7 +277,7 @@ public class BulletinScreen extends AbstractContainerScreen<BulletinMenu> {
                 }
             }
             dy = y + 92;
-            g.drawString(font, "§4§l報酬", x + DX + 2, dy, 0xFFFFFF, false);
+            g.drawString(font, "§4§l報酬" + (v.chips() > 0 ? " §6チップ " + String.format("%,d", v.chips()) + "枚" : ""), x + DX + 2, dy, 0xFFFFFF, false);
             dy += 10;
             for (int i = 0; i < v.rewards().size(); i++) {
                 int ix = x + DX + 2 + (i % 6) * 18, iy = dy + (i / 6) * 18;
@@ -285,9 +285,8 @@ public class BulletinScreen extends AbstractContainerScreen<BulletinMenu> {
                 g.renderItemDecorations(font, v.rewards().get(i), ix, iy);
                 if (mx >= ix && mx < ix + 16 && my >= iy && my < iy + 16) hoverStack = v.rewards().get(i);
             }
-            if (v.chips() > 0) g.drawString(font, "§6チップ " + String.format("%,d", v.chips()) + " 枚", x + DX + 2, dy + (v.rewards().isEmpty() ? 2 : 18), 0xFFFFFF, false);
-            if (v.mine()) g.drawString(font, "§9自分の依頼（ほかの人が納品します）", x + DX + 2, y + 116, 0xFFFFFF, false);
-            else if (have(v) < v.count()) g.drawString(font, "§c品物を" + v.count() + "個そろえると納品できるよ", x + DX + 2, y + 116, 0xFFFFFF, false);
+            if (v.mine()) g.drawString(font, "§9自分の依頼（ほかの人が納品します）", x + DX + 2, y + 119, 0xFFFFFF, false);
+            else if (have(v) < v.count()) g.drawString(font, "§c品物を" + v.count() + "個そろえると押せるよ", x + DX + 2, y + 119, 0xFFFFFF, false);
         }
         if (!hoverStack.isEmpty()) g.renderTooltip(font, hoverStack, mx, my);
     }

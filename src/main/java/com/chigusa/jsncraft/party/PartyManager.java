@@ -28,7 +28,7 @@ import java.util.UUID;
 public final class PartyManager {
 
     /** 1パーティーの最大人数 */
-    public static final int MAX_MEMBERS = 4;
+    public static final int MAX_MEMBERS = 8;   // パーティーダンジョン（5人〜）でも全員の体力が見えるように
     /** 招待の有効時間（tick）。60秒 */
     private static final int INVITE_TICKS = 20 * 60;
 
