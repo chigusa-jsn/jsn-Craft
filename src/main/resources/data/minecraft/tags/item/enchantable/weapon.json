@@ -18,6 +18,12 @@
     "jsn_craft:bone_whip",
     "jsn_craft:netherite_whip",
     "jsn_craft:moon_silver_whip",
-    "jsn_craft:star_silver_whip"
+    "jsn_craft:star_silver_whip",
+    "jsn_craft:leather_gauntlets",
+    "jsn_craft:iron_gauntlets",
+    "jsn_craft:obsidian_gauntlets",
+    "jsn_craft:netherite_gauntlets",
+    "jsn_craft:moon_silver_gauntlets",
+    "jsn_craft:star_silver_gauntlets"
   ]
 }

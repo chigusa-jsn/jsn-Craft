@@ -1,0 +1,29 @@
+{
+  "replace": false,
+  "values": [
+    "jsn_craft:stone_spear",
+    "jsn_craft:iron_spear",
+    "jsn_craft:prismarine_spear",
+    "jsn_craft:netherite_spear",
+    "jsn_craft:moon_silver_spear",
+    "jsn_craft:star_silver_spear",
+    "jsn_craft:stone_dagger",
+    "jsn_craft:iron_dagger",
+    "jsn_craft:diamond_dagger",
+    "jsn_craft:netherite_dagger",
+    "jsn_craft:moon_silver_dagger",
+    "jsn_craft:star_silver_dagger",
+    "jsn_craft:leather_whip",
+    "jsn_craft:iron_whip",
+    "jsn_craft:bone_whip",
+    "jsn_craft:netherite_whip",
+    "jsn_craft:moon_silver_whip",
+    "jsn_craft:star_silver_whip",
+    "jsn_craft:leather_gauntlets",
+    "jsn_craft:iron_gauntlets",
+    "jsn_craft:obsidian_gauntlets",
+    "jsn_craft:netherite_gauntlets",
+    "jsn_craft:moon_silver_gauntlets",
+    "jsn_craft:star_silver_gauntlets"
+  ]
+}

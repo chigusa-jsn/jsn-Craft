@@ -48,4 +48,10 @@ public class TowerShieldItem extends ShieldItem {
         lines.add(Component.literal("盾騎士のパッシブ「見通しの大盾」：自分の目からは盾が半透明に見える").withStyle(ChatFormatting.AQUA));
         if (spec.tier() < 6) lines.add(Component.literal("鍛冶台で鍛冶型を使うと次の段へ（魔紋と強化はそのまま）").withStyle(ChatFormatting.DARK_GRAY));
     }
+
+    /** エンチャント台でもエンチャントできるように */
+    @Override
+    public int getEnchantmentValue() {
+        return 10;
+    }
 }

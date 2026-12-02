@@ -486,17 +486,32 @@ public class JobScreen extends Screen {
         return left + panelW - 172;
     }
 
+    private int titleScroll;
+
+    /** 一覧の高さ（画面の下にはみ出さないように。はみ出す分はスクロール） */
+    private int titleMenuH() {
+        int full = titleOptions().size() * 12 + 4 + (data.titles().isEmpty() ? 12 : 0);
+        return Math.min(full, top + panelH - 8 - (top + 48));
+    }
+
+    private int titleMaxScroll() {
+        int full = titleOptions().size() * 12 + 4 + (data.titles().isEmpty() ? 12 : 0);
+        return Math.max(0, full - titleMenuH());
+    }
+
     private void renderTitleMenu(GuiGraphics g, int mouseX, int mouseY) {
         int x = titleMenuX(), y = top + 48, w = 162;
         List<String> opts = titleOptions();
-        int h = opts.size() * 12 + 4 + (data.titles().isEmpty() ? 12 : 0);
+        int h = titleMenuH();
+        titleScroll = Math.max(0, Math.min(titleMaxScroll(), titleScroll));
         g.pose().pushPose();
         g.pose().translate(0, 0, 400);
         g.fill(x - 1, y - 1, x + w + 1, y + h + 1, 0xFF8888AA);
         g.fill(x, y, x + w, y + h, 0xF0181828);
-        int ry = y + 2;
+        g.enableScissor(x, y, x + w, y + h);
+        int ry = y + 2 - titleScroll;
         for (String t : opts) {
-            boolean hover = mouseX >= x && mouseX < x + w && mouseY >= ry && mouseY < ry + 12;
+            boolean hover = mouseX >= x && mouseX < x + w && mouseY >= Math.max(ry, y) && mouseY < Math.min(ry + 12, y + h);
             if (hover) g.fill(x, ry, x + w, ry + 12, 0x40FFFFFF);
             Component label = t.isEmpty() ? Component.literal("（肩書をはずす）").withStyle(ChatFormatting.GRAY)
                     : Component.literal("《" + t + "》").withStyle(ChatFormatting.GOLD);
@@ -506,20 +521,32 @@ public class JobScreen extends Screen {
         if (data.titles().isEmpty()) {
             g.drawString(font, "依頼で肩書を手に入れよう", x + 4, ry + 2, 0x888899);
         }
+        g.disableScissor();
+        int max = titleMaxScroll();
+        if (max > 0) {   // スクロールバー
+            int full = h + max;
+            int bh = Math.max(10, h * h / full);
+            int by = y + (h - bh) * titleScroll / max;
+            g.fill(x + w - 3, y, x + w - 1, y + h, 0x40FFFFFF);
+            g.fill(x + w - 3, by, x + w - 1, by + bh, 0xFFCCCCEE);
+        }
         g.pose().popPose();
     }
 
     /** 肩書の一覧が開いているときのクリック。一覧の外を押したら閉じる。 */
     private boolean clickTitleMenu(double mouseX, double mouseY) {
-        int x = titleMenuX(), y = top + 48, w = 162;
-        int ry = y + 2;
-        for (String t : titleOptions()) {
-            if (mouseX >= x && mouseX < x + w && mouseY >= ry && mouseY < ry + 12) {
-                PacketDistributor.sendToServer(new com.chigusa.jsncraft.network.SetTitlePayload(t));
-                titleMenu = false;
-                return true;
+        int x = titleMenuX(), y = top + 48, w = 162, h = titleMenuH();
+        int ry = y + 2 - titleScroll;
+        if (mouseX >= x && mouseX < x + w && mouseY >= y && mouseY < y + h) {
+            for (String t : titleOptions()) {
+                if (mouseY >= ry && mouseY < ry + 12) {
+                    PacketDistributor.sendToServer(new com.chigusa.jsncraft.network.SetTitlePayload(t));
+                    titleMenu = false;
+                    return true;
+                }
+                ry += 12;
             }
-            ry += 12;
+            return true;
         }
         if (titleBtn.isMouseOver(mouseX, mouseY)) return false; // ボタン自身は普通に押させる
         titleMenu = false;
@@ -848,6 +875,10 @@ public class JobScreen extends Screen {
 
     @Override
     public boolean mouseScrolled(double mouseX, double mouseY, double scrollX, double scrollY) {
+        if (titleMenu) {
+            titleScroll = (int) Math.max(0, Math.min(titleMaxScroll(), titleScroll - scrollY * 12));
+            return true;
+        }
         if (isBoardTab()) {
             float old = zoom;
             zoom = Math.max(0.4F, Math.min(1.6F, zoom + (float) Math.signum(scrollY) * 0.1F));

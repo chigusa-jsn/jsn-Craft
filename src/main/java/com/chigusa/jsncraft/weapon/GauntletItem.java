@@ -84,4 +84,10 @@ public class GauntletItem extends Item implements ICurioItem {
         lines.add(Component.literal("素手で殴ると、左右の拳が交互に出る").withStyle(ChatFormatting.BLUE));
         if (spec.tier() < 6) lines.add(Component.literal("鍛冶台で鍛冶型を使うと次の段へ").withStyle(ChatFormatting.DARK_GRAY));
     }
+
+    /** エンチャント台でもエンチャントできるように */
+    @Override
+    public int getEnchantmentValue() {
+        return 15;
+    }
 }
