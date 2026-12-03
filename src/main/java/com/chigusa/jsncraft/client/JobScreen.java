@@ -281,6 +281,9 @@ public class JobScreen extends Screen {
             line = Component.literal(label).withStyle(color).append(v.jobName().copy())
                     .append(Component.literal(" Lv." + v.level()).withStyle(ChatFormatting.WHITE))
                     .append(Component.literal("   SP " + v.points()).withStyle(ChatFormatting.AQUA));
+            // 次のレベルまでの経験値
+            if (v.xpNext() > 0) line = line.copy().append(Component.literal("   次Lvまで " + Math.max(0, v.xpNext() - v.xp()) + " EXP").withStyle(ChatFormatting.GREEN));
+            else line = line.copy().append(Component.literal("   MAX").withStyle(ChatFormatting.GOLD));
         }
         g.drawString(font, line, x, y, 0xFFFFFF);
         return y + 12;

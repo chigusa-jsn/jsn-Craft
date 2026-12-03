@@ -104,7 +104,7 @@ public class AlbumScreen extends Screen {
             if (n > 1) {   // 持っている数（モブの絵より手前に）
                 String s = "×" + n;
                 g.pose().pushPose();
-                g.pose().translate(0, 0, 400);
+                g.pose().translate(0, 0, 350);   // モブの絵より手前、ツールチップ（400）より奥
                 g.fill(x + CW - font.width(s) - 3, y + 2, x + CW - 2, y + 11, 0xC0000000);
                 g.drawString(font, s, x + CW - font.width(s) - 2, y + 3, 0xFFFFFF);
                 g.pose().popPose();

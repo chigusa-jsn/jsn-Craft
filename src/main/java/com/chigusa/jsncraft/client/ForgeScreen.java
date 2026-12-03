@@ -547,7 +547,7 @@ public class ForgeScreen extends AbstractContainerScreen<ForgeMenu> {
         else renderCatalysts(g, mouseX, mouseY);
         if (game) {
             g.pose().pushPose();
-            g.pose().translate(0, 0, 300);
+            g.pose().translate(0, 0, 500);   // 持ち物の個数の数字（Z≒300）より手前に出す
             renderGame(g);
             g.pose().popPose();
         }

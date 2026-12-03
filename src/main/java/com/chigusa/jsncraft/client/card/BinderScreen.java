@@ -136,7 +136,7 @@ public class BinderScreen extends Screen {
             int n = cand.get(i).getValue();
             if (n > 1) {   // 持っている数（モブの絵より手前に）
                 g.pose().pushPose();
-                g.pose().translate(0, 0, 400);
+                g.pose().translate(0, 0, 350);   // モブの絵より手前、ツールチップ（400）より奥
                 g.fill(x + 2, y + 2, x + 4 + font.width("×" + n), y + 11, 0xC0000000);
                 g.drawString(font, "×" + n, x + 3, y + 3, 0xFFFFFF);
                 g.pose().popPose();

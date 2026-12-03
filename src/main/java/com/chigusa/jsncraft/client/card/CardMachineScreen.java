@@ -273,7 +273,7 @@ public class CardMachineScreen extends Screen {
             CardArt.draw(g, c, x, y, MW, MH, true, ticks);
             int sel = pick.getOrDefault(c.id(), 0);
             g.pose().pushPose();
-            g.pose().translate(0, 0, 400);
+            g.pose().translate(0, 0, 350);
             String n = "×" + sp.get(i).getValue();
             g.fill(x + MW - font.width(n) - 2, y + 1, x + MW - 1, y + 10, 0xC0000000);
             g.drawString(font, n, x + MW - font.width(n) - 1, y + 2, 0xFFFFFF);

@@ -11,6 +11,7 @@ import com.chigusa.jsncraft.network.SkillPayloads.SkillView;
 import com.chigusa.jsncraft.stat.ResourceService;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -98,6 +99,9 @@ public final class SkillService {
      * ボードの「技の強化」パネルと、クールタイム短縮・消費ST軽減を反映したスキルの中身。
      * 元の設定は変えずに、強化済みのコピーを返す。
      */
+    /** 技が自分でアクションバーに結果を出したしるし（その tick の時刻） */
+    public static final String SAID_KEY = "jsn_skill_said";
+
     public static SkillDefinition effective(ServerPlayer player, ResourceLocation id, SkillDefinition s) {
         Map<String, Double> m = SkillBoardService.skillMods(player, id);
         double cdr = player.getAttributeValue(com.chigusa.jsncraft.stat.ModAttributes.COOLDOWN_REDUCTION);
@@ -181,7 +185,9 @@ public final class SkillService {
         ResourceService.tryUseStamina(player, skill.stamina());
         ResourceService.tryUseMana(player, skill.mana());
         d.readyAt.put(id.toString(), now + Math.round(skill.cooldown() * 20));
-        player.displayClientMessage(Component.empty().append(skill.name().copy()).withStyle(ChatFormatting.AQUA), true);
+        // 技が自分で結果を出した（ポーカーの役など）ときは、技の名前で上書きしない
+        if (player.getPersistentData().getLong(SAID_KEY) != player.level().getGameTime())
+            player.displayClientMessage(Component.empty().append(skill.name().copy()).withStyle(ChatFormatting.AQUA), true);
         sync(player);
     }
 
@@ -342,7 +348,14 @@ public final class SkillService {
                 SkillDefinition s = SkillManager.INSTANCE.get(u.skill());
                 if (s == null) continue;
                 SkillDefinition e = effective(player, u.skill(), s); // ボードの強化を反映した値を見せる
-                views.add(new SkillView(u.skill().toString(), s.name(), s.description(), s.icon(), s.isActive(), u.level(),
+                Component shownName = s.name();
+                Component shownDesc = s.description();
+                if (jobs.level(jobId) >= u.level()) {
+                    Component evo = SkillBoardService.evolvedName(player, u.skill(), s.name());
+                    if (evo != null) shownName = evo.copy();
+                    shownDesc = effectiveText(s, e, SkillBoardService.skillMods(player, u.skill()));
+                }
+                views.add(new SkillView(u.skill().toString(), shownName, shownDesc, s.icon(), s.isActive(), u.level(),
                         def.name(), jobs.level(jobId) >= u.level(), e.stamina(), e.mana(), e.cooldown()));
             }
         }
@@ -352,6 +365,28 @@ public final class SkillService {
         List<Float> left = new ArrayList<>();
         for (String id : slots) left.add(Math.max(0, d.readyAt.getOrDefault(id, 0L) - now) / 20F);
         PacketDistributor.sendToPlayer(player, new SkillPayloads.State(views, slots, left, combatJobPath(player)));
+    }
+
+    /** 説明文の数字を、ボードで強化した後の値に書きかえる（時間・N×N の範囲・半径） */
+    private static Component effectiveText(SkillDefinition base, SkillDefinition eff, Map<String, Double> mods) {
+        String d = base.description().getString();
+        if (mods.isEmpty()) return base.description();
+        String before = d;
+        if (eff.duration() != base.duration() && base.duration() > 0)
+            d = d.replace(num(base.duration()) + "秒", num(eff.duration()) + "秒");
+        if (eff.amplifier() != base.amplifier() && base.amplifier() > 0) {
+            int a = base.amplifier() * 2 + 1, b = eff.amplifier() * 2 + 1;
+            d = d.replace(a + "×" + a, b + "×" + b);
+        }
+        if (eff.radius() != base.radius() && base.radius() > 0)
+            d = d.replace("半径" + num(base.radius()), "半径" + num(eff.radius()));
+        MutableComponent out = Component.literal(d);
+        out.append(Component.literal(d.equals(before) ? "（ボードで強化中）" : "（ボードの強化込み）").withStyle(ChatFormatting.GOLD));
+        return out;
+    }
+
+    private static String num(double v) {
+        return v == Math.rint(v) ? String.valueOf((long) v) : String.valueOf(Math.round(v * 10) / 10.0);
     }
 
     private SkillService() {}

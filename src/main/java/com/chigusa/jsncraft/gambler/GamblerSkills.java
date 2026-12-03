@@ -65,6 +65,7 @@ public final class GamblerSkills {
 
     static void say(ServerPlayer p, String msg) {
         p.displayClientMessage(Component.literal(msg), true);
+        p.getPersistentData().putLong(com.chigusa.jsncraft.skill.SkillService.SAID_KEY, p.level().getGameTime());
     }
 
     static List<LivingEntity> enemiesAround(ServerPlayer p, Vec3 c, double r) {

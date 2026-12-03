@@ -225,6 +225,7 @@ public final class SkillBoardService {
 
     public static void sendSnapshot(ServerPlayer player, boolean open) {
         PacketDistributor.sendToPlayer(player, buildSnapshot(player, open));
+        com.chigusa.jsncraft.skill.SkillService.sync(player); // スキル一覧の名前・説明（進化・強化）も新しくする
     }
 
     public static BoardSnapshotPayload buildSnapshot(ServerPlayer player, boolean open) {
@@ -279,7 +280,8 @@ public final class SkillBoardService {
                         n.start(), n.cost(), n.links(), effects, n.minLevel(), n.big(), masked));
             }
             out.add(new BoardView(jobId.toString(), def.name(), prog.level, pointsAvailable(def, prog),
-                    !first, nodes, new ArrayList<>(prog.unlocked), def.boardStyle()));
+                    !first, nodes, new ArrayList<>(prog.unlocked), def.boardStyle(),
+                    prog.xp, prog.level >= def.maxLevel() ? 0 : JobService.xpForNextLevel(def, prog.level)));
             first = false;
         }
         return out;
@@ -352,6 +354,32 @@ public final class SkillBoardService {
             "magic_power", "cast_speed", "healing_power");
 
     // ---------------- 技の強化・覚えたパッシブ（他から使う） ----------------
+
+    /**
+     * 進化した技の名前：開けたマスのうち、このスキルを強化していて「元の名前・〇」という名前のもの（後の職業ほど優先）。
+     * 例：広域掘り → 広域掘り・極 → 広域掘り・真
+     */
+    @org.jetbrains.annotations.Nullable
+    public static Component evolvedName(ServerPlayer player, ResourceLocation skill, Component base) {
+        String prefix = base.getString() + "・";
+        Component found = null;
+        PlayerJobData data = JobService.data(player);
+        for (ResourceLocation jobId : allActiveBoards(data)) {
+            JobDefinition def = JobManager.INSTANCE.get(jobId);
+            if (def == null) continue;
+            for (BoardNode node : def.board()) {
+                if (!data.progress(jobId).unlocked.contains(node.id())) continue;
+                if (!node.name().getString().startsWith(prefix)) continue;
+                for (BoardNode.Effect e : node.effects()) {
+                    if (e.skill().isPresent() && e.skill().get().equals(skill)) {
+                        found = node.name();
+                        break;
+                    }
+                }
+            }
+        }
+        return found;
+    }
 
     /** 今効いているボードで、このスキルにかかっている強化の合計（field → 量） */
     public static Map<String, Double> skillMods(ServerPlayer player, ResourceLocation skill) {
