@@ -317,7 +317,11 @@ public final class UpperSkills {
         if (st.is(Tags.Blocks.ORES)) {
             SkillDefinition gem = SkillService.passive(p, "upper_gem_vein");
             if (gem != null && r.nextDouble() < gem.chance() && !ModJewelry.RAW_GEMS.isEmpty()) {
-                ItemStack g = new ItemStack(ModJewelry.RAW_GEMS.get(r.nextInt(ModJewelry.RAW_GEMS.size())).get());
+                // ふつうの宝石だけ（めずらしい宝石は細工師の領分）
+                java.util.List<com.chigusa.jsncraft.jewelry.Jewels.Gem> common = new java.util.ArrayList<>();
+                for (var gm : com.chigusa.jsncraft.jewelry.Jewels.GEMS) if (gm.rarity() == 0) common.add(gm);
+                if (common.isEmpty()) return;
+                ItemStack g = new ItemStack(ModJewelry.RAW_GEMS.get(common.get(r.nextInt(common.size())).index()).get());
                 Block.popResource(level, pos, g);
                 level.sendParticles(ParticleTypes.WAX_ON, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 10, 0.3, 0.3, 0.3, 0.1);
                 level.playSound(null, pos, SoundEvents.AMETHYST_CLUSTER_BREAK, SoundSource.BLOCKS, 0.8F, 1.4F);

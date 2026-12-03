@@ -30,7 +30,12 @@ import top.theillusivec4.curios.api.CuriosApi;
 @EventBusSubscriber(modid = JsnCraft.MODID)
 public final class JewelryEvents {
 
-    /** 石を掘ると 1/400、鉱石を掘ると 3% で原石。深いところほどめずらしい宝石が出やすい */
+    /**
+     * 宝石の原石：細工師の得意分野。
+     *  ・細工師以外：石 0.1%、鉱石 1.5%（たまに見つかる程度）
+     *  ・細工師：石 0.5%、鉱石 5% ×「宝石の目」×細工の腕（レベルが上がるほど見つかりやすい。宝飾師は最大で約2倍）
+     *  深いところほどめずらしい宝石が出やすい
+     */
     @SubscribeEvent
     public static void onDrops(BlockDropsEvent event) {
         if (!(event.getBreaker() instanceof ServerPlayer player) || player.isCreative()) return;
@@ -38,9 +43,16 @@ public final class JewelryEvents {
         boolean ore = st.is(Tags.Blocks.ORES);
         boolean stone = ore || st.is(Tags.Blocks.STONES) || st.is(Blocks.STONE) || st.is(Blocks.DEEPSLATE) || st.is(Blocks.TUFF);
         if (!stone) return;
-        double chance = ore ? 0.03 : 0.0025;
-        SkillDefinition eye = SkillService.passive(player, "gem_eye");
-        if (eye != null) chance *= 1 + eye.power();
+        int jl = JewelryService.jewelLevel(player);
+        double chance;
+        if (jl < 0) {
+            chance = ore ? 0.015 : 0.001;
+        } else {
+            chance = ore ? 0.05 : 0.005;
+            SkillDefinition eye = SkillService.passive(player, "gem_eye");
+            if (eye != null) chance *= 1 + eye.power();
+            chance *= 1 + Math.min(100, jl) / 100.0;
+        }
         RandomSource r = player.getRandom();
         if (r.nextDouble() >= chance) return;
         BlockPos pos = event.getPos();

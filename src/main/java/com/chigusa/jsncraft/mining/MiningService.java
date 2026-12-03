@@ -268,7 +268,7 @@ public final class MiningService {
                 }
             }
         } else if (st.is(BlockTags.BASE_STONE_OVERWORLD) || st.is(BlockTags.BASE_STONE_NETHER)) {
-            SkillDefinition eye = SkillService.passive(player, "gem_eye");
+            SkillDefinition eye = SkillService.passive(player, "miner_gem_eye");
             if (eye != null && player.getRandom().nextDouble() < eye.chance()) {
                 ItemStack gem = new ItemStack(GEMS[player.getRandom().nextInt(GEMS.length)]);
                 event.getDrops().add(new ItemEntity(event.getLevel(), pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, gem));

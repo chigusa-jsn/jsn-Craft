@@ -637,7 +637,7 @@
       "x": 2.5,
       "y": -1,
       "name": {
-        "text": "宝石の目修練 III"
+        "text": "鉱脈の目修練 III"
       },
       "icon": "minecraft:emerald",
       "cost": 2,
@@ -1176,7 +1176,7 @@
       "x": 2.5,
       "y": 3,
       "name": {
-        "text": "宝石の目・極"
+        "text": "鉱脈の目・極"
       },
       "icon": "minecraft:diamond",
       "cost": 3,
@@ -1219,7 +1219,7 @@
       "x": 1.0,
       "y": 4,
       "name": {
-        "text": "宝石の目修練 IV"
+        "text": "鉱脈の目修練 IV"
       },
       "icon": "minecraft:emerald",
       "cost": 2,
