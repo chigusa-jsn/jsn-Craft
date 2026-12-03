@@ -44,6 +44,9 @@ public class PachiScreen extends Screen {
     // 台を離れたら切れる（戻ってきたときに勝手に回り続けたり、止められなくなったりしないように）
     private boolean auto = false, autoRepeat = false;
     private int autoStopAt = -1, autoLeverAt = -1;
+    /** 演出：リーチ目（2つ止めて 7・BAR がライン上にそろいかけ）、そろったときのコイン・紙吹雪・看板 */
+    private final CasinoFx fx = new CasinoFx();
+    private int reachReel = -1, reachSym = -1, reachStart = -1;
 
     public PachiScreen(BlockPos pos, Machine machine) {
         super(Component.literal("パチスロ"));
@@ -248,6 +251,51 @@ public class PachiScreen extends Screen {
             if (auto && autoRepeat) lever();
         }
         if (flashTicks > 0) flashTicks--;
+        fx.tick();
+        updateReach();
+    }
+
+    /** 2つ止まって、残り1つで 7 か BAR がそろうライン（テンパイ）があるか */
+    private void updateReach() {
+        int moving = -1, stoppedCount = 0;
+        for (int i = 0; i < 3; i++) {
+            if (spinning[i]) moving = i;
+            else stoppedCount++;
+        }
+        int found = -1, sym = -1;
+        if (state != null && state.inGame() && stoppedCount == 2 && moving >= 0) {
+            int lines = Reels.lines(state.bonus() > 0 ? 3 : bet);
+            for (int l = 0; l < lines && found < 0; l++) {
+                int a = -1;
+                boolean ok = true;
+                for (int i = 0; i < 3 && ok; i++) {
+                    if (i == moving) continue;
+                    int v = Reels.visible(i, center(i), Reels.LINES[l][i]);
+                    if (v != Reels.SEVEN && v != Reels.BAR) ok = false;
+                    else if (a < 0) a = v;
+                    else if (a != v) ok = false;
+                }
+                if (ok && a >= 0) { found = moving; sym = a; }
+            }
+        }
+        if (found >= 0 && reachReel < 0) {
+            reachStart = ticks;
+            CasinoUi.sound(SoundEvents.NOTE_BLOCK_PLING.value(), 1.4F);
+            CasinoUi.sound(SoundEvents.NOTE_BLOCK_PLING.value(), 1.9F);
+        }
+        reachReel = found;
+        reachSym = sym;
+        if (reachReel >= 0 && (ticks - reachStart) % 8 == 0) CasinoUi.sound(SoundEvents.NOTE_BLOCK_BASEDRUM.value(), 0.6F);
+    }
+
+    private void celebrate(int coinsN, int confettiN, String text, int len, boolean rainbow, int flash) {
+        int rx = left + 16, ry = top + 34;
+        float cx = rx + (CW * 3 + 12) / 2F, cy = ry + CH * 1.5F;
+        if (coinsN > 0) fx.coins(cx, cy, coinsN);
+        if (confettiN > 0) fx.confetti(left, left + W, top, confettiN);
+        if (text != null) fx.banner(text, len, rainbow);
+        if (flash > 0) fx.flash(flash);
+        fx.stars(cx, cy, 50, 12 + coinsN / 2, 0xFFFFF080);
     }
 
     private void showResult(PachiPayloads.State s) {
@@ -255,11 +303,15 @@ public class PachiScreen extends Screen {
         if (temple() && s.event() == 4) {
             message = s.bonus() == 1 ? "§6§l✦ 神揃い ✦ §e+ストック" + Machine.TEMPLE_STOCK : "§d§lGOD GAME 突入！";
             flashTicks = s.bonus() == 1 ? 120 : 60;
+            if (s.bonus() == 1) celebrate(60, 150, "✦ 神揃い ✦", 110, true, 12);
+            else celebrate(30, 90, "§d§lGOD GAME 突入！", 80, false, 8);
+            CasinoUi.sound(SoundEvents.FIREWORK_ROCKET_LARGE_BLAST, 1.0F);
             CasinoUi.sound(SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, 1.0F);
             if (s.bonus() == 1) CasinoUi.sound(SoundEvents.END_PORTAL_SPAWN, 1.2F);
         } else if (s.event() == 6) {
             message = "§d§lGOD GAME 継続！ §f" + (s.lamp() / 1000) + "連";
             flashTicks = 40;
+            celebrate(20, 60, "§d§l" + (s.lamp() / 1000) + "連！", 60, false, 4);
             CasinoUi.sound(SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, 1.3F);
         } else if (temple() && s.event() == 5) {
             message = "§eGOD GAME 終了";
@@ -267,15 +319,23 @@ public class PachiScreen extends Screen {
         } else if (s.event() == 4) {
             message = s.bonus() == 1 ? "§6§lBIG BONUS！" : "§b§lREGULAR BONUS！";
             flashTicks = 60;
+            if (s.bonus() == 1) celebrate(50, 140, "BIG BONUS!!", 100, true, 12);
+            else celebrate(25, 70, "§b§lREGULAR BONUS!", 80, false, 8);
+            CasinoUi.sound(SoundEvents.FIREWORK_ROCKET_LARGE_BLAST, 1.0F);
+            CasinoUi.sound(SoundEvents.FIREWORK_ROCKET_TWINKLE, 1.2F);
             CasinoUi.sound(SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, 1.0F);
         } else if (s.event() == 5) {
             message = "§eボーナス終了！";
+            fx.banner("§e§lおつかれさま！", 50, false);
             CasinoUi.sound(SoundEvents.PLAYER_LEVELUP, 1.0F);
         } else if (s.payout() > 0) {
             message = "§a+" + s.payout() + " 枚";
+            celebrate(Math.min(40, s.payout() * 2), 0, null, 0, false, 0);
             CasinoUi.sound(SoundEvents.EXPERIENCE_ORB_PICKUP, 1.0F + Math.min(1, s.payout() / 15F));
         } else if (s.replay()) {
             message = "§bリプレイ（次は無料）";
+            int rx0 = left + 16, ry0 = top + 34;
+            fx.stars(rx0 + (CW * 3 + 12) / 2F, ry0 + CH * 1.5F, 50, 16, 0xFF80C0FF);
             CasinoUi.sound(SoundEvents.NOTE_BLOCK_CHIME.value(), 1.2F);
         } else {
             message = "";
@@ -361,7 +421,26 @@ public class PachiScreen extends Screen {
         leverButton.active = canLever;
         for (int i = 0; i < 3; i++) stopButtons[i].active = spinning[i] && !waiting[i] && state != null && state.inGame();
         if (flashTicks > 0 && (flashTicks / 3) % 2 == 0) g.fill(left, top, left + W, top + H, 0x30FFFF80);
+        // ボーナス中：枠のまわりをランプが走る
+        if (state != null && state.bonus() > 0)
+            CasinoFx.chase(g, left - 1, top - 1, W + 1, H + 1, ticks, state.bonus() == 1 ? CasinoFx.rainbow(ticks * 20) : 0xFF80D0FF, 0xFF303040, 9);
+        // リーチ目：残りのリールが光ってドキドキ
+        if (reachReel >= 0) {
+            int x = rx + reachReel * (CW + 6);
+            int col = (ticks / 3) % 2 == 0 ? (reachSym == Reels.SEVEN ? 0xFFFF3030 : 0xFFFFFFFF) : 0xFFFFD040;
+            g.fill(x - 2, ry - 2, x + CW + 2, ry, col);
+            g.fill(x - 2, ry + rh, x + CW + 2, ry + rh + 2, col);
+            g.fill(x - 2, ry, x, ry + rh, col);
+            g.fill(x + CW, ry, x + CW + 2, ry + rh, col);
+            float sc = 1.3F + Mth.sin((ticks + pt) * 0.6F) * 0.15F;
+            g.pose().pushPose();
+            g.pose().translate(rx + rw / 2F, ry - 10, 300);
+            g.pose().scale(sc, sc, 1);
+            g.drawCenteredString(font, reachSym == Reels.SEVEN ? "§c§l7 リーチ！！" : "§f§lBAR リーチ！", 0, 0, 0xFFFFFF);
+            g.pose().popPose();
+        }
         super.render(g, mx, my, pt);
+        fx.render(g, font, left + W / 2, top + 70, pt, left, top, left + W, top + H);
     }
 
     private void drawLine(GuiGraphics g, int x0, int y0, int x1, int y1, int col) {

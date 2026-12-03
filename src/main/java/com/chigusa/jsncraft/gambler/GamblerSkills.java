@@ -59,6 +59,18 @@ public final class GamblerSkills {
         };
     }
 
+    /** 画面の上の演出を本人に送る */
+    static void fx(ServerPlayer p, int kind, int... v) {
+        java.util.List<Integer> list = new java.util.ArrayList<>();
+        for (int x : v) list.add(x);
+        net.neoforged.neoforge.network.PacketDistributor.sendToPlayer(p, new com.chigusa.jsncraft.network.GamblerFxPayload(kind, list));
+    }
+
+    /** 技の名前でアクションバーを上書きしない（結果はあとで出す） */
+    static void markSaid(ServerPlayer p) {
+        p.getPersistentData().putLong(com.chigusa.jsncraft.skill.SkillService.SAID_KEY, p.level().getGameTime());
+    }
+
     static float atk(ServerPlayer p) {
         return (float) p.getAttributeValue(Attributes.ATTACK_DAMAGE);
     }
@@ -254,21 +266,31 @@ public final class GamblerSkills {
         }
         float dmg = atk(p) * (float) (s.power() * HAND_POWER[rank]);
         double rad = s.radius() * (rank >= 7 ? 1.5 : 1);
+        // 画面の上でカードが1枚ずつめくれて、役が出たら当たる
+        fx(p, com.chigusa.jsncraft.network.GamblerFxPayload.POKER, hand[0], hand[1], hand[2], hand[3], hand[4], rank);
+        markSaid(p);
+        int[] fh = hand;
+        int fr = rank;
+        SkillEffects.later(p, 16, () -> {
+        if (!p.isAlive() || p.isRemoved()) return;
+        int[] hand2 = fh;
+        int rank2 = fr;
         for (LivingEntity e : enemiesAround(p, c, rad)) SkillEffects.hit(p, e, dmg);
         // 見た目：カードが5枚まわる
         for (int i = 0; i < 5; i++) {
             double a = i * Math.PI * 2 / 5;
             Vec3 q = c.add(Math.cos(a) * 1.5, 1.5, Math.sin(a) * 1.5);
-            level.sendParticles(hand[i] / 13 == 1 || hand[i] / 13 == 2 ? RED : BLACK, q.x, q.y, q.z, 8, 0.1, 0.2, 0.05, 0);
+            level.sendParticles(hand2[i] / 13 == 1 || hand2[i] / 13 == 2 ? RED : BLACK, q.x, q.y, q.z, 8, 0.1, 0.2, 0.05, 0);
             level.sendParticles(WHITE, q.x, q.y, q.z, 4, 0.12, 0.2, 0.05, 0);
         }
-        if (rank >= 4) {
+        if (rank2 >= 4) {
             Vfx.magicCircle(level, c, (float) rad, 20, Vfx.GOLD);
-            level.sendParticles(ParticleTypes.FIREWORK, c.x, c.y + 1, c.z, 40 + rank * 10, rad * 0.4, 1, rad * 0.4, 0.1);
+            level.sendParticles(ParticleTypes.FIREWORK, c.x, c.y + 1, c.z, 40 + rank2 * 10, rad * 0.4, 1, rad * 0.4, 0.1);
         }
-        level.playSound(null, BlockPosOf(c), rank >= 7 ? SoundEvents.UI_TOAST_CHALLENGE_COMPLETE : SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 1.0F, 1.2F);
-        if (rank >= 2) level.playSound(null, BlockPosOf(c), SoundEvents.GENERIC_EXPLODE.value(), SoundSource.PLAYERS, 0.4F + rank * 0.05F, 1.4F);
-        say(p, handText(hand) + "  §6§l" + VideoPoker.NAMES[rank] + (rank == 0 ? "" : "！"));
+        level.playSound(null, BlockPosOf(c), rank2 >= 7 ? SoundEvents.UI_TOAST_CHALLENGE_COMPLETE : SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 1.0F, 1.2F);
+        if (rank2 >= 2) level.playSound(null, BlockPosOf(c), SoundEvents.GENERIC_EXPLODE.value(), SoundSource.PLAYERS, 0.4F + rank2 * 0.05F, 1.4F);
+        p.displayClientMessage(Component.literal(handText(hand2) + "  §6§l" + VideoPoker.NAMES[rank2] + (rank2 == 0 ? "" : "！")), true);
+        });
         return true;
     }
 
@@ -308,15 +330,23 @@ public final class GamblerSkills {
         if (b != c && a == b && luckyRoll(p, 0.1)) c = a;
         double mult = a == b && b == c ? (a == 0 ? 7 : 4) : a == b || b == c || a == c ? 2 : 1;
         LivingEntity t = MageSpells.lookTarget(p, 16);
-        Vec3 at = t != null ? t.position() : p.position();
+        Vec3 at0 = t != null ? t.position() : p.position();
         ServerLevel level = p.serverLevel();
         double rad = s.radius() * (mult >= 4 ? 1.5 : 1);
+        // 画面の上でリールが回って、止まったら爆発（リーチなら少しじらす）
+        fx(p, com.chigusa.jsncraft.network.GamblerFxPayload.SLOT, a, b, c);
+        markSaid(p);
+        int fa = a, fb = b, fc = c;
+        SkillEffects.later(p, a == b ? 26 : 14, () -> {
+        if (!p.isAlive() || p.isRemoved()) return;
+        Vec3 at = t != null && t.isAlive() ? t.position() : at0;
         for (LivingEntity e : enemiesAround(p, at, rad)) SkillEffects.hit(p, e, atk(p) * (float) (s.power() * mult));
         level.sendParticles(mult >= 4 ? ParticleTypes.EXPLOSION_EMITTER : ParticleTypes.EXPLOSION, at.x, at.y + 0.5, at.z, mult >= 4 ? 1 : 3, rad * 0.3, 0.2, rad * 0.3, 0);
         burst(level, at.add(0, 1, 0), GOLD, (int) (20 * mult), rad * 0.4);
         level.playSound(null, BlockPosOf(at), SoundEvents.GENERIC_EXPLODE.value(), SoundSource.PLAYERS, 0.7F, 1.2F);
         if (mult >= 4) level.playSound(null, p.blockPosition(), SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundSource.PLAYERS, 1.0F, 1.0F);
-        say(p, "§f[ " + SLOT[a] + " §f| " + SLOT[b] + " §f| " + SLOT[c] + " §f]  " + (mult >= 7 ? "§c§l777！！" : mult >= 4 ? "§6§lそろった！" : mult >= 2 ? "§eおしい！" : "§7…"));
+        p.displayClientMessage(Component.literal("§f[ " + SLOT[fa] + " §f| " + SLOT[fb] + " §f| " + SLOT[fc] + " §f]  " + (mult >= 7 ? "§c§l777！！" : mult >= 4 ? "§6§lそろった！" : mult >= 2 ? "§eおしい！" : "§7…")), true);
+        });
         return true;
     }
 
@@ -328,6 +358,7 @@ public final class GamblerSkills {
         float dmg = atk(p) * (float) s.power();
         int times = (int) Math.max(1, s.duration() * 4);
         say(p, "§6§l★ ジャックポット！ ★");
+        fx(p, com.chigusa.jsncraft.network.GamblerFxPayload.JACKPOT);
         level.playSound(null, BlockPosOf(at), SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundSource.PLAYERS, 1.0F, 1.4F);
         MageSpells.repeat(p, 5, times, k -> {
             level.sendParticles(GOLD, at.x, at.y + 5, at.z, 40, s.radius() * 0.5, 0.5, s.radius() * 0.5, 0);
@@ -345,14 +376,18 @@ public final class GamblerSkills {
         ServerLevel level = p.serverLevel();
         StringBuilder text = new StringBuilder("§d運命の賽：");
         int total = 0;
+        java.util.List<Integer> rolls = new java.util.ArrayList<>();
         for (int round = 0; round < 4; round++) {
             int a = die(p), b = die(p);
+            rolls.add(a);
+            rolls.add(b);
             total += a + b;
             text.append("§f[").append(a).append("・").append(b).append("] ");
             if (a != b) break;
             text.append("§6ゾロ目！ ");
         }
         int sum = total;
+        fx(p, com.chigusa.jsncraft.network.GamblerFxPayload.DICE, rolls.stream().mapToInt(Integer::intValue).toArray());
         MageSpells.repeat(p, 4, 3, k -> {
             if (!t.isAlive()) return;
             SkillEffects.hit(p, t, atk(p) * (float) s.power() * sum / 3F);
@@ -383,6 +418,7 @@ public final class GamblerSkills {
         Vec3 c = p.position();
         float dmg = atk(p) * (float) s.power();
         say(p, "§6§l7 7 7  セブンス・ヘヴン！");
+        fx(p, com.chigusa.jsncraft.network.GamblerFxPayload.SEVEN);
         level.playSound(null, p.blockPosition(), SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundSource.PLAYERS, 1.0F, 0.8F);
         MageSpells.repeat(p, 4, 7, k -> {
             double a = k * Math.PI * 2 / 7;
