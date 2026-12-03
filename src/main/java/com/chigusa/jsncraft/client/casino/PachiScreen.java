@@ -41,7 +41,8 @@ public class PachiScreen extends Screen {
     private Button[] stopButtons = new Button[3];
     private Button leverButton, autoButton;
     /** オート：リールを自動で止める（7もそろう）。連続：レバーも自動 */
-    private static boolean auto = false, autoRepeat = false;
+    // 台を離れたら切れる（戻ってきたときに勝手に回り続けたり、止められなくなったりしないように）
+    private boolean auto = false, autoRepeat = false;
     private int autoStopAt = -1, autoLeverAt = -1;
 
     public PachiScreen(BlockPos pos, Machine machine) {

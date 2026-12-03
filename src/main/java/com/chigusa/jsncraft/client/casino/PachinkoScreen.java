@@ -182,7 +182,7 @@ public class PachinkoScreen extends Screen {
         // 釘
         for (double[] p : Board.PEGS) g.fill(bx + (int) p[0] - 1, by + (int) p[1] - 1, bx + (int) p[0] + 1, by + (int) p[1] + 1, 0xFFE8E8F0);
         // ポケット
-        boolean electric = state != null && state.mode() != 0 && state.round() == 0;
+        boolean electric = state != null && (state.mode() != 0 || state.round() > 0);   // 大当たり中も開く
         boolean attacker = state != null && state.attacker();
         drawPocket(g, Board.HESO, 0xFFF0C040, "");
         drawPocket(g, Board.LEFT, 0xFF40C060, "");

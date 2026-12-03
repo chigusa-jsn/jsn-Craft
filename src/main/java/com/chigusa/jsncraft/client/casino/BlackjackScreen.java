@@ -20,7 +20,9 @@ public class BlackjackScreen extends Screen {
     private static final String[] SUIT_COLORS = {"§0", "§c", "§9", "§2"};
 
     private final BlockPos pos;
-    private int left, top, betIndex = 1, ticks;
+    private static int betIndex = 0;   // 前に選んだかけ金を覚えておく
+    private int left, top, ticks;
+    private boolean fresh = true;      // 開いた直後の最初の状態は「結果」として扱わない
     private CasinoPayloads.BjState state;
     private String message = "";
     private Button deal, hit, stand, dbl, split, betButton;
@@ -28,7 +30,7 @@ public class BlackjackScreen extends Screen {
     public BlackjackScreen(BlockPos pos) {
         super(Component.literal("ブラックジャック"));
         this.pos = pos;
-        state = CasinoClient.lastBj;
+        state = CasinoClient.lastBj != null && CasinoClient.lastBj.playing() ? CasinoClient.lastBj : null;
     }
 
     @Override
@@ -62,6 +64,17 @@ public class BlackjackScreen extends Screen {
     }
 
     void onState(CasinoPayloads.BjState s) {
+        if (fresh) {
+            // 台に戻ってきたとき：前の勝負の結果をもう一度出したり、勝手に始まったように見せない
+            fresh = false;
+            if (!s.playing()) {
+                state = null;
+                return;
+            }
+            state = s;
+            message = "§e前の勝負の続きです";
+            return;
+        }
         boolean wasPlaying = state != null && state.playing();
         state = s;
         if (!s.playing() && !s.hands().isEmpty() && (wasPlaying || s.payout() > 0 || anyResult(s))) {

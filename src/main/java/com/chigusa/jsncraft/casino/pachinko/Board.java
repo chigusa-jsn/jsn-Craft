@@ -29,7 +29,9 @@ public final class Board {
         List<double[]> p = new ArrayList<>();
         for (int row = 0; row < 9; row++) {
             int y = 40 + row * 11, off = row % 2 == 1 ? 7 : 0;
-            for (int x = 14 + off; x < 190; x += 14) {
+            int step = row < 3 ? 28 : 14;   // 上のほうは釘を減らす（玉が詰まりにくい）
+            if (row < 3) off = row % 2 == 1 ? 21 : 7;
+            for (int x = 14 + off; x < 190; x += step) {
                 if (x > 62 && x < 138 && y > 45 && y < 120) continue;   // 液晶のところは空ける
                 p.add(new double[]{x, y});
             }

@@ -349,7 +349,8 @@ def paint6(img, c, f, pal, style, x0, y0, W, H, col, r):
     if part == "crystal_wing" and f in ("north", "south"):
         mask = Image.new("L", (W, H), 0)
         md = ImageDraw.Draw(mask)
-        right = (f == "north") != c.mirror
+        # ゲームの中では面の左右が逆に出ていたので、羽の根元が背中側に来るように反転
+        right = (f == "north") == c.mirror
         pts = [(0, 0), (W - 1, H * 0.08), (W * 0.75, H * 0.45), (W - 1, H * 0.55), (W * 0.55, H * 0.8), (W * 0.7, H - 1), (0, H * 0.6)]
         if not right: pts = [(W - 1 - x, y) for x, y in pts]
         md.polygon(pts, fill=255)

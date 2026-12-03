@@ -26,8 +26,8 @@ import java.util.concurrent.ConcurrentHashMap;
  * パチンコの中身（サーバー）。
  *  ・玉はチップ25枚で100玉。戻すときは4玉でチップ1枚。
  *  ・ヘソ（真ん中）に入ると図柄が回る（保留は4つまで）。通常 1/449、確変 1/16。
- *    ヘソは入りやすく（うまく打てば5玉に1つくらい）、そのぶん当たりの確率とヘソの戻りを下げて、出玉率は前と同じくらい。
- *  ・大当たりは8ラウンド。右打ちでアタッカーに9個入れると1ラウンド（1個12玉）。
+ *    ヘソは入りやすく（うまく打てば5玉に1つくらい）、入ると3玉戻る。
+ *  ・大当たりは8ラウンド。右打ちでアタッカーに9個入れると1ラウンド（1個15玉）。大当たり中も右の電チューは開いている。
  *  ・大当たりの半分は確変（次の大当たりまで）、残りは時短50回。確変・時短のあいだは右の電チューが開く。
  *  ・ボーナスなしで、玉の数と確変・時短の状態はプレイヤーに保存する。
  */
@@ -35,8 +35,8 @@ import java.util.concurrent.ConcurrentHashMap;
 public final class PachinkoService {
     public static final int BALLS_PER_BUY = 100, CHIPS_PER_BUY = 25, BALLS_PER_CHIP = 4;
     static final int P_NORMAL = 146, P_KAKUHEN = 4096;   // 65536 分の（1/449、1/16）
-    static final int ROUNDS = 8, ROUND_COUNT = 9, ATTACKER_PAY = 12, ROUND_TICKS = 600, JITAN = 50;
-    static final int[] PRIZE = {0, 1, 3, 2, ATTACKER_PAY, 1};
+    static final int ROUNDS = 8, ROUND_COUNT = 9, ATTACKER_PAY = 15, ROUND_TICKS = 600, JITAN = 50;
+    static final int[] PRIZE = {0, 3, 3, 2, ATTACKER_PAY, 1};   // ヘソ 3玉
     private static final String KEY = "jsn_pachinko";
 
     static final class Session {
@@ -106,7 +106,7 @@ public final class PachinkoService {
         double strength = Math.max(0, Math.min(1000, req.strength())) / 1000.0;
         long seed = p.getRandom().nextLong();
         boolean attacker = s.round > 0 && s.interval == 0;
-        boolean denchu = electric(d) && s.round == 0;
+        boolean denchu = electric(d) || s.round > 0;   // 大当たり中も右打ちで電チューに入る
         int res = Board.shoot(seed, strength, attacker, denchu, null);
         balls += PRIZE[res];
         // 40玉打つごとに、遊び人の経験値（チップ10枚ぶん）
