@@ -321,18 +321,7 @@ public final class SkillBoardService {
         if (e.skill().isPresent()) {
             var s = com.chigusa.jsncraft.skill.SkillManager.INSTANCE.get(e.skill().get());
             Component name = s != null ? s.name() : Component.literal(e.skill().get().toString());
-            String what = switch (e.field()) {
-                case "power_pct" -> "威力 " + signed(e.amount() * 100) + "%";
-                case "power" -> "効果 " + (Math.abs(e.amount()) < 1 ? signed(e.amount() * 100) + "%" : signed(e.amount()));
-                case "radius" -> "範囲 " + signed(e.amount());
-                case "cooldown" -> "クールタイム " + signed(e.amount()) + "秒";
-                case "stamina" -> "消費ST " + signed(e.amount());
-                case "amplifier" -> "回数 " + signed(e.amount());
-                case "duration" -> "時間 " + signed(e.amount()) + "秒";
-                case "cast_time" -> "ため " + signed(e.amount()) + "秒";
-                case "chance" -> "確率 " + signed(e.amount() * 100) + "%";
-                default -> e.field() + " " + signed(e.amount());
-            };
+            String what = modText(e.field(), e.amount());
             return Component.literal("").append(name.copy()).append(" " + what).withStyle(ChatFormatting.GOLD);
         }
         // 能力値
@@ -417,6 +406,22 @@ public final class SkillBoardService {
 
     private static String fmt(double v) {
         return BigDecimal.valueOf(v).setScale(2, RoundingMode.HALF_UP).stripTrailingZeros().toPlainString();
+    }
+
+    /** 技の強化1つを「威力 +20%」のような文字にする */
+    public static String modText(String field, double amount) {
+        return switch (field) {
+            case "power_pct" -> "威力 " + signed(amount * 100) + "%";
+            case "power" -> "効果 " + (Math.abs(amount) < 1 ? signed(amount * 100) + "%" : signed(amount));
+            case "radius" -> "範囲 " + signed(amount);
+            case "cooldown" -> "クールタイム " + signed(amount) + "秒";
+            case "stamina" -> "消費ST " + signed(amount);
+            case "amplifier" -> "段階 " + signed(amount);
+            case "duration" -> "時間 " + signed(amount) + "秒";
+            case "cast_time" -> "ため " + signed(amount) + "秒";
+            case "chance" -> "確率 " + signed(amount * 100) + "%";
+            default -> field + " " + signed(amount);
+        };
     }
 
     private static String signed(double v) {

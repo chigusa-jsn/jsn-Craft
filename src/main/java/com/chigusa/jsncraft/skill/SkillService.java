@@ -353,6 +353,8 @@ public final class SkillService {
                 if (jobs.level(jobId) >= u.level()) {
                     Component evo = SkillBoardService.evolvedName(player, u.skill(), s.name());
                     if (evo != null) shownName = evo.copy();
+                    if (!SkillBoardService.skillMods(player, u.skill()).isEmpty())
+                        shownName = shownName.copy().append(Component.literal(" ✦").withStyle(ChatFormatting.GOLD));   // ボードで強化中のしるし
                     shownDesc = effectiveText(s, e, SkillBoardService.skillMods(player, u.skill()));
                 }
                 views.add(new SkillView(u.skill().toString(), shownName, shownDesc, s.icon(), s.isActive(), u.level(),
@@ -371,7 +373,6 @@ public final class SkillService {
     private static Component effectiveText(SkillDefinition base, SkillDefinition eff, Map<String, Double> mods) {
         String d = base.description().getString();
         if (mods.isEmpty()) return base.description();
-        String before = d;
         if (eff.duration() != base.duration() && base.duration() > 0)
             d = d.replace(num(base.duration()) + "秒", num(eff.duration()) + "秒");
         if (eff.amplifier() != base.amplifier() && base.amplifier() > 0) {
@@ -381,7 +382,15 @@ public final class SkillService {
         if (eff.radius() != base.radius() && base.radius() > 0)
             d = d.replace("半径" + num(base.radius()), "半径" + num(eff.radius()));
         MutableComponent out = Component.literal(d);
-        out.append(Component.literal(d.equals(before) ? "（ボードで強化中）" : "（ボードの強化込み）").withStyle(ChatFormatting.GOLD));
+        // ボードでかかっている強化を全部並べる
+        StringBuilder sb = new StringBuilder("\n✦ボード強化：");
+        boolean first = true;
+        for (var m : mods.entrySet()) {
+            if (m.getValue() == 0) continue;
+            sb.append(first ? "" : "・").append(SkillBoardService.modText(m.getKey(), m.getValue()));
+            first = false;
+        }
+        if (!first) out.append(Component.literal(sb.toString()).withStyle(ChatFormatting.GOLD));
         return out;
     }
 
