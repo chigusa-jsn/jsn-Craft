@@ -225,6 +225,7 @@
   "block.jsn_craft.forge": "Forge",
   "block.jsn_craft.rune_altar": "Rune Altar",
   "item.jsn_craft.rune_book": "Book of Runes",
+  "item.jsn_craft.rune_eraser": "Rune Eraser",
   "attribute.name.jsn_craft.magic_power": "Magic Power",
   "attribute.name.jsn_craft.cast_speed": "Cast Speed",
   "attribute.name.jsn_craft.healing_power": "Healing Power",

@@ -134,6 +134,7 @@ public final class ModTabs {
                 out.accept(ModEnchanting.ALTAR_ITEM.get());
                 out.accept(com.chigusa.jsncraft.enchanting.SelectEnchant.TABLE_ITEM.get());
                 out.accept(ModEnchanting.RUNE_BOOK.get());
+                out.accept(ModEnchanting.RUNE_ERASER.get());
             });
 
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> ALCHEMY = tab("alchemy", "jsn-Craft：調合",

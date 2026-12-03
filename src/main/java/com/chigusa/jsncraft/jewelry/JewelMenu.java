@@ -38,7 +38,7 @@ public class JewelMenu extends AbstractContainerMenu {
     private JewelMenu(int id, Inventory inv, @Nullable JewelTableBlockEntity be, boolean client) {
         super(ModJewelry.TABLE_MENU.get(), id);
         this.be = be;
-        this.container = be != null ? be.items() : new SimpleContainer(4);
+        this.container = be != null ? be.items() : new SimpleContainer(5);
         Player player = inv.player;
         this.data = client || be == null ? new SimpleContainerData(COUNT) : new ContainerData() {
             @Override
@@ -68,7 +68,7 @@ public class JewelMenu extends AbstractContainerMenu {
             }
         };
         addSlot(new Slot(container, 0, 16, 24));
-        for (int i = 0; i < 3; i++) addSlot(new Slot(container, 1 + i, 16 + i * 18, 52));
+        for (int i = 0; i < 4; i++) addSlot(new Slot(container, 1 + i, 16 + i * 18, 52));
         int invX = 48, invY = 146;
         for (int r = 0; r < 3; r++) for (int c = 0; c < 9; c++) addSlot(new Slot(inv, c + r * 9 + 9, invX + c * 18, invY + r * 18));
         for (int c = 0; c < 9; c++) addSlot(new Slot(inv, c, invX + c * 18, invY + 58));
@@ -115,10 +115,10 @@ public class JewelMenu extends AbstractContainerMenu {
         if (!slot.hasItem()) return ItemStack.EMPTY;
         ItemStack stack = slot.getItem();
         ItemStack copy = stack.copy();
-        if (index < 4) {
-            if (!moveItemStackTo(stack, 4, slots.size(), true)) return ItemStack.EMPTY;
+        if (index < 5) {
+            if (!moveItemStackTo(stack, 5, slots.size(), true)) return ItemStack.EMPTY;
         } else if (ModJewelry.gemOf(stack.getItem(), false) != null || stack.getItem() instanceof OrbItem) {
-            if (!moveItemStackTo(stack, 1, 4, false)) return ItemStack.EMPTY;
+            if (!moveItemStackTo(stack, 1, 5, false)) return ItemStack.EMPTY;
         } else {
             if (!moveItemStackTo(stack, 0, 1, false)) return ItemStack.EMPTY;
         }

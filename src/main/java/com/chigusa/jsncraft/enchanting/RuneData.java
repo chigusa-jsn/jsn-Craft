@@ -49,6 +49,12 @@ public final class RuneData {
         stack.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true);
     }
 
+    /** 刻んだ魔紋を全部消す（エンチャントや上限突破はそのまま） */
+    public static void clear(ItemStack stack) {
+        CustomData.update(DataComponents.CUSTOM_DATA, stack, t -> t.remove(KEY));
+        stack.remove(DataComponents.ENCHANTMENT_GLINT_OVERRIDE);
+    }
+
     /** 刻める種類：W 近接武器 / B 弓・クロスボウ / A 防具 / T 道具（斧は WT） */
     public static String kinds(ItemStack stack) {
         String k = SmithData.kinds(stack);

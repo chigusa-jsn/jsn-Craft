@@ -112,8 +112,8 @@ public class JewelScreen extends AbstractContainerScreen<JewelMenu> {
         g.fill(x + LIST_X - 2, y + LIST_Y - 2, x + LIST_X + LIST_W + 2, y + LIST_Y + ROW * ROWS + 2, 0xFF1A2430);
         for (Slot s : menu.slots) {
             boolean armor = mode == 2 && isArmor(menu.slotItem(0));
-            boolean unused = (mode == 1 && s.index >= 1 && s.index <= 3) || (mode == 3 && s.index >= 2 && s.index <= 3) || (armor && s.index >= 2 && s.index <= 3);
-            int c = s.index == 0 ? 0xFFC8A050 : s.index <= 3 ? (unused ? 0xFF2A3440 : 0xFF50B0D0) : 0xFF1E2A36;
+            boolean unused = (mode == 1 && s.index >= 1 && s.index <= 4) || (mode == 3 && s.index >= 2 && s.index <= 4) || (armor && s.index >= 2 && s.index <= 4);
+            int c = s.index == 0 ? 0xFFC8A050 : s.index <= 4 ? (unused ? 0xFF2A3440 : 0xFF50B0D0) : 0xFF1E2A36;
             g.fill(x + s.x - 1, y + s.y - 1, x + s.x + 17, y + s.y + 17, c);
             g.fill(x + s.x, y + s.y, x + s.x + 16, y + s.y + 16, unused ? 0xFF3A4450 : 0xFF7A8490);
         }
@@ -124,8 +124,10 @@ public class JewelScreen extends AbstractContainerScreen<JewelMenu> {
             default -> "素材A";
         };
         g.drawString(font, label0, x + 36, y + 28, 0xFFE0D0A0, false);
-        String label1 = mode == 3 ? "↑素材B" : mode == 1 ? "" : mode == 2 && isArmor(menu.slotItem(0)) ? "←宝珠" : mode == 2 ? "宝石・宝珠" : "宝石";
-        g.drawString(font, label1, x + (mode == 2 && isArmor(menu.slotItem(0)) ? 36 : 72), y + 56, 0xFFA0D8F0, false);
+        boolean armorNow = mode == 2 && isArmor(menu.slotItem(0));
+        String label1 = mode == 3 ? "↓素材B" : mode == 1 ? "" : armorNow ? "←宝珠" : mode == 2 ? "↓宝石・宝珠" : "↓宝石";
+        if (armorNow) g.drawString(font, label1, x + 36, y + 56, 0xFFA0D8F0, false);
+        else g.drawString(font, label1, x + 16, y + 42, 0xFFA0D8F0, false);
 
         int ly = y + LIST_Y;
         List<Integer> rows = rows();
@@ -187,7 +189,7 @@ public class JewelScreen extends AbstractContainerScreen<JewelMenu> {
 
     private List<String> gemsInSlots() {
         List<String> out = new ArrayList<>();
-        for (int i = 1; i <= 3; i++) {
+        for (int i = 1; i <= 4; i++) {
             Jewels.Gem gem = ModJewelry.gemOf(menu.slotItem(i).getItem(), false);
             if (gem != null) out.add(gem.id());
         }

@@ -47,7 +47,7 @@ public final class EnchantingService {
     // 状態（画面に出す理由）
     public static final int OK = 0, NO_ITEM = 1, NOT_ENCHANTER = 2, WRONG_ITEM = 3, LEVEL_LOW = 4, MAX = 5, SLOTS_FULL = 6,
             NO_LAPIS = 7, NO_CATALYST = 8, NO_XP = 9, NOT_AT_MAX = 10, OVER_LIMIT = 11, NO_ENCH = 12, CURSE = 13,
-            INCOMPATIBLE = 14, NO_SELECT = 15, NO_BOOK = 16;
+            INCOMPATIBLE = 14, NO_SELECT = 15, NO_BOOK = 16, NO_RUNES = 17;
 
     /** 調べた結果：状態と、必要なラピス・経験値レベル・触媒の数、上がった後のレベル */
     public record Check(int status, int lapis, int xp, int catalyst, int target) {
@@ -227,6 +227,35 @@ public final class EnchantingService {
     // ================= 付け替え（本に抜き出す／本から付ける） =================
 
     private static final int MOVE_LAPIS = 4, MOVE_XP = 3;
+
+    // ================= 魔紋を消す =================
+
+    /** 魔紋消しで、刻んだ魔紋を全部消す。誰でも使える。ラピス・経験値はいらない */
+    public static Check checkErase(ServerPlayer player, RuneAltarBlockEntity be) {
+        ItemStack item = be.item();
+        if (item.isEmpty()) return Check.of(NO_ITEM);
+        if (RuneData.runes(item).isEmpty()) return Check.of(NO_RUNES);
+        if (!be.catalyst().is(ModEnchanting.RUNE_ERASER.get())) return new Check(NO_CATALYST, 0, 0, 1, 0);
+        return new Check(OK, 0, 0, 1, 0);
+    }
+
+    public static boolean erase(ServerPlayer player, RuneAltarBlockEntity be) {
+        if (checkErase(player, be).status() != OK) return false;
+        ItemStack item = be.item();
+        int n = RuneData.runes(item).size();
+        RuneData.clear(item);
+        be.catalyst().shrink(1);
+        be.setChanged();
+        ServerLevel level = player.serverLevel();
+        BlockPos pos = be.getBlockPos();
+        Vec3 top = Vec3.atBottomCenterOf(pos).add(0, 1.05, 0);
+        level.sendParticles(ParticleTypes.SMOKE, top.x, top.y + 0.3, top.z, 20, 0.3, 0.3, 0.3, 0.02);
+        level.sendParticles(ParticleTypes.ENCHANT, top.x, top.y + 0.5, top.z, 30, 0.4, 0.5, 0.4, 0.8);
+        level.playSound(null, pos, SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, 0.6F, 1.4F);
+        level.playSound(null, pos, SoundEvents.AMETHYST_BLOCK_BREAK, SoundSource.BLOCKS, 0.8F, 0.8F);
+        player.displayClientMessage(Component.literal("魔紋を消した（" + n + "つ）").withStyle(ChatFormatting.LIGHT_PURPLE), true);
+        return true;
+    }
 
     public static Check checkTransfer(ServerPlayer player, RuneAltarBlockEntity be, int index) {
         if (enchantLevel(player) < 0) return Check.of(NOT_ENCHANTER);

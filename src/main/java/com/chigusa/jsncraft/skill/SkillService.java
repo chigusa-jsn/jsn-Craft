@@ -319,7 +319,7 @@ public final class SkillService {
         }
         if (any) {
             player.level().playSound(null, player.blockPosition(), SoundEvents.ENCHANTMENT_TABLE_USE, SoundSource.PLAYERS, 0.8F, 1.2F);
-            autoFill(player);
+            // 枠へは自動でセットしない（空けておいた枠が勝手に埋まるため）。スキル画面から自分でセットする
         }
         sync(player);
     }

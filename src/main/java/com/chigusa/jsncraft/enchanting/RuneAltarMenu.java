@@ -18,11 +18,11 @@ import org.jetbrains.annotations.Nullable;
  * 魔紋の祭壇の画面の中身。
  * ボタン：0 刻む / 1 上限突破 / 2 付け替え / 3 前のエンチャント / 4 次のエンチャント / 100+n 魔紋 n を選ぶ / 200+n エンチャント n を選ぶ
  * data：0 選んだ魔紋 / 1 選んだエンチャント / 2 付与の腕のレベル / 3 魔紋の枠 / 4 上限突破の上限 /
- *       5〜9 刻む（状態・ラピス・経験値・触媒・レベル）/ 10〜14 上限突破 / 15〜19 付け替え
+ *       5〜9 刻む（状態・ラピス・経験値・触媒・レベル）/ 10〜14 上限突破 / 15〜19 付け替え / 20〜24 魔紋を消す
  */
 public class RuneAltarMenu extends AbstractContainerMenu {
-    public static final int BTN_INSCRIBE = 0, BTN_LIMIT = 1, BTN_TRANSFER = 2, BTN_PREV = 3, BTN_NEXT = 4, BTN_RUNE = 100, BTN_ENCH = 200;
-    private static final int COUNT = 20;
+    public static final int BTN_INSCRIBE = 0, BTN_LIMIT = 1, BTN_TRANSFER = 2, BTN_PREV = 3, BTN_NEXT = 4, BTN_ERASE = 5, BTN_RUNE = 100, BTN_ENCH = 200;
+    private static final int COUNT = 25;
 
     private final Container container;
     private final ContainerData data;
@@ -53,7 +53,8 @@ public class RuneAltarMenu extends AbstractContainerMenu {
                 if (i == 4) return EnchantingService.limitBonus(sp);
                 EnchantingService.Check c = i < 10 ? EnchantingService.checkRune(sp, be, Runes.get(selRune))
                         : i < 15 ? EnchantingService.checkLimit(sp, be, selEnch)
-                        : EnchantingService.checkTransfer(sp, be, selEnch);
+                        : i < 20 ? EnchantingService.checkTransfer(sp, be, selEnch)
+                        : EnchantingService.checkErase(sp, be);
                 return switch ((i - 5) % 5) {
                     case 0 -> c.status();
                     case 1 -> c.lapis();
@@ -121,6 +122,7 @@ public class RuneAltarMenu extends AbstractContainerMenu {
                 if (ok) selEnch = 0;
                 yield ok;
             }
+            case BTN_ERASE -> EnchantingService.erase(sp, be);
             case BTN_PREV -> {
                 int n = Math.max(1, RuneData.enchantments(be.item()).size());
                 selEnch = Math.floorMod(selEnch - 1, n);

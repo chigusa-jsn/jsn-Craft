@@ -11,7 +11,7 @@ import net.minecraft.world.level.block.state.BlockState;
 
 /** 細工台の中身：枠0 金属・原石・装飾品・素材A / 枠1〜3 宝石（特別では枠1が素材B）。 */
 public class JewelTableBlockEntity extends BlockEntity {
-    private final SimpleContainer items = new SimpleContainer(4) {
+    private final SimpleContainer items = new SimpleContainer(5) {
         @Override
         public void setChanged() {
             super.setChanged();

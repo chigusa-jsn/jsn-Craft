@@ -74,7 +74,7 @@ public final class JewelryService {
     /** 宝石の枠（1〜3）に入っている宝石の種類（空きは飛ばす。宝石でない物があれば null） */
     private static List<String> gemsIn(JewelTableBlockEntity be) {
         List<String> out = new ArrayList<>();
-        for (int i = 1; i <= 3; i++) {
+        for (int i = 1; i <= 4; i++) {
             ItemStack s = be.get(i);
             if (s.isEmpty()) continue;
             Jewels.Gem g = ModJewelry.gemOf(s.getItem(), false);
@@ -124,7 +124,7 @@ public final class JewelryService {
         int quality = rollQuality(player, r);
         SkillDefinition save = SkillService.passive(player, "metal_save");
         if (save == null || r.nextDouble() >= save.chance()) be.get(0).shrink(t.count());
-        for (int i = 1; i <= 3; i++) if (!be.get(i).isEmpty()) be.get(i).shrink(1);
+        for (int i = 1; i <= 4; i++) if (!be.get(i).isEmpty()) be.get(i).shrink(1);
         be.setChanged();
         ItemStack out = new ItemStack(ModJewelry.jewelry(t, kind));
         new JewelData(quality, sockets, gems).write(out);
@@ -186,7 +186,7 @@ public final class JewelryService {
         if (lv < 0) return NOT_JEWELER;
         ItemStack j = be.get(0);
         if (isArmor(j)) {
-            if (!be.get(2).isEmpty() || !be.get(3).isEmpty()) return BAD_ORB;
+            if (!be.get(2).isEmpty() || !be.get(3).isEmpty() || !be.get(4).isEmpty()) return BAD_ORB;
             ItemStack o = be.get(1);
             if (o.isEmpty()) return NO_ORB;
             if (!(o.getItem() instanceof OrbItem orb)) return BAD_ORB;
@@ -222,7 +222,7 @@ public final class JewelryService {
         JewelData d = item.data(j);
         List<String> gems = gemsIn(be);
         for (String old : d.gems()) give(player, new ItemStack(ModJewelry.GEMS.get(Jewels.gem(old).index()).get()));
-        for (int i = 1; i <= 3; i++) if (!be.get(i).isEmpty()) be.get(i).shrink(1);
+        for (int i = 1; i <= 4; i++) if (!be.get(i).isEmpty()) be.get(i).shrink(1);
         d.withGems(gems).write(j);
         be.setChanged();
         effects(player, be.getBlockPos(), false);

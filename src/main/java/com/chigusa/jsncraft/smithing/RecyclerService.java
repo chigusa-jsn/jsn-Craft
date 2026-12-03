@@ -45,6 +45,8 @@ public final class RecyclerService {
         if (stack.getItem() instanceof com.chigusa.jsncraft.airship.AirshipItem) return true;   // 荷物が入っているかもしれない
         ResourceLocation id = BuiltInRegistries.ITEM.getKey(stack.getItem());
         if (id.getNamespace().equals("jsn_storage")) return true;
+        // 食べ物（金のリンゴ・金のニンジンなど）は分解しない：材料が増える抜け道になるため
+        if (stack.has(DataComponents.FOOD) || stack.getItem().components().has(DataComponents.FOOD)) return true;
         return parts(level, stack.getItem()).isEmpty();
     }
 

@@ -34,11 +34,11 @@ import java.util.Map;
  */
 public class RuneAltarScreen extends AbstractContainerScreen<RuneAltarMenu> {
     private static final int LIST_X = 124, LIST_Y = 24, LIST_W = 124, ROW = 16, ROWS = 7;
-    private static final String[] TABS = {"魔紋を刻む", "上限突破", "付け替え"};
-    private static final String[] ACTIONS = {"刻む", "上限突破する", "付け替える"};
+    private static final String[] TABS = {"魔紋を刻む", "上限突破", "付け替え", "魔紋を消す"};
+    private static final String[] ACTIONS = {"刻む", "上限突破する", "付け替える", "魔紋を消す"};
 
     private int mode = 0, scroll = 0;
-    private final Button[] tabs = new Button[3];
+    private final Button[] tabs = new Button[4];
     private Button action;
 
     public RuneAltarScreen(RuneAltarMenu menu, Inventory inv, Component title) {
@@ -51,14 +51,14 @@ public class RuneAltarScreen extends AbstractContainerScreen<RuneAltarMenu> {
     @Override
     protected void init() {
         super.init();
-        for (int i = 0; i < 3; i++) {
+        for (int i = 0; i < 4; i++) {
             int m = i;
             tabs[i] = addRenderableWidget(Button.builder(Component.literal(TABS[i]), b -> {
                 mode = m;
                 scroll = 0;
-            }).bounds(leftPos + 8 + i * 82, topPos + 4, 78, 15).build());
+            }).bounds(leftPos + 8 + i * 61, topPos + 4, 59, 15).build());
         }
-        action = addRenderableWidget(Button.builder(Component.literal(ACTIONS[0]), b -> click(mode))
+        action = addRenderableWidget(Button.builder(Component.literal(ACTIONS[0]), b -> click(mode == 3 ? RuneAltarMenu.BTN_ERASE : mode))
                 .bounds(leftPos + 8, topPos + 123, 110, 15).build());
     }
 
@@ -81,13 +81,13 @@ public class RuneAltarScreen extends AbstractContainerScreen<RuneAltarMenu> {
     }
 
     private int rowCount() {
-        return mode == 0 ? runeRows().size() : enchRows().size();
+        return mode == 0 ? runeRows().size() : mode == 3 ? RuneData.runes(menu.item()).size() : enchRows().size();
     }
 
     @Override
     protected void containerTick() {
         super.containerTick();
-        for (int i = 0; i < 3; i++) tabs[i].active = mode != i;
+        for (int i = 0; i < 4; i++) tabs[i].active = mode != i;
         action.setMessage(Component.literal(ACTIONS[mode]));
         action.active = menu.check(mode, 0) == EnchantingService.OK;
         scroll = Math.max(0, Math.min(scroll, rowCount() - ROWS));
@@ -108,7 +108,7 @@ public class RuneAltarScreen extends AbstractContainerScreen<RuneAltarMenu> {
         // 空の枠に薄く目印
         if (menu.getSlot(1).getItem().isEmpty()) ghost(g, new ItemStack(Items.LAPIS_LAZULI), x + menu.getSlot(1).x, y + menu.getSlot(1).y);
         if (menu.getSlot(2).getItem().isEmpty()) {
-            ItemStack hint = mode == 2 ? new ItemStack(Items.BOOK) : mode == 1 ? new ItemStack(Items.DIAMOND)
+            ItemStack hint = mode == 3 ? new ItemStack(ModEnchanting.RUNE_ERASER.get()) : mode == 2 ? new ItemStack(Items.BOOK) : mode == 1 ? new ItemStack(limitHint())
                     : Runes.get(menu.selectedRune()) != null ? new ItemStack(Runes.get(menu.selectedRune()).catalyst()) : ItemStack.EMPTY;
             if (!hint.isEmpty()) ghost(g, hint, x + menu.getSlot(2).x, y + menu.getSlot(2).y);
         }
@@ -136,6 +136,23 @@ public class RuneAltarScreen extends AbstractContainerScreen<RuneAltarMenu> {
                 ly += ROW;
             }
             if (rows.isEmpty()) g.drawString(font, "§7刻める魔紋がない", x + LIST_X + 4, ly + 4, 0xFFFFFF, false);
+        } else if (mode == 3) {
+            // 消える魔紋の一覧（選ぶ必要はない）
+            var list = new ArrayList<>(RuneData.runes(menu.item()).entrySet());
+            for (int i = scroll; i < list.size() && i < scroll + ROWS; i++) {
+                Runes.Rune r = Runes.get(list.get(i).getKey());
+                g.renderItem(r.catalyst().getDefaultInstance(), x + LIST_X, ly);
+                g.drawString(font, r.name(), x + LIST_X + 19, ly + 4, 0xFFB08AC8, false);
+                String lv = Runes.roman(list.get(i).getValue());
+                g.drawString(font, lv, x + LIST_X + LIST_W - 2 - font.width(lv), ly + 4, 0xFF9A7AB0, false);
+                ly += ROW;
+            }
+            if (list.isEmpty()) g.drawString(font, "§7魔紋が刻まれていない", x + LIST_X + 4, ly + 4, 0xFFFFFF, false);
+        } else if (mode == 3) {
+            int n = RuneData.runes(menu.item()).size();
+            if (n > 0) lines.add(Component.literal("刻まれた魔紋 " + n + "つを全部消す").withStyle(ChatFormatting.LIGHT_PURPLE));
+            lines.add(Component.literal("魔紋は戻らない／上限突破は残る").withStyle(ChatFormatting.GRAY));
+            lines.add(Component.literal("触媒：").withStyle(ChatFormatting.GRAY).append(ModEnchanting.RUNE_ERASER.get().getDescription().copy()).append("×1"));
         } else {
             var rows = enchRows();
             for (int i = scroll; i < rows.size() && i < scroll + ROWS; i++) {
@@ -159,6 +176,16 @@ public class RuneAltarScreen extends AbstractContainerScreen<RuneAltarMenu> {
             int barY = y + LIST_Y + (h - barH) * scroll / Math.max(1, n - ROWS);
             g.fill(x + LIST_X + LIST_W, barY, x + LIST_X + LIST_W + 2, barY + barH, 0xFFB080FF);
         }
+    }
+
+    /** 上限突破で、選んでいるエンチャントに要る触媒（+3 からは残響の欠片、+5 からはネザースター） */
+    private net.minecraft.world.item.Item limitHint() {
+        var rows = enchRows();
+        if (rows.isEmpty()) return Items.DIAMOND;
+        var e = rows.get(Math.floorMod(menu.selectedEnch(), rows.size()));
+        int target = menu.check(1, 4);
+        int bonus = target > 0 ? target - e.getKey().value().getMaxLevel() : e.getValue() - e.getKey().value().getMaxLevel() + 1;
+        return EnchantingService.limitCatalyst(Math.max(1, bonus));
     }
 
     private static void ghost(GuiGraphics g, ItemStack stack, int x, int y) {
@@ -240,15 +267,16 @@ public class RuneAltarScreen extends AbstractContainerScreen<RuneAltarMenu> {
 
     private Component status(int st, int mode) {
         String s = switch (st) {
-            case EnchantingService.OK -> mode == 0 ? "§a刻めます" : mode == 1 ? "§a上限突破できます" : "§a付け替えできます";
-            case EnchantingService.NO_ITEM -> mode == 0 ? "§7武器・防具・道具を置こう" : "§7エンチャントのついた物を置こう";
+            case EnchantingService.NO_RUNES -> "§7魔紋が刻まれていない";
+            case EnchantingService.OK -> mode == 3 ? "§a魔紋を消せます" : mode == 0 ? "§a刻めます" : mode == 1 ? "§a上限突破できます" : "§a付け替えできます";
+            case EnchantingService.NO_ITEM -> mode == 3 ? "§7魔紋が刻まれた物を置こう" : mode == 0 ? "§7武器・防具・道具を置こう" : "§7エンチャントのついた物を置こう";
             case EnchantingService.NOT_ENCHANTER -> "§c使えるのは付与術師だけです";
             case EnchantingService.WRONG_ITEM -> "§cこの物には使えない";
             case EnchantingService.LEVEL_LOW -> "§c付与の腕が足りない";
             case EnchantingService.MAX -> "§6最大レベルです";
             case EnchantingService.SLOTS_FULL -> "§c魔紋の枠がいっぱい（" + menu.runeSlots() + "つまで）";
             case EnchantingService.NO_LAPIS -> "§cラピスが足りない";
-            case EnchantingService.NO_CATALYST -> "§c触媒が足りない";
+            case EnchantingService.NO_CATALYST -> mode == 3 ? "§c触媒の枠に魔紋消しを置こう" : "§c触媒が足りない";
             case EnchantingService.NO_XP -> "§c経験値レベルが足りない";
             case EnchantingService.NOT_AT_MAX -> "§7まず最大レベルまで上げよう";
             case EnchantingService.OVER_LIMIT -> "§c今はこれ以上超えられない";
@@ -276,7 +304,7 @@ public class RuneAltarScreen extends AbstractContainerScreen<RuneAltarMenu> {
             if (mode == 0) {
                 List<Runes.Rune> rows = runeRows();
                 if (i < rows.size()) click(RuneAltarMenu.BTN_RUNE + rows.get(i).index());
-            } else if (i < enchRows().size()) {
+            } else if (mode != 3 && i < enchRows().size()) {
                 click(RuneAltarMenu.BTN_ENCH + i);
             }
             return true;
@@ -309,7 +337,7 @@ public class RuneAltarScreen extends AbstractContainerScreen<RuneAltarMenu> {
             String s = switch (hoveredSlot.index) {
                 case 0 -> "刻む物（武器・防具・道具、上限突破なら本も）";
                 case 1 -> "ラピスラズリ";
-                default -> mode == 2 ? "本（抜き出す）／エンチャント本（付ける）" : "触媒";
+                default -> mode == 3 ? "魔紋消し" : mode == 2 ? "本（抜き出す）／エンチャント本（付ける）" : "触媒";
             };
             g.renderTooltip(font, Component.literal(s), mouseX, mouseY);
         }

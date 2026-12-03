@@ -7,6 +7,7 @@ import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -36,6 +37,17 @@ public final class ModEnchanting {
 
     public static final DeferredItem<Item> RUNE_BOOK = ModEntities.ITEMS.register("rune_book",
             () -> new RuneBookItem(new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON)));
+
+    /** 魔紋消し：魔紋の祭壇の「魔紋を消す」で使う。刻んだ魔紋を全部消す（1回で1つ使う） */
+    public static final DeferredItem<Item> RUNE_ERASER = ModEntities.ITEMS.register("rune_eraser",
+            () -> new Item(new Item.Properties().stacksTo(16)) {
+                @Override
+                public void appendHoverText(ItemStack stack, Item.TooltipContext ctx, java.util.List<net.minecraft.network.chat.Component> tip, net.minecraft.world.item.TooltipFlag flag) {
+                    tip.add(net.minecraft.network.chat.Component.literal("魔紋の祭壇の「魔紋を消す」で、触媒の枠に置いて使う").withStyle(net.minecraft.ChatFormatting.GRAY));
+                    tip.add(net.minecraft.network.chat.Component.literal("刻んだ魔紋を全部消す（魔紋は戻らない）").withStyle(net.minecraft.ChatFormatting.DARK_PURPLE));
+                    tip.add(net.minecraft.network.chat.Component.literal("上限突破はそのまま残る").withStyle(net.minecraft.ChatFormatting.DARK_PURPLE));
+                }
+            });
 
     public static void init() {}
 
