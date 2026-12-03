@@ -148,11 +148,6 @@ public class RuneAltarScreen extends AbstractContainerScreen<RuneAltarMenu> {
                 ly += ROW;
             }
             if (list.isEmpty()) g.drawString(font, "§7魔紋が刻まれていない", x + LIST_X + 4, ly + 4, 0xFFFFFF, false);
-        } else if (mode == 3) {
-            int n = RuneData.runes(menu.item()).size();
-            if (n > 0) lines.add(Component.literal("刻まれた魔紋 " + n + "つを全部消す").withStyle(ChatFormatting.LIGHT_PURPLE));
-            lines.add(Component.literal("魔紋は戻らない／上限突破は残る").withStyle(ChatFormatting.GRAY));
-            lines.add(Component.literal("触媒：").withStyle(ChatFormatting.GRAY).append(ModEnchanting.RUNE_ERASER.get().getDescription().copy()).append("×1"));
         } else {
             var rows = enchRows();
             for (int i = scroll; i < rows.size() && i < scroll + ROWS; i++) {
@@ -218,6 +213,11 @@ public class RuneAltarScreen extends AbstractContainerScreen<RuneAltarMenu> {
                 if (r != null && cat > 0) lines.add(Component.literal("触媒：").withStyle(ChatFormatting.GRAY)
                         .append(r.catalyst().getDescription().copy()).append("×" + cat));
             }
+        } else if (mode == 3) {
+            int n = RuneData.runes(menu.item()).size();
+            if (n > 0) lines.add(Component.literal("刻まれた魔紋 " + n + "つを全部消す").withStyle(ChatFormatting.LIGHT_PURPLE));
+            lines.add(Component.literal("魔紋は戻らない／上限突破は残る").withStyle(ChatFormatting.GRAY));
+            lines.add(Component.literal("触媒：").withStyle(ChatFormatting.GRAY).append(ModEnchanting.RUNE_ERASER.get().getDescription().copy()).append("×1"));
         } else {
             var rows = enchRows();
             ItemStack c = menu.catalyst();
