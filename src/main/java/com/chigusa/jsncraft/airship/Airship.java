@@ -344,7 +344,8 @@ public class Airship extends Entity {
         boolean moving = position().distanceToSqr(lastPos) > 0.0004;
         lastPos = position();
         if (getControllingPassenger() instanceof ServerPlayer pilot) {
-            if (moving && fuel > 0) entityData.set(FUEL, --fuel);
+            // 動いていれば毎tick、空中で止まっている（ホバリング）ときは半分の速さで燃料を使う
+            if (fuel > 0 && (moving || (!onGround() && tickCount % 2 == 0))) entityData.set(FUEL, --fuel);
             if (++hudTick % 10 == 0) {
                 int bars = (int) Math.ceil(10.0 * fuel / MAX_FUEL);
                 int sec = fuel / 20;

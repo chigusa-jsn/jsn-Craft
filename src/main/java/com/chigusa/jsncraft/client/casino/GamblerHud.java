@@ -44,6 +44,8 @@ public final class GamblerHud {
             case GamblerFxPayload.SLOT -> slotStop(2) + 36;
             case GamblerFxPayload.POKER -> 56;
             case GamblerFxPayload.DICE -> 24 + 6 * (v.size() / 2);
+            case GamblerFxPayload.COIN -> 44;
+            case GamblerFxPayload.LOTTERY -> 60;
             default -> 60;
         };
     }
@@ -111,6 +113,43 @@ public final class GamblerHud {
                 }
                 if (t == 4 + pairs * 6 && pairs >= 2) FX.banner("§6§lゾロ目 ×" + (pairs - 1) + "！", 26, false);
             }
+            case GamblerFxPayload.COIN -> {
+                if (t < 16 && t % 2 == 0) CasinoUi.sound(SoundEvents.CHAIN_PLACE, 1.6F + t * 0.02F);
+                if (t == 16) {
+                    boolean heads = vals.get(0) == 1;
+                    FX.banner(heads ? "§6§l表！" : "§b§l裏！", 26, false);
+                    FX.stars(cx, y + 12, 30, 16, heads ? 0xFFFFE060 : 0xFF80D0FF);
+                    CasinoUi.sound(SoundEvents.NOTE_BLOCK_PLING.value(), heads ? 1.8F : 1.2F);
+                }
+            }
+            case GamblerFxPayload.LOTTERY -> {
+                if (t < 18 && t % 3 == 0) CasinoUi.sound(SoundEvents.BOOK_PAGE_TURN, 1.2F + t * 0.03F);
+                if (t == 20) {
+                    int rank = vals.get(0);
+                    long prize = vals.size() > 2 ? vals.get(2) : 0;
+                    String[] names = {"1等", "2等", "3等", "4等"};
+                    if (rank == 0) {
+                        FX.banner("1等 当せん！！", 46, true);
+                        FX.confetti(cx - 180, cx + 180, 0, 160);
+                        FX.coins(cx, y + 16, 90);
+                        FX.flash(8);
+                    } else if (rank == 1) {
+                        FX.banner("§6§l2等 当せん！", 40, false);
+                        FX.coins(cx, y + 16, 45);
+                        FX.confetti(cx - 120, cx + 120, 0, 60);
+                    } else if (rank == 2) {
+                        FX.banner("§a§l3等！", 34, false);
+                        FX.coins(cx, y + 16, 18);
+                    } else if (rank == 3) {
+                        FX.banner("§f§l4等", 28, false);
+                        FX.coins(cx, y + 16, 6);
+                    } else {
+                        FX.banner("§7はずれ…", 26, false);
+                    }
+                    if (rank <= 3) CasinoUi.sound(rank <= 1 ? SoundEvents.UI_TOAST_CHALLENGE_COMPLETE : SoundEvents.PLAYER_LEVELUP, 1.2F);
+                    else CasinoUi.sound(SoundEvents.NOTE_BLOCK_DIDGERIDOO.value(), 0.7F);
+                }
+            }
             case GamblerFxPayload.SEVEN -> {
                 if (t == 0) {
                     FX.banner("SEVENTH HEAVEN", 50, true);
@@ -158,6 +197,8 @@ public final class GamblerHud {
                     case GamblerFxPayload.POKER -> drawPoker(g, mc.font, cx, y, age);
                     case GamblerFxPayload.DICE -> drawDice(g, mc.font, cx, y, age);
                     case GamblerFxPayload.SEVEN -> drawSevens(g, mc.font, cx, y, age);
+                    case GamblerFxPayload.COIN -> drawCoin(g, mc.font, cx, y, age);
+                    case GamblerFxPayload.LOTTERY -> drawTicket(g, mc.font, cx, y, age);
                     default -> {}
                 }
             }
@@ -286,6 +327,47 @@ public final class GamblerHud {
             g.drawCenteredString(font, "§c§l7", 0, 0, 0xFFFFFF);
             g.pose().popPose();
         }
+    }
+
+    /** コインが回りながら上がって落ち、表か裏で止まる */
+    private static void drawCoin(GuiGraphics g, Font font, int cx, int y, float age) {
+        boolean landed = age >= 16;
+        float up = landed ? 0 : Mth.sin(age / 16F * (float) Math.PI) * 18;
+        float w = landed ? 1 : Math.abs(Mth.cos(age * 0.9F));
+        boolean heads = vals.get(0) == 1;
+        boolean showHeads = landed ? heads : Mth.cos(age * 0.9F) > 0;
+        int r = 11, cy = Math.round(y + 12 - up);
+        int hw = Math.max(1, Math.round(r * w));
+        g.fill(cx - hw - 1, cy - r - 1, cx + hw + 1, cy + r + 1, 0xFF6A4A08);
+        g.fill(cx - hw, cy - r, cx + hw, cy + r, showHeads ? 0xFFFFD040 : 0xFFD0D8E0);
+        if (hw > 5) {
+            g.pose().pushPose();
+            g.pose().translate(cx, cy - 4, 0);
+            g.pose().scale(w, 1, 1);
+            g.drawCenteredString(font, showHeads ? "§6§l表" : "§9§l裏", 0, 0, 0xFFFFFF);
+            g.pose().popPose();
+        }
+    }
+
+    /** くじ：銀色をけずると番号が出て、等が決まる */
+    private static void drawTicket(GuiGraphics g, Font font, int cx, int y, float age) {
+        boolean big = vals.size() > 1 && vals.get(1) == 1;
+        int rank = vals.get(0);
+        int w = 120, h = 34, x = cx - w / 2;
+        g.fill(x - 1, y - 1, x + w + 1, y + h + 1, big ? 0xFFFFD040 : 0xFF8A6A3A);
+        g.fill(x, y, x + w, y + h, big ? 0xFFFFF4D0 : 0xFFF4EEDC);
+        g.drawCenteredString(font, big ? "§6§l一攫千金" : "§c§l宝くじ", cx, y + 3, 0xFFFFFF);
+        // けずる所
+        int sx = x + 10, sw = w - 20, sy = y + 15, sh = 14;
+        String res = rank <= 3 ? new String[]{"1等", "2等", "3等", "4等"}[rank] + "  " + (vals.size() > 2 ? vals.get(2) : 0) + "枚" : "はずれ";
+        g.drawCenteredString(font, rank <= 1 ? "§6§l" + res : rank <= 3 ? "§2§l" + res : "§8" + res, cx, sy + 3, 0xFFFFFF);
+        float scratched = Mth.clamp(age / 18F, 0, 1);
+        int left = sx + Math.round(sw * scratched);
+        if (left < sx + sw) {
+            g.fill(left, sy, sx + sw, sy + sh, 0xFFB8BCC4);
+            for (int i = left; i < sx + sw; i += 6) g.fill(i, sy + 2, Math.min(i + 3, sx + sw), sy + sh - 2, 0xFFA0A4AC);
+        }
+        if (rank == 0 && age >= 20 && ((int) age / 3) % 2 == 0) outline(g, x - 2, y - 2, w + 4, h + 4, CasinoFx.rainbow((int) age * 20));
     }
 
     private static void outline(GuiGraphics g, int x, int y, int w, int h, int col) {

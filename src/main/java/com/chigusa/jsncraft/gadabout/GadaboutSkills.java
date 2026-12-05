@@ -118,6 +118,9 @@ public final class GadaboutSkills {
             }
         }
         com.chigusa.jsncraft.casino.CasinoLuck.played(p, cost, best < odds.length ? prize[best] : 0);
+        // 画面の上に、くじの結果を出す
+        com.chigusa.jsncraft.gambler.GamblerSkills.fx(p, com.chigusa.jsncraft.network.GamblerFxPayload.LOTTERY,
+                best, prize[0] >= 100_000 ? 1 : 0, (int) Math.min(Integer.MAX_VALUE, best < odds.length ? prize[best] : 0));
         if (best >= odds.length) {
             p.displayClientMessage(Component.literal("§7宝くじ… はずれ"), true);
             level.playSound(null, p.blockPosition(), SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 1.0F, 0.8F);

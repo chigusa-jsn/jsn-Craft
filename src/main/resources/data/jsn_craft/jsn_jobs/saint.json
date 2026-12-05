@@ -1331,9 +1331,9 @@
       "x": -4.0,
       "y": 0,
       "name": {
-        "text": "魔力容量 IV"
+        "text": "マナギフト・極"
       },
-      "icon": "minecraft:lapis_lazuli",
+      "icon": "minecraft:lapis_block",
       "cost": 1,
       "links": [
         "pur3_2",
@@ -1343,6 +1343,11 @@
         {
           "attribute": "jsn_craft:max_mana",
           "amount": 12
+        },
+        {
+          "skill": "jsn_craft:healer/mana_gift",
+          "field": "amplifier",
+          "amount": 10
         }
       ]
     },

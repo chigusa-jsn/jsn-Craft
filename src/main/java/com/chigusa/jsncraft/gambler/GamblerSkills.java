@@ -60,7 +60,7 @@ public final class GamblerSkills {
     }
 
     /** 画面の上の演出を本人に送る */
-    static void fx(ServerPlayer p, int kind, int... v) {
+    public static void fx(ServerPlayer p, int kind, int... v) {
         java.util.List<Integer> list = new java.util.ArrayList<>();
         for (int x : v) list.add(x);
         net.neoforged.neoforge.network.PacketDistributor.sendToPlayer(p, new com.chigusa.jsncraft.network.GamblerFxPayload(kind, list));
@@ -113,6 +113,7 @@ public final class GamblerSkills {
     private static boolean coinToss(ServerPlayer p, SkillDefinition s) {
         ServerLevel level = p.serverLevel();
         boolean heads = luckyRoll(p, 0.5);
+        fx(p, com.chigusa.jsncraft.network.GamblerFxPayload.COIN, heads ? 1 : 0);
         Vec3 c = p.position().add(0, 2.2, 0);
         burst(level, c, GOLD, 16, 0.2);
         level.playSound(null, p.blockPosition(), SoundEvents.CHAIN_PLACE, SoundSource.PLAYERS, 1.0F, 2.0F);

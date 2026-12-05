@@ -378,6 +378,7 @@ public final class SkillService {
         if (eff.amplifier() != base.amplifier() && base.amplifier() > 0) {
             int a = base.amplifier() * 2 + 1, b = eff.amplifier() * 2 + 1;
             d = d.replace(a + "×" + a, b + "×" + b);
+            d = d.replace(base.amplifier() + "ずつ", eff.amplifier() + "ずつ");   // 例：マナを15ずつ → 25ずつ
         }
         if (eff.radius() != base.radius() && base.radius() > 0)
             d = d.replace("半径" + num(base.radius()), "半径" + num(eff.radius()));
