@@ -72,7 +72,7 @@ public final class Runes {
         add("inferno", "業火", "W", Items.FLINT, 3, 10, l -> "敵を燃やし、燃えている敵へのダメージ +" + 10 * l + "%");
         add("thunder", "雷撃", "W", Items.LIGHTNING_ROD, 3, 15, l -> "攻撃の" + 8 * l + "%で落雷（+" + 4 * l + "ダメージ）");
         add("execute", "処刑", "W", Items.BLAZE_ROD, 3, 20, l -> "HPが30%以下の敵へのダメージ +" + 20 * l + "%");
-        add("combo", "連撃", "W", Items.GOLD_INGOT, 3, 25, l -> "攻撃の" + 7 * l + "%で、もう一撃（ダメージ50%）");
+        add("combo", "連撃", "W", () -> com.chigusa.jsncraft.smithing.ModSmithing.WHETSTONE_ADV.get(), 3, 25, l -> "攻撃の" + 7 * l + "%で、もう一撃（ダメージ50%）");
         add("wave", "斬撃波", "W", Items.WIND_CHARGE, 3, 30, l -> "当てた敵の周りの敵にも" + 20 * l + "%のダメージ");
         add("reaper", "魂狩り", "W", Items.SCULK_CATALYST, 3, 40, l -> "倒した敵の経験値 +" + 50 * l + "%、倒すとHPが" + l + "回復");
         // ---- 弓・クロスボウ ----
