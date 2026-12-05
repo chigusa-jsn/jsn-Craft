@@ -3,7 +3,7 @@
     "text": "オールイン"
   },
   "description": {
-    "text": "いまの体力の35%を賭けて、8秒間 ダメージ +100%。"
+    "text": "いまの体力の35%を賭けて、8秒間 ダメージ +100%。【チップ10枚】"
   },
   "icon": "jsn_craft:skill_icon/gambler/all_in",
   "type": "active",

@@ -3,7 +3,7 @@
     "text": "胴元の掟"
   },
   "description": {
-    "text": "15秒間、まわり8ブロックの敵は与えるダメージ -12%、受けるダメージ +25%。"
+    "text": "15秒間、まわり8ブロックの敵は与えるダメージ -12%、受けるダメージ +25%。【チップ20枚】"
   },
   "icon": "jsn_craft:skill_icon/high_roller/house_rules",
   "type": "active",

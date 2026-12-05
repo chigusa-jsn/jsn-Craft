@@ -3,7 +3,7 @@
     "text": "カード投げ"
   },
   "description": {
-    "text": "刃のふちのカードを扇形に3枚投げる（1枚 攻撃力の0.8倍）。"
+    "text": "刃のふちのカードを扇形に3枚投げる（1枚 攻撃力の0.8倍）。【チップ1枚】"
   },
   "icon": "jsn_craft:skill_icon/gambler/card_throw",
   "type": "active",

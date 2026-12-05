@@ -29,6 +29,10 @@
       "level": 5
     },
     {
+      "skill": "jsn_craft:gadabout/dash",
+      "level": 8
+    },
+    {
       "skill": "jsn_craft:gadabout/finder",
       "level": 10
     },

@@ -26,6 +26,11 @@ public final class GamblerEvents {
     public static void onDamage(LivingIncomingDamageEvent event) {
         LivingEntity target = event.getEntity();
         long now = target.level().getGameTime();
+        // 緊急ダッシュの最中は、ダメージを受けない（落下・奈落などはそのまま）
+        if (target instanceof ServerPlayer dp && GamblerSkills.dashing(dp) && event.getSource().getEntity() != null) {
+            event.setCanceled(true);
+            return;
+        }
         // 胴元の掟：掟の中の敵が、掟の主を攻撃するときは弱くなる
         if (target instanceof ServerPlayer owner && event.getSource().getEntity() instanceof LivingEntity src && !(src instanceof ServerPlayer)) {
             CompoundTag d = owner.getPersistentData();

@@ -31,8 +31,8 @@ public final class RecyclerService {
     /** 鍛冶の腕による戻る割合：鍛冶師 40%〜60%、名工 60%〜75% */
     public static double rate(int smithLevel) {
         if (smithLevel < 0) return 0;
-        if (smithLevel <= 50) return 0.4 + smithLevel * 0.004;
-        return Math.min(0.75, 0.6 + (smithLevel - 50) * 0.003);
+        // Lv0 で 30%、育てるほど上がって Lv100 で 75%
+        return Math.min(0.75, 0.3 + smithLevel * 0.0045);
     }
 
     /** 分解できない物（中身の入った入れ物・レシピの無い物など）はそのまま通す */

@@ -3,7 +3,7 @@
     "text": "ダイス撃ち"
   },
   "description": {
-    "text": "さいころを投げつける。出た目 ×（攻撃力の0.35倍）のダメージ。6の目なら敵が動けなくなる。"
+    "text": "さいころを投げつける。出た目 ×（攻撃力の0.35倍）のダメージ。6の目なら敵が動けなくなる。【チップ3枚】"
   },
   "icon": "jsn_craft:skill_icon/gambler/dice_shot",
   "type": "active",

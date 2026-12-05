@@ -69,6 +69,10 @@
       "level": 12
     },
     {
+      "skill": "jsn_craft:gambler/dash",
+      "level": 14
+    },
+    {
       "skill": "jsn_craft:gambler/double_up",
       "level": 15
     },

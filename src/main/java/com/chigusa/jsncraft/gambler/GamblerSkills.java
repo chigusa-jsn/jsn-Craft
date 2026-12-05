@@ -38,7 +38,45 @@ public final class GamblerSkills {
     public static final String COIN_UNTIL = "jsn_gamble_coin", ALLIN_UNTIL = "jsn_gamble_allin", ALLIN_POW = "jsn_gamble_allin_pow",
             DOUBLE_UNTIL = "jsn_gamble_double", HOUSE_UNTIL = "jsn_gamble_house", HOUSE_POW = "jsn_gamble_house_pow";
 
+    /** 技ごとのカジノチップの代金（スマホのチップから先に払う。足りなければ持ち物のチップ） */
+    public static final java.util.Map<String, Integer> CHIP_COST = java.util.Map.ofEntries(
+            java.util.Map.entry("gamble_card_throw", 1), java.util.Map.entry("gamble_lucky_punch", 2),
+            java.util.Map.entry("gamble_coin_toss", 3), java.util.Map.entry("gamble_dice_shot", 3),
+            java.util.Map.entry("gamble_double_up", 5), java.util.Map.entry("gamble_chip_guard", 5),
+            java.util.Map.entry("gamble_roulette", 10), java.util.Map.entry("gamble_poker_hand", 10),
+            java.util.Map.entry("gamble_all_in", 10), java.util.Map.entry("gamble_slot_burst", 15),
+            java.util.Map.entry("gamble_fate_dice", 15), java.util.Map.entry("gamble_house_rules", 20),
+            java.util.Map.entry("gamble_jackpot_rain", 25), java.util.Map.entry("gamble_royal_flush", 50),
+            java.util.Map.entry("gamble_seven_heaven", 100), java.util.Map.entry("gamble_dash", 0));
+
     public static boolean cast(ServerPlayer p, SkillDefinition s) {
+        int cost = CHIP_COST.getOrDefault(s.effect(), 0);
+        if (cost > 0 && !p.isCreative()) {
+            if (!com.chigusa.jsncraft.casino.Chips.take(p, cost)) {
+                p.displayClientMessage(Component.literal("§cカジノチップが " + cost + " 枚いるよ（スマホか持ち物に）"), true);
+                return false;
+            }
+        }
+        boolean ok = castInner(p, s);
+        if (!ok && cost > 0 && !p.isCreative()) refund(p, cost);   // 使えなかったら返す
+        return ok;
+    }
+
+    private static void refund(ServerPlayer p, long n) {
+        var bank = com.chigusa.jsncraft.casino.ChipBank.get(p.server);
+        bank.set(p.getUUID(), bank.balance(p.getUUID()) + n);
+    }
+
+    /** かけたチップが戻ってくる（スマホへ） */
+    static void cashback(ServerPlayer p, String effect, double rate) {
+        if (p.isCreative()) return;
+        long back = Math.round(CHIP_COST.getOrDefault(effect, 0) * rate);
+        if (back <= 0) return;
+        refund(p, back);
+        p.displayClientMessage(Component.literal("§6チップ +" + back + " 枚 戻ってきた"), false);
+    }
+
+    private static boolean castInner(ServerPlayer p, SkillDefinition s) {
         return switch (s.effect()) {
             case "gamble_card_throw" -> cardThrow(p, s);
             case "gamble_coin_toss" -> coinToss(p, s);
@@ -55,6 +93,7 @@ public final class GamblerSkills {
             case "gamble_royal_flush" -> pokerHand(p, s, true);
             case "gamble_seven_heaven" -> sevenHeaven(p, s);
             case "gamble_lucky_punch" -> luckyPunch(p, s);
+            case "gamble_dash" -> dash(p, s);
             default -> false;
         };
     }
@@ -131,6 +170,29 @@ public final class GamblerSkills {
         return true;
     }
 
+    // ================= 緊急ダッシュ：スタミナを大量に使って、一瞬で前へ駆け抜ける（その間は無敵） =================
+    public static final String DASH_UNTIL = "jsn_gamble_dash";
+
+    public static boolean dash(ServerPlayer p, SkillDefinition s) {
+        Vec3 look = p.getLookAngle().multiply(1, 0, 1);
+        if (look.lengthSqr() < 1e-4) look = Vec3.directionFromRotation(0, p.getYRot());
+        Vec3 dir = look.normalize();
+        double speed = 1.6 + s.power() * 0.4;
+        p.setDeltaMovement(dir.x * speed, Math.max(0.15, p.getDeltaMovement().y), dir.z * speed);
+        p.hurtMarked = true;
+        p.getPersistentData().putLong(DASH_UNTIL, p.level().getGameTime() + Math.max(6, Math.round(s.duration() * 20)));
+        p.fallDistance = 0;
+        ServerLevel level = p.serverLevel();
+        level.sendParticles(ParticleTypes.CLOUD, p.getX(), p.getY() + 0.3, p.getZ(), 12, 0.3, 0.1, 0.3, 0.05);
+        level.playSound(null, p.blockPosition(), SoundEvents.BREEZE_JUMP, SoundSource.PLAYERS, 1.0F, 1.3F);
+        return true;
+    }
+
+    /** 緊急ダッシュの最中か（ダメージを受けない） */
+    public static boolean dashing(net.minecraft.world.entity.player.Player p) {
+        return p.getPersistentData().getLong(DASH_UNTIL) > p.level().getGameTime();
+    }
+
     /** 運のよさ（幸運）で少し当たりやすくなる */
     static boolean luckyRoll(ServerPlayer p, double base) {
         double luck = p.getAttributeValue(Attributes.LUCK);
@@ -196,6 +258,7 @@ public final class GamblerSkills {
         level.playSound(null, p.blockPosition(), SoundEvents.NOTE_BLOCK_HAT.value(), SoundSource.PLAYERS, 1.0F, 2.0F);
         if (n == 0) {
             say(p, "§a§l0 ！ 大当たり！ §fまわりに大ダメージ");
+            cashback(p, "gamble_roulette", 5.0);
             for (LivingEntity e : enemiesAround(p, c, rad)) SkillEffects.hit(p, e, dmg * 3);
             burst(level, c.add(0, 1, 0), GOLD, 60, rad * 0.5);
             level.playSound(null, p.blockPosition(), SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundSource.PLAYERS, 1.0F, 1.2F);
@@ -216,6 +279,7 @@ public final class GamblerSkills {
             }
             burst(level, c.add(0, 1, 0), BLACK, 40, rad * 0.5);
         }
+        if (n != 0 && isRed(n)) cashback(p, "gamble_roulette", 0.3);   // 赤なら少し戻る
         if (n != 0 && n % 2 == 0) {
             p.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 100, 0));
             p.displayClientMessage(Component.literal("§f偶数ボーナス：少し力が出る"), false);
@@ -347,6 +411,7 @@ public final class GamblerSkills {
         level.playSound(null, BlockPosOf(at), SoundEvents.GENERIC_EXPLODE.value(), SoundSource.PLAYERS, 0.7F, 1.2F);
         if (mult >= 4) level.playSound(null, p.blockPosition(), SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundSource.PLAYERS, 1.0F, 1.0F);
         p.displayClientMessage(Component.literal("§f[ " + SLOT[fa] + " §f| " + SLOT[fb] + " §f| " + SLOT[fc] + " §f]  " + (mult >= 7 ? "§c§l777！！" : mult >= 4 ? "§6§lそろった！" : mult >= 2 ? "§eおしい！" : "§7…")), true);
+        cashback(p, "gamble_slot_burst", mult >= 7 ? 5.0 : mult >= 4 ? 2.0 : mult >= 2 ? 0.5 : 0);
         });
         return true;
     }

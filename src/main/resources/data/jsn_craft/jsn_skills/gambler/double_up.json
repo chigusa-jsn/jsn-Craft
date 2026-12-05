@@ -3,7 +3,7 @@
     "text": "ダブルアップ"
   },
   "description": {
-    "text": "次の一撃が 55% で2倍、外れると半分になる（10秒以内）。"
+    "text": "次の一撃が 55% で2倍、外れると半分になる（10秒以内）。【チップ5枚】"
   },
   "icon": "jsn_craft:skill_icon/gambler/double_up",
   "type": "active",

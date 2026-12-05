@@ -38,6 +38,7 @@ public final class GadaboutSkills {
     public static boolean cast(ServerPlayer p, SkillDefinition s) {
         return switch (s.effect()) {
             case "gad_whistle" -> whistle(p, s);
+            case "gad_dash" -> com.chigusa.jsncraft.gambler.GamblerSkills.dash(p, s);
             case "gad_lottery" -> lottery(p, s, new int[]{1000, 100, 10, 3}, new long[]{3000, 300, 30, 10});
             case "gad_big_lottery" -> lottery(p, s, new int[]{1000, 50, 5, 2}, new long[]{100_000, 2000, 200, 60});
             case "gad_heaven" -> heaven(p, s);

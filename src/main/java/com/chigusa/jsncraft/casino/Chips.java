@@ -47,6 +47,11 @@ public final class Chips {
     /** 渡す。「勝ったチップはスマホに入れる」にしている人はスマホの中へ */
     public static void give(ServerPlayer p, long n) {
         if (n <= 0) return;
+        // 博徒の「ツキ」：もらうチップが 5% で2倍
+        if (com.chigusa.jsncraft.skill.SkillService.passive(p, "gamble_lucky") != null && p.getRandom().nextDouble() < 0.05) {
+            n *= 2;
+            p.displayClientMessage(net.minecraft.network.chat.Component.literal("§6§l★ ツキが来た！ チップ2倍 §f+" + n + " 枚"), false);
+        }
         ChipBank bank = ChipBank.get(p.server);
         if (bank.auto(p.getUUID())) {
             bank.set(p.getUUID(), bank.balance(p.getUUID()) + n);

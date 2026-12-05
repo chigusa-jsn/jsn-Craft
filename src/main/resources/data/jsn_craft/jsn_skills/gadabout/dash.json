@@ -1,0 +1,16 @@
+{
+  "name": {
+    "text": "緊急ダッシュ"
+  },
+  "description": {
+    "text": "スタミナを大きく使って、向いている方へ一気に駆け抜ける。駆け抜ける間（0.4秒）は敵の攻撃を受けない。"
+  },
+  "icon": "jsn_craft:skill_icon/gadabout/dash",
+  "type": "active",
+  "effect": "gad_dash",
+  "stamina": 40,
+  "cooldown": 10,
+  "power": 1.0,
+  "duration": 0.4,
+  "item_icon": "minecraft:feather"
+}
