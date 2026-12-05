@@ -1,0 +1,79 @@
+{
+  "walls": [
+    {
+      "level": 20,
+      "task": {
+        "action": "harvest",
+        "count": 50,
+        "label": "作物を収穫する"
+      },
+      "items": [
+        {
+          "any": [
+            "minecraft:wheat"
+          ],
+          "count": 64,
+          "label": "小麦"
+        }
+      ]
+    },
+    {
+      "level": 40,
+      "task": {
+        "action": "harvest",
+        "count": 50,
+        "label": "作物を収穫する"
+      },
+      "items": [
+        {
+          "any": [
+            "jsn_craft:rice"
+          ],
+          "count": 64,
+          "label": "米"
+        }
+      ]
+    },
+    {
+      "level": 60,
+      "task": {
+        "action": "harvest",
+        "count": 50,
+        "label": "作物を収穫する"
+      },
+      "items": [
+        {
+          "any": [
+            "jsn_craft:tomato"
+          ],
+          "count": 32,
+          "label": "トマト"
+        },
+        {
+          "any": [
+            "jsn_craft:cabbage"
+          ],
+          "count": 32,
+          "label": "キャベツ"
+        }
+      ]
+    },
+    {
+      "level": 80,
+      "task": {
+        "action": "harvest",
+        "count": 50,
+        "label": "作物を収穫する"
+      },
+      "items": [
+        {
+          "any": [
+            "minecraft:golden_carrot"
+          ],
+          "count": 16,
+          "label": "金のニンジン"
+        }
+      ]
+    }
+  ]
+}

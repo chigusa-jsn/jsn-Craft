@@ -1,0 +1,72 @@
+{
+  "walls": [
+    {
+      "level": 20,
+      "task": {
+        "action": "fish",
+        "count": 50,
+        "label": "魚を釣る"
+      },
+      "items": [
+        {
+          "any": [
+            "@fish"
+          ],
+          "count": 16,
+          "label": "魚（何でも）"
+        }
+      ]
+    },
+    {
+      "level": 40,
+      "task": {
+        "action": "fish",
+        "count": 50,
+        "label": "魚を釣る"
+      },
+      "items": [
+        {
+          "any": [
+            "@fish"
+          ],
+          "count": 32,
+          "label": "魚（何でも）"
+        }
+      ]
+    },
+    {
+      "level": 60,
+      "task": {
+        "action": "fish",
+        "count": 50,
+        "label": "魚を釣る"
+      },
+      "items": [
+        {
+          "any": [
+            "jsn_craft:fish/tuna"
+          ],
+          "count": 2,
+          "label": "マグロ"
+        }
+      ]
+    },
+    {
+      "level": 80,
+      "task": {
+        "action": "fish",
+        "count": 50,
+        "label": "魚を釣る"
+      },
+      "items": [
+        {
+          "any": [
+            "jsn_craft:fish/coelacanth"
+          ],
+          "count": 1,
+          "label": "シーラカンス"
+        }
+      ]
+    }
+  ]
+}

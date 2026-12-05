@@ -63,7 +63,8 @@ public record BoardSnapshotPayload(
     /** 1つの職業のスキルボード（表示用）。inherited は「前の職業から引き継いだボード」。 */
     /** style は "tree"（ツリー型）か "hex"（六角形のパネル） */
     public record BoardView(String jobId, Component jobName, int level, int points, boolean inherited,
-                            List<NodeView> nodes, List<String> unlocked, String style, int xp, int xpNext) {
+                            List<NodeView> nodes, List<String> unlocked, String style, int xp, int xpNext,
+                            String trial, boolean trialReady) {
         public static final Codec<BoardView> CODEC = RecordCodecBuilder.create(i -> i.group(
                 Codec.STRING.fieldOf("job_id").forGetter(BoardView::jobId),
                 ComponentSerialization.CODEC.fieldOf("job_name").forGetter(BoardView::jobName),
@@ -74,7 +75,9 @@ public record BoardSnapshotPayload(
                 Codec.STRING.listOf().fieldOf("unlocked").forGetter(BoardView::unlocked),
                 Codec.STRING.fieldOf("style").forGetter(BoardView::style),
                 Codec.INT.optionalFieldOf("xp", 0).forGetter(BoardView::xp),
-                Codec.INT.optionalFieldOf("xp_next", 0).forGetter(BoardView::xpNext)
+                Codec.INT.optionalFieldOf("xp_next", 0).forGetter(BoardView::xpNext),
+                Codec.STRING.optionalFieldOf("trial", "").forGetter(BoardView::trial),
+                Codec.BOOL.optionalFieldOf("trial_ready", false).forGetter(BoardView::trialReady)
         ).apply(i, BoardView::new));
 
         public boolean isUnlocked(String id) {

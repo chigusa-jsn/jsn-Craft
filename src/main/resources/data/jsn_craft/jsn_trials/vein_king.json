@@ -1,0 +1,78 @@
+{
+  "walls": [
+    {
+      "level": 20,
+      "task": {
+        "action": "break_block",
+        "count": 50,
+        "label": "鉱石を掘る",
+        "target": "#c:ores"
+      },
+      "items": [
+        {
+          "any": [
+            "minecraft:iron_ingot",
+            "minecraft:raw_iron"
+          ],
+          "count": 32,
+          "label": "鉄（インゴットか原石）"
+        }
+      ]
+    },
+    {
+      "level": 40,
+      "task": {
+        "action": "break_block",
+        "count": 50,
+        "label": "鉱石を掘る",
+        "target": "#c:ores"
+      },
+      "items": [
+        {
+          "any": [
+            "minecraft:gold_ingot",
+            "minecraft:raw_gold"
+          ],
+          "count": 32,
+          "label": "金（インゴットか原石）"
+        }
+      ]
+    },
+    {
+      "level": 60,
+      "task": {
+        "action": "break_block",
+        "count": 50,
+        "label": "鉱石を掘る",
+        "target": "#c:ores"
+      },
+      "items": [
+        {
+          "any": [
+            "minecraft:diamond"
+          ],
+          "count": 8,
+          "label": "ダイヤ"
+        }
+      ]
+    },
+    {
+      "level": 80,
+      "task": {
+        "action": "break_block",
+        "count": 50,
+        "label": "鉱石を掘る",
+        "target": "#c:ores"
+      },
+      "items": [
+        {
+          "any": [
+            "minecraft:netherite_scrap"
+          ],
+          "count": 2,
+          "label": "ネザライトの欠片"
+        }
+      ]
+    }
+  ]
+}

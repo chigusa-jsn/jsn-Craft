@@ -172,6 +172,10 @@ public final class ModNetwork {
             if (!(context.player() instanceof ServerPlayer player)) return;
             ResourceLocation jobId = ResourceLocation.tryParse(payload.jobId());
             if (jobId == null) return;
+            if (payload.nodeId().equals("__trial__")) {   // 昇格の試練の納品
+                com.chigusa.jsncraft.job.Trials.deliver(player, jobId);
+                return;
+            }
             Component error = SkillBoardService.unlock(player, jobId, payload.nodeId());
             if (error != null) player.displayClientMessage(error.copy().withStyle(net.minecraft.ChatFormatting.RED), true);
         });

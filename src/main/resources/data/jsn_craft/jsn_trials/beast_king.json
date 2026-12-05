@@ -1,0 +1,72 @@
+{
+  "walls": [
+    {
+      "level": 20,
+      "task": {
+        "action": "monster",
+        "count": 100,
+        "label": "モンスターを倒す"
+      },
+      "items": [
+        {
+          "any": [
+            "jsn_craft:iron_whip"
+          ],
+          "count": 1,
+          "label": "鉄の鞭"
+        }
+      ]
+    },
+    {
+      "level": 40,
+      "task": {
+        "action": "monster",
+        "count": 100,
+        "label": "モンスターを倒す"
+      },
+      "items": [
+        {
+          "any": [
+            "jsn_craft:bone_whip"
+          ],
+          "count": 1,
+          "label": "獣骨の鞭"
+        }
+      ]
+    },
+    {
+      "level": 60,
+      "task": {
+        "action": "monster",
+        "count": 100,
+        "label": "モンスターを倒す"
+      },
+      "items": [
+        {
+          "any": [
+            "jsn_craft:netherite_whip"
+          ],
+          "count": 1,
+          "label": "ネザライトの鞭"
+        }
+      ]
+    },
+    {
+      "level": 80,
+      "task": {
+        "action": "monster",
+        "count": 100,
+        "label": "モンスターを倒す"
+      },
+      "items": [
+        {
+          "any": [
+            "jsn_craft:moon_silver_whip"
+          ],
+          "count": 1,
+          "label": "月銀の鞭"
+        }
+      ]
+    }
+  ]
+}

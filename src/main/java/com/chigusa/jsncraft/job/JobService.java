@@ -40,6 +40,7 @@ public final class JobService {
     /** multiplier 倍の経験値を入れる版（釣りのパーフェクトなど） */
     public static void onAction(ServerPlayer player, Predicate<JobDefinition.XpRule> matcher, double multiplier) {
         PlayerJobData data = data(player);
+        Trials.onAction(player, matcher);   // 昇格の試練の回数
         for (JobType type : JobType.values()) {
             ResourceLocation jobId = data.getJob(type);
             JobDefinition def = JobManager.INSTANCE.get(jobId);
@@ -55,7 +56,7 @@ public final class JobService {
 
     public static void addXp(ServerPlayer player, ResourceLocation jobId, int amount) {
         JobDefinition def = JobManager.INSTANCE.get(jobId);
-        if (def == null || amount <= 0) return;
+        if (def == null || amount < 0) return;
 
         JobProgress prog = data(player).progress(jobId);
         if (prog.level >= def.maxLevel()) return;
@@ -64,13 +65,21 @@ public final class JobService {
         prog.xp += amount;
         int oldLevel = prog.level;
         boolean leveledUp = false;
+        boolean wasBlocked = Trials.blocked(jobId, prog);
         while (prog.level < def.maxLevel() && prog.xp >= xpForNextLevel(def, prog.level)) {
+            if (Trials.blocked(jobId, prog)) break;   // 昇格の試練が終わるまで上がらない（経験値はためておく）
             prog.xp -= xpForNextLevel(def, prog.level);
             prog.level++;
             leveledUp = true;
         }
         if (prog.level >= def.maxLevel()) prog.xp = 0;
 
+        if (!wasBlocked && Trials.blocked(jobId, prog)) {
+            Trials.Wall w = Trials.pending(jobId, prog);
+            player.sendSystemMessage(Component.literal("⚠ ").withStyle(ChatFormatting.GOLD).append(def.name().copy())
+                    .append(Component.literal(" の昇格の試練（Lv" + w.level() + "）がはじまった！ 職業メニューのステータスで確認しよう。経験値はためておける").withStyle(ChatFormatting.GOLD)));
+        }
+        if (amount == 0 && !leveledUp) return;
         if (leveledUp) {
             player.sendSystemMessage(Component.literal("★ ").withStyle(ChatFormatting.GOLD)
                     .append(def.name().copy())

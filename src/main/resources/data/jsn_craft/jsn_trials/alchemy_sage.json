@@ -1,0 +1,72 @@
+{
+  "walls": [
+    {
+      "level": 20,
+      "task": {
+        "action": "brew",
+        "count": 50,
+        "label": "ポーションを作る"
+      },
+      "items": [
+        {
+          "any": [
+            "jsn_craft:elixir_heal"
+          ],
+          "count": 8,
+          "label": "回復薬"
+        }
+      ]
+    },
+    {
+      "level": 40,
+      "task": {
+        "action": "brew",
+        "count": 50,
+        "label": "ポーションを作る"
+      },
+      "items": [
+        {
+          "any": [
+            "jsn_craft:elixir_cure"
+          ],
+          "count": 4,
+          "label": "万能薬"
+        }
+      ]
+    },
+    {
+      "level": 60,
+      "task": {
+        "action": "brew",
+        "count": 50,
+        "label": "ポーションを作る"
+      },
+      "items": [
+        {
+          "any": [
+            "jsn_craft:elixir_elixir"
+          ],
+          "count": 2,
+          "label": "霊薬"
+        }
+      ]
+    },
+    {
+      "level": 80,
+      "task": {
+        "action": "brew",
+        "count": 50,
+        "label": "ポーションを作る"
+      },
+      "items": [
+        {
+          "any": [
+            "jsn_craft:elixir_ancient"
+          ],
+          "count": 1,
+          "label": "古代の霊薬"
+        }
+      ]
+    }
+  ]
+}

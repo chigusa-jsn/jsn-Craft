@@ -1,0 +1,79 @@
+{
+  "walls": [
+    {
+      "level": 20,
+      "task": {
+        "action": "jewel",
+        "count": 50,
+        "label": "宝飾品を作る・はめる"
+      },
+      "items": [
+        {
+          "any": [
+            "jsn_craft:garnet",
+            "jsn_craft:peridot",
+            "jsn_craft:aquamarine",
+            "jsn_craft:onyx"
+          ],
+          "count": 4,
+          "label": "ふつうの宝石"
+        }
+      ]
+    },
+    {
+      "level": 40,
+      "task": {
+        "action": "jewel",
+        "count": 50,
+        "label": "宝飾品を作る・はめる"
+      },
+      "items": [
+        {
+          "any": [
+            "jsn_craft:ruby",
+            "jsn_craft:sapphire",
+            "jsn_craft:topaz",
+            "jsn_craft:crystal"
+          ],
+          "count": 4,
+          "label": "少しめずらしい宝石"
+        }
+      ]
+    },
+    {
+      "level": 60,
+      "task": {
+        "action": "jewel",
+        "count": 50,
+        "label": "宝飾品を作る・はめる"
+      },
+      "items": [
+        {
+          "any": [
+            "jsn_craft:moonstone",
+            "jsn_craft:opal"
+          ],
+          "count": 2,
+          "label": "めずらしい宝石"
+        }
+      ]
+    },
+    {
+      "level": 80,
+      "task": {
+        "action": "jewel",
+        "count": 50,
+        "label": "宝飾品を作る・はめる"
+      },
+      "items": [
+        {
+          "any": [
+            "jsn_craft:opal"
+          ],
+          "count": 4,
+          "label": "オパール"
+        }
+      ]
+    }
+  ]
+}

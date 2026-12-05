@@ -1,0 +1,40 @@
+{
+  "walls": [
+    {
+      "level": 20,
+      "task": {
+        "action": "monster",
+        "count": 100,
+        "label": "モンスターを倒す"
+      },
+      "chips": 500
+    },
+    {
+      "level": 40,
+      "task": {
+        "action": "monster",
+        "count": 100,
+        "label": "モンスターを倒す"
+      },
+      "chips": 2000
+    },
+    {
+      "level": 60,
+      "task": {
+        "action": "monster",
+        "count": 100,
+        "label": "モンスターを倒す"
+      },
+      "chips": 5000
+    },
+    {
+      "level": 80,
+      "task": {
+        "action": "monster",
+        "count": 100,
+        "label": "モンスターを倒す"
+      },
+      "chips": 10000
+    }
+  ]
+}

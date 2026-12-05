@@ -1,0 +1,72 @@
+{
+  "walls": [
+    {
+      "level": 20,
+      "task": {
+        "action": "monster",
+        "count": 100,
+        "label": "モンスターを倒す"
+      },
+      "items": [
+        {
+          "any": [
+            "jsn_craft:mandrake_grimoire"
+          ],
+          "count": 1,
+          "label": "マンドラゴラの魔導書"
+        }
+      ]
+    },
+    {
+      "level": 40,
+      "task": {
+        "action": "monster",
+        "count": 100,
+        "label": "モンスターを倒す"
+      },
+      "items": [
+        {
+          "any": [
+            "jsn_craft:spirit_grimoire"
+          ],
+          "count": 1,
+          "label": "精霊石の魔導書"
+        }
+      ]
+    },
+    {
+      "level": 60,
+      "task": {
+        "action": "monster",
+        "count": 100,
+        "label": "モンスターを倒す"
+      },
+      "items": [
+        {
+          "any": [
+            "jsn_craft:netherite_grimoire"
+          ],
+          "count": 1,
+          "label": "ネザライトの魔導書"
+        }
+      ]
+    },
+    {
+      "level": 80,
+      "task": {
+        "action": "monster",
+        "count": 100,
+        "label": "モンスターを倒す"
+      },
+      "items": [
+        {
+          "any": [
+            "jsn_craft:moon_silver_grimoire"
+          ],
+          "count": 1,
+          "label": "月銀の魔導書"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "walls": [
+    {
+      "level": 20,
+      "task": {
+        "action": "smith",
+        "count": 50,
+        "label": "鍛える"
+      },
+      "items": [
+        {
+          "any": [
+            "jsn_craft:enhance_stone_iron"
+          ],
+          "count": 4,
+          "label": "鉄の強化石"
+        }
+      ]
+    },
+    {
+      "level": 40,
+      "task": {
+        "action": "smith",
+        "count": 50,
+        "label": "鍛える"
+      },
+      "items": [
+        {
+          "any": [
+            "jsn_craft:enhance_stone_diamond"
+          ],
+          "count": 2,
+          "label": "ダイヤの強化石"
+        }
+      ]
+    },
+    {
+      "level": 60,
+      "task": {
+        "action": "smith",
+        "count": 50,
+        "label": "鍛える"
+      },
+      "items": [
+        {
+          "any": [
+            "jsn_craft:enhance_stone_netherite"
+          ],
+          "count": 1,
+          "label": "ネザライトの強化石"
+        }
+      ]
+    },
+    {
+      "level": 80,
+      "task": {
+        "action": "smith",
+        "count": 50,
+        "label": "鍛える"
+      },
+      "items": [
+        {
+          "any": [
+            "jsn_craft:enhance_stone_star"
+          ],
+          "count": 1,
+          "label": "星鉄の強化石"
+        }
+      ]
+    }
+  ]
+}

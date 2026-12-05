@@ -1,0 +1,72 @@
+{
+  "walls": [
+    {
+      "level": 20,
+      "task": {
+        "action": "monster",
+        "count": 100,
+        "label": "モンスターを倒す"
+      },
+      "items": [
+        {
+          "any": [
+            "jsn_craft:iron_tower_shield"
+          ],
+          "count": 1,
+          "label": "鉄の大盾"
+        }
+      ]
+    },
+    {
+      "level": 40,
+      "task": {
+        "action": "monster",
+        "count": 100,
+        "label": "モンスターを倒す"
+      },
+      "items": [
+        {
+          "any": [
+            "jsn_craft:diamond_tower_shield"
+          ],
+          "count": 1,
+          "label": "ダイヤの大盾"
+        }
+      ]
+    },
+    {
+      "level": 60,
+      "task": {
+        "action": "monster",
+        "count": 100,
+        "label": "モンスターを倒す"
+      },
+      "items": [
+        {
+          "any": [
+            "jsn_craft:netherite_tower_shield"
+          ],
+          "count": 1,
+          "label": "ネザライトの大盾"
+        }
+      ]
+    },
+    {
+      "level": 80,
+      "task": {
+        "action": "monster",
+        "count": 100,
+        "label": "モンスターを倒す"
+      },
+      "items": [
+        {
+          "any": [
+            "jsn_craft:moon_silver_tower_shield"
+          ],
+          "count": 1,
+          "label": "月銀の大盾"
+        }
+      ]
+    }
+  ]
+}

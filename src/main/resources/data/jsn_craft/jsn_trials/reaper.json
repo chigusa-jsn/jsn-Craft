@@ -1,0 +1,72 @@
+{
+  "walls": [
+    {
+      "level": 20,
+      "task": {
+        "action": "monster",
+        "count": 100,
+        "label": "モンスターを倒す"
+      },
+      "items": [
+        {
+          "any": [
+            "jsn_craft:iron_dagger"
+          ],
+          "count": 1,
+          "label": "鉄の短剣"
+        }
+      ]
+    },
+    {
+      "level": 40,
+      "task": {
+        "action": "monster",
+        "count": 100,
+        "label": "モンスターを倒す"
+      },
+      "items": [
+        {
+          "any": [
+            "jsn_craft:diamond_dagger"
+          ],
+          "count": 1,
+          "label": "ダイヤの短剣"
+        }
+      ]
+    },
+    {
+      "level": 60,
+      "task": {
+        "action": "monster",
+        "count": 100,
+        "label": "モンスターを倒す"
+      },
+      "items": [
+        {
+          "any": [
+            "jsn_craft:netherite_dagger"
+          ],
+          "count": 1,
+          "label": "ネザライトの短剣"
+        }
+      ]
+    },
+    {
+      "level": 80,
+      "task": {
+        "action": "monster",
+        "count": 100,
+        "label": "モンスターを倒す"
+      },
+      "items": [
+        {
+          "any": [
+            "jsn_craft:moon_silver_dagger"
+          ],
+          "count": 1,
+          "label": "月銀の短剣"
+        }
+      ]
+    }
+  ]
+}

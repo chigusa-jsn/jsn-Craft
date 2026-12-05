@@ -1,0 +1,72 @@
+{
+  "walls": [
+    {
+      "level": 20,
+      "task": {
+        "action": "cook",
+        "count": 50,
+        "label": "料理する"
+      },
+      "items": [
+        {
+          "any": [
+            "@dish"
+          ],
+          "count": 8,
+          "label": "料理（何でも）"
+        }
+      ]
+    },
+    {
+      "level": 40,
+      "task": {
+        "action": "cook",
+        "count": 50,
+        "label": "料理する"
+      },
+      "items": [
+        {
+          "any": [
+            "@dish"
+          ],
+          "count": 16,
+          "label": "料理（何でも）"
+        }
+      ]
+    },
+    {
+      "level": 60,
+      "task": {
+        "action": "cook",
+        "count": 50,
+        "label": "料理する"
+      },
+      "items": [
+        {
+          "any": [
+            "@dish"
+          ],
+          "count": 32,
+          "label": "料理（何でも）"
+        }
+      ]
+    },
+    {
+      "level": 80,
+      "task": {
+        "action": "cook",
+        "count": 50,
+        "label": "料理する"
+      },
+      "items": [
+        {
+          "any": [
+            "@dish"
+          ],
+          "count": 64,
+          "label": "料理（何でも）"
+        }
+      ]
+    }
+  ]
+}

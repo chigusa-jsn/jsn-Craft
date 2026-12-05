@@ -172,6 +172,8 @@ public class JobScreen extends Screen {
 
     @Override
     public void render(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
+        lastMouseX = mouseX;
+        lastMouseY = mouseY;
         titleBtn.visible = tab == TAB_STATUS;
         Button[] dexBtns = {fishDexBtn, dishDexBtn, monDexBtn, figDexBtn};
         for (int i = 0; i < dexBtns.length; i++) {
@@ -234,6 +236,8 @@ public class JobScreen extends Screen {
     }
 
     private void renderStatus(GuiGraphics g) {
+        trialButtons.clear();
+        trialJobs.clear();
         int x = left + 12;
         int y = top + 34;
         Minecraft mc = Minecraft.getInstance();
@@ -286,7 +290,29 @@ public class JobScreen extends Screen {
             else line = line.copy().append(Component.literal("   MAX").withStyle(ChatFormatting.GOLD));
         }
         g.drawString(font, line, x, y, 0xFFFFFF);
+        // 昇格の試練（壁にいるときだけ）
+        if (view.isPresent() && !view.get().trial().isEmpty()) {
+            BoardView v = view.get();
+            y += 11;
+            String t = font.plainSubstrByWidth(v.trial(), panelW - 90);
+            g.drawString(font, t, x + 8, y, 0xFFFFFF);
+            int bx = left + panelW - 12 - 56, bw = 56;
+            boolean hover = trialHoverX(bx, bw, y);
+            g.fill(bx, y - 2, bx + bw, y + 9, v.trialReady() ? (hover ? 0xFF50A050 : 0xFF307030) : 0xFF404048);
+            g.drawCenteredString(font, v.trialReady() ? "§l納品する" : "§7納品する", bx + bw / 2, y, 0xFFFFFF);
+            trialButtons.add(new int[]{bx, y - 2, bw, 11});
+            trialJobs.add(v.jobId());
+        }
         return y + 12;
+    }
+
+    // 昇格の試練の「納品する」ボタン（描くたびに作り直す）
+    private final java.util.List<int[]> trialButtons = new java.util.ArrayList<>();
+    private final java.util.List<String> trialJobs = new java.util.ArrayList<>();
+    private int lastMouseX, lastMouseY;
+
+    private boolean trialHoverX(int bx, int bw, int y) {
+        return lastMouseX >= bx && lastMouseX < bx + bw && lastMouseY >= y - 2 && lastMouseY < y + 9;
     }
 
     private void renderBoardHeader(GuiGraphics g, BoardView v) {
@@ -560,6 +586,16 @@ public class JobScreen extends Screen {
     public boolean mouseClicked(double mouseX, double mouseY, int button) {
         if (titleMenu && clickTitleMenu(mouseX, mouseY)) return true;
         if (super.mouseClicked(mouseX, mouseY, button)) return true;
+        if (button == 0 && tab == TAB_STATUS) {
+            for (int i = 0; i < trialButtons.size(); i++) {
+                int[] r = trialButtons.get(i);
+                if (mouseX >= r[0] && mouseX < r[0] + r[2] && mouseY >= r[1] && mouseY < r[1] + r[3]) {
+                    net.neoforged.neoforge.network.PacketDistributor.sendToServer(new com.chigusa.jsncraft.network.UnlockNodePayload(trialJobs.get(i), "__trial__"));
+                    minecraft.getSoundManager().play(net.minecraft.client.resources.sounds.SimpleSoundInstance.forUI(net.minecraft.sounds.SoundEvents.UI_BUTTON_CLICK, 1.0F));
+                    return true;
+                }
+            }
+        }
         if (button == 0 && tab == TAB_QUEST) return clickChoice(mouseX, mouseY) || clickQuestList(mouseX, mouseY);
         if (tab == TAB_SKILL) return clickSkills(mouseX, mouseY, button);
         if (button != 0 || !isBoardTab()) return false;

@@ -40,6 +40,7 @@ public final class GameEvents {
     @SubscribeEvent
     public static void onAddReloadListeners(AddReloadListenerEvent event) {
         event.addListener(JobManager.INSTANCE);
+        event.addListener(com.chigusa.jsncraft.job.Trials.INSTANCE);
         event.addListener(QuestManager.INSTANCE);
         event.addListener(com.chigusa.jsncraft.fishing.FishingManager.INSTANCE);
         event.addListener(com.chigusa.jsncraft.fishing.FishSpeciesManager.INSTANCE);
@@ -108,6 +109,7 @@ public final class GameEvents {
         if (player != null && !(event.getEntity() instanceof Player) && !com.chigusa.jsncraft.beast.PetCommon.isPet(event.getEntity())) {
             var victim = event.getEntity();
             JobService.onAction(player, rule -> rule.action().equals("kill_entity") && rule.matchesEntity(victim));
+            com.chigusa.jsncraft.job.Trials.onKill(player, victim);
             QuestService.onKill(player, victim);
         }
     }

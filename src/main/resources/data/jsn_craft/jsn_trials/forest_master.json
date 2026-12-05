@@ -1,0 +1,72 @@
+{
+  "walls": [
+    {
+      "level": 20,
+      "task": {
+        "action": "saw",
+        "count": 50,
+        "label": "製材する"
+      },
+      "items": [
+        {
+          "any": [
+            "#minecraft:logs"
+          ],
+          "count": 64,
+          "label": "原木"
+        }
+      ]
+    },
+    {
+      "level": 40,
+      "task": {
+        "action": "saw",
+        "count": 50,
+        "label": "製材する"
+      },
+      "items": [
+        {
+          "any": [
+            "#minecraft:logs"
+          ],
+          "count": 128,
+          "label": "原木"
+        }
+      ]
+    },
+    {
+      "level": 60,
+      "task": {
+        "action": "saw",
+        "count": 50,
+        "label": "製材する"
+      },
+      "items": [
+        {
+          "any": [
+            "#minecraft:logs"
+          ],
+          "count": 256,
+          "label": "原木"
+        }
+      ]
+    },
+    {
+      "level": 80,
+      "task": {
+        "action": "saw",
+        "count": 50,
+        "label": "製材する"
+      },
+      "items": [
+        {
+          "any": [
+            "#minecraft:logs"
+          ],
+          "count": 512,
+          "label": "原木"
+        }
+      ]
+    }
+  ]
+}
