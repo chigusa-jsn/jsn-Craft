@@ -1,0 +1,30 @@
+{
+  "title": {
+    "text": "【昇格の試練】星界の大魔導 Lv20"
+  },
+  "description": {
+    "text": "星界の大魔導 の Lv20 の壁。達成すると、ためていた経験値でレベルが上がるようになる。"
+  },
+  "category": "job",
+  "required_job": "jsn_craft:archmage",
+  "min_level": 20,
+  "repeat": "once",
+  "objectives": [
+    {
+      "type": "kill_entity",
+      "target": "@monster",
+      "count": 100,
+      "label": {
+        "text": "モンスターを倒す"
+      }
+    },
+    {
+      "type": "deliver_item",
+      "target": "jsn_craft:crystal_staff",
+      "count": 1,
+      "label": {
+        "text": "水晶の杖 を納品"
+      }
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "title": {
+    "text": "【上級職の解放】天下の大遊び人"
+  },
+  "description": {
+    "text": "達成すると、転職の神官で「天下の大遊び人」に転職できるようになる。"
+  },
+  "category": "job",
+  "required_job": "jsn_craft:gadabout",
+  "min_level": 30,
+  "repeat": "once",
+  "objectives": [
+    {
+      "type": "deliver_chips",
+      "target": "chips",
+      "count": 1000,
+      "label": {
+        "text": "カジノチップを納品"
+      }
+    }
+  ]
+}

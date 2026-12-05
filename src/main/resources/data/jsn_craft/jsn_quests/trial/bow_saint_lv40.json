@@ -1,0 +1,30 @@
+{
+  "title": {
+    "text": "【昇格の試練】天穿の弓聖 Lv40"
+  },
+  "description": {
+    "text": "天穿の弓聖 の Lv40 の壁。達成すると、ためていた経験値でレベルが上がるようになる。"
+  },
+  "category": "job",
+  "required_job": "jsn_craft:bow_saint",
+  "min_level": 40,
+  "repeat": "once",
+  "objectives": [
+    {
+      "type": "kill_entity",
+      "target": "@monster",
+      "count": 100,
+      "label": {
+        "text": "モンスターを倒す"
+      }
+    },
+    {
+      "type": "deliver_item",
+      "target": "jsn_craft:blaze_job_bow",
+      "count": 1,
+      "label": {
+        "text": "ブレイズの長弓 を納品"
+      }
+    }
+  ]
+}

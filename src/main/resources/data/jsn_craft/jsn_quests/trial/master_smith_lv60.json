@@ -1,0 +1,30 @@
+{
+  "title": {
+    "text": "【昇格の試練】星鉄の名工 Lv60"
+  },
+  "description": {
+    "text": "星鉄の名工 の Lv60 の壁。達成すると、ためていた経験値でレベルが上がるようになる。"
+  },
+  "category": "job",
+  "required_job": "jsn_craft:master_smith",
+  "min_level": 60,
+  "repeat": "once",
+  "objectives": [
+    {
+      "type": "job_action",
+      "target": "smith",
+      "count": 50,
+      "label": {
+        "text": "鍛える"
+      }
+    },
+    {
+      "type": "deliver_item",
+      "target": "jsn_craft:enhance_stone_netherite",
+      "count": 1,
+      "label": {
+        "text": "ネザライトの強化石 を納品"
+      }
+    }
+  ]
+}

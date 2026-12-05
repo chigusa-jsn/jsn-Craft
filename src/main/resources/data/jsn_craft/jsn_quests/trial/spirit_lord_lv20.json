@@ -1,0 +1,30 @@
+{
+  "title": {
+    "text": "【昇格の試練】四大精霊の契約者 Lv20"
+  },
+  "description": {
+    "text": "四大精霊の契約者 の Lv20 の壁。達成すると、ためていた経験値でレベルが上がるようになる。"
+  },
+  "category": "job",
+  "required_job": "jsn_craft:spirit_lord",
+  "min_level": 20,
+  "repeat": "once",
+  "objectives": [
+    {
+      "type": "kill_entity",
+      "target": "@monster",
+      "count": 100,
+      "label": {
+        "text": "モンスターを倒す"
+      }
+    },
+    {
+      "type": "deliver_item",
+      "target": "jsn_craft:mandrake_grimoire",
+      "count": 1,
+      "label": {
+        "text": "マンドラゴラの魔導書 を納品"
+      }
+    }
+  ]
+}

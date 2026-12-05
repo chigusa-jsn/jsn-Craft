@@ -1,0 +1,30 @@
+{
+  "title": {
+    "text": "【昇格の試練】輝石の宝飾師 Lv80"
+  },
+  "description": {
+    "text": "輝石の宝飾師 の Lv80 の壁。達成すると、ためていた経験値でレベルが上がるようになる。"
+  },
+  "category": "job",
+  "required_job": "jsn_craft:gem_master",
+  "min_level": 80,
+  "repeat": "once",
+  "objectives": [
+    {
+      "type": "job_action",
+      "target": "jewel",
+      "count": 50,
+      "label": {
+        "text": "宝飾品を作る・はめる"
+      }
+    },
+    {
+      "type": "deliver_item",
+      "target": "jsn_craft:opal",
+      "count": 4,
+      "label": {
+        "text": "オパール を納品"
+      }
+    }
+  ]
+}

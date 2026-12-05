@@ -1,0 +1,30 @@
+{
+  "title": {
+    "text": "【昇格の試練】錬金の賢者 Lv40"
+  },
+  "description": {
+    "text": "錬金の賢者 の Lv40 の壁。達成すると、ためていた経験値でレベルが上がるようになる。"
+  },
+  "category": "job",
+  "required_job": "jsn_craft:alchemy_sage",
+  "min_level": 40,
+  "repeat": "once",
+  "objectives": [
+    {
+      "type": "job_action",
+      "target": "brew",
+      "count": 50,
+      "label": {
+        "text": "ポーションを作る"
+      }
+    },
+    {
+      "type": "deliver_item",
+      "target": "jsn_craft:elixir_cure",
+      "count": 4,
+      "label": {
+        "text": "万能薬 を納品"
+      }
+    }
+  ]
+}

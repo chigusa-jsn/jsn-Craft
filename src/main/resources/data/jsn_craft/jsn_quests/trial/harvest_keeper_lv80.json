@@ -1,0 +1,30 @@
+{
+  "title": {
+    "text": "【昇格の試練】豊穣の守り手 Lv80"
+  },
+  "description": {
+    "text": "豊穣の守り手 の Lv80 の壁。達成すると、ためていた経験値でレベルが上がるようになる。"
+  },
+  "category": "job",
+  "required_job": "jsn_craft:harvest_keeper",
+  "min_level": 80,
+  "repeat": "once",
+  "objectives": [
+    {
+      "type": "job_action",
+      "target": "harvest",
+      "count": 50,
+      "label": {
+        "text": "作物を収穫する"
+      }
+    },
+    {
+      "type": "deliver_item",
+      "target": "minecraft:golden_carrot",
+      "count": 16,
+      "label": {
+        "text": "金のニンジン を納品"
+      }
+    }
+  ]
+}

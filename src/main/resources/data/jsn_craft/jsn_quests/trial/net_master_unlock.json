@@ -1,0 +1,22 @@
+{
+  "title": {
+    "text": "【上級職の解放】大海の網主"
+  },
+  "description": {
+    "text": "達成すると、転職の神官で「大海の網主」に転職できるようになる。"
+  },
+  "category": "job",
+  "required_job": "jsn_craft:angler",
+  "min_level": 30,
+  "repeat": "once",
+  "objectives": [
+    {
+      "type": "job_action",
+      "target": "fish",
+      "count": 50,
+      "label": {
+        "text": "魚を釣る"
+      }
+    }
+  ]
+}

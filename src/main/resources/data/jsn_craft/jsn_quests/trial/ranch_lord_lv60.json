@@ -1,0 +1,30 @@
+{
+  "title": {
+    "text": "【昇格の試練】千獣の牧主 Lv60"
+  },
+  "description": {
+    "text": "千獣の牧主 の Lv60 の壁。達成すると、ためていた経験値でレベルが上がるようになる。"
+  },
+  "category": "job",
+  "required_job": "jsn_craft:ranch_lord",
+  "min_level": 60,
+  "repeat": "once",
+  "objectives": [
+    {
+      "type": "job_action",
+      "target": "ranch",
+      "count": 50,
+      "label": {
+        "text": "牧場の作業"
+      }
+    },
+    {
+      "type": "deliver_item",
+      "target": "jsn_craft:premium_beef",
+      "count": 8,
+      "label": {
+        "text": "霜降り牛肉 を納品"
+      }
+    }
+  ]
+}

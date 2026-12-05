@@ -1,0 +1,22 @@
+{
+  "title": {
+    "text": "【上級職の解放】深淵の鉱脈王"
+  },
+  "description": {
+    "text": "達成すると、転職の神官で「深淵の鉱脈王」に転職できるようになる。"
+  },
+  "category": "job",
+  "required_job": "jsn_craft:miner",
+  "min_level": 30,
+  "repeat": "once",
+  "objectives": [
+    {
+      "type": "job_action",
+      "target": "break_block|#c:ores",
+      "count": 50,
+      "label": {
+        "text": "鉱石を掘る"
+      }
+    }
+  ]
+}

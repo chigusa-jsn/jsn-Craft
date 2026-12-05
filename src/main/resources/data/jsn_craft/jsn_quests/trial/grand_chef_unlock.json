@@ -1,0 +1,22 @@
+{
+  "title": {
+    "text": "【上級職の解放】宴の料理長"
+  },
+  "description": {
+    "text": "達成すると、転職の神官で「宴の料理長」に転職できるようになる。"
+  },
+  "category": "job",
+  "required_job": "jsn_craft:chef",
+  "min_level": 30,
+  "repeat": "once",
+  "objectives": [
+    {
+      "type": "job_action",
+      "target": "cook",
+      "count": 50,
+      "label": {
+        "text": "料理する"
+      }
+    }
+  ]
+}

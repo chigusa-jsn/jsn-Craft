@@ -1,0 +1,22 @@
+{
+  "title": {
+    "text": "【上級職の解放】神紋の刻印師"
+  },
+  "description": {
+    "text": "達成すると、転職の神官で「神紋の刻印師」に転職できるようになる。"
+  },
+  "category": "job",
+  "required_job": "jsn_craft:enchanter",
+  "min_level": 30,
+  "repeat": "once",
+  "objectives": [
+    {
+      "type": "job_action",
+      "target": "enchant",
+      "count": 50,
+      "label": {
+        "text": "魔紋を刻む・付与する"
+      }
+    }
+  ]
+}

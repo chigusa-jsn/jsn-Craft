@@ -1,0 +1,30 @@
+{
+  "title": {
+    "text": "【昇格の試練】海神の槍騎士 Lv40"
+  },
+  "description": {
+    "text": "海神の槍騎士 の Lv40 の壁。達成すると、ためていた経験値でレベルが上がるようになる。"
+  },
+  "category": "job",
+  "required_job": "jsn_craft:sea_lancer",
+  "min_level": 40,
+  "repeat": "once",
+  "objectives": [
+    {
+      "type": "kill_entity",
+      "target": "@monster",
+      "count": 100,
+      "label": {
+        "text": "モンスターを倒す"
+      }
+    },
+    {
+      "type": "deliver_item",
+      "target": "jsn_craft:prismarine_spear",
+      "count": 1,
+      "label": {
+        "text": "プリズマリンの槍 を納品"
+      }
+    }
+  ]
+}

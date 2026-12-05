@@ -1,0 +1,22 @@
+{
+  "title": {
+    "text": "【上級職の解放】千獣の牧主"
+  },
+  "description": {
+    "text": "達成すると、転職の神官で「千獣の牧主」に転職できるようになる。"
+  },
+  "category": "job",
+  "required_job": "jsn_craft:rancher",
+  "min_level": 30,
+  "repeat": "once",
+  "objectives": [
+    {
+      "type": "job_action",
+      "target": "ranch",
+      "count": 50,
+      "label": {
+        "text": "牧場の作業"
+      }
+    }
+  ]
+}

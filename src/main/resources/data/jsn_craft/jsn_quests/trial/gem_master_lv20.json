@@ -1,0 +1,30 @@
+{
+  "title": {
+    "text": "【昇格の試練】輝石の宝飾師 Lv20"
+  },
+  "description": {
+    "text": "輝石の宝飾師 の Lv20 の壁。達成すると、ためていた経験値でレベルが上がるようになる。"
+  },
+  "category": "job",
+  "required_job": "jsn_craft:gem_master",
+  "min_level": 20,
+  "repeat": "once",
+  "objectives": [
+    {
+      "type": "job_action",
+      "target": "jewel",
+      "count": 50,
+      "label": {
+        "text": "宝飾品を作る・はめる"
+      }
+    },
+    {
+      "type": "deliver_item",
+      "target": "jsn_craft:garnet|jsn_craft:peridot|jsn_craft:aquamarine|jsn_craft:onyx",
+      "count": 4,
+      "label": {
+        "text": "ふつうの宝石 を納品"
+      }
+    }
+  ]
+}

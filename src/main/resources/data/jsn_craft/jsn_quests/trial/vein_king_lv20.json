@@ -1,0 +1,30 @@
+{
+  "title": {
+    "text": "【昇格の試練】深淵の鉱脈王 Lv20"
+  },
+  "description": {
+    "text": "深淵の鉱脈王 の Lv20 の壁。達成すると、ためていた経験値でレベルが上がるようになる。"
+  },
+  "category": "job",
+  "required_job": "jsn_craft:vein_king",
+  "min_level": 20,
+  "repeat": "once",
+  "objectives": [
+    {
+      "type": "job_action",
+      "target": "break_block|#c:ores",
+      "count": 50,
+      "label": {
+        "text": "鉱石を掘る"
+      }
+    },
+    {
+      "type": "deliver_item",
+      "target": "minecraft:iron_ingot|minecraft:raw_iron",
+      "count": 32,
+      "label": {
+        "text": "鉄（インゴットか原石） を納品"
+      }
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "title": {
+    "text": "【上級職の解放】覇拳の武神"
+  },
+  "description": {
+    "text": "達成すると、転職の神官で「覇拳の武神」に転職できるようになる。"
+  },
+  "category": "job",
+  "required_job": "jsn_craft:brawler",
+  "min_level": 30,
+  "repeat": "once",
+  "objectives": [
+    {
+      "type": "kill_entity",
+      "target": "@monster",
+      "count": 100,
+      "label": {
+        "text": "モンスターを倒す"
+      }
+    }
+  ]
+}

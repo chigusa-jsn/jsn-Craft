@@ -1,0 +1,30 @@
+{
+  "title": {
+    "text": "【昇格の試練】宴の料理長 Lv80"
+  },
+  "description": {
+    "text": "宴の料理長 の Lv80 の壁。達成すると、ためていた経験値でレベルが上がるようになる。"
+  },
+  "category": "job",
+  "required_job": "jsn_craft:grand_chef",
+  "min_level": 80,
+  "repeat": "once",
+  "objectives": [
+    {
+      "type": "job_action",
+      "target": "cook",
+      "count": 50,
+      "label": {
+        "text": "料理する"
+      }
+    },
+    {
+      "type": "deliver_item",
+      "target": "@dish",
+      "count": 64,
+      "label": {
+        "text": "料理（何でも） を納品"
+      }
+    }
+  ]
+}

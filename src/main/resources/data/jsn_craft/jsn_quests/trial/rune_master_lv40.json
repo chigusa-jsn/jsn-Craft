@@ -1,0 +1,30 @@
+{
+  "title": {
+    "text": "【昇格の試練】神紋の刻印師 Lv40"
+  },
+  "description": {
+    "text": "神紋の刻印師 の Lv40 の壁。達成すると、ためていた経験値でレベルが上がるようになる。"
+  },
+  "category": "job",
+  "required_job": "jsn_craft:rune_master",
+  "min_level": 40,
+  "repeat": "once",
+  "objectives": [
+    {
+      "type": "job_action",
+      "target": "enchant",
+      "count": 50,
+      "label": {
+        "text": "魔紋を刻む・付与する"
+      }
+    },
+    {
+      "type": "deliver_item",
+      "target": "minecraft:amethyst_block",
+      "count": 8,
+      "label": {
+        "text": "アメジストブロック を納品"
+      }
+    }
+  ]
+}

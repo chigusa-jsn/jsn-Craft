@@ -1,0 +1,30 @@
+{
+  "title": {
+    "text": "【昇格の試練】百獣の王 Lv60"
+  },
+  "description": {
+    "text": "百獣の王 の Lv60 の壁。達成すると、ためていた経験値でレベルが上がるようになる。"
+  },
+  "category": "job",
+  "required_job": "jsn_craft:beast_king",
+  "min_level": 60,
+  "repeat": "once",
+  "objectives": [
+    {
+      "type": "kill_entity",
+      "target": "@monster",
+      "count": 100,
+      "label": {
+        "text": "モンスターを倒す"
+      }
+    },
+    {
+      "type": "deliver_item",
+      "target": "jsn_craft:netherite_whip",
+      "count": 1,
+      "label": {
+        "text": "ネザライトの鞭 を納品"
+      }
+    }
+  ]
+}

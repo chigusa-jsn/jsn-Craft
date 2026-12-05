@@ -294,14 +294,8 @@ public class JobScreen extends Screen {
         if (view.isPresent() && !view.get().trial().isEmpty()) {
             BoardView v = view.get();
             y += 11;
-            String t = font.plainSubstrByWidth(v.trial(), panelW - 90);
+            String t = font.plainSubstrByWidth(v.trial(), panelW - 30);
             g.drawString(font, t, x + 8, y, 0xFFFFFF);
-            int bx = left + panelW - 12 - 56, bw = 56;
-            boolean hover = trialHoverX(bx, bw, y);
-            g.fill(bx, y - 2, bx + bw, y + 9, v.trialReady() ? (hover ? 0xFF50A050 : 0xFF307030) : 0xFF404048);
-            g.drawCenteredString(font, v.trialReady() ? "§l納品する" : "§7納品する", bx + bw / 2, y, 0xFFFFFF);
-            trialButtons.add(new int[]{bx, y - 2, bw, 11});
-            trialJobs.add(v.jobId());
         }
         return y + 12;
     }

@@ -69,7 +69,7 @@ public record QuestDefinition(
 
         /** 行動するたびに数える目標か（納品とレベルは報告のときに確認する） */
         public boolean isCounted() {
-            return type.equals("break_block") || type.equals("kill_entity") || type.equals("clear_dungeon");
+            return type.equals("break_block") || type.equals("kill_entity") || type.equals("clear_dungeon") || type.equals("job_action");
         }
     }
 

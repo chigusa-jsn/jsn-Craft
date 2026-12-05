@@ -92,6 +92,8 @@ public final class QuestService {
             }
         }
 
+        Component trialHide = com.chigusa.jsncraft.job.Trials.hiddenReason(player, id);   // 昇格・解放の試練
+        if (trialHide != null) return trialHide;
         if (def.requires().isPresent() && !q.completed.containsKey(def.requires().get())) {
             QuestDefinition pre = QuestManager.INSTANCE.get(def.requires().get());
             return Component.literal("先に依頼「").append(pre != null ? pre.title().copy() : Component.literal(def.requires().get().toString()))
@@ -148,8 +150,18 @@ public final class QuestService {
         // 納品アイテムを回収して、報酬待ちにする
         for (QuestDefinition.Objective o : def.objectives()) {
             if (o.type().equals("deliver_item")) removeItems(player.getInventory(), o.target(), o.count());
+            if (o.type().equals("deliver_chips")) com.chigusa.jsncraft.casino.Chips.take(player, o.count());
         }
         q.active.remove(id);
+        if (com.chigusa.jsncraft.job.Trials.isTrial(id)) {
+            // 試練の依頼は報酬なし：報告したらすぐ達成
+            q.completed.put(id, LocalDate.now().toEpochDay());
+            player.sendSystemMessage(Component.literal("依頼「").withStyle(ChatFormatting.GOLD)
+                    .append(def.title().copy()).append(Component.literal("」を達成しました！").withStyle(ChatFormatting.GOLD)));
+            com.chigusa.jsncraft.job.Trials.onQuestDone(player, id);
+            sendList(player);
+            return null;
+        }
         q.reported.add(id);
         player.sendSystemMessage(Component.literal("依頼「").withStyle(ChatFormatting.AQUA)
                 .append(def.title().copy())
@@ -240,6 +252,14 @@ public final class QuestService {
         onAction(player, "kill_entity", target -> matchesEntity(target, victim));
     }
 
+    /** 職業の作業（料理・鍛冶・採掘など）をした。目標 job_action の target は "cook" や "break_block|#c:ores" */
+    public static void onJobAction(ServerPlayer player, Predicate<com.chigusa.jsncraft.job.JobDefinition.XpRule> matcher) {
+        onAction(player, "job_action", target -> {
+            String[] parts = target.split("\\|", 2);
+            return matcher.test(new com.chigusa.jsncraft.job.JobDefinition.XpRule(parts[0], parts.length > 1 ? parts[1] : "*", 1));
+        });
+    }
+
     /** Party Dungeon でダンジョンをクリアした */
     public static void onDungeonClear(ServerPlayer player, String dungeonId, String dungeonName, String difficulty) {
         int rank = com.chigusa.jsncraft.compat.DungeonBridge.diffRank(difficulty);
@@ -281,6 +301,7 @@ public final class QuestService {
     private static int currentProgress(ServerPlayer player, QuestDefinition.Objective o, int counted) {
         return switch (o.type()) {
             case "deliver_item" -> countItems(player.getInventory(), o.target());
+            case "deliver_chips" -> (int) Math.min(Integer.MAX_VALUE, com.chigusa.jsncraft.casino.Chips.count(player));
             case "reach_level" -> {
                 ResourceLocation job = ResourceLocation.tryParse(o.target());
                 yield job == null ? 0 : JobService.data(player).level(job);
@@ -393,6 +414,8 @@ public final class QuestService {
             case "break_block" -> Component.empty().append(blockName(t)).append(" を壊す");
             case "kill_entity" -> Component.empty().append(entityName(t)).append(" を倒す");
             case "deliver_item" -> Component.empty().append(itemName(t)).append(" を納品");
+            case "deliver_chips" -> Component.literal("カジノチップを納品");
+            case "job_action" -> Component.literal("職業の作業 " + t);
             case "clear_dungeon" -> Component.literal("ダンジョン「" + com.chigusa.jsncraft.compat.DungeonBridge.label(t) + "」をクリア");
             case "reach_level" -> {
                 JobDefinition jd = JobManager.INSTANCE.get(ResourceLocation.tryParse(t));
@@ -410,7 +433,7 @@ public final class QuestService {
     }
 
     private static Component entityName(String t) {
-        if (t.equals("*")) return Component.literal("モンスター");
+        if (t.equals("*") || t.equals("@monster")) return Component.literal("モンスター");
         if (t.startsWith("#")) return Component.literal(t);
         ResourceLocation id = ResourceLocation.tryParse(t);
         return id == null ? Component.literal(t) : BuiltInRegistries.ENTITY_TYPE.get(id).getDescription();
@@ -436,6 +459,7 @@ public final class QuestService {
 
     private static boolean matchesEntity(String target, Entity entity) {
         if (target.equals("*")) return true;
+        if (target.equals("@monster")) return entity instanceof net.minecraft.world.entity.monster.Enemy;
         if (target.startsWith("#")) {
             ResourceLocation tag = ResourceLocation.tryParse(target.substring(1));
             return tag != null && entity.getType().is(TagKey.create(Registries.ENTITY_TYPE, tag));
@@ -446,6 +470,12 @@ public final class QuestService {
 
     private static boolean matchesItem(String target, ItemStack stack) {
         if (stack.isEmpty()) return false;
+        if (target.contains("|")) {   // 「a|b|c」はどれか
+            for (String t : target.split("\\|")) if (matchesItem(t, stack)) return true;
+            return false;
+        }
+        if (target.equals("@dish")) return stack.getItem() instanceof com.chigusa.jsncraft.cooking.DishItem;
+        if (target.equals("@fish")) return stack.getItem() instanceof com.chigusa.jsncraft.fishing.FishItems.FishItem;
         if (target.startsWith("#")) {
             ResourceLocation tag = ResourceLocation.tryParse(target.substring(1));
             return tag != null && stack.is(TagKey.create(Registries.ITEM, tag));

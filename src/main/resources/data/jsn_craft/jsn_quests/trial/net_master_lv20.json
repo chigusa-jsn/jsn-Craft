@@ -1,0 +1,30 @@
+{
+  "title": {
+    "text": "【昇格の試練】大海の網主 Lv20"
+  },
+  "description": {
+    "text": "大海の網主 の Lv20 の壁。達成すると、ためていた経験値でレベルが上がるようになる。"
+  },
+  "category": "job",
+  "required_job": "jsn_craft:net_master",
+  "min_level": 20,
+  "repeat": "once",
+  "objectives": [
+    {
+      "type": "job_action",
+      "target": "fish",
+      "count": 50,
+      "label": {
+        "text": "魚を釣る"
+      }
+    },
+    {
+      "type": "deliver_item",
+      "target": "@fish",
+      "count": 16,
+      "label": {
+        "text": "魚（何でも） を納品"
+      }
+    }
+  ]
+}

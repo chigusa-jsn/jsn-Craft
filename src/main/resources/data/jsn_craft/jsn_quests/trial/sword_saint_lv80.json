@@ -1,0 +1,30 @@
+{
+  "title": {
+    "text": "【昇格の試練】蒼天の剣聖 Lv80"
+  },
+  "description": {
+    "text": "蒼天の剣聖 の Lv80 の壁。達成すると、ためていた経験値でレベルが上がるようになる。"
+  },
+  "category": "job",
+  "required_job": "jsn_craft:sword_saint",
+  "min_level": 80,
+  "repeat": "once",
+  "objectives": [
+    {
+      "type": "kill_entity",
+      "target": "@monster",
+      "count": 100,
+      "label": {
+        "text": "モンスターを倒す"
+      }
+    },
+    {
+      "type": "deliver_item",
+      "target": "jsn_craft:moon_silver_job_sword",
+      "count": 1,
+      "label": {
+        "text": "月銀の騎士剣 を納品"
+      }
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "title": {
+    "text": "【昇格の試練】天下の大遊び人 Lv60"
+  },
+  "description": {
+    "text": "天下の大遊び人 の Lv60 の壁。達成すると、ためていた経験値でレベルが上がるようになる。"
+  },
+  "category": "job",
+  "required_job": "jsn_craft:grand_gadabout",
+  "min_level": 60,
+  "repeat": "once",
+  "objectives": [
+    {
+      "type": "deliver_chips",
+      "target": "chips",
+      "count": 10000,
+      "label": {
+        "text": "カジノチップを納品"
+      }
+    }
+  ]
+}

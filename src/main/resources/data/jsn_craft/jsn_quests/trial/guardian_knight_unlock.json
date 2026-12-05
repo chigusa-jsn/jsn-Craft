@@ -1,0 +1,22 @@
+{
+  "title": {
+    "text": "【上級職の解放】金剛の守護騎士"
+  },
+  "description": {
+    "text": "達成すると、転職の神官で「金剛の守護騎士」に転職できるようになる。"
+  },
+  "category": "job",
+  "required_job": "jsn_craft:shield_knight",
+  "min_level": 30,
+  "repeat": "once",
+  "objectives": [
+    {
+      "type": "kill_entity",
+      "target": "@monster",
+      "count": 100,
+      "label": {
+        "text": "モンスターを倒す"
+      }
+    }
+  ]
+}

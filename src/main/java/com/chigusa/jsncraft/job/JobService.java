@@ -40,7 +40,7 @@ public final class JobService {
     /** multiplier 倍の経験値を入れる版（釣りのパーフェクトなど） */
     public static void onAction(ServerPlayer player, Predicate<JobDefinition.XpRule> matcher, double multiplier) {
         PlayerJobData data = data(player);
-        Trials.onAction(player, matcher);   // 昇格の試練の回数
+        com.chigusa.jsncraft.quest.QuestService.onJobAction(player, matcher);   // 依頼の「職業の作業」の回数
         for (JobType type : JobType.values()) {
             ResourceLocation jobId = data.getJob(type);
             JobDefinition def = JobManager.INSTANCE.get(jobId);
@@ -75,9 +75,7 @@ public final class JobService {
         if (prog.level >= def.maxLevel()) prog.xp = 0;
 
         if (!wasBlocked && Trials.blocked(jobId, prog)) {
-            Trials.Wall w = Trials.pending(jobId, prog);
-            player.sendSystemMessage(Component.literal("⚠ ").withStyle(ChatFormatting.GOLD).append(def.name().copy())
-                    .append(Component.literal(" の昇格の試練（Lv" + w.level() + "）がはじまった！ 職業メニューのステータスで確認しよう。経験値はためておける").withStyle(ChatFormatting.GOLD)));
+            Trials.onBlocked(player, jobId, prog, def);
         }
         if (amount == 0 && !leveledUp) return;
         if (leveledUp) {
@@ -92,14 +90,18 @@ public final class JobService {
             sync(player);
             SkillBoardService.sendSnapshot(player, false);
             com.chigusa.jsncraft.skill.SkillService.onLevelUp(player, jobId, oldLevel, prog.level);
+            Trials.onLevel(player, jobId, oldLevel, prog.level);
             // スマホのお知らせ：10レベルごとと、最大レベル
             if (prog.level >= def.maxLevel() || prog.level / 10 > oldLevel / 10)
                 com.chigusa.jsncraft.compat.PhoneBridge.news(player, player.getName().getString() + " の " + def.name().getString()
                         + (prog.level >= def.maxLevel() ? " がレベル最大（Lv." + prog.level + "）に！" : " が Lv." + prog.level + " を突破！"), "level");
         } else {
+            int need = xpForNextLevel(def, prog.level);
             String progressText = prog.level >= def.maxLevel()
                     ? " (MAX)"
-                    : " (" + prog.xp + "/" + xpForNextLevel(def, prog.level) + ")";
+                    : Trials.blocked(jobId, prog)
+                    ? " (Lv" + prog.level + " の壁：依頼を達成すると上がる・たまっている経験値 " + prog.xp + ")"
+                    : " (" + prog.xp + "/" + need + " ・次のLvまで あと " + Math.max(0, need - prog.xp) + ")";
             player.displayClientMessage(Component.literal("+" + amount + " ").withStyle(ChatFormatting.YELLOW)
                     .append(def.name().copy())
                     .append(Component.literal(progressText).withStyle(ChatFormatting.GRAY)), true);
@@ -124,6 +126,8 @@ public final class JobService {
                         .append(" Lv." + req.level() + " 以上が必要（今は Lv." + data.level(req.job()) + "）");
             }
         }
+        Component unlockErr = Trials.checkUnlock(player, data, jobId, def);   // 上級職の解放の試練
+        if (unlockErr != null) return unlockErr;
         data.setJob(def.type(), jobId);
         com.chigusa.jsncraft.compat.PhoneBridge.news(player, player.getName().getString() + " が「" + def.name().getString() + "」に転職した！", "level");
         data.progress(jobId); // 初めてならLv.1で作られる

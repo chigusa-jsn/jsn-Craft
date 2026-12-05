@@ -282,7 +282,7 @@ public final class SkillBoardService {
             out.add(new BoardView(jobId.toString(), def.name(), prog.level, pointsAvailable(def, prog),
                     !first, nodes, new ArrayList<>(prog.unlocked), def.boardStyle(),
                     prog.xp, prog.level >= def.maxLevel() ? 0 : JobService.xpForNextLevel(def, prog.level),
-                    first ? Trials.summary(player, jobId, prog) : "", first && Trials.ready(player, jobId, prog)));
+                    first ? Trials.summary(player, jobId, prog) : "", false));
             first = false;
         }
         return out;

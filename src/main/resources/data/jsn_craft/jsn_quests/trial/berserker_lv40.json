@@ -1,0 +1,30 @@
+{
+  "title": {
+    "text": "【昇格の試練】破城の狂戦士 Lv40"
+  },
+  "description": {
+    "text": "破城の狂戦士 の Lv40 の壁。達成すると、ためていた経験値でレベルが上がるようになる。"
+  },
+  "category": "job",
+  "required_job": "jsn_craft:berserker",
+  "min_level": 40,
+  "repeat": "once",
+  "objectives": [
+    {
+      "type": "kill_entity",
+      "target": "@monster",
+      "count": 100,
+      "label": {
+        "text": "モンスターを倒す"
+      }
+    },
+    {
+      "type": "deliver_item",
+      "target": "jsn_craft:diamond_job_axe",
+      "count": 1,
+      "label": {
+        "text": "ダイヤの大斧 を納品"
+      }
+    }
+  ]
+}

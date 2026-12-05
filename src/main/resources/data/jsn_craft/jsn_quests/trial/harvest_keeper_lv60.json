@@ -1,0 +1,38 @@
+{
+  "title": {
+    "text": "【昇格の試練】豊穣の守り手 Lv60"
+  },
+  "description": {
+    "text": "豊穣の守り手 の Lv60 の壁。達成すると、ためていた経験値でレベルが上がるようになる。"
+  },
+  "category": "job",
+  "required_job": "jsn_craft:harvest_keeper",
+  "min_level": 60,
+  "repeat": "once",
+  "objectives": [
+    {
+      "type": "job_action",
+      "target": "harvest",
+      "count": 50,
+      "label": {
+        "text": "作物を収穫する"
+      }
+    },
+    {
+      "type": "deliver_item",
+      "target": "jsn_craft:tomato",
+      "count": 32,
+      "label": {
+        "text": "トマト を納品"
+      }
+    },
+    {
+      "type": "deliver_item",
+      "target": "jsn_craft:cabbage",
+      "count": 32,
+      "label": {
+        "text": "キャベツ を納品"
+      }
+    }
+  ]
+}

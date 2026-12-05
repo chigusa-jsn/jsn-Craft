@@ -1,0 +1,30 @@
+{
+  "title": {
+    "text": "【昇格の試練】古樹の守り人 Lv40"
+  },
+  "description": {
+    "text": "古樹の守り人 の Lv40 の壁。達成すると、ためていた経験値でレベルが上がるようになる。"
+  },
+  "category": "job",
+  "required_job": "jsn_craft:forest_master",
+  "min_level": 40,
+  "repeat": "once",
+  "objectives": [
+    {
+      "type": "job_action",
+      "target": "saw",
+      "count": 50,
+      "label": {
+        "text": "製材する"
+      }
+    },
+    {
+      "type": "deliver_item",
+      "target": "#minecraft:logs",
+      "count": 128,
+      "label": {
+        "text": "原木 を納品"
+      }
+    }
+  ]
+}

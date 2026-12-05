@@ -1,0 +1,22 @@
+{
+  "title": {
+    "text": "【上級職の解放】輝石の宝飾師"
+  },
+  "description": {
+    "text": "達成すると、転職の神官で「輝石の宝飾師」に転職できるようになる。"
+  },
+  "category": "job",
+  "required_job": "jsn_craft:jeweler",
+  "min_level": 30,
+  "repeat": "once",
+  "objectives": [
+    {
+      "type": "job_action",
+      "target": "jewel",
+      "count": 50,
+      "label": {
+        "text": "宝飾品を作る・はめる"
+      }
+    }
+  ]
+}
