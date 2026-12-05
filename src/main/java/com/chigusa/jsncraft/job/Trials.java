@@ -59,7 +59,8 @@ public final class Trials {
             JobDefinition ud = JobManager.INSTANCE.get(upper);
             if (ud == null || data.level(upper) > 0) return Component.literal("もう上級職になったことがあります");
             for (JobDefinition.Requirement r : ud.requires()) {
-                if (data.progress(r.job()).trials.contains(UNLOCK_MARK)) return Component.literal("達成済みです");
+                JobProgress bp = data.peek(r.job());
+                if (bp != null && bp.trials.contains(UNLOCK_MARK)) return Component.literal("達成済みです");
             }
             return null;
         }
@@ -71,8 +72,8 @@ public final class Trials {
         } catch (NumberFormatException e) {
             return null;
         }
-        JobProgress prog = data.progress(JsnCraft.id(key.substring(0, at)));
-        if (prog.trials.contains(level) || prog.level != level) return Component.literal("今は受けられません");
+        JobProgress prog = data.peek(JsnCraft.id(key.substring(0, at)));   // 見るだけ（その職のデータを作らない）
+        if (prog == null || prog.trials.contains(level) || prog.level != level) return Component.literal("今は受けられません");
         return null;
     }
 
@@ -114,7 +115,8 @@ public final class Trials {
         QuestDefinition q = QuestManager.INSTANCE.get(unlockQuest(upper));
         if (q == null || data.level(upper) > 0) return null;
         for (JobDefinition.Requirement r : def.requires()) {
-            if (!data.progress(r.job()).trials.contains(UNLOCK_MARK))
+            JobProgress bp = data.peek(r.job());
+            if (bp == null || !bp.trials.contains(UNLOCK_MARK))
                 return Component.literal("先に受付嬢で依頼「").append(q.title().copy()).append("」を達成してね");
         }
         return null;

@@ -55,6 +55,12 @@ public class PlayerJobData {
         return progress.computeIfAbsent(job, k -> new JobProgress(1, 0));
     }
 
+    /** 育ち具合を見るだけ（作らない）。一度も就いたことがなければ null */
+    @Nullable
+    public JobProgress peek(ResourceLocation job) {
+        return progress.get(job);
+    }
+
     /** その職業のレベル。一度も就いたことがなければ 0。 */
     public int level(ResourceLocation job) {
         JobProgress p = progress.get(job);
