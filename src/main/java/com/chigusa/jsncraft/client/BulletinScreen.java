@@ -38,6 +38,14 @@ public class BulletinScreen extends AbstractContainerScreen<BulletinMenu> {
     private int count = 1, days = 3;
     private long chips;
     private EditBox note;
+    // ほしい物をさがす（持っていない物も選べる）
+    private boolean picking;
+    private EditBox search;
+    private List<ItemStack> found = new ArrayList<>();
+    private String lastQuery = null;
+    private int pickScroll;
+    private static List<ItemStack> allItems;
+    private static final int PK_X = 8, PK_Y = 40, PK_COLS = 13, PK_ROWS = 5, PK_CELL = 18;
 
     private final List<Button> listBtns = new ArrayList<>(), postBtns = new ArrayList<>(), pickBtns = new ArrayList<>();
     private Button deliverBtn, cancelBtn, pickTab;
@@ -113,6 +121,12 @@ public class BulletinScreen extends AbstractContainerScreen<BulletinMenu> {
         note.setHint(Component.literal("§8ひとこと（なくてもOK）"));
         addRenderableWidget(note);
         add(postBtns, Button.builder(Component.literal("§l貼り出す"), b -> post()).bounds(x + 172, y + 122, 78, 18).build());
+        add(postBtns, Button.builder(Component.literal("🔍 さがす"), b -> openPicker()).bounds(x + 196, y + 33, 54, 14).build());
+        search = new EditBox(font, x + PK_X + 4, y + 24, 170, 13, Component.literal("さがす"));
+        search.setMaxLength(32);
+        search.setHint(Component.literal("§8名前で絞りこむ（例：ダイヤ）"));
+        search.visible = false;
+        addRenderableWidget(search);
         // 受け取り
         add(pickBtns, Button.builder(Component.literal("§l全部受け取る"), b -> act(BulletinPayloads.COLLECT)).bounds(x + 80, y + 122, 96, 18).build());
         setTab(tab);
@@ -123,15 +137,116 @@ public class BulletinScreen extends AbstractContainerScreen<BulletinMenu> {
         return addRenderableWidget(b);
     }
 
+    private void openPicker() {
+        picking = true;
+        pickScroll = 0;
+        lastQuery = null;
+        search.setValue("");
+        refreshPicker();
+        for (Button b : postBtns) b.visible = false;
+        note.visible = false;
+        search.visible = true;
+        setFocused(search);
+        search.setFocused(true);
+    }
+
+    private void closePicker() {
+        picking = false;
+        search.visible = false;
+        search.setFocused(false);
+        setTab(tab);
+    }
+
+    private static List<ItemStack> allItems() {
+        if (allItems == null) {
+            allItems = new ArrayList<>();
+            for (net.minecraft.world.item.Item it : net.minecraft.core.registries.BuiltInRegistries.ITEM) {
+                if (it == net.minecraft.world.item.Items.AIR) continue;
+                allItems.add(new ItemStack(it));
+            }
+        }
+        return allItems;
+    }
+
+    private void refreshPicker() {
+        String q = search.getValue().trim().toLowerCase(java.util.Locale.ROOT);
+        if (q.equals(lastQuery)) return;
+        lastQuery = q;
+        pickScroll = 0;
+        found = new ArrayList<>();
+        for (ItemStack st : allItems()) {
+            if (q.isEmpty() || st.getHoverName().getString().toLowerCase(java.util.Locale.ROOT).contains(q)
+                    || net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(st.getItem()).toString().contains(q)) found.add(st);
+        }
+    }
+
+    private void renderPicker(GuiGraphics g, int x, int y, int mx, int my) {
+        refreshPicker();
+        g.pose().pushPose();
+        g.pose().translate(0, 0, 100);
+        g.fill(x + PK_X - 2, y + 20, x + imageWidth - PK_X + 2, y + 148, 0xF0F4ECD8);
+        g.fill(x + PK_X - 2, y + 20, x + imageWidth - PK_X + 2, y + 21, 0xFF8A6A3A);
+        g.drawString(font, "§8" + found.size() + "件 ・ クリックで決定 ・ 右クリック/Escでもどる", x + PK_X + 2, y + 140, 0xFFFFFF, false);
+        ItemStack hover = ItemStack.EMPTY;
+        int start = pickScroll * PK_COLS;
+        for (int i = 0; i < PK_COLS * PK_ROWS && start + i < found.size(); i++) {
+            int ix = x + PK_X + 4 + (i % PK_COLS) * PK_CELL, iy = y + PK_Y + (i / PK_COLS) * PK_CELL;
+            slotBox(g, ix - 1, iy - 1);
+            ItemStack st = found.get(start + i);
+            g.renderItem(st, ix, iy);
+            if (mx >= ix && mx < ix + 16 && my >= iy && my < iy + 16) {
+                hover = st;
+                g.fill(ix, iy, ix + 16, iy + 16, 0x60FFFFFF);
+            }
+        }
+        if (found.isEmpty()) g.drawCenteredString(font, "§8見つからないよ", x + imageWidth / 2, y + 80, 0xFFFFFF);
+        int rows = (found.size() + PK_COLS - 1) / PK_COLS;
+        if (rows > PK_ROWS) {
+            int bx = x + imageWidth - PK_X - 4, top = y + PK_Y, h = PK_ROWS * PK_CELL;
+            g.fill(bx, top, bx + 3, top + h, 0x40000000);
+            int th = Math.max(8, h * PK_ROWS / rows), ty = top + (h - th) * pickScroll / Math.max(1, rows - PK_ROWS);
+            g.fill(bx, ty, bx + 3, ty + th, 0xFF8A6A3A);
+        }
+        g.pose().popPose();
+        if (!hover.isEmpty()) g.renderTooltip(font, hover, mx, my);
+    }
+
+    private boolean clickPicker(double mx, double my, int button) {
+        int x = leftPos, y = topPos;
+        if (button == 1) {
+            closePicker();
+            return true;
+        }
+        int start = pickScroll * PK_COLS;
+        for (int i = 0; i < PK_COLS * PK_ROWS && start + i < found.size(); i++) {
+            int ix = x + PK_X + 4 + (i % PK_COLS) * PK_CELL, iy = y + PK_Y + (i / PK_COLS) * PK_CELL;
+            if (mx >= ix && mx < ix + 16 && my >= iy && my < iy + 16) {
+                wanted = found.get(start + i).copyWithCount(1);
+                closePicker();
+                return true;
+            }
+        }
+        // 検索の欄は通す
+        if (search.isMouseOver(mx, my)) return search.mouseClicked(mx, my, button);
+        return true;   // 下の画面はさわらない
+    }
+
     private void setTab(int t) {
         tab = t;
+        if (picking && t != 1) {
+            picking = false;
+            if (search != null) {
+                search.visible = false;
+                search.setFocused(false);
+            }
+        }
         menu.postTab = t == 1;
         if (minecraft != null && minecraft.gameMode != null) minecraft.gameMode.handleInventoryButtonClick(menu.containerId, t == 1 ? 1 : 0);
         for (Button b : listBtns) b.visible = t == 0;
-        for (Button b : postBtns) b.visible = t == 1;
+        for (Button b : postBtns) b.visible = t == 1 && !picking;
         for (Button b : pickBtns) b.visible = t == 2;
         if (note != null) {
-            note.visible = t == 1;
+            note.visible = t == 1 && !picking;
             if (t != 1) note.setFocused(false);
         }
     }
@@ -220,7 +335,10 @@ public class BulletinScreen extends AbstractContainerScreen<BulletinMenu> {
         g.pose().translate(0, 0, 200);
         switch (tab) {
             case 0 -> renderList(g, x, y, mx, my);
-            case 1 -> renderPost(g, x, y, mx, my);
+            case 1 -> {
+                renderPost(g, x, y, mx, my);
+                if (picking) renderPicker(g, x, y, mx, my);
+            }
             default -> renderPick(g, x, y, mx, my);
         }
         if (toastTicks > 0 && !toast.isEmpty()) {
@@ -292,7 +410,8 @@ public class BulletinScreen extends AbstractContainerScreen<BulletinMenu> {
     }
 
     private void renderPost(GuiGraphics g, int x, int y, int mx, int my) {
-        g.drawString(font, "§0ほしい物 §8（アイテムを持って枠をクリック）", x + 16, y + 22, 0xFFFFFF, false);
+        if (picking) return;
+        g.drawString(font, "§0ほしい物 §8（持って枠をクリック、または「さがす」）", x + 16, y + 22, 0xFFFFFF, false);
         slotBox(g, x + GHOST_X - 1, y + GHOST_Y - 1);
         if (!wanted.isEmpty()) {
             g.renderItem(wanted, x + GHOST_X, y + GHOST_Y);
@@ -340,6 +459,7 @@ public class BulletinScreen extends AbstractContainerScreen<BulletinMenu> {
     @Override
     public boolean mouseClicked(double mx, double my, int button) {
         int x = leftPos, y = topPos;
+        if (tab == 1 && picking && my < y + 150) return clickPicker(mx, my, button);
         if (tab == 0 && state != null && mx >= x + LIST_X && mx < x + LIST_X + LIST_W && my >= y + LIST_Y && my < y + LIST_Y + LIST_H) {
             int i = (int) ((my - (y + LIST_Y + 2) + listScroll) / ROW);
             if (i >= 0 && i < state.views().size()) {
@@ -358,6 +478,11 @@ public class BulletinScreen extends AbstractContainerScreen<BulletinMenu> {
 
     @Override
     public boolean mouseScrolled(double mx, double my, double sx, double sy) {
+        if (tab == 1 && picking) {
+            int rows = (found.size() + PK_COLS - 1) / PK_COLS;
+            pickScroll = (int) Math.max(0, Math.min(Math.max(0, rows - PK_ROWS), pickScroll - sy));
+            return true;
+        }
         if (tab == 0 && state != null) {
             int max = Math.max(0, state.views().size() * ROW + 4 - LIST_H);
             listScroll = (int) Math.max(0, Math.min(max, listScroll - sy * ROW));
@@ -368,6 +493,16 @@ public class BulletinScreen extends AbstractContainerScreen<BulletinMenu> {
 
     @Override
     public boolean keyPressed(int key, int scan, int mods) {
+        if (picking) {
+            if (key == GLFW.GLFW_KEY_ESCAPE) {
+                closePicker();
+                return true;
+            }
+            if (search.isFocused()) {
+                search.keyPressed(key, scan, mods);
+                return true;
+            }
+        }
         if (note != null && note.isFocused() && key != GLFW.GLFW_KEY_ESCAPE) {
             note.keyPressed(key, scan, mods);
             return true;
