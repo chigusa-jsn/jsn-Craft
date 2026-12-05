@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:feather"
+    },
+    {
+      "item": "minecraft:clay_ball"
+    },
+    {
+      "item": "minecraft:prismarine_shard"
+    },
+    {
+      "item": "jsn_craft:aquamarine"
+    }
+  ],
+  "result": {
+    "id": "jsn_craft:spirit_stone",
+    "count": 3
+  }
+}

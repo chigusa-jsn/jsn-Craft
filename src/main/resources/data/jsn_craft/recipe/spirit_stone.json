@@ -12,11 +12,11 @@
       "item": "minecraft:prismarine_shard"
     },
     {
-      "item": "minecraft:echo_shard"
+      "item": "minecraft:lapis_lazuli"
     }
   ],
   "result": {
     "id": "jsn_craft:spirit_stone",
-    "count": 1
+    "count": 2
   }
 }

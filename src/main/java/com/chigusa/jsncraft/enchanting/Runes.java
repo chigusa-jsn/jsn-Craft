@@ -19,8 +19,13 @@ import java.util.function.IntFunction;
  */
 public final class Runes {
 
-    public record Rune(int index, String id, String name, String kinds, Item catalyst, int maxLevel, int unlock,
+    public record Rune(int index, String id, String name, String kinds, java.util.function.Supplier<Item> catalystRef, int maxLevel, int unlock,
                        IntFunction<String> effect) {
+        /** 触媒（mod のアイテムもあるので、使うときに取り出す） */
+        public Item catalyst() {
+            return catalystRef.get();
+        }
+
         public int requiredLevel(int level) {
             return unlock + (level - 1) * 20;
         }
@@ -51,6 +56,10 @@ public final class Runes {
     }
 
     private static void add(String id, String name, String kinds, Item catalyst, int max, int unlock, IntFunction<String> effect) {
+        add(id, name, kinds, () -> catalyst, max, unlock, effect);
+    }
+
+    private static void add(String id, String name, String kinds, java.util.function.Supplier<Item> catalyst, int max, int unlock, IntFunction<String> effect) {
         Rune r = new Rune(LIST_RW.size(), id, name, kinds, catalyst, max, unlock, effect);
         LIST_RW.add(r);
         BY_ID.put(id, r);
@@ -58,14 +67,14 @@ public final class Runes {
 
     static {
         // ---- 近接武器 ----
-        add("frost", "氷結", "W", Items.BLUE_ICE, 3, 1, l -> "当てた敵を" + (2 + l) + "秒間 鈍くする" + (l >= 3 ? "（鈍足II）" : ""));
-        add("vampire", "吸血", "W", Items.FERMENTED_SPIDER_EYE, 3, 5, l -> "与えたダメージの" + 4 * l + "%だけHPが回復");
-        add("inferno", "業火", "W", Items.BLAZE_POWDER, 3, 10, l -> "敵を燃やし、燃えている敵へのダメージ +" + 10 * l + "%");
+        add("frost", "氷結", "W", Items.SNOWBALL, 3, 1, l -> "当てた敵を" + (2 + l) + "秒間 鈍くする" + (l >= 3 ? "（鈍足II）" : ""));
+        add("vampire", "吸血", "W", Items.SPIDER_EYE, 3, 5, l -> "与えたダメージの" + 4 * l + "%だけHPが回復");
+        add("inferno", "業火", "W", Items.FLINT, 3, 10, l -> "敵を燃やし、燃えている敵へのダメージ +" + 10 * l + "%");
         add("thunder", "雷撃", "W", Items.LIGHTNING_ROD, 3, 15, l -> "攻撃の" + 8 * l + "%で落雷（+" + 4 * l + "ダメージ）");
-        add("execute", "処刑", "W", Items.FLINT, 3, 20, l -> "HPが30%以下の敵へのダメージ +" + 20 * l + "%");
+        add("execute", "処刑", "W", Items.BLAZE_ROD, 3, 20, l -> "HPが30%以下の敵へのダメージ +" + 20 * l + "%");
         add("combo", "連撃", "W", Items.GOLD_INGOT, 3, 25, l -> "攻撃の" + 7 * l + "%で、もう一撃（ダメージ50%）");
-        add("wave", "斬撃波", "W", Items.BREEZE_ROD, 3, 30, l -> "当てた敵の周りの敵にも" + 20 * l + "%のダメージ");
-        add("reaper", "魂狩り", "W", Items.SOUL_SAND, 3, 40, l -> "倒した敵の経験値 +" + 50 * l + "%、倒すとHPが" + l + "回復");
+        add("wave", "斬撃波", "W", Items.WIND_CHARGE, 3, 30, l -> "当てた敵の周りの敵にも" + 20 * l + "%のダメージ");
+        add("reaper", "魂狩り", "W", Items.SCULK_CATALYST, 3, 40, l -> "倒した敵の経験値 +" + 50 * l + "%、倒すとHPが" + l + "回復");
         // ---- 弓・クロスボウ ----
         add("recovery", "回収", "B", Items.STRING, 3, 1, l -> "当たった矢（敵でも地面でも）が" + 30 * l + "%で持ち物に戻る。光の矢・効果つきの矢も");
         add("homing", "追尾", "B", Items.ENDER_EYE, 3, 10, l -> "矢が近くの敵（" + (8 + 4 * l) + "ブロック）を追いかける");
@@ -89,8 +98,8 @@ public final class Runes {
         add("self_repair", "自己修復", "WBAT", Items.EMERALD, 3, 30, l -> "持っているだけで2秒ごとに耐久が" + l + "回復");
         // ---- 魔法（武器・防具） ----
         add("mana", "魔力", "WBA", Items.PRISMARINE_CRYSTALS, 3, 1, l -> "最大マナ +" + 10 * l);
-        add("meditation", "瞑想", "WBA", Items.GLOW_BERRIES, 3, 5, l -> "マナ回復 +" + pct(0.4 * l) + "/秒");
-        add("arcane", "魔導", "WBA", Items.AMETHYST_SHARD, 3, 10, l -> "魔法（スキル）の威力 +" + 6 * l + "%");
+        add("meditation", "瞑想", "WBA", () -> com.chigusa.jsncraft.weapon.ModWeapons.SPIRIT_STONE.get(), 3, 30, l -> "マナ回復 +" + pct(0.4 * l) + "/秒");
+        add("arcane", "魔導", "WBA", () -> com.chigusa.jsncraft.weapon.ModWeapons.HOLY_CRYSTAL.get(), 3, 30, l -> "魔法（スキル）の威力 +" + 6 * l + "%");
         add("resonance", "共鳴", "WBA", Items.CLOCK, 3, 15, l -> "スキルのクールタイム -" + 3 * l + "%");
         add("chant", "詠唱", "WBA", Items.BOOK, 3, 20, l -> "ため（詠唱）時間 -" + 8 * l + "%");
         add("mercy", "慈愛", "WBA", Items.GLISTERING_MELON_SLICE, 3, 25, l -> "回復スキルの回復量 +" + 8 * l + "%");

@@ -3,7 +3,7 @@
   "category": "misc",
   "ingredients": [
     {
-      "item": "jsn_craft:crystal"
+      "item": "minecraft:quartz"
     },
     {
       "item": "minecraft:glowstone_dust"
@@ -17,6 +17,6 @@
   ],
   "result": {
     "id": "jsn_craft:holy_crystal",
-    "count": 1
+    "count": 2
   }
 }
