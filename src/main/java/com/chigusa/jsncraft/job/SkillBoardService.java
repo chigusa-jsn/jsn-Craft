@@ -257,11 +257,11 @@ public final class SkillBoardService {
             });
         }
 
-        return new BoardSnapshotPayload(open, stats, boardViews(data, JobType.COMBAT), boardViews(data, JobType.LIFE),
+        return new BoardSnapshotPayload(open, stats, boardViews(player, data, JobType.COMBAT), boardViews(player, data, JobType.LIFE),
                 new ArrayList<>(com.chigusa.jsncraft.quest.QuestService.data(player).titles));
     }
 
-    private static List<BoardView> boardViews(PlayerJobData data, JobType type) {
+    private static List<BoardView> boardViews(ServerPlayer player, PlayerJobData data, JobType type) {
         List<BoardView> out = new ArrayList<>();
         boolean first = true;
         for (ResourceLocation jobId : boardChain(data, type)) {
