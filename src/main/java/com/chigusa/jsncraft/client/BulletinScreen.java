@@ -121,7 +121,7 @@ public class BulletinScreen extends AbstractContainerScreen<BulletinMenu> {
         note.setHint(Component.literal("§8ひとこと（なくてもOK）"));
         addRenderableWidget(note);
         add(postBtns, Button.builder(Component.literal("§l貼り出す"), b -> post()).bounds(x + 172, y + 122, 78, 18).build());
-        add(postBtns, Button.builder(Component.literal("🔍 さがす"), b -> openPicker()).bounds(x + 196, y + 33, 54, 14).build());
+        add(postBtns, Button.builder(Component.literal("さがす"), b -> openPicker()).bounds(x + 196, y + 33, 54, 14).build());
         search = new EditBox(font, x + PK_X + 4, y + 24, 170, 13, Component.literal("さがす"));
         search.setMaxLength(32);
         search.setHint(Component.literal("§8名前で絞りこむ（例：ダイヤ）"));
