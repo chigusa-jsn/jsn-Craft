@@ -18,7 +18,8 @@ public final class CasinoLuck {
             SkillDefinition s = SkillService.passive(p, k);
             if (s != null) e += s.power();
         }
-        return Math.min(0.15, e);
+        e += com.chigusa.jsncraft.saisen.Saisen.casinoBonus(p);   // 賽銭のおみくじの御利益
+        return Math.min(0.2, e);
     }
 
     /** 負けたチップのうち、勝負勘の分だけもどす（テーブルゲーム） */
