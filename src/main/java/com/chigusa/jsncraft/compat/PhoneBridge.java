@@ -198,5 +198,21 @@ public final class PhoneBridge {
         return o.toString();
     }
 
+    // ---------------- スマホの「ビンゴ」アプリ ----------------
+    /** action: get / reroll（cell 番目のマスを引き直す） */
+    public static String bingo(ServerPlayer p, String action, long cell) {
+        String err = null;
+        if (action.equals("reroll")) err = com.chigusa.jsncraft.bingo.Bingo.reroll(p, (int) cell);
+        com.google.gson.JsonObject o = com.google.gson.JsonParser.parseString(com.chigusa.jsncraft.bingo.Bingo.json(p)).getAsJsonObject();
+        if (err != null) o.addProperty("error", err);
+        else if (action.equals("reroll")) o.addProperty("msg", "お題を引き直したよ");
+        return o.toString();
+    }
+
+    /** スマホでつぶやいた・メッセージを送った・写真を撮った（post / message / photo） */
+    public static void bingoEvent(ServerPlayer p, String key) {
+        com.chigusa.jsncraft.bingo.Bingo.external(p, key);
+    }
+
     private PhoneBridge() {}
 }

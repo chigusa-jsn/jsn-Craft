@@ -100,6 +100,7 @@ public final class Warps {
         p.stopRiding();
         p.teleportTo(target, pt.x, pt.y, pt.z, pt.yaw, p.getXRot());
         p.fallDistance = 0;
+        com.chigusa.jsncraft.bingo.Bingo.event(p, "warp");
         target.sendParticles(ParticleTypes.REVERSE_PORTAL, pt.x, pt.y + 1, pt.z, 40, 0.4, 0.8, 0.4, 0.2);
         target.playSound(null, BlockPos.containing(pt.x, pt.y, pt.z), SoundEvents.ENDERMAN_TELEPORT, SoundSource.PLAYERS, 0.8F, 1.2F);
         p.displayClientMessage(Component.literal("「" + pt.name + "」へワープした").withStyle(ChatFormatting.AQUA), true);

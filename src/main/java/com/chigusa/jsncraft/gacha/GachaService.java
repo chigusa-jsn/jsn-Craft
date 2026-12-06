@@ -55,6 +55,7 @@ public final class GachaService {
         p.getPersistentData().putInt(pityKey, pity);
         if (count > 0) {
             CasinoLuck.played(p, (long) pool.price * count, 0);
+            com.chigusa.jsncraft.bingo.Bingo.event(p, "gacha", count);
             p.level().playSound(null, p.blockPosition(), SoundEvents.CHAIN_PLACE, SoundSource.PLAYERS, 0.8F, 1.6F);
         }
         List<ItemStack> prev = new ArrayList<>();

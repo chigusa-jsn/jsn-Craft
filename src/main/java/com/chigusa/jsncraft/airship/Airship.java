@@ -197,7 +197,8 @@ public class Airship extends Entity {
         }
         if (getPassengers().size() >= seats()) return InteractionResult.PASS;
         if (!level().isClientSide) {
-            if (player.startRiding(this) && getPassengers().size() == 1)
+            if (player.startRiding(this) && player instanceof net.minecraft.server.level.ServerPlayer sp0) com.chigusa.jsncraft.bingo.Bingo.event(sp0, "airship");
+            if (getPassengers().size() == 1 && player.getVehicle() == this)
                 player.displayClientMessage(Component.literal("操縦：W/S 前後・A/D 旋回・スペース 上昇・ダッシュキー 下降・しゃがみで降りる").withStyle(ChatFormatting.AQUA), true);
         }
         return InteractionResult.sidedSuccess(level().isClientSide);

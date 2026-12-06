@@ -206,6 +206,7 @@ public final class LoginBonus {
         d.streak = d.last == today - 1 ? d.streak + 1 : 1;
         d.last = today;
         d.total++;
+        com.chigusa.jsncraft.bingo.Bingo.event(p, "loginbonus");
         if (d.stamps >= t.days().size()) d.stamps = 0;
         int day = d.stamps;
         d.stamps++;

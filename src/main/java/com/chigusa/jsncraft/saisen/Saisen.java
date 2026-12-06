@@ -121,6 +121,7 @@ public final class Saisen {
             return;
         }
         tag(p).putLong(DAY, today);
+        com.chigusa.jsncraft.bingo.Bingo.event(p, "omikuji");
         // おみくじ
         int[] w = WEIGHT[tier];
         int sum = 0;

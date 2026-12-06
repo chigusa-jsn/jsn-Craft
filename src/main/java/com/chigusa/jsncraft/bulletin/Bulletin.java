@@ -182,6 +182,7 @@ public final class Bulletin {
         // 納品した人へ：報酬
         for (ItemStack s : r.rewards) giveOrDrop(p, s.copy());
         if (r.chips > 0) Chips.give(p, r.chips);
+        com.chigusa.jsncraft.bingo.Bingo.event(p, "bulletin");
         d.setDirty();
         p.containerMenu.broadcastChanges();
         p.level().playSound(null, p.blockPosition(), SoundEvents.PLAYER_LEVELUP, SoundSource.PLAYERS, 0.7F, 1.4F);

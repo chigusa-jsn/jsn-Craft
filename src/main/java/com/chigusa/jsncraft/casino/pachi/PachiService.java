@@ -164,6 +164,7 @@ public final class PachiService {
                     d.putInt("bonus", type);
                     d.putInt("bonusOut", 0);
                     d.putInt(type == 1 ? "big" : "reg", d.getInt(type == 1 ? "big" : "reg") + 1);
+                    com.chigusa.jsncraft.bingo.Bingo.event(p, "pachislot_bonus");
                     d.putInt("games", 0);
                     event = 4;
                     d.putInt("chain", 1);

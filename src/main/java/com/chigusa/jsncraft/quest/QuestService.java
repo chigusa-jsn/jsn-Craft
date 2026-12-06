@@ -153,6 +153,7 @@ public final class QuestService {
             if (o.type().equals("deliver_chips")) com.chigusa.jsncraft.casino.Chips.take(player, o.count());
         }
         q.active.remove(id);
+        com.chigusa.jsncraft.bingo.Bingo.event(player, "quest");
         if (com.chigusa.jsncraft.job.Trials.isTrial(id)) {
             // 試練の依頼は報酬なし：報告したらすぐ達成
             q.completed.put(id, LocalDate.now().toEpochDay());
@@ -246,10 +247,12 @@ public final class QuestService {
 
     public static void onBreak(ServerPlayer player, BlockState state) {
         onAction(player, "break_block", target -> matchesBlock(target, state));
+        com.chigusa.jsncraft.bingo.Bingo.onBreak(player, state);
     }
 
     public static void onKill(ServerPlayer player, Entity victim) {
         onAction(player, "kill_entity", target -> matchesEntity(target, victim));
+        com.chigusa.jsncraft.bingo.Bingo.onKill(player, victim);
     }
 
     /** 職業の作業（料理・鍛冶・採掘など）をした。目標 job_action の target は "cook" や "break_block|#c:ores" */
@@ -263,6 +266,7 @@ public final class QuestService {
     /** Party Dungeon でダンジョンをクリアした */
     public static void onDungeonClear(ServerPlayer player, String dungeonId, String dungeonName, String difficulty) {
         int rank = com.chigusa.jsncraft.compat.DungeonBridge.diffRank(difficulty);
+        com.chigusa.jsncraft.bingo.Bingo.onDungeon(player, rank, com.chigusa.jsncraft.compat.DungeonBridge.diffRank("hard"));
         onAction(player, "clear_dungeon", target -> {
             String[] parts = target.split("@", 2);
             boolean same = parts[0].equals(dungeonId) || parts[0].equals(dungeonName) || parts[0].equals("*");

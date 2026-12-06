@@ -163,6 +163,7 @@ public final class PachinkoService {
                     s.roundTicks = 0;
                     s.interval = 40;
                     d.putInt("jackpots", d.getInt("jackpots") + 1);
+                    com.chigusa.jsncraft.bingo.Bingo.event(p, "pachinko_hit");
                     p.level().playSound(null, p.blockPosition(), SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundSource.BLOCKS, 1, 1);
                 } else if (d.getInt("mode") == 2) {
                     int j = d.getInt("jitan") - 1;

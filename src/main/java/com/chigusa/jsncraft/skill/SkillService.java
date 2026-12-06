@@ -185,6 +185,7 @@ public final class SkillService {
         ResourceService.tryUseStamina(player, skill.stamina());
         ResourceService.tryUseMana(player, skill.mana());
         d.readyAt.put(id.toString(), now + Math.round(skill.cooldown() * 20));
+        com.chigusa.jsncraft.bingo.Bingo.event(player, "skill");
         // 技が自分で結果を出した（ポーカーの役など）ときは、技の名前で上書きしない
         if (player.getPersistentData().getLong(SAID_KEY) != player.level().getGameTime())
             player.displayClientMessage(Component.empty().append(skill.name().copy()).withStyle(ChatFormatting.AQUA), true);
@@ -309,6 +310,7 @@ public final class SkillService {
 
     /** 職業レベルが上がったとき：新しく覚えたスキルを知らせる。 */
     public static void onLevelUp(ServerPlayer player, ResourceLocation jobId, int oldLevel, int newLevel) {
+        com.chigusa.jsncraft.bingo.Bingo.event(player, "joblevel", newLevel - oldLevel);
         JobDefinition def = JobManager.INSTANCE.get(jobId);
         if (def == null) return;
         boolean any = false;

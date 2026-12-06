@@ -135,9 +135,11 @@ public final class CardService {
             List<CardList.Card> pool = CardList.COLLECT.stream().filter(c -> c.rarity() == rr).toList();
             CardList.Card c = pool.get(p.getRandom().nextInt(pool.size()));
             out.add(c);
+            if (c.rarity() >= 2) com.chigusa.jsncraft.bingo.Bingo.event(p, "card_rare");
             if (c.rarity() >= 3)
                 PhoneBridge.news(p, p.getName().getString() + " がカードパックから" + CardStats.RARITY[c.rarity()] + "「" + CardItem.name(c).getString() + "」を当てた！", "casino");
         }
+        com.chigusa.jsncraft.bingo.Bingo.event(p, "cardpack");
         return out;
     }
 
