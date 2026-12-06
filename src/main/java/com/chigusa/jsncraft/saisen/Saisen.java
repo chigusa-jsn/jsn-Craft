@@ -115,7 +115,7 @@ public final class Saisen {
         level.playSound(null, pos, SoundEvents.BELL_BLOCK, SoundSource.BLOCKS, 0.7F, 1.2F);
         level.sendParticles(ParticleTypes.END_ROD, pos.getX() + 0.5, pos.getY() + 1.1, pos.getZ() + 0.5, 6 + tier * 6, 0.3, 0.3, 0.3, 0.02);
 
-        long today = LocalDate.now().toEpochDay();
+        long today = com.chigusa.jsncraft.loginbonus.LoginBonus.today();   // ログインボーナスと同じ（日本時間の朝5時）で切り替わる
         if (tag(p).getLong(DAY) == today) {
             p.displayClientMessage(Component.literal("§eお賽銭を入れた（" + AMOUNT_NAME[tier] + "）。おみくじは明日また引けるよ"), true);
             return;
@@ -145,7 +145,7 @@ public final class Saisen {
         ItemStack paper = new ItemStack(Items.PAPER);
         paper.set(DataComponents.CUSTOM_NAME, Component.literal("おみくじ【" + FORTUNE[r] + "】").withStyle(COLOR[r]).withStyle(s -> s.withItalic(false)));
         paper.set(DataComponents.LORE, new ItemLore(List.of(
-                Component.literal(LocalDate.now() + " に引いた").withStyle(ChatFormatting.GRAY),
+                Component.literal(LocalDate.ofEpochDay(today) + " に引いた").withStyle(ChatFormatting.GRAY),
                 Component.literal(bless).withStyle(ChatFormatting.DARK_PURPLE))));
         if (!p.getInventory().add(paper)) p.drop(paper, false);
     }
