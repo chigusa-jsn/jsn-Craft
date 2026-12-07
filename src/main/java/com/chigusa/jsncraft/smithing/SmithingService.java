@@ -144,8 +144,8 @@ public final class SmithingService {
             int now = plus + up;
             if (now >= 15) {
                 String verb = now >= MAX_PLUS ? " を極限まで鍛え上げた！！" : now >= 25 ? " を伝説の域まで鍛え上げた！" : " を鍛え上げた！";
-                level.getServer().getPlayerList().broadcastSystemMessage(Component.literal("⚒ " + player.getGameProfile().getName() + " が ")
-                        .withStyle(ChatFormatting.GOLD).append(item.getHoverName().copy()).append(Component.literal(verb).withStyle(ChatFormatting.GOLD)), false);
+                player.sendSystemMessage(Component.literal("⚒ ")
+                        .withStyle(ChatFormatting.GOLD).append(item.getHoverName().copy()).append(Component.literal(verb).withStyle(ChatFormatting.GOLD)));
             }
             if (now >= 20) {
                 level.sendParticles(ParticleTypes.END_ROD, c.x, c.y + 0.4, c.z, 30, 0.3, 0.6, 0.3, 0.08);

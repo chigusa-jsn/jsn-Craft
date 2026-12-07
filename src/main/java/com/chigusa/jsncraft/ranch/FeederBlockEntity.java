@@ -33,6 +33,9 @@ public class FeederBlockEntity extends BlockEntity {
         return items;
     }
 
+    /** エサが届く半径・繁殖させる上限（同じ種類で） */
+    public static final int RANGE = 2, MAX_SAME = 5;
+
     public static void serverTick(Level level, BlockPos pos, BlockState state, FeederBlockEntity be) {
         if (level.getGameTime() % 100 != (pos.asLong() & 63) % 100 || !(level instanceof ServerLevel sl)) return;
         // 近く（16ブロック）に獣飼いがいるときだけ繁殖させる
@@ -44,13 +47,16 @@ public class FeederBlockEntity extends BlockEntity {
             }
         }
         int fed = 0;
-        for (Animal a : sl.getEntitiesOfClass(Animal.class, new AABB(pos).inflate(6))) {
+        // 同じ種類が近く（半径8）に5体以上いたら、その種類はもう繁殖させない
+        java.util.Map<net.minecraft.world.entity.EntityType<?>, Integer> count = new java.util.HashMap<>();
+        for (Animal a : sl.getEntitiesOfClass(Animal.class, new AABB(pos).inflate(8))) count.merge(a.getType(), 1, Integer::sum);
+        for (Animal a : sl.getEntitiesOfClass(Animal.class, new AABB(pos).inflate(RANGE))) {
             if (fed >= 4) break;
             int slot = foodSlot(be, a);
             if (slot < 0) continue;
             if (a.isBaby()) {
                 a.ageUp(AgeableMobHelper.growSeconds(a), true);   // 子どもは早く育つ
-            } else if (rancher != null && a.getAge() == 0 && a.canFallInLove() && !a.isInLove()) {
+            } else if (rancher != null && count.getOrDefault(a.getType(), 0) < MAX_SAME && a.getAge() == 0 && a.canFallInLove() && !a.isInLove()) {
                 a.setInLove(rancher);
             } else {
                 continue;

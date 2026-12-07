@@ -191,7 +191,10 @@ public class JobChangeScreen extends Screen {
             y += 16;
         }
         int reasonColor = sel.current() ? 0xFFD700 : sel.canChange() ? 0x55FF55 : 0xFF5555;
-        g.drawString(font, sel.reason(), x, y, reasonColor);
+        for (var line : font.split(sel.reason(), w - LIST_W - 26)) {
+            g.drawString(font, line, x, y, reasonColor);
+            y += 10;
+        }
         if (resetMode) {
             int ry = top + h - 74;
             g.fill(left + LIST_W + 12, ry - 4, left + w - 6, top + h - 28, 0xC0201030);

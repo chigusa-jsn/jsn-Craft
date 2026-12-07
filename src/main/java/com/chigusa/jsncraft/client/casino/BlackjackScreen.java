@@ -25,7 +25,7 @@ public class BlackjackScreen extends Screen {
     private boolean fresh = true;      // 開いた直後の最初の状態は「結果」として扱わない
     private CasinoPayloads.BjState state;
     private String message = "";
-    private Button deal, hit, stand, dbl, split, betButton;
+    private Button deal, hit, stand, dbl, split, fold, betButton;
 
     public BlackjackScreen(BlockPos pos) {
         super(Component.literal("ブラックジャック"));
@@ -47,6 +47,8 @@ public class BlackjackScreen extends Screen {
         stand = addRenderableWidget(Button.builder(Component.literal("スタンド"), b -> act(Blackjack.ACT_STAND)).bounds(left + 166, y, 44, 18).build());
         dbl = addRenderableWidget(Button.builder(Component.literal("ダブル"), b -> act(Blackjack.ACT_DOUBLE)).bounds(left + 214, y, 38, 18).build());
         split = addRenderableWidget(Button.builder(Component.literal("分ける"), b -> act(Blackjack.ACT_SPLIT)).bounds(left + 256, y, 36, 18).build());
+        fold = addRenderableWidget(Button.builder(Component.literal("降りる"), b -> act(Blackjack.ACT_SURRENDER)).bounds(left + 256, y - 22, 36, 18)
+                .tooltip(net.minecraft.client.gui.components.Tooltip.create(Component.literal("最初の2枚のときだけ。かけの半分が戻る"))).build());
     }
 
     private Component betLabel() {
@@ -80,7 +82,9 @@ public class BlackjackScreen extends Screen {
         if (!s.playing() && !s.hands().isEmpty() && (wasPlaying || s.payout() > 0 || anyResult(s))) {
             long bet = 0;
             for (int b : s.bets()) bet += b;
-            if (s.payout() > bet) {
+            if (s.results().contains(Blackjack.R_FOLD)) {
+                message = "§7降りた（§e" + CasinoUi.fmt(s.payout()) + " 枚§7もどった）";
+            } else if (s.payout() > bet) {
                 message = "§a§l勝ち！ §e+" + CasinoUi.fmt(s.payout()) + " 枚";
                 CasinoUi.sound(s.results().contains(Blackjack.R_BJ) ? SoundEvents.UI_TOAST_CHALLENGE_COMPLETE : SoundEvents.PLAYER_LEVELUP, 1.2F);
             } else if (s.payout() == bet && bet > 0) {
@@ -153,6 +157,7 @@ public class BlackjackScreen extends Screen {
                     case Blackjack.R_LOSE -> " §c負け";
                     case Blackjack.R_PUSH -> " §e引き分け";
                     case Blackjack.R_BJ -> " §6§lBJ！";
+                    case Blackjack.R_FOLD -> " §7降りた";
                     default -> "";
                 };
                 g.drawString(font, "§fあなた： §e" + label(state.hands().get(h)) + " §7（" + state.bets().get(h) + "枚）" + res, x - 2, y - 12, 0xFFFFFF);
@@ -171,6 +176,7 @@ public class BlackjackScreen extends Screen {
         hit.active = canAct;
         stand.active = canAct;
         dbl.active = canAct && cur.size() == 2;
+        fold.active = canAct && state.hands().size() == 1 && cur.size() == 2;
         split.active = canAct && state.hands().size() == 1 && cur.size() == 2
                 && Math.min(10, cur.get(0) % 13 + 1) == Math.min(10, cur.get(1) % 13 + 1);
         super.render(g, mx, my, pt);

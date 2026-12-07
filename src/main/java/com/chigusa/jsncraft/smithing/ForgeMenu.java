@@ -19,7 +19,7 @@ import org.jetbrains.annotations.Nullable;
  * / 5 製作：素材で作れる物の番号+1（Lvが足りなければ負）/ 6 鍛冶のレベル
  */
 public class ForgeMenu extends AbstractContainerMenu {
-    public static final int CAN_ENHANCE = 1, CAN_REFORGE1 = 2, CAN_REFORGE2 = 4, CAN_REPAIR = 8, CAN_CRAFT = 16;
+    public static final int CAN_ENHANCE = 1, CAN_REFORGE1 = 2, CAN_REFORGE2 = 4, CAN_REPAIR = 8, CAN_CRAFT = 16, DIVINE = 32;
     public static final int ST_EMPTY = 0, ST_NOT_SMITH = 1, ST_CANT = 2, ST_OK = 3, ST_MAX = 4;
 
     private final Container container;
@@ -54,6 +54,7 @@ public class ForgeMenu extends AbstractContainerMenu {
                         if (item.isEmpty()) yield SmithingService.canCraft(lv, item, mat) ? CAN_CRAFT : 0;
                         int f = 0;
                         if (SmithingService.canEnhance(sp, be)) f |= CAN_ENHANCE;
+                        if (com.chigusa.jsncraft.skill.TimedFlags.get(sp, "divine_forge") > 0) f |= DIVINE;
                         if (!kinds.isEmpty() && !SmithTraits.pool(mat.getItem(), kinds).isEmpty()) {
                             f |= CAN_REFORGE1;
                             if (SmithingService.traitSlots(sp) >= 2) f |= CAN_REFORGE2;

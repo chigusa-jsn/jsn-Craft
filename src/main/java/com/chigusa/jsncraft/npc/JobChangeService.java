@@ -116,8 +116,17 @@ public final class JobChangeService {
                         .append(" Lv." + r.level() + " 以上（今 Lv." + have + "）")
                         .withStyle(met ? ChatFormatting.GREEN : ChatFormatting.RED));
             }
+            // 上位職の解放の試練（受付嬢の依頼）
+            Component unlock = null;
+            if (!current && ok) {
+                unlock = com.chigusa.jsncraft.job.Trials.checkUnlock(player, data, id, def);
+                if (unlock != null) {
+                    ok = false;
+                    reqs.add(Component.literal("解放の試練（受付嬢の依頼）：まだ").withStyle(ChatFormatting.RED));
+                }
+            }
             Component reason = current ? Component.literal("今この職業です")
-                    : ok ? Component.literal("転職できます") : Component.literal("条件が足りません");
+                    : ok ? Component.literal("転職できます") : unlock != null ? unlock : Component.literal("条件が足りません");
             out.add(new JobEntry(id.toString(), def.name(), def.type().getSerializedName(), def.tier().getSerializedName(),
                     data.level(id), def.maxLevel(), current, !current && ok, reason, reqs));
         }

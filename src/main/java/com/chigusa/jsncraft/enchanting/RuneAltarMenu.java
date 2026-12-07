@@ -101,6 +101,7 @@ public class RuneAltarMenu extends AbstractContainerMenu {
 
     public ItemStack item() { return container.getItem(0); }
     public ItemStack catalyst() { return container.getItem(2); }
+    public ItemStack lapisStack() { return container.getItem(1); }
 
     @Override
     public boolean clickMenuButton(Player player, int id) {

@@ -235,13 +235,20 @@ public final class FarmingService {
     public static void onBreak(BlockEvent.BreakEvent event) {
         if (event.isCanceled() || !(event.getPlayer() instanceof ServerPlayer player)) return;
         ServerLevel level = (ServerLevel) event.getLevel();
-        if (isMature(level, event.getPos(), event.getState())) onHarvested(player, level, event.getPos(), event.getState());
+        if (isMature(level, event.getPos(), event.getState())) {
+            // スイカ・カボチャは壊れたあと茎が離れて「実っていない」扱いになるので、ここで覚えておく
+            if (event.getState().is(Blocks.MELON) || event.getState().is(Blocks.PUMPKIN)) MATURE_BROKEN.add(event.getPos().immutable());
+            onHarvested(player, level, event.getPos(), event.getState());
+        }
     }
+
+    private static final java.util.Set<BlockPos> MATURE_BROKEN = new java.util.HashSet<>();
 
     @SubscribeEvent
     public static void onDrops(BlockDropsEvent event) {
         if (!(event.getBreaker() instanceof ServerPlayer player)) return;
-        if (!isMature(event.getLevel(), event.getPos(), event.getState())) return;
+        boolean broken = MATURE_BROKEN.remove(event.getPos());
+        if (!broken && !isMature(event.getLevel(), event.getPos(), event.getState())) return;
         List<ItemStack> extra = new ArrayList<>();
         List<ItemStack> base = new ArrayList<>();
         for (ItemEntity e : event.getDrops()) base.add(e.getItem());

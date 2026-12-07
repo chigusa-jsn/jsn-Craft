@@ -265,6 +265,26 @@ public class RuneAltarScreen extends AbstractContainerScreen<RuneAltarMenu> {
         }
     }
 
+    /** 触媒があと何個いるか（「（あと N 個）」） */
+    private String catalystShort(int mode) {
+        int need = menu.check(mode, 3);
+        if (need <= 0) return "";
+        net.minecraft.world.item.Item want = null;
+        if (mode == 0) {
+            Runes.Rune r = Runes.get(menu.selectedRune());
+            if (r != null) want = r.catalyst();
+        } else if (mode == 1) {
+            var rows = enchRows();
+            if (!rows.isEmpty()) {
+                var e = rows.get(Math.floorMod(menu.selectedEnch(), rows.size()));
+                want = EnchantingService.limitCatalyst(menu.check(mode, 4) - e.getKey().value().getMaxLevel());
+            }
+        }
+        ItemStack c = menu.catalyst();
+        int have = want != null && c.is(want) ? c.getCount() : 0;
+        return "（あと " + Math.max(1, need - have) + " 個）";
+    }
+
     private Component status(int st, int mode) {
         String s = switch (st) {
             case EnchantingService.NO_RUNES -> "§7魔紋が刻まれていない";
@@ -275,8 +295,8 @@ public class RuneAltarScreen extends AbstractContainerScreen<RuneAltarMenu> {
             case EnchantingService.LEVEL_LOW -> "§c付与の腕が足りない";
             case EnchantingService.MAX -> "§6最大レベルです";
             case EnchantingService.SLOTS_FULL -> "§c魔紋の枠がいっぱい（" + menu.runeSlots() + "つまで）";
-            case EnchantingService.NO_LAPIS -> "§cラピスが足りない";
-            case EnchantingService.NO_CATALYST -> mode == 3 ? "§c触媒の枠に魔紋消しを置こう" : "§c触媒が足りない";
+            case EnchantingService.NO_LAPIS -> "§cラピスが足りない（あと " + Math.max(1, menu.check(mode, 1) - menu.lapisStack().getCount()) + " 個）";
+            case EnchantingService.NO_CATALYST -> mode == 3 ? "§c触媒の枠に魔紋消しを置こう" : "§c触媒が足りない" + catalystShort(mode);
             case EnchantingService.NO_XP -> "§c経験値レベルが足りない";
             case EnchantingService.NOT_AT_MAX -> "§7まず最大レベルまで上げよう";
             case EnchantingService.OVER_LIMIT -> "§c今はこれ以上超えられない";

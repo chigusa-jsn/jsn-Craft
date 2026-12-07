@@ -303,10 +303,14 @@ public class ForgeScreen extends AbstractContainerScreen<ForgeMenu> {
     private long flashUntil;
     private final java.util.Random rnd = new java.util.Random();
 
+    /** 神匠の一撃が効いている（外しても成功） */
+    private boolean divine;
+
     private void startGame() {
         if ((menu.flags() & ForgeMenu.CAN_ENHANCE) == 0 || game || craftMode) return;
         click(0);
         game = true;
+        divine = (menu.flags() & ForgeMenu.DIVINE) != 0;
         strike = 0;
         finishAt = 0;
         java.util.Arrays.fill(marks, -1);
@@ -358,7 +362,7 @@ public class ForgeScreen extends AbstractContainerScreen<ForgeMenu> {
             if (m == 0) miss++;
             if (m == 2) perfect++;
         }
-        if (miss >= 2) return 0;
+        if (miss >= 2) return divine ? 1 : 0;
         if (miss == 0 && perfect >= 4) return 2;
         return 1;
     }

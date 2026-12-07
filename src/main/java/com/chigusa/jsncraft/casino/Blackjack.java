@@ -18,9 +18,9 @@ import java.util.concurrent.ConcurrentHashMap;
  */
 public final class Blackjack {
     public static final int[] BETS = {1, 5, 10, 50, 100, 500, 1000, 5000, 10000};
-    public static final int ACT_DEAL = 0, ACT_HIT = 1, ACT_STAND = 2, ACT_DOUBLE = 3, ACT_SPLIT = 4;
+    public static final int ACT_DEAL = 0, ACT_HIT = 1, ACT_STAND = 2, ACT_DOUBLE = 3, ACT_SPLIT = 4, ACT_SURRENDER = 5;
     /** 結果：0=まだ 1=勝ち 2=負け 3=引き分け 4=ブラックジャック */
-    public static final int R_NONE = 0, R_WIN = 1, R_LOSE = 2, R_PUSH = 3, R_BJ = 4;
+    public static final int R_NONE = 0, R_WIN = 1, R_LOSE = 2, R_PUSH = 3, R_BJ = 4, R_FOLD = 5;
 
     static final class Hand {
         final List<Integer> cards = new ArrayList<>();
@@ -118,8 +118,8 @@ public final class Blackjack {
             h.cards.add(draw(t, r));
             t.dealer.add(draw(t, r));
             t.playing = true;
-            // どちらかがブラックジャックなら、すぐに決着
-            if (blackjack(h.cards) || blackjack(t.dealer)) {
+            // 自分がブラックジャックなら、すぐに決着（ディーラーのブラックジャックは、降りるかどうか選んでから）
+            if (blackjack(h.cards)) {
                 h.done = true;
                 finish(p, t, false);
                 return;
@@ -129,6 +129,26 @@ public final class Blackjack {
         }
         if (!t.playing) return;
         Hand h = t.hands.get(t.current);
+        // 降りる：最初の2枚のときだけ。かけの半分が戻る
+        if (act == ACT_SURRENDER) {
+            if (t.hands.size() != 1 || h.cards.size() != 2) return;
+            h.done = true;
+            h.result = R_FOLD;
+            long back = h.bet / 2;
+            if (back > 0) Chips.give(p, back);
+            CasinoLuck.played(p, h.bet, back);
+            CasinoLuck.refund(p, h.bet - back);
+            t.playing = false;
+            p.containerMenu.broadcastChanges();
+            send(p, t, back);
+            return;
+        }
+        // ディーラーがブラックジャックなら、降りなかった時点で決着
+        if (blackjack(t.dealer)) {
+            h.done = true;
+            finish(p, t, false);
+            return;
+        }
         switch (act) {
             case ACT_HIT -> {
                 h.cards.add(draw(t, r));

@@ -133,6 +133,7 @@ public final class SkillService {
     }
 
     public static void cast(ServerPlayer player, int slot) {
+        if (player.isDeadOrDying() || player.isSpectator()) return;
         PlayerSkillData d = data(player);
         if (slot < 0 || slot >= usableSlots(player)) return;
         ResourceLocation id = ResourceLocation.tryParse(d.slots.get(slot));

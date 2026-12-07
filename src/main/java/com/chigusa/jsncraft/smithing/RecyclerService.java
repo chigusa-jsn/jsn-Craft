@@ -47,6 +47,9 @@ public final class RecyclerService {
         if (id.getNamespace().equals("jsn_storage")) return true;
         // 食べ物（金のリンゴ・金のニンジンなど）は分解しない：材料が増える抜け道になるため
         if (stack.has(DataComponents.FOOD) || stack.getItem().components().has(DataComponents.FOOD)) return true;
+        // 分解できるのは装備（武器・防具・道具）と装飾品だけ。鉱石・インゴット・ブロックなどは通す
+        if (stack.getItem() instanceof com.chigusa.jsncraft.jewelry.JewelryItem) return false;
+        if (!stack.isDamageableItem()) return true;
         return parts(level, stack.getItem()).isEmpty();
     }
 
@@ -169,6 +172,22 @@ public final class RecyclerService {
         double rate = rate(smithLevel);
         double dur = 1.0;
         if (one.getMaxDamage() > 0) dur = Durability.broken(one) ? 0.3 : 0.3 + 0.7 * Durability.ratio(one);
+        if (one.getItem() instanceof com.chigusa.jsncraft.jewelry.JewelryItem j) {
+            // 装飾品：材料の金属（特別製は2つの材料）と、はめた宝石
+            if (j.unique() != null) {
+                int a = roll(j.unique().aCount() * rate, r), b = roll(j.unique().bCount() * rate, r);
+                if (a > 0) add(out, new ItemStack(j.unique().a().get(), a));
+                if (b > 0) add(out, new ItemStack(j.unique().b().get(), b));
+            } else if (j.tier() != null) {
+                int m = roll(j.tier().count() * rate, r);
+                if (m > 0) add(out, new ItemStack(j.tier().metal().get(), m));
+            }
+            for (String g : j.data(one).gems()) {
+                var gem = com.chigusa.jsncraft.jewelry.Jewels.gem(g);
+                if (gem != null && r.nextDouble() < rate) add(out, new ItemStack(com.chigusa.jsncraft.jewelry.ModJewelry.GEMS.get(gem.index()).get()));
+            }
+            return out;
+        }
         for (var e : parts(level, one.getItem()).entrySet()) {
             int n = roll(e.getValue() * rate * dur, r);
             if (n > 0) add(out, new ItemStack(e.getKey(), n));

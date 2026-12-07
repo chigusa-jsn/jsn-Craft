@@ -70,6 +70,19 @@ import java.util.Map;
 /** 魔紋の効果。能力値になるものは装備の能力値に足し、それ以外はできごとに合わせて動く。 */
 @EventBusSubscriber(modid = JsnCraft.MODID)
 public final class RuneEffects {
+    /** 爆裂矢の爆発：ノックバック 3割、プレイヤーには当てない */
+    private static final net.minecraft.world.level.ExplosionDamageCalculator BLAST_CALC = new net.minecraft.world.level.ExplosionDamageCalculator() {
+        @Override
+        public boolean shouldDamageEntity(net.minecraft.world.level.Explosion explosion, net.minecraft.world.entity.Entity entity) {
+            return !(entity instanceof net.minecraft.world.entity.player.Player) && super.shouldDamageEntity(explosion, entity);
+        }
+
+        @Override
+        public float getKnockbackMultiplier(net.minecraft.world.entity.Entity entity) {
+            return entity instanceof net.minecraft.world.entity.player.Player ? 0F : 0.3F;
+        }
+    };
+
 
     /** 魔紋が起こしたダメージの間だけ立てる目印（効果が連鎖しないように） */
     private static final ThreadLocal<Boolean> RUNE = ThreadLocal.withInitial(() -> false);
@@ -381,7 +394,8 @@ public final class RuneEffects {
 
         int blast = t.getInt("blast");
         if (blast > 0) {
-            level.explode(arrow, at.x, at.y, at.z, 0.6F + 0.4F * blast, Level.ExplosionInteraction.NONE);
+            // ノックバックは弱め（プレイヤーは吹き飛ばさない・ダメージもなし）
+            level.explode(arrow, null, BLAST_CALC, at.x, at.y, at.z, 0.6F + 0.4F * blast, false, Level.ExplosionInteraction.NONE);
         }
         if (hit instanceof EntityHitResult ehr && ehr.getEntity() instanceof LivingEntity target && owner != null) {
             int th = t.getInt("thunder_arrow");

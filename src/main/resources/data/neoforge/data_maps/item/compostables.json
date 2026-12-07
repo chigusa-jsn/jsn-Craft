@@ -1,0 +1,103 @@
+{
+  "values": {
+    "jsn_craft:tomato_seeds": {
+      "chance": 0.3
+    },
+    "jsn_craft:cabbage_seeds": {
+      "chance": 0.3
+    },
+    "jsn_craft:chili_seeds": {
+      "chance": 0.3
+    },
+    "jsn_craft:hops_seeds": {
+      "chance": 0.3
+    },
+    "jsn_craft:herb_seeds": {
+      "chance": 0.3
+    },
+    "jsn_craft:vigor_herb_seeds": {
+      "chance": 0.3
+    },
+    "jsn_craft:moon_herb_seeds": {
+      "chance": 0.3
+    },
+    "jsn_craft:antidote_herb_seeds": {
+      "chance": 0.3
+    },
+    "jsn_craft:fire_herb_seeds": {
+      "chance": 0.3
+    },
+    "jsn_craft:grape_sapling": {
+      "chance": 0.3
+    },
+    "jsn_craft:lemon_sapling": {
+      "chance": 0.3
+    },
+    "jsn_craft:ume_sapling": {
+      "chance": 0.3
+    },
+    "jsn_craft:tea_sapling": {
+      "chance": 0.3
+    },
+    "jsn_craft:coffee_sapling": {
+      "chance": 0.3
+    },
+    "jsn_craft:rice": {
+      "chance": 0.3
+    },
+    "jsn_craft:onion": {
+      "chance": 0.65
+    },
+    "jsn_craft:soybean": {
+      "chance": 0.3
+    },
+    "jsn_craft:barley": {
+      "chance": 0.3
+    },
+    "jsn_craft:tomato": {
+      "chance": 0.65
+    },
+    "jsn_craft:cabbage": {
+      "chance": 0.65
+    },
+    "jsn_craft:chili": {
+      "chance": 0.3
+    },
+    "jsn_craft:hops": {
+      "chance": 0.3
+    },
+    "jsn_craft:grape": {
+      "chance": 0.65
+    },
+    "jsn_craft:lemon": {
+      "chance": 0.65
+    },
+    "jsn_craft:ume": {
+      "chance": 0.65
+    },
+    "jsn_craft:tea": {
+      "chance": 0.3
+    },
+    "jsn_craft:coffee": {
+      "chance": 0.3
+    },
+    "jsn_craft:herb": {
+      "chance": 0.3
+    },
+    "jsn_craft:vigor_herb": {
+      "chance": 0.3
+    },
+    "jsn_craft:moon_herb": {
+      "chance": 0.3
+    },
+    "jsn_craft:antidote_herb": {
+      "chance": 0.3
+    },
+    "jsn_craft:fire_herb": {
+      "chance": 0.3
+    },
+    "jsn_craft:mandrake": {
+      "chance": 0.3
+    }
+  }
+}

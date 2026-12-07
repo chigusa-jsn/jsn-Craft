@@ -372,11 +372,16 @@ public class JobScreen extends Screen {
         g.pose().translate(-originX, -originY, 0);
         double mx = originX + (mouseX - originX) / zoom, my = originY + (mouseY - originY) / zoom;
 
-        // 線
+        // 線（同じ線を2回描かない・探すのは表で）
+        java.util.Map<String, NodeView> byId = new java.util.HashMap<>();
+        for (NodeView n : v.nodes()) byId.put(n.id(), n);
+        java.util.Set<String> drawn = new java.util.HashSet<>();
         for (NodeView n : v.nodes()) {
             for (String linkId : n.links()) {
-                NodeView other = find(v, linkId);
+                NodeView other = byId.get(linkId);
                 if (other == null) continue;
+                String key = n.id().compareTo(linkId) < 0 ? n.id() + "|" + linkId : linkId + "|" + n.id();
+                if (!drawn.add(key)) continue;
                 boolean lit = v.isUnlocked(n.id()) && v.isUnlocked(other.id());
                 int color = lit ? 0xFFFFC14D : 0xFF3A3A4A;
                 int ax = nodeX(v, originX, other), ay = nodeY(v, originY, other);
@@ -476,7 +481,12 @@ public class JobScreen extends Screen {
     /** 先のとがった六角形（上下がとがる）を塗る */
     private static void fillHex(GuiGraphics g, int cx, int cy, int r, int color) {
         float halfW = r * 0.866F;
+        // まん中の太いところは1枚の四角で、上下のとがったところだけ1行ずつ
+        int band = (int) Math.floor(r / 2F - 0.5F);
+        int hw = Math.round(halfW);
+        g.fill(cx - hw, cy - band - 1, cx + hw, cy + band + 1, color);
         for (int dy = -r; dy < r; dy++) {
+            if (dy >= -band - 1 && dy <= band) continue;
             float ady = Math.abs(dy + 0.5F);
             float w = ady <= r / 2F ? halfW : halfW * (r - ady) / (r / 2F);
             if (w <= 0) continue;
@@ -486,12 +496,15 @@ public class JobScreen extends Screen {
 
     /** 2点をまっすぐな線でつなぐ（六角形ボード用） */
     private static void straight(GuiGraphics g, int ax, int ay, int bx, int by, int color) {
-        int steps = Math.max(Math.abs(bx - ax), Math.abs(by - ay));
-        for (int i = 0; i <= steps; i++) {
-            int x = ax + (bx - ax) * i / Math.max(1, steps);
-            int y = ay + (by - ay) * i / Math.max(1, steps);
-            g.fill(x - 1, y - 1, x + 1, y + 1, color);
-        }
+        // 点を並べず、回した細長い四角1枚で描く（重くならないように）
+        float dx = bx - ax, dy = by - ay;
+        float len = (float) Math.sqrt(dx * dx + dy * dy);
+        if (len < 0.5F) return;
+        g.pose().pushPose();
+        g.pose().translate(ax, ay, 0);
+        g.pose().mulPose(com.mojang.math.Axis.ZP.rotation((float) Math.atan2(dy, dx)));
+        g.fill(0, -1, Math.round(len) + 1, 1, color);
+        g.pose().popPose();
     }
 
     // ---- 操作 ----
