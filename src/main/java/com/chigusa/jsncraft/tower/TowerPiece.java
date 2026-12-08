@@ -32,7 +32,7 @@ public class TowerPiece extends StructurePiece {
     private final int size;
     private final long seed;
 
-    static final int[] RADIUS = {3, 4, 6}, FLOORS = {3, 5, 6}, FLOOR_H = {5, 6, 6};
+    static final int[] RADIUS = {7, 7, 7}, FLOORS = {3, 5, 8}, FLOOR_H = {6, 6, 6};
     private static final int FOUNDATION = 14;
 
     public TowerPiece(BlockPos origin, String theme, int size, long seed) {
