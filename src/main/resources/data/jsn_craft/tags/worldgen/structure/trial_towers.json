@@ -1,0 +1,13 @@
+{
+  "values": [
+    "jsn_craft:tower_overworld_small",
+    "jsn_craft:tower_overworld_medium",
+    "jsn_craft:tower_overworld_large",
+    "jsn_craft:tower_nether_small",
+    "jsn_craft:tower_nether_medium",
+    "jsn_craft:tower_nether_large",
+    "jsn_craft:tower_end_small",
+    "jsn_craft:tower_end_medium",
+    "jsn_craft:tower_end_large"
+  ]
+}

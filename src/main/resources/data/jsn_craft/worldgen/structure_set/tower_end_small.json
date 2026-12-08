@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "jsn_craft:tower_end_small",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 73104007,
+    "spacing": 24,
+    "separation": 8
+  }
+}

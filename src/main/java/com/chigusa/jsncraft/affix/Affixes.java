@@ -52,6 +52,15 @@ public final class Affixes {
     public static final String[] RARITY_NAME = {"コモン", "アンコモン", "レア", "スーパーレア", "レジェンド"};
     public static final ChatFormatting[] RARITY_COLOR = {ChatFormatting.WHITE, ChatFormatting.GREEN, ChatFormatting.AQUA, ChatFormatting.LIGHT_PURPLE, ChatFormatting.GOLD};
     public static final int[] RARITY_WEIGHT = {50, 30, 14, 5, 1};
+    /** 試練の塔の宝物庫から出た未鑑定（ふつう / 強化の試練） */
+    public static final int[] TOWER_WEIGHT = {45, 30, 17, 6, 2}, OMINOUS_WEIGHT = {20, 30, 30, 15, 5};
+
+    /** 未鑑定の出どころ（0 ふつう / 1 塔 / 2 強化の試練）に合わせたレア度の重み */
+    public static int[] weightsFor(ItemStack s) {
+        CustomData cd = s.get(DataComponents.CUSTOM_DATA);
+        int src = cd == null ? 0 : cd.getUnsafe().getCompound(KEY).getInt("src");
+        return src == 2 ? OMINOUS_WEIGHT : src == 1 ? TOWER_WEIGHT : RARITY_WEIGHT;
+    }
     public static final int[] AFFIX_COUNT = {1, 2, 3, 4, 4};
     /** レア度ごとの数値の幅（0〜1 のどこからどこまで） */
     private static final double[] LO = {0.0, 0.1, 0.3, 0.5, 0.7}, HI = {0.4, 0.6, 0.75, 0.9, 1.0};
@@ -242,6 +251,11 @@ public final class Affixes {
         write(s, new Data(true, 0, List.of()));
     }
 
+    public static void setUnidentified(ItemStack s, int src) {
+        setUnidentified(s);
+        if (src > 0) CustomData.update(DataComponents.CUSTOM_DATA, s, t -> t.getCompound(KEY).putInt("src", src));
+    }
+
     public static boolean isUnidentified(ItemStack s) {
         Data d = read(s);
         return d != null && d.unidentified();
@@ -359,7 +373,10 @@ public final class Affixes {
         Data d = read(s);
         if (d == null) return out;
         if (d.unidentified()) {
+            int[] w = weightsFor(s);
             out.add(Component.literal("◆ 未鑑定 ─ 能力：？？？").withStyle(ChatFormatting.DARK_PURPLE));
+            if (w == OMINOUS_WEIGHT) out.add(Component.literal("  強化の試練の宝物庫から（レア度が出やすい）").withStyle(ChatFormatting.RED));
+            else if (w == TOWER_WEIGHT) out.add(Component.literal("  試練の塔の宝物庫から（レア度が少し出やすい）").withStyle(ChatFormatting.YELLOW));
             out.add(Component.literal("  工房の親方に鑑定してもらおう").withStyle(ChatFormatting.DARK_GRAY));
             return out;
         }

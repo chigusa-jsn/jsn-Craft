@@ -938,5 +938,6 @@
   "item.jsn_craft.gear_shard": "Gear Shard",
   "entity.jsn_craft.workshop_master": "Workshop Master",
   "item.jsn_craft.workshop_master_spawn_egg": "Workshop Master Spawn Egg",
-  "attribute.name.jsn_craft.dodge_distance": "Dodge Distance"
+  "attribute.name.jsn_craft.dodge_distance": "Dodge Distance",
+  "block.jsn_craft.tower_vault": "Tower Vault"
 }

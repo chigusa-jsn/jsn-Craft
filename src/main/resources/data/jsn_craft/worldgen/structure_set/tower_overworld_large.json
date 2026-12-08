@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "jsn_craft:tower_overworld_large",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 73104003,
+    "spacing": 40,
+    "separation": 14
+  }
+}

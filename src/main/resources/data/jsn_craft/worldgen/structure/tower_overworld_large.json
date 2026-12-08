@@ -1,0 +1,9 @@
+{
+  "type": "jsn_craft:trial_tower",
+  "biomes": "#jsn_craft:has_trial_tower_overworld",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "beard_thin",
+  "theme": "overworld",
+  "size": 2
+}

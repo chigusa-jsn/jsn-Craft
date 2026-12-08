@@ -64,7 +64,7 @@ public final class WorkshopService {
         Affixes.Gear g = Affixes.gearOf(s.getItem());
         if (g == null || !Affixes.isUnidentified(s)) return "§c未鑑定の職業装備を手に持ってね";
         if (!Money.pay(p, appraiseCost(g.tier()))) return "§cお金が足りない（チップ" + appraiseCost(g.tier()) + "枚分）";
-        int r = Affixes.rollWithPity(p, Affixes.RARITY_WEIGHT);
+        int r = Affixes.rollWithPity(p, Affixes.weightsFor(s));
         Affixes.write(s, Affixes.roll(p.getRandom(), g.kind(), r));
         celebrate(p, s, r, "鑑定");
         return "§a鑑定した！ → " + Affixes.RARITY_NAME[r];

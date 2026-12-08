@@ -1,0 +1,9 @@
+{
+  "type": "jsn_craft:trial_tower",
+  "biomes": "#jsn_craft:has_trial_tower_nether",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none",
+  "theme": "nether",
+  "size": 2
+}

@@ -42,6 +42,7 @@ public class JsnCraft {
         com.chigusa.jsncraft.down.ModGraves.init(); // 墓
         com.chigusa.jsncraft.affix.ModAffix.init(); // ハクスラ装備（かけら・工房の親方）
         com.chigusa.jsncraft.affix.AffixDrops.register(modEventBus); // 宝箱に未鑑定の装備
+        com.chigusa.jsncraft.tower.ModTowers.register(modEventBus); // 試練の塔
         com.chigusa.jsncraft.cooking.ModCooking.register(modEventBus); // 調理台と料理
         com.chigusa.jsncraft.farming.ModCrops.register(modEventBus); // 新しい作物と食材
         ModTabs.init(); // クリエイティブのタブ（突然変異のスポーンエッグもここ）

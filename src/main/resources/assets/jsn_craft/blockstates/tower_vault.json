@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "jsn_craft:block/tower_vault"
+    }
+  }
+}
