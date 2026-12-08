@@ -153,7 +153,19 @@ public final class PetCommon {
         @Override
         public boolean canContinueToUse() {
             ServerPlayer o = owner(mob);
-            return o != null && mob.getTarget() == null && mob.distanceToSqr(o) > 6 && !mob.getNavigation().isDone();
+            // 道が途切れても、近づくまでは続ける（すぐ止まってついてこなかった）
+            return o != null && mob.getTarget() == null && mob.distanceToSqr(o) > 9;
+        }
+
+        @Override
+        public boolean requiresUpdateEveryTick() {
+            return true;
+        }
+
+        @Override
+        public void start() {
+            ServerPlayer o = owner(mob);
+            if (o != null) mob.getNavigation().moveTo(o, speed);
         }
 
         @Override
@@ -167,7 +179,12 @@ public final class PetCommon {
                 mob.getNavigation().stop();
                 return;
             }
-            if (mob.tickCount % 10 == 0) mob.getNavigation().moveTo(o, speed);
+            if (mob.tickCount % 10 == 0 || mob.getNavigation().isDone()) mob.getNavigation().moveTo(o, speed);
+            // 道が見つからないまま離れすぎたら、そばへワープ
+            if (mob.getNavigation().isDone() && mob.distanceToSqr(o) > 12 * 12) {
+                Vec3 to = o.position().add(o.getRandom().nextDouble() * 2 - 1, 0.2, o.getRandom().nextDouble() * 2 - 1);
+                mob.moveTo(to.x, to.y, to.z, mob.getYRot(), mob.getXRot());
+            }
         }
 
         @Override

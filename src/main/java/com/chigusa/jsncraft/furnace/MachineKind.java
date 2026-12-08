@@ -7,7 +7,7 @@ import net.minecraft.server.level.ServerPlayer;
 /** 職業の作業台の種類：大きい炉（鍛冶師）／コークス炉（掘り師）／製材台（伐り手） */
 public enum MachineKind {
     BIG_FURNACE("big_furnace", "大きい炉", "鍛冶師", true, 60),
-    COKE_OVEN("coke_oven", "コークス炉", "掘り師", false, 100),
+    COKE_OVEN("coke_oven", "コークス炉", "掘り師", false, 200),
     SAWMILL("sawmill", "製材台", "伐り手", false, 30);
 
     public final String id, name, job;

@@ -198,7 +198,9 @@ public class MachineBlockEntity extends BlockEntity {
                 case COKE_OVEN -> "coke";
                 case SAWMILL -> "saw";
             };
-            JobService.onAction(p, rule -> rule.action().equals(action), bonusApplies(kind, out.isEmpty() ? in : in) ? 1.0 : 0.5);
+            // 石・丸石を焼いたときは経験値を1少なく（掘り師 3→2、鉱脈王 4→3）
+            double stoneMul = sf > 0 ? 2.0 / 3.0 : 1.0;
+            JobService.onAction(p, rule -> rule.action().equals(action), (bonusApplies(kind, out.isEmpty() ? in : in) ? 1.0 : 0.5) * stoneMul);
         }
         be.setChanged();
     }
