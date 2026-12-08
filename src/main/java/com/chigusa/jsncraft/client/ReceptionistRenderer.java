@@ -33,6 +33,7 @@ public class ReceptionistRenderer extends HumanoidMobRenderer<ReceptionistEntity
         public static void onRegisterRenderers(EntityRenderersEvent.RegisterRenderers event) {
             event.registerEntityRenderer(ModEntities.RECEPTIONIST.get(), ReceptionistRenderer::new);
             event.registerEntityRenderer(ModEntities.JOB_MASTER.get(), JobMasterRenderer::new);
+            event.registerEntityRenderer(com.chigusa.jsncraft.affix.ModAffix.WORKSHOP_MASTER.get(), WorkshopMasterRenderer::new);
         }
     }
 }

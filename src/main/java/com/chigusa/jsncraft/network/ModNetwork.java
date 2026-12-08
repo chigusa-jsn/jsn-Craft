@@ -13,7 +13,7 @@ import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 
 public final class ModNetwork {
     public static void register(RegisterPayloadHandlersEvent event) {
-        PayloadRegistrar registrar = event.registrar("25");
+        PayloadRegistrar registrar = event.registrar("26");
         com.chigusa.jsncraft.casino.CasinoNetwork.register(registrar);
         // サーバー → クライアント
         registrar.playToClient(JobSyncPayload.TYPE, JobSyncPayload.STREAM_CODEC, ModNetwork::handleJobSync);
@@ -25,6 +25,12 @@ public final class ModNetwork {
                 (p, c) -> c.enqueueWork(() -> com.chigusa.jsncraft.client.DownedHud.state(p.down(), p.ticks(), p.revive())));
         registrar.playToClient(com.chigusa.jsncraft.down.DownPayloads.Graves.TYPE, com.chigusa.jsncraft.down.DownPayloads.Graves.STREAM_CODEC,
                 (p, c) -> c.enqueueWork(() -> com.chigusa.jsncraft.client.DownedHud.graves(p.graves())));
+        registrar.playToClient(com.chigusa.jsncraft.affix.WorkshopPayloads.State.TYPE, com.chigusa.jsncraft.affix.WorkshopPayloads.State.STREAM_CODEC,
+                (p, c) -> c.enqueueWork(() -> com.chigusa.jsncraft.client.WorkshopScreen.receive(p.json(), p.open())));
+        registrar.playToServer(com.chigusa.jsncraft.affix.WorkshopPayloads.Action.TYPE, com.chigusa.jsncraft.affix.WorkshopPayloads.Action.STREAM_CODEC,
+                (p, c) -> c.enqueueWork(() -> {
+                    if (c.player() instanceof ServerPlayer sp) com.chigusa.jsncraft.affix.WorkshopService.handle(sp, p.action(), p.arg(), p.item());
+                }));
         registrar.playToClient(QuestListPayload.TYPE, QuestListPayload.STREAM_CODEC, ModNetwork::handleQuestList);
         registrar.playToClient(OpenTabPayload.TYPE, OpenTabPayload.STREAM_CODEC, ModNetwork::handleOpenTab);
         registrar.playToClient(SkillPayloads.State.TYPE, SkillPayloads.State.STREAM_CODEC,

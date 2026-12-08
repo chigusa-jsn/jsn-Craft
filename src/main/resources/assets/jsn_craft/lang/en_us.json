@@ -934,5 +934,8 @@
   "item.jsn_craft.house_kit": "House Kit",
   "key.jsn_craft.nameplate": "Toggle Nameplates",
   "key.jsn_craft.card_binder": "Open Equipped Card Binder",
-  "block.jsn_craft.grave": "Grave"
+  "block.jsn_craft.grave": "Grave",
+  "item.jsn_craft.gear_shard": "Gear Shard",
+  "entity.jsn_craft.workshop_master": "Workshop Master",
+  "item.jsn_craft.workshop_master_spawn_egg": "Workshop Master Spawn Egg"
 }

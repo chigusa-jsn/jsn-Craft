@@ -934,5 +934,8 @@
   "item.jsn_craft.house_kit": "家キット",
   "key.jsn_craft.nameplate": "頭の上の表示の切り替え",
   "key.jsn_craft.card_binder": "装備中のカードバインダーを開く",
-  "block.jsn_craft.grave": "墓"
+  "block.jsn_craft.grave": "墓",
+  "item.jsn_craft.gear_shard": "装備のかけら",
+  "entity.jsn_craft.workshop_master": "工房の親方",
+  "item.jsn_craft.workshop_master_spawn_egg": "工房の親方のスポーンエッグ"
 }
