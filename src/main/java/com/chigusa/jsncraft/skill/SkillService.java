@@ -165,6 +165,7 @@ public final class SkillService {
             fail(player, needs);
             return;
         }
+        ResourceService.topUp(player, (float) skill.mana(), (float) skill.stamina());
         var res = ResourceService.get(player);
         if (res.stamina < skill.stamina()) {
             fail(player, "スタミナが足りません");
@@ -215,7 +216,7 @@ public final class SkillService {
         if ((path.startsWith("lancer/") || path.startsWith("sea_lancer/"))
                 && !(item instanceof com.chigusa.jsncraft.weapon.JobSpearItem) && !(item instanceof net.minecraft.world.item.TridentItem))
             return "槍の技は槍かトライデントを持っていないと使えません";
-        if ((path.startsWith("brawler/") || path.startsWith("fist_god/")) && !player.getMainHandItem().isEmpty())
+        if ((path.startsWith("brawler/") || path.startsWith("fist_god/")) && !com.chigusa.jsncraft.combat.FistEvents.bareHand(player))
             return "拳の技は素手のときだけ使えます";
         if ((path.startsWith("assassin/") || path.startsWith("reaper/")) && !(item instanceof com.chigusa.jsncraft.weapon.DaggerItem))
             return "暗殺の技は短剣を持っていないと使えません";

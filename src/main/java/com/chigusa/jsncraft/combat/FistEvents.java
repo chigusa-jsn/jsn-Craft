@@ -18,7 +18,7 @@ public final class FistEvents {
     @SubscribeEvent
     public static void onDamage(LivingIncomingDamageEvent event) {
         if (!(event.getSource().getEntity() instanceof ServerPlayer p) || event.getSource().getDirectEntity() != p) return;
-        if (HitFlags.SKILL.get() || !p.getMainHandItem().isEmpty()) return;
+        if (HitFlags.SKILL.get() || !bareHand(p)) return;
         float add = 0;
         ItemStack g = GauntletItem.equipped(p);
         if (g.getItem() instanceof GauntletItem gi) {
@@ -32,6 +32,16 @@ public final class FistEvents {
             SkillDefinition ki = SkillService.passive(p, "fist_ki_master");
             FistSkills.addKi(p, ki != null ? 2 : 1);
         }
+    }
+
+    /**
+     * 素手で戦える状態か：右手が空、または籠手（Curios）を付けていて右手に武器・道具を持っていない
+     * （ブロックや食べ物を拾って右手に入ってしまっても殴れるように）
+     */
+    public static boolean bareHand(net.minecraft.world.entity.player.Player p) {
+        ItemStack main = p.getMainHandItem();
+        if (main.isEmpty()) return true;
+        return !GauntletItem.equipped(p).isEmpty() && !main.isDamageableItem();
     }
 
     private FistEvents() {}

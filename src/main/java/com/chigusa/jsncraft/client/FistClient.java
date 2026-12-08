@@ -66,7 +66,7 @@ public final class FistClient {
     }
 
     static boolean barehandedWithGauntlets(AbstractClientPlayer p) {
-        return p != null && p.getMainHandItem().isEmpty() && !GauntletItem.equipped(p).isEmpty();
+        return p != null && !GauntletItem.equipped(p).isEmpty() && com.chigusa.jsncraft.combat.FistEvents.bareHand(p);
     }
 
     @EventBusSubscriber(modid = JsnCraft.MODID, value = Dist.CLIENT)
