@@ -73,10 +73,10 @@ public final class PetCommon {
         return 0;
     }
 
-    /** 呼び出したときの強さ：獣使いの腕・主人の体力・スキルのダメージで上がる */
+    /** 呼び出したときの強さ：獣使いの腕・主人の体力（最大2倍まで）・スキルのダメージで上がる */
     public static void applyStats(Mob m, ServerPlayer p, double baseHp, double baseDmg) {
         int lv = beastLevel(p);
-        double hp = baseHp * (1 + 0.03 * lv) * Math.max(1.0, p.getMaxHealth() / 20.0);
+        double hp = baseHp * (1 + 0.03 * lv) * Math.min(2.0, Math.max(1.0, p.getMaxHealth() / 20.0));   // 主人のHPの分は最大2倍まで
         double dmg = baseDmg * (1 + 0.025 * lv) * (1 + p.getAttributeValue(ModAttributes.SKILL_DAMAGE));
         var h = m.getAttribute(Attributes.MAX_HEALTH);
         if (h != null) h.setBaseValue(hp);
