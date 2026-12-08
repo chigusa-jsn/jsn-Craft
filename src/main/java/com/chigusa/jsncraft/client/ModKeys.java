@@ -21,12 +21,17 @@ public final class ModKeys {
     public static final KeyMapping NAMEPLATE = new KeyMapping(
             "key.jsn_craft.nameplate", GLFW.GLFW_KEY_N, "key.categories.jsn_craft");
 
+    /** パーティーの仲間を順にえらぶ（バフ・回復の相手）。もう一周でえらばない（目線の先）にもどる */
+    public static final KeyMapping SELECT_ALLY = new KeyMapping(
+            "key.jsn_craft.select_ally", GLFW.GLFW_KEY_V, "key.categories.jsn_craft");
+
     @EventBusSubscriber(modid = JsnCraft.MODID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
     public static final class Register {
         @SubscribeEvent
         public static void onRegisterKeys(RegisterKeyMappingsEvent event) {
             event.register(OPEN_MENU);
             event.register(NAMEPLATE);
+            event.register(SELECT_ALLY);
         }
     }
 
@@ -39,6 +44,9 @@ public final class ModKeys {
                 if (mc.player != null && mc.screen == null) {
                     PacketDistributor.sendToServer(OpenMenuPayload.INSTANCE);
                 }
+            }
+            while (SELECT_ALLY.consumeClick()) {
+                if (mc.player != null && mc.screen == null) PartyHud.cycleSelected();
             }
             while (NAMEPLATE.consumeClick()) {
                 if (mc.player != null && mc.screen == null) NameplateRenderer.cycle();

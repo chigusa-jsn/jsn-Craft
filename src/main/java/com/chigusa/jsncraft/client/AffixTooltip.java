@@ -14,6 +14,17 @@ import java.util.List;
 /** ハクスラ装備のツールチップ：名前をレア度の色にして、すぐ下にレア度と能力を出す */
 @EventBusSubscriber(modid = JsnCraft.MODID, value = Dist.CLIENT)
 public final class AffixTooltip {
+    /** 名前を付けた道具でも、強化の「+N」が見えるように */
+    @SubscribeEvent(priority = EventPriority.HIGHEST)
+    public static void onPlus(ItemTooltipEvent e) {
+        var st = e.getItemStack();
+        if (!st.has(net.minecraft.core.component.DataComponents.CUSTOM_NAME) || e.getToolTip().isEmpty()) return;
+        int plus = com.chigusa.jsncraft.smithing.SmithData.plus(st);
+        if (plus <= 0) return;
+        e.getToolTip().set(0, Component.literal("+" + plus + " ").withStyle(com.chigusa.jsncraft.smithing.SmithData.plusColor(plus), net.minecraft.ChatFormatting.BOLD)
+                .append(e.getToolTip().get(0).copy()));
+    }
+
     @SubscribeEvent(priority = EventPriority.HIGH)
     public static void onTooltip(ItemTooltipEvent e) {
         var d = Affixes.read(e.getItemStack());

@@ -38,6 +38,7 @@ public class DamageNumberParticle extends Particle {
         switch (style) {
             case 1 -> { r = 1.0F; g = 0.85F; b = 0.25F; }
             case 2 -> { r = 0.5F; g = 0.85F; b = 1.0F; }
+            case 3 -> { r = 0.4F; g = 1.0F; b = 0.45F; }   // 回復
             default -> { r = 1.0F; g = 1.0F; b = 1.0F; }
         }
     }

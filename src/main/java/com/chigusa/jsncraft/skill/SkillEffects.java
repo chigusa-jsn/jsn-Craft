@@ -48,7 +48,14 @@ public final class SkillEffects {
     public static boolean activate(ServerPlayer player, SkillDefinition s) {
         if (s.effect().startsWith("mage_")) return com.chigusa.jsncraft.magic.MageSpells.cast(player, s);
         if (s.effect().startsWith("spirit_")) return com.chigusa.jsncraft.magic.SpiritSpells.cast(player, s);
-        if (s.effect().startsWith("holy_")) return com.chigusa.jsncraft.magic.HolySpells.cast(player, s);
+        if (s.effect().startsWith("holy_")) {
+            com.chigusa.jsncraft.magic.HealNumbers.CASTER.set(player);
+            try {
+                return com.chigusa.jsncraft.magic.HolySpells.cast(player, s);
+            } finally {
+                com.chigusa.jsncraft.magic.HealNumbers.CASTER.remove();
+            }
+        }
         if (s.effect().startsWith("upper_")) return com.chigusa.jsncraft.combat.UpperSkills.cast(player, s);
         if (s.effect().startsWith("axe_")) return com.chigusa.jsncraft.combat.AxeSkills.cast(player, s);
         if (s.effect().startsWith("bow_")) return com.chigusa.jsncraft.combat.BowSkills.cast(player, s);
@@ -776,6 +783,14 @@ public final class SkillEffects {
         inst.addTransientModifier(new AttributeModifier(mod, amount, op));
         long until = player.level().getGameTime() + Math.round(seconds * 20);
         BUFFS.put(player.getUUID() + "|" + mod, new Buff(player.getUUID(), attr, mod, until));
+        // 残り時間をエフェクトのアイコンで見せる（1秒以上の強化だけ）
+        if (seconds >= 1) {
+            var eff = com.chigusa.jsncraft.buff.BuffEffects.forAttribute(attr);
+            var cur = player.getEffect(eff);
+            int ticks = (int) Math.round(seconds * 20);
+            if (cur == null || cur.getDuration() < ticks)
+                player.addEffect(new net.minecraft.world.effect.MobEffectInstance(eff, ticks, 0, false, false, true));
+        }
     }
 
     private static boolean potion(ServerPlayer player, SkillDefinition s) {

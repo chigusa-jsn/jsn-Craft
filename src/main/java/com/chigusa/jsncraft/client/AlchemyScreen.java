@@ -140,7 +140,7 @@ public class AlchemyScreen extends AbstractContainerScreen<AlchemyMenu> {
                     boolean locked = alv < t.unlock();
                     g.drawString(font, font.plainSubstrByWidth(t.name(), LIST_W - 40), x + LIST_X + 18, ly + 4, locked ? 0xFF7A7068 : 0xFFF0E8D8, false);
                     if (locked) {
-                        String lv = RuneText.level(t.unlock());
+                        String lv = RuneText.level(t.unlock(), "錬金の賢者");
                         g.drawString(font, lv, x + LIST_X + LIST_W - 2 - font.width(lv), ly + 4, 0xFF9A7A6A, false);
                     } else {
                         g.renderItem(new ItemStack(t.main().get()), x + LIST_X + LIST_W - 17, ly);
@@ -312,7 +312,7 @@ public class AlchemyScreen extends AbstractContainerScreen<AlchemyMenu> {
                     tip.add(Component.literal("主素材：").withStyle(ChatFormatting.GRAY).append(t.main().get().getDescription().copy().withStyle(ChatFormatting.AQUA)));
                     for (String s : Elixirs.describe(t, 1, 1)) tip.add(Component.literal(s).withStyle(ChatFormatting.WHITE));
                     if (!t.dustName().isEmpty()) tip.add(Component.literal("香にすると「" + t.dustName() + "」").withStyle(ChatFormatting.DARK_GRAY));
-                    tip.add(Component.literal("作れる：" + RuneText.level(t.unlock())).withStyle(ChatFormatting.GRAY));
+                    tip.add(Component.literal("作れる：" + RuneText.level(t.unlock(), "錬金の賢者")).withStyle(ChatFormatting.GRAY));
                 } else if (i < rows.size() && rows.get(i) <= -2) {
                     Elixirs.Additive a = Elixirs.ADDITIVES.get(-2 - rows.get(i));
                     tip.add(a.item().get().getDescription().copy().withStyle(ChatFormatting.AQUA));

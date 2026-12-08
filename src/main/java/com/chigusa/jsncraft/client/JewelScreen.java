@@ -151,7 +151,7 @@ public class JewelScreen extends AbstractContainerScreen<JewelMenu> {
                 boolean locked = lv < t.unlock();
                 g.renderItem(new ItemStack(t.metal().get()), x + LIST_X, ly);
                 g.drawString(font, t.name(), x + LIST_X + 18, ly + 4, locked ? 0xFF7A8490 : 0xFFF0F0F0, false);
-                String info = locked ? RuneText.level(t.unlock()) : "穴" + t.sockets() + " ×" + Jewels.num(t.power());
+                String info = locked ? RuneText.level(t.unlock(), "宝飾師") : "穴" + t.sockets() + " ×" + Jewels.num(t.power());
                 g.drawString(font, info, x + LIST_X + LIST_W - 2 - font.width(info), ly + 4, locked ? 0xFF9A7A6A : 0xFFE0C870, false);
             } else if (r < 300) {
                 Jewels.Gem gem = Jewels.GEMS.get(r - 200);
@@ -352,7 +352,7 @@ public class JewelScreen extends AbstractContainerScreen<JewelMenu> {
                     tip.add(Component.literal(t.name() + "の台座").withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD));
                     tip.add(Component.literal("金属：").append(t.metal().get().getDescription()).append("×" + t.count()).withStyle(ChatFormatting.WHITE));
                     tip.add(Component.literal("宝石の穴 " + t.sockets() + "・効果 ×" + Jewels.num(t.power())).withStyle(ChatFormatting.WHITE));
-                    tip.add(Component.literal("作れる：" + RuneText.level(t.unlock())).withStyle(ChatFormatting.GRAY));
+                    tip.add(Component.literal("作れる：" + RuneText.level(t.unlock(), "宝飾師")).withStyle(ChatFormatting.GRAY));
                 } else if (r >= 200 && r < 300) {
                     tip.addAll(gemTip(Jewels.GEMS.get(r - 200)));
                 } else if (r >= 300) {

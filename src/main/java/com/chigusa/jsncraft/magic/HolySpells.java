@@ -97,6 +97,12 @@ public final class HolySpells {
 
     /** 目線の先の仲間（いなければ自分） */
     static ServerPlayer lookAlly(ServerPlayer p, double range) {
+        // パーティーの体力表示でえらんだ仲間がいれば、その人
+        java.util.UUID sel = com.chigusa.jsncraft.party.PartyManager.SELECTED.get(p.getUUID());
+        if (sel != null) {
+            ServerPlayer o = p.server.getPlayerList().getPlayer(sel);
+            if (o != null && o.isAlive() && o.level() == p.level() && o.distanceTo(p) <= range) return o;
+        }
         Vec3 eye = p.getEyePosition(), look = p.getLookAngle();
         ServerPlayer best = p;
         double bestDot = 0.92;
@@ -382,6 +388,7 @@ public final class HolySpells {
     private static boolean guardian(ServerPlayer p, SkillDefinition s) {
         ServerPlayer t = lookAlly(p, s.radius());
         TimedFlags.set(t, "holy_guardian", s.power(), s.duration());
+        t.addEffect(new net.minecraft.world.effect.MobEffectInstance(com.chigusa.jsncraft.buff.BuffEffects.GUARD, (int) Math.round(s.duration() * 20), 0, false, false, true));
         ServerLevel level = p.serverLevel();
         level.sendParticles(ParticleTypes.TOTEM_OF_UNDYING, t.getX(), t.getY() + 1, t.getZ(), 30, 0.4, 0.8, 0.4, 0.2);
         Vfx.magicCircle(level, t.position(), 1.4F, 30, Circle.HOLY);

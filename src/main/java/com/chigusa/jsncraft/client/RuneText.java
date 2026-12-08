@@ -12,7 +12,12 @@ public final class RuneText {
 
     /** 付与の腕のレベルを「Lv20」「刻印師 Lv15」の形に */
     public static String level(int req) {
-        return req > 50 ? "刻印師 Lv" + (req - 50) : "Lv" + req;
+        return level(req, "刻印師");
+    }
+
+    /** 上位職の名前を指定する版（宝飾師・賢者など） */
+    public static String level(int req, String upper) {
+        return req > 50 ? upper + " Lv" + (req - 50) : "Lv" + req;
     }
 
     /** dark = 暗い背景（ツールチップ）用の色、false なら明るい背景（本）用 */

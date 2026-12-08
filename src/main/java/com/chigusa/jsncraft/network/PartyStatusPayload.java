@@ -16,7 +16,11 @@ public record PartyStatusPayload(List<Member> members) implements CustomPacketPa
     public static final Type<PartyStatusPayload> TYPE = new Type<>(JsnCraft.id("party_status"));
 
     public record Member(String uuid, String name, float hp, float maxHp, float mana, float maxMana,
-                         boolean leader, boolean dead) {
+                         boolean leader, boolean dead, List<String> effects) {
+        public Member(String uuid, String name, float hp, float maxHp, float mana, float maxMana, boolean leader, boolean dead) {
+            this(uuid, name, hp, maxHp, mana, maxMana, leader, dead, List.of());
+        }
+
         public static final Codec<Member> CODEC = RecordCodecBuilder.create(i -> i.group(
                 Codec.STRING.fieldOf("uuid").forGetter(Member::uuid),
                 Codec.STRING.fieldOf("name").forGetter(Member::name),
@@ -25,7 +29,8 @@ public record PartyStatusPayload(List<Member> members) implements CustomPacketPa
                 Codec.FLOAT.fieldOf("mana").forGetter(Member::mana),
                 Codec.FLOAT.fieldOf("max_mana").forGetter(Member::maxMana),
                 Codec.BOOL.fieldOf("leader").forGetter(Member::leader),
-                Codec.BOOL.fieldOf("dead").forGetter(Member::dead)
+                Codec.BOOL.fieldOf("dead").forGetter(Member::dead),
+                Codec.STRING.listOf().optionalFieldOf("effects", List.of()).forGetter(Member::effects)
         ).apply(i, Member::new));
     }
 

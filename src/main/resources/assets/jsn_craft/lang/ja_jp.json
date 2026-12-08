@@ -939,5 +939,13 @@
   "entity.jsn_craft.workshop_master": "工房の親方",
   "item.jsn_craft.workshop_master_spawn_egg": "工房の親方のスポーンエッグ",
   "attribute.name.jsn_craft.dodge_distance": "ドッジロールの距離",
-  "block.jsn_craft.tower_vault": "塔の宝物庫"
+  "block.jsn_craft.tower_vault": "塔の宝物庫",
+  "effect.jsn_craft.buff_guard": "守りの加護",
+  "effect.jsn_craft.buff_armor": "鉄壁",
+  "effect.jsn_craft.buff_attack": "攻撃の強化",
+  "effect.jsn_craft.buff_speed": "すばやさ",
+  "effect.jsn_craft.buff_magic": "魔力の高まり",
+  "effect.jsn_craft.buff_luck": "幸運の風",
+  "effect.jsn_craft.buff_other": "強化",
+  "key.jsn_craft.select_ally": "仲間をえらぶ（バフ・回復の相手）"
 }

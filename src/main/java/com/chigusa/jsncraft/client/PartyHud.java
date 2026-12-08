@@ -25,7 +25,27 @@ import java.util.List;
 public final class PartyHud {
 
     private static final float SCALE = 0.6F;
-    private static final int W = 110, BAR_H = 8, MP_H = 3, ENTRY_H = 26;
+    private static final int W = 110, BAR_H = 8, MP_H = 3, ENTRY_H = 38;
+    /** えらんでいる仲間（空 = だれもえらんでいない） */
+    private static String selected = "";
+
+    public static void cycleSelected() {
+        Minecraft mc = Minecraft.getInstance();
+        String self = mc.player.getUUID().toString();
+        java.util.List<String> ids = new java.util.ArrayList<>();
+        for (Member m : PartyStatusPayload.client) if (!m.uuid().equals(self)) ids.add(m.uuid());
+        if (ids.isEmpty()) {
+            selected = "";
+        } else {
+            int i = ids.indexOf(selected);
+            selected = i + 1 >= ids.size() ? "" : ids.get(i + 1);
+        }
+        net.neoforged.neoforge.network.PacketDistributor.sendToServer(new com.chigusa.jsncraft.network.SelectAllyPayload(selected));
+        String name = "";
+        for (Member m : PartyStatusPayload.client) if (m.uuid().equals(selected)) name = m.name();
+        mc.player.displayClientMessage(net.minecraft.network.chat.Component.literal(selected.isEmpty()
+                ? "バフ・回復の相手：目線の先" : "バフ・回復の相手：" + name), true);
+    }
 
     private static void render(GuiGraphics g, DeltaTracker delta) {
         Minecraft mc = Minecraft.getInstance();
@@ -49,8 +69,13 @@ public final class PartyHud {
         int y = 0;
         for (Member m : members) {
             if (m.uuid().equals(self)) continue;
-            String name = (m.leader() ? "★ " : "") + m.name();
-            g.drawString(font, name, 0, y, m.dead() ? 0xFF888888 : 0xFFFFFFFF, true);
+            boolean sel = m.uuid().equals(selected);
+            String name = (sel ? "▶ " : "") + (m.leader() ? "★ " : "") + m.name();
+            if (sel) {
+                g.fill(-3, y - 2, W + 3, y + ENTRY_H - 4, 0x40FFE070);
+                g.fill(-3, y - 2, -2, y + ENTRY_H - 4, 0xFFFFE070);
+            }
+            g.drawString(font, name, 0, y, m.dead() ? 0xFF888888 : sel ? 0xFFFFE070 : 0xFFFFFFFF, true);
             int by = y + 10;
             // HP
             g.fill(-1, by - 1, W + 1, by + BAR_H + 1, 0xC0000000);
@@ -65,6 +90,26 @@ public final class PartyHud {
             g.fill(0, my, W, my + MP_H, 0xFF142A5A);
             float mpRatio = m.maxMana() <= 0 ? 0 : Math.max(0, Math.min(1, m.mana() / m.maxMana()));
             g.fill(0, my, Math.round(W * mpRatio), my + MP_H, 0xFF3A7BD8);
+            // かかっているエフェクト（アイコンと残り秒）
+            int ex = 0, ey = my + MP_H + 2;
+            for (String es : m.effects()) {
+                String[] a = es.split("\\|");
+                var holder = net.minecraft.core.registries.BuiltInRegistries.MOB_EFFECT.getHolder(net.minecraft.resources.ResourceLocation.tryParse(a[0]));
+                if (holder.isEmpty()) continue;
+                var sprite = mc.getMobEffectTextures().get(holder.get());
+                g.blit(ex, ey, 0, 9, 9, sprite);
+                int ticks = a.length > 1 ? Integer.parseInt(a[1]) : -1;
+                if (ticks >= 0) {
+                    String sec = ticks >= 1200 ? (ticks / 1200) + "m" : String.valueOf(ticks / 20);
+                    g.pose().pushPose();
+                    g.pose().translate(ex + 9, ey + 3, 0);
+                    g.pose().scale(0.6F, 0.6F, 1F);
+                    g.drawString(font, sec, 0, 0, 0xFFFFFFFF, true);
+                    g.pose().popPose();
+                }
+                ex += 9 + 2 + font.width(ticks >= 1200 ? "9m" : "99") * 6 / 10;
+                if (ex > W - 12) break;
+            }
             y += ENTRY_H;
         }
         g.pose().popPose();

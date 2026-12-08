@@ -187,6 +187,19 @@ public final class PartyManager {
         for (Party party : new LinkedHashSet<>(BY_MEMBER.values())) sync(party, server);
     }
 
+    /** パーティーの体力表示に出すエフェクト（"id|残りtick"、長いものから8つまで） */
+    private static List<String> effects(ServerPlayer p) {
+        List<String> out = new ArrayList<>();
+        p.getActiveEffects().stream()
+                .sorted((a, b) -> Integer.compare(b.getDuration(), a.getDuration()))
+                .limit(8)
+                .forEach(e -> e.getEffect().unwrapKey().ifPresent(k -> out.add(k.location() + "|" + (e.isInfiniteDuration() ? -1 : e.getDuration()))));
+        return out;
+    }
+
+    /** えらんでいる仲間（バフ・回復の相手） */
+    public static final java.util.Map<UUID, UUID> SELECTED = new java.util.concurrent.ConcurrentHashMap<>();
+
     private static void sync(Party party, MinecraftServer server) {
         if (party.members.isEmpty()) return;
         List<Member> members = new ArrayList<>();
@@ -197,7 +210,7 @@ public final class PartyManager {
             members.add(new Member(id.toString(), p.getName().getString(),
                     p.getHealth() + p.getAbsorptionAmount(), p.getMaxHealth(),
                     ResourceService.get(p).mana, (float) p.getAttributeValue(ModAttributes.MAX_MANA),
-                    id.equals(leader), !p.isAlive()));
+                    id.equals(leader), !p.isAlive() || com.chigusa.jsncraft.down.Downed.isDowned(p), effects(p)));
         }
         PartyStatusPayload payload = new PartyStatusPayload(members);
         for (UUID id : party.members) {

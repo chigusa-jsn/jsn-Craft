@@ -13,7 +13,7 @@ import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 
 public final class ModNetwork {
     public static void register(RegisterPayloadHandlersEvent event) {
-        PayloadRegistrar registrar = event.registrar("26");
+        PayloadRegistrar registrar = event.registrar("27");
         com.chigusa.jsncraft.casino.CasinoNetwork.register(registrar);
         // サーバー → クライアント
         registrar.playToClient(JobSyncPayload.TYPE, JobSyncPayload.STREAM_CODEC, ModNetwork::handleJobSync);
@@ -31,6 +31,14 @@ public final class ModNetwork {
                 (p, c) -> c.enqueueWork(() -> {
                     if (c.player() instanceof ServerPlayer sp) com.chigusa.jsncraft.affix.WorkshopService.handle(sp, p.action(), p.arg(), p.item());
                 }));
+        registrar.playToServer(SelectAllyPayload.TYPE, SelectAllyPayload.STREAM_CODEC, (p, c) -> c.enqueueWork(() -> {
+            if (!(c.player() instanceof ServerPlayer sp)) return;
+            try {
+                if (p.uuid().isEmpty()) com.chigusa.jsncraft.party.PartyManager.SELECTED.remove(sp.getUUID());
+                else com.chigusa.jsncraft.party.PartyManager.SELECTED.put(sp.getUUID(), java.util.UUID.fromString(p.uuid()));
+            } catch (IllegalArgumentException ignored) {
+            }
+        }));
         registrar.playToClient(QuestListPayload.TYPE, QuestListPayload.STREAM_CODEC, ModNetwork::handleQuestList);
         registrar.playToClient(OpenTabPayload.TYPE, OpenTabPayload.STREAM_CODEC, ModNetwork::handleOpenTab);
         registrar.playToClient(SkillPayloads.State.TYPE, SkillPayloads.State.STREAM_CODEC,

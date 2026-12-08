@@ -109,6 +109,16 @@ public final class GameEvents {
             var victim = event.getEntity();
             JobService.onAction(player, rule -> rule.action().equals("kill_entity") && rule.matchesEntity(victim));
             QuestService.onKill(player, victim);
+            // パーティーの仲間（近く32ブロック）にも、倒したときの職業経験値を
+            var party = com.chigusa.jsncraft.party.PartyManager.partyOf(player);
+            if (party != null) {
+                for (java.util.UUID id : party.members) {
+                    if (id.equals(player.getUUID())) continue;
+                    ServerPlayer m = player.server.getPlayerList().getPlayer(id);
+                    if (m == null || m.level() != player.level() || m.distanceTo(victim) > 32 || !m.isAlive()) continue;
+                    JobService.onAction(m, rule -> rule.action().equals("kill_entity") && rule.matchesEntity(victim));
+                }
+            }
         }
     }
 

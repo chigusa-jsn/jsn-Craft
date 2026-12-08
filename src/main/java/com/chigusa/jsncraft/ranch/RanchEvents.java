@@ -70,7 +70,10 @@ public final class RanchEvents {
         boolean rancher = RanchService.isRancher(p);
 
         // 繁殖（大人にエサ）
-        if (a.isFood(stack) && !a.isBaby() && a.getAge() == 0 && a.canFallInLove() && !rancher) {
+        // 猫・狐・狼は、だれでも手なずけられる（獣飼いの仕事とは関係ないので）
+        boolean pet = a instanceof net.minecraft.world.entity.animal.Cat || a instanceof net.minecraft.world.entity.animal.Fox
+                || a instanceof net.minecraft.world.entity.animal.Wolf;
+        if (!pet && a.isFood(stack) && !a.isBaby() && a.getAge() == 0 && a.canFallInLove() && !rancher) {
             event.setCanceled(true);
             event.setCancellationResult(InteractionResult.FAIL);
             p.displayClientMessage(Component.literal("繁殖させられるのは獣飼いだけ").withStyle(ChatFormatting.RED), true);

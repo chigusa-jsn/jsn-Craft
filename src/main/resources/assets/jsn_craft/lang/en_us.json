@@ -939,5 +939,13 @@
   "entity.jsn_craft.workshop_master": "Workshop Master",
   "item.jsn_craft.workshop_master_spawn_egg": "Workshop Master Spawn Egg",
   "attribute.name.jsn_craft.dodge_distance": "Dodge Distance",
-  "block.jsn_craft.tower_vault": "Tower Vault"
+  "block.jsn_craft.tower_vault": "Tower Vault",
+  "effect.jsn_craft.buff_guard": "Guard",
+  "effect.jsn_craft.buff_armor": "Fortify",
+  "effect.jsn_craft.buff_attack": "Might",
+  "effect.jsn_craft.buff_speed": "Swiftness",
+  "effect.jsn_craft.buff_magic": "Arcane",
+  "effect.jsn_craft.buff_luck": "Fortune",
+  "effect.jsn_craft.buff_other": "Boost",
+  "key.jsn_craft.select_ally": "Select Ally (buff/heal target)"
 }
