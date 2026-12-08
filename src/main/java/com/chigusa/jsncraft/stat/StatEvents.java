@@ -83,13 +83,7 @@ public final class StatEvents {
         }
     }
 
-    /** 被ダメージ軽減 */
-    @SubscribeEvent
-    public static void onPlayerHurt(LivingIncomingDamageEvent event) {
-        if (!(event.getEntity() instanceof ServerPlayer player)) return;
-        double red = Math.min(0.6, player.getAttributeValue(ModAttributes.DAMAGE_REDUCTION));
-        if (red > 0) event.setAmount((float) (event.getAmount() * (1 - red)));
-    }
+    // 被ダメージ軽減は DefenseSystem でまとめて計算する
 
     /** ボス特効：最大HPが100以上の相手へのダメージアップ */
     @SubscribeEvent

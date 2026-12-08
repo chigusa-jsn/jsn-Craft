@@ -40,7 +40,7 @@ public final class ModAttributes {
     /** スキルの消費ST -○%（最大50%） */
     public static final DeferredHolder<Attribute, Attribute> STAMINA_COST_REDUCTION = register("stamina_cost_reduction", 0, 0, 0.5);
     /** 受けるダメージ -○%（最大60%） */
-    public static final DeferredHolder<Attribute, Attribute> DAMAGE_REDUCTION = register("damage_reduction", 0, 0, 0.6);
+    public static final DeferredHolder<Attribute, Attribute> DAMAGE_REDUCTION = register("damage_reduction", 0, 0, 5);
     /** 吸血：与えたダメージの○%だけHPが回復 */
     public static final DeferredHolder<Attribute, Attribute> LIFESTEAL = register("lifesteal", 0, 0, 1);
     /** 職業経験値 +○% */

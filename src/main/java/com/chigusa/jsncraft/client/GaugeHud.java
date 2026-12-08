@@ -80,7 +80,7 @@ public final class GaugeHud {
         saturation(g, font, rx, ROW, colW, p.getFoodData().getSaturationLevel());
 
         // 防御力は、HPの左に小さく
-        String armor = "防御 " + p.getArmorValue();
+        String armor = "防御 " + Math.round(com.chigusa.jsncraft.stat.DefenseSystem.defense(p));
         g.drawString(font, armor, -font.width(armor) - 4, 1, 0xFFB0C4DE, true);
 
         g.pose().popPose();

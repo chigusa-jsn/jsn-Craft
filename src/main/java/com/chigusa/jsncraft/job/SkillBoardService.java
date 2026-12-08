@@ -57,6 +57,8 @@ public final class SkillBoardService {
             JsnCraft.id("crit_chance"),
             JsnCraft.id("crit_damage"),
             ResourceLocation.withDefaultNamespace("generic.armor"),
+            ResourceLocation.withDefaultNamespace("generic.armor_toughness"),
+            JsnCraft.id("damage_reduction"),
             ResourceLocation.withDefaultNamespace("generic.movement_speed"),
             ResourceLocation.withDefaultNamespace("player.block_break_speed"),
             JsnCraft.id("mining_fortune"),
@@ -253,7 +255,21 @@ public final class SkillBoardService {
                 StringBuilder bonus = new StringBuilder();
                 if (flat != 0) bonus.append(signed(flat));
                 if (percent != 0) bonus.append(bonus.isEmpty() ? "" : " ").append(signed(percent)).append("%");
-                stats.add(new StatLine(Component.translatable(holder.value().getDescriptionId()), fmt(inst.getValue()), bonus.toString()));
+                String value = fmt(inst.getValue());
+                // 防御力は上限なしの値と軽減率、被ダメージ軽減は上限つきで見せる
+                if (holder.is(net.minecraft.world.entity.ai.attributes.Attributes.ARMOR)) {
+                    double def = com.chigusa.jsncraft.stat.DefenseSystem.defense(player);
+                    value = fmt(def) + "（" + Math.round(com.chigusa.jsncraft.stat.DefenseSystem.defenseReduction(def) * 100) + "%減）";
+                } else if (holder.is(net.minecraft.world.entity.ai.attributes.Attributes.ARMOR_TOUGHNESS)) {
+                    double t = com.chigusa.jsncraft.stat.DefenseSystem.toughness(player);
+                    value = fmt(t) + "（ボスの貫通 " + Math.round(Math.max(0, com.chigusa.jsncraft.stat.DefenseSystem.BOSS_PIERCE - t * 0.01) * 100) + "%）";
+                } else if (holder.is(com.chigusa.jsncraft.stat.ModAttributes.DAMAGE_REDUCTION)) {
+                    double[] r = com.chigusa.jsncraft.stat.DefenseSystem.ratio(player);
+                    value = Math.round(Math.min(com.chigusa.jsncraft.stat.DefenseSystem.EQUIP_CAP, r[0]) * 100) + "%"
+                            + (r[0] > com.chigusa.jsncraft.stat.DefenseSystem.EQUIP_CAP ? "（上限）" : "")
+                            + (r[1] > 0 ? " ＋スキル" + Math.round(Math.min(com.chigusa.jsncraft.stat.DefenseSystem.SKILL_CAP, r[1]) * 100) + "%" : "");
+                }
+                stats.add(new StatLine(Component.translatable(holder.value().getDescriptionId()), value, bonus.toString()));
             });
         }
 
