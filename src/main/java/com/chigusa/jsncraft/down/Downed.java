@@ -50,14 +50,14 @@ import java.util.UUID;
 /**
  * ダウン：HPが0になっても、すぐには死なずに30秒倒れる。
  * ・ダウン中は這うことしかできない（スキル・攻撃・アイテム・ブロックはさわれない）。ダメージも受けず、モンスターにも狙われない
- * ・仲間がしゃがんで右クリック → しゃがんだまま5秒そばにいると、HP30%で起き上がる
+ * ・仲間が右クリック → そのまま10秒そば（3ブロック以内）にいると、HP30%で起き上がる
  * ・ヒーラーのレイズ／リザレクションで、すぐ起こせる
  * ・30秒たつか「あきらめる」（/giveup）で、本当に死ぬ（→ 墓）
  * ・奈落・/kill などは、ダウンせずにそのまま死ぬ
  */
 @EventBusSubscriber(modid = JsnCraft.MODID)
 public final class Downed {
-    public static final int DOWN_TICKS = 30 * 20, REVIVE_TICKS = 5 * 20;
+    public static final int DOWN_TICKS = 30 * 20, REVIVE_TICKS = 10 * 20;
     public static final float ALLY_REVIVE_HP = 0.3F;
 
     /** ダウン中の人 → 残り tick */
@@ -109,10 +109,10 @@ public final class Downed {
         Component giveUp = Component.literal("［あきらめる］").withStyle(s -> s.withColor(ChatFormatting.RED)
                 .withClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND, "/giveup"))
                 .withHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT, Component.literal("すぐに死んで、墓から持ち物を取り戻す"))));
-        p.sendSystemMessage(Component.literal("✚ ダウンした！ 30秒以内に仲間に起こしてもらおう（しゃがんで右クリック）　").withStyle(ChatFormatting.RED).append(giveUp));
+        p.sendSystemMessage(Component.literal("✚ ダウンした！ 30秒以内に仲間に起こしてもらおう（右クリックで10秒）　").withStyle(ChatFormatting.RED).append(giveUp));
         for (ServerPlayer o : level.players()) {
             if (o != p && o.distanceTo(p) < 64) {
-                o.displayClientMessage(Component.literal("✚ " + p.getName().getString() + " がダウンした！ しゃがんで右クリックで起こそう").withStyle(ChatFormatting.RED), true);
+                o.displayClientMessage(Component.literal("✚ " + p.getName().getString() + " がダウンした！ 右クリックして、そばで10秒待つと起こせる").withStyle(ChatFormatting.RED), true);
             }
         }
         send(p);
@@ -197,7 +197,7 @@ public final class Downed {
         UUID target = REVIVER.get(id);
         if (target != null) {
             ServerPlayer t = p.server.getPlayerList().getPlayer(target);
-            if (t == null || !DOWN.containsKey(target) || !p.isShiftKeyDown() || p.distanceTo(t) > 3.0 || DOWN.containsKey(id) || t.level() != p.level()) {
+            if (t == null || !DOWN.containsKey(target) || p.distanceTo(t) > 3.0 || DOWN.containsKey(id) || t.level() != p.level()) {
                 REVIVER.remove(id);
                 REVIVE_PROGRESS.remove(target);
                 if (t != null) send(t);
@@ -228,10 +228,6 @@ public final class Downed {
         if (!(e.getEntity() instanceof ServerPlayer p) || !(e.getTarget() instanceof ServerPlayer t)) return;
         if (!DOWN.containsKey(t.getUUID()) || DOWN.containsKey(p.getUUID())) return;
         e.setCanceled(true);
-        if (!p.isShiftKeyDown()) {
-            p.displayClientMessage(Component.literal("しゃがんだまま右クリックで起こせます").withStyle(ChatFormatting.YELLOW), true);
-            return;
-        }
         REVIVER.put(p.getUUID(), t.getUUID());
         REVIVE_PROGRESS.putIfAbsent(t.getUUID(), 0);
         t.displayClientMessage(Component.literal("✚ " + p.getName().getString() + " が起こしてくれている…").withStyle(ChatFormatting.GREEN), true);

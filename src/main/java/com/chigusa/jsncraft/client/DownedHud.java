@@ -77,7 +77,7 @@ public final class DownedHud {
                 g.fill(x, y, x + Math.round(bw * Math.min(1, revive)), y + 6, 0xFF55DD77);
                 g.drawCenteredString(mc.font, "§a起こしてもらっている…", w / 2, y + 10, 0xFFFFFF);
             } else {
-                g.drawCenteredString(mc.font, "§7仲間に「しゃがんで右クリック」で起こしてもらおう", w / 2, h / 2 - 2, 0xFFFFFF);
+                g.drawCenteredString(mc.font, "§7仲間に右クリックしてもらい、10秒そばにいてもらおう", w / 2, h / 2 - 2, 0xFFFFFF);
                 g.drawCenteredString(mc.font, "§8チャットの［あきらめる］か /giveup で、すぐに墓へ", w / 2, h / 2 + 10, 0xFFFFFF);
             }
         }
