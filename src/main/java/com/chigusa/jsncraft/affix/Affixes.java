@@ -62,10 +62,12 @@ public final class Affixes {
     public record Affix(String id, String name, String attribute, AttributeModifier.Operation op, double min, double max, double step,
                         String kinds, boolean percent, boolean legend) {
         public Optional<Holder.Reference<Attribute>> holder() {
+            if (attribute.isEmpty()) return Optional.empty();
             return BuiltInRegistries.ATTRIBUTE.getHolder(ResourceKey.create(Registries.ATTRIBUTE, ResourceLocation.parse(attribute)));
         }
 
         public String format(double v) {
+            if (attribute.isEmpty() && min == max && max == 1 && !percent) return "";
             String sign = v >= 0 ? "+" : "";
             if (percent) return sign + Math.round(v * 1000) / 10.0 + "%";
             return sign + (v == Math.floor(v) ? String.valueOf((int) v) : String.valueOf(Math.round(v * 10) / 10.0));
@@ -94,7 +96,21 @@ public final class Affixes {
         a("speed", "移動速度", "minecraft:generic.movement_speed", MUL, 0.01, 0.05, 0.01, "A", true);
         a("fall", "落下ダメージ", "minecraft:generic.fall_damage_multiplier", ADD, -0.05, -0.25, 0.01, "A", true);
         a("kb", "ノックバック耐性", "minecraft:generic.knockback_resistance", ADD, 0.02, 0.10, 0.01, "A", true);
+        a("stamina_regen", "スタミナ回復", "jsn_craft:stamina_regen", MUL, 0.03, 0.15, 0.01, "A", true);
+        a("stamina_cost", "スタミナ消費軽減", "jsn_craft:stamina_cost_reduction", ADD, 0.02, 0.08, 0.01, "A", true);
+        a("oxygen", "水中呼吸", "minecraft:generic.oxygen_bonus", ADD, 1, 3, 1, "A", false);
+        a("step", "段差のぼり", "minecraft:generic.step_height", ADD, 0.2, 0.5, 0.1, "A", false);
+        a("dodge", "ドッジロールの距離", "jsn_craft:dodge_distance", ADD, 0.05, 0.20, 0.01, "A", true);
+        a("blast_kb", "爆発ノックバック耐性", "minecraft:generic.explosion_knockback_resistance", ADD, 0.05, 0.20, 0.01, "A", true);
+        a("burn", "炎上時間", "minecraft:generic.burning_time", ADD, -0.10, -0.40, 0.01, "A", true);
         // 武器
+        a("magic", "魔力", "jsn_craft:magic_power", ADD, 0.02, 0.08, 0.01, "W", true);
+        a("cast", "詠唱速度", "jsn_craft:cast_speed", ADD, 0.02, 0.08, 0.01, "W", true);
+        a("heal", "回復量", "jsn_craft:healing_power", ADD, 0.03, 0.10, 0.01, "W", true);
+        a("crit_dmg", "会心ダメージ", "jsn_craft:crit_damage", ADD, 0.05, 0.20, 0.01, "W", true);
+        a("atk_speed", "攻撃速度", "minecraft:generic.attack_speed", MUL, 0.02, 0.08, 0.01, "W", true);
+        a("reach", "リーチ", "minecraft:player.entity_interaction_range", ADD, 0.2, 0.8, 0.1, "W", false);
+        a("fortune", "採掘の幸運", "jsn_craft:mining_fortune", ADD, 0.05, 0.15, 0.01, "W", true);
         a("attack", "攻撃力", "minecraft:generic.attack_damage", ADD, 0.5, 3, 0.5, "W", false);
         a("crit", "会心率", "jsn_craft:crit_chance", ADD, 0.01, 0.05, 0.01, "W", true);
         a("skill", "スキルダメージ", "jsn_craft:skill_damage", ADD, 0.01, 0.06, 0.01, "W", true);
@@ -104,6 +120,7 @@ public final class Affixes {
         a("mana_regen", "マナ回復", "jsn_craft:mana_regen", MUL, 0.03, 0.15, 0.01, "AW", true);
         a("durable", "壊れにくい", "jsn_craft:tool_durability", ADD, 0.05, 0.25, 0.01, "AW", true);
         a("jobxp", "職業経験値", "jsn_craft:job_xp_bonus", ADD, 0.01, 0.03, 0.01, "AW", true);
+        a("luck", "幸運", "minecraft:generic.luck", ADD, 0.5, 2, 0.5, "AW", false);
         // レジェンド専用
         legend("giant", "【巨人殺し】ボスへのダメージ", "jsn_craft:boss_damage", ADD, 0.15, 0.25, 0.01, "W", true);
         legend("vampire", "【吸血】与えたダメージで回復", "jsn_craft:lifesteal", ADD, 0.02, 0.04, 0.01, "W", true);
@@ -111,7 +128,19 @@ public final class Affixes {
         legend("sage", "【賢者】クールタイム短縮", "jsn_craft:cooldown_reduction", ADD, 0.08, 0.12, 0.01, "AW", true);
         legend("titan", "【巨躯】最大HP", "minecraft:generic.max_health", ADD, 8, 12, 1, "A", false);
         legend("bulwark", "【鉄壁】被ダメージ軽減", "jsn_craft:damage_reduction", ADD, 0.04, 0.06, 0.01, "A", true);
-        legend("last_stand", "【背水】HP3割以下で攻撃力", "jsn_craft:boss_damage", ADD, 0.20, 0.20, 0.01, "AW", true);
+        // 条件つき（属性ではなく、出来事で効く。attribute は表示用のダミー）
+        legend("last_stand", "【背水】HP3割以下で与えるダメージ", "", ADD, 0.20, 0.20, 0.01, "AW", true);
+        legend("undying", "【不屈】倒れる一撃をHP1で耐える（5分に1回）", "", ADD, 1, 1, 1, "A", false);
+        legend("guardian_angel", "【守護天使】仲間を起こす時間が半分", "", ADD, 1, 1, 1, "AW", false);
+        legend("phoenix", "【不死鳥】倒れたとき全回復で復活（10分に1回）", "", ADD, 1, 1, 1, "A", false);
+        legend("gale", "【疾風】倒すと3秒間すばやくなる", "", ADD, 1, 1, 1, "AW", false);
+        legend("mana_drain", "【吸魔】倒すとマナが戻る", "", ADD, 3, 6, 1, "W", false);
+        legend("overflow", "【魔力暴走】マナ満タンで与えるダメージ", "", ADD, 0.25, 0.25, 0.01, "W", true);
+        legend("thorns", "【反射】近接ダメージを返す", "", ADD, 0.10, 0.20, 0.01, "A", true);
+        legend("thunder", "【雷鳴】攻撃の5%で雷が落ちる", "", ADD, 1, 1, 1, "W", false);
+        legend("chain_crit", "【連撃】会心のあと、次の会心率", "", ADD, 0.50, 0.50, 0.01, "W", true);
+        legend("hunter", "【狩人の目】未鑑定の装備が出やすい", "", ADD, 0.01, 0.01, 0.01, "AW", true);
+        legend("golden", "【黄金律】倒すとたまにチップ", "", ADD, 1, 3, 1, "AW", false);
     }
 
     // ---------------- 職業装備の一覧 ----------------
@@ -299,22 +328,28 @@ public final class Affixes {
         for (Rolled r : d.affixes()) {
             Affix a = AFFIXES.get(r.id());
             i++;
-            if (a == null || a.id().equals("last_stand")) continue;   // 背水は条件つきなので別で
+            if (a == null) continue;   // 条件つき（attribute なし）は AffixDrops / Legends で
             int idx = i;
             a.holder().ifPresent(h -> event.addModifier(h,
                     new AttributeModifier(JsnCraft.id("affix/" + group.getSerializedName() + "_" + idx + "_" + a.id()), r.value(), a.op()), group));
         }
     }
 
-    /** 装備している「背水」の合計 */
-    public static double lastStand(ServerPlayer p) {
+    /** 装備している能力 id の合計（武器は手に持っているときだけ、防具は着ているときだけ） */
+    public static double sum(net.minecraft.world.entity.player.Player p, String id) {
         double sum = 0;
         for (net.minecraft.world.entity.EquipmentSlot slot : net.minecraft.world.entity.EquipmentSlot.values()) {
-            Data d = read(p.getItemBySlot(slot));
+            ItemStack st = p.getItemBySlot(slot);
+            Data d = read(st);
             if (d == null || d.unidentified()) continue;
-            for (Rolled r : d.affixes()) if (r.id().equals("last_stand")) sum += r.value();
+            if (!SmithingService.groupOf(st).test(slot)) continue;
+            for (Rolled r : d.affixes()) if (r.id().equals(id)) sum += r.value();
         }
         return sum;
+    }
+
+    public static double lastStand(ServerPlayer p) {
+        return sum(p, "last_stand");
     }
 
     // ---------------- 表示 ----------------

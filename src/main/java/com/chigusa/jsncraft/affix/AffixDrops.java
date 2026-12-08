@@ -79,7 +79,7 @@ public final class AffixDrops {
             t = hp < 300 ? new int[]{3, 4} : hp < 1000 ? new int[]{4, 5} : new int[]{5, 6};
             boss = true;
         } else {
-            if (r.nextFloat() >= MONSTER_CHANCE) return;
+            if (r.nextFloat() >= MONSTER_CHANCE + Affixes.sum(p, "hunter")) return;
             t = tiers(dead.level().dimension());
         }
         ItemStack s = Affixes.randomGear(r, t[0], t[1], favor(p));

@@ -89,6 +89,7 @@ public final class Downed {
         if (p.isCreative() || p.isSpectator()) return;
         if (src.is(DamageTypeTags.BYPASSES_INVULNERABILITY) || src.is(DamageTypes.FELL_OUT_OF_WORLD)) return;
         e.setCanceled(true);
+        if (com.chigusa.jsncraft.affix.Legends.tryPhoenix(p)) return;
         goDown(p, src);
     }
 
@@ -203,7 +204,7 @@ public final class Downed {
                 if (t != null) send(t);
                 return;
             }
-            int pr = REVIVE_PROGRESS.merge(target, 1, Integer::sum);
+            int pr = REVIVE_PROGRESS.merge(target, com.chigusa.jsncraft.affix.Affixes.sum(p, "guardian_angel") > 0 ? 2 : 1, Integer::sum);
             if (pr % 5 == 0) {
                 p.displayClientMessage(Component.literal("✚ " + t.getName().getString() + " を起こしている… " + bar(pr / (float) REVIVE_TICKS)).withStyle(ChatFormatting.GREEN), true);
                 send(t);

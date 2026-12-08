@@ -109,7 +109,14 @@ public final class StatEvents {
         if (event.getSource().getDirectEntity() != player) return; // 矢や魔法は対象外
 
         double chance = player.getAttributeValue(ModAttributes.CRIT_CHANCE);
+        // 連撃（レジェンド）：会心のすぐ次の一撃は会心率アップ
+        boolean chained = player.getPersistentData().getBoolean("jsn_chain_crit");
+        if (chained) {
+            chance += com.chigusa.jsncraft.affix.Affixes.sum(player, "chain_crit");
+            player.getPersistentData().remove("jsn_chain_crit");
+        }
         if (chance <= 0 || player.getRandom().nextDouble() >= chance) return;
+        if (com.chigusa.jsncraft.affix.Affixes.sum(player, "chain_crit") > 0) player.getPersistentData().putBoolean("jsn_chain_crit", true);
 
         double bonus = player.getAttributeValue(ModAttributes.CRIT_DAMAGE);
         event.setAmount((float) (event.getAmount() * (1 + bonus)));

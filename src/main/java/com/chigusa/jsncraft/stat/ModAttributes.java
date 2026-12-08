@@ -77,6 +77,8 @@ public final class ModAttributes {
     public static final DeferredHolder<Attribute, Attribute> CAST_SPEED = register("cast_speed", 0, 0, 0.6);
     /** 回復の力：回復スキルの回復量 +○% */
     public static final DeferredHolder<Attribute, Attribute> HEALING_POWER = register("healing_power", 0, 0, 10);
+    /** ドッジロールの距離（+割合） */
+    public static final DeferredHolder<Attribute, Attribute> DODGE_DISTANCE = register("dodge_distance", 0, 0, 2);
 
     private static DeferredHolder<Attribute, Attribute> register(String name, double def, double min, double max) {
         return ATTRIBUTES.register(name, () ->
@@ -86,6 +88,7 @@ public final class ModAttributes {
     @SubscribeEvent
     public static void onAttributeModification(EntityAttributeModificationEvent event) {
         event.add(EntityType.PLAYER, MAX_MANA);
+        event.add(EntityType.PLAYER, DODGE_DISTANCE);
         event.add(EntityType.PLAYER, MANA_REGEN);
         event.add(EntityType.PLAYER, MAX_STAMINA);
         event.add(EntityType.PLAYER, STAMINA_REGEN);

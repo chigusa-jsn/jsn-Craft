@@ -56,7 +56,7 @@ public final class DodgeClient {
         Vec3 left = new Vec3(Math.cos(yaw), 0, Math.sin(yaw));
         Vec3 move = forward.scale(Math.signum(fwd)).add(left.scale(Math.signum(side)));
         if (move.lengthSqr() < 1e-4) move = forward.scale(-1);
-        move = move.normalize().scale(0.95);
+        move = move.normalize().scale(0.95 * (1 + p.getAttributeValue(com.chigusa.jsncraft.stat.ModAttributes.DODGE_DISTANCE)));
         Vec3 v = p.getDeltaMovement();
         p.setDeltaMovement(move.x, Math.max(v.y, 0.18), move.z);
         last = now;
