@@ -67,6 +67,10 @@
       "level": 8
     },
     {
+      "skill": "jsn_craft:healer/raise",
+      "level": 10
+    },
+    {
       "skill": "jsn_craft:healer/heal_circle",
       "level": 12
     },

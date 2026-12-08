@@ -39,6 +39,7 @@ public class JsnCraft {
         com.chigusa.jsncraft.race.ModRace.init(); // 競馬
         com.chigusa.jsncraft.chinchiro.ModChinchiro.init(); // チンチロ対戦
         com.chigusa.jsncraft.armor.ModArmor.MATERIALS.register(modEventBus);
+        com.chigusa.jsncraft.down.ModGraves.init(); // 墓
         com.chigusa.jsncraft.cooking.ModCooking.register(modEventBus); // 調理台と料理
         com.chigusa.jsncraft.farming.ModCrops.register(modEventBus); // 新しい作物と食材
         ModTabs.init(); // クリエイティブのタブ（突然変異のスポーンエッグもここ）

@@ -71,6 +71,9 @@ public final class HolySpells {
             case "holy_mana_gift" -> manaGift(p, s);
             case "holy_exorcism" -> exorcism(p, s);
             case "holy_revive" -> revive(p, s);
+            case "holy_raise" -> raise(p, s);
+            case "holy_resurrection" -> resurrection(p, s);
+            case "holy_soul_return" -> soulReturn(p, s);
             default -> false;
         };
     }
@@ -475,6 +478,67 @@ public final class HolySpells {
         level.sendParticles(ParticleTypes.FLASH, at.x, at.y + 1, at.z, 1, 0, 0, 0, 0);
         sound(p, at, SoundEvents.BELL_BLOCK, 1.5F, 0.8F);
         return true;
+    }
+
+    /** レイズ：目線の先（いなければいちばん近く）のダウンした仲間を起こす */
+    private static boolean raise(ServerPlayer p, SkillDefinition s) {
+        Vec3 eye = p.getEyePosition(), look = p.getLookAngle();
+        ServerPlayer best = null;
+        double bestScore = -2;
+        for (ServerPlayer o : p.serverLevel().players()) {
+            if (o == p || !com.chigusa.jsncraft.down.Downed.isDowned(o) || o.distanceTo(p) > s.radius()) continue;
+            Vec3 to = o.position().add(0, 0.3, 0).subtract(eye).normalize();
+            double score = to.dot(look) - o.distanceTo(p) * 0.001;
+            if (score > bestScore) {
+                bestScore = score;
+                best = o;
+            }
+        }
+        if (best == null) {
+            p.displayClientMessage(Component.literal("近くにダウンした仲間がいない").withStyle(ChatFormatting.GRAY), true);
+            return false;
+        }
+        ServerLevel level = p.serverLevel();
+        level.sendParticles(ParticleTypes.END_ROD, best.getX(), best.getY() + 0.5, best.getZ(), 30, 0.3, 1.0, 0.3, 0.05);
+        Vfx.ring(level, best.position(), 1.5F, 12, Vfx.GOLD);
+        sound(p, best.position(), SoundEvents.BEACON_POWER_SELECT, 1.2F, 1.6F);
+        com.chigusa.jsncraft.down.Downed.getUp(best, (float) s.power(),
+                Component.literal("✚ " + p.getName().getString() + " のレイズで起き上がった！").withStyle(ChatFormatting.GOLD));
+        return true;
+    }
+
+    /** リザレクション：周りのダウンした仲間をまとめて起こす */
+    private static boolean resurrection(ServerPlayer p, SkillDefinition s) {
+        ServerLevel level = p.serverLevel();
+        int n = 0;
+        for (ServerPlayer o : level.players()) {
+            if (o == p || !com.chigusa.jsncraft.down.Downed.isDowned(o) || o.distanceTo(p) > s.radius()) continue;
+            level.sendParticles(ParticleTypes.TOTEM_OF_UNDYING, o.getX(), o.getY() + 0.5, o.getZ(), 40, 0.4, 0.8, 0.4, 0.3);
+            com.chigusa.jsncraft.down.Downed.getUp(o, (float) s.power(),
+                    Component.literal("✚ " + p.getName().getString() + " のリザレクションで起き上がった！").withStyle(ChatFormatting.GOLD));
+            n++;
+        }
+        if (n == 0) {
+            p.displayClientMessage(Component.literal("近くにダウンした仲間がいない").withStyle(ChatFormatting.GRAY), true);
+            return false;
+        }
+        Vfx.magicCircle(level, p.position().add(0, 0.05, 0), (float) s.radius(), 40, Circle.HOLY);
+        sound(p, p.position(), SoundEvents.BEACON_ACTIVATE, 1.5F, 1.2F);
+        return true;
+    }
+
+    /** ソウルリターン（ネクロマンサー用に用意）：目線の先の墓から、持ち主をよみがえらせる */
+    private static boolean soulReturn(ServerPlayer p, SkillDefinition s) {
+        var hit = p.pick(Math.max(4, s.radius()), 1F, false);
+        if (hit instanceof net.minecraft.world.phys.BlockHitResult bh
+                && p.level().getBlockEntity(bh.getBlockPos()) instanceof com.chigusa.jsncraft.down.GraveBlockEntity be) {
+            Component err = com.chigusa.jsncraft.down.Graves.soulReturn(p, be);
+            if (err == null) return true;
+            p.displayClientMessage(err.copy().withStyle(ChatFormatting.GRAY), true);
+            return false;
+        }
+        p.displayClientMessage(Component.literal("墓を見ながら使おう").withStyle(ChatFormatting.GRAY), true);
+        return false;
     }
 
     private static boolean revive(ServerPlayer p, SkillDefinition s) {

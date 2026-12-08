@@ -1,0 +1,17 @@
+{
+  "name": {
+    "text": "リザレクション"
+  },
+  "description": {
+    "text": "2秒詠唱。周り（12ブロック）のダウンした仲間をまとめて起こす。HP70%で起き上がる。"
+  },
+  "icon": "jsn_craft:skill_icon/saint/resurrection",
+  "type": "active",
+  "effect": "holy_resurrection",
+  "mana": 50,
+  "cooldown": 90,
+  "power": 0.7,
+  "radius": 12,
+  "cast_time": 2.0,
+  "item_icon": "minecraft:enchanted_golden_apple"
+}

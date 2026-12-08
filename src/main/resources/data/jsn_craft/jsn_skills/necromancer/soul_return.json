@@ -1,0 +1,16 @@
+{
+  "name": {
+    "text": "ソウルリターン"
+  },
+  "description": {
+    "text": "目線の先の墓から、死んでから5分以内の持ち主をよみがえらせる。持ち物も全部戻り、HP50%で復活する。"
+  },
+  "icon": "jsn_craft:skill_icon/necromancer/soul_return",
+  "type": "active",
+  "effect": "holy_soul_return",
+  "mana": 80,
+  "cooldown": 300,
+  "radius": 6,
+  "cast_time": 3.0,
+  "item_icon": "minecraft:soul_lantern"
+}

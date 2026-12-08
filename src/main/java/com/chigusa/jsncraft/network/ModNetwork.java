@@ -13,7 +13,7 @@ import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 
 public final class ModNetwork {
     public static void register(RegisterPayloadHandlersEvent event) {
-        PayloadRegistrar registrar = event.registrar("24");
+        PayloadRegistrar registrar = event.registrar("25");
         com.chigusa.jsncraft.casino.CasinoNetwork.register(registrar);
         // サーバー → クライアント
         registrar.playToClient(JobSyncPayload.TYPE, JobSyncPayload.STREAM_CODEC, ModNetwork::handleJobSync);
@@ -21,6 +21,10 @@ public final class ModNetwork {
         registrar.playToClient(ResourceSyncPayload.TYPE, ResourceSyncPayload.STREAM_CODEC, ModNetwork::handleResources);
         registrar.playToClient(GamblerFxPayload.TYPE, GamblerFxPayload.STREAM_CODEC,
                 (p, c) -> c.enqueueWork(() -> com.chigusa.jsncraft.client.casino.GamblerHud.show(p.kind(), p.vals())));
+        registrar.playToClient(com.chigusa.jsncraft.down.DownPayloads.State.TYPE, com.chigusa.jsncraft.down.DownPayloads.State.STREAM_CODEC,
+                (p, c) -> c.enqueueWork(() -> com.chigusa.jsncraft.client.DownedHud.state(p.down(), p.ticks(), p.revive())));
+        registrar.playToClient(com.chigusa.jsncraft.down.DownPayloads.Graves.TYPE, com.chigusa.jsncraft.down.DownPayloads.Graves.STREAM_CODEC,
+                (p, c) -> c.enqueueWork(() -> com.chigusa.jsncraft.client.DownedHud.graves(p.graves())));
         registrar.playToClient(QuestListPayload.TYPE, QuestListPayload.STREAM_CODEC, ModNetwork::handleQuestList);
         registrar.playToClient(OpenTabPayload.TYPE, OpenTabPayload.STREAM_CODEC, ModNetwork::handleOpenTab);
         registrar.playToClient(SkillPayloads.State.TYPE, SkillPayloads.State.STREAM_CODEC,

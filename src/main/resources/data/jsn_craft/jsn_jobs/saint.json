@@ -73,6 +73,10 @@
       "level": 35
     },
     {
+      "skill": "jsn_craft:saint/resurrection",
+      "level": 40
+    },
+    {
       "skill": "jsn_craft:saint/sanctuary",
       "level": 50
     },
