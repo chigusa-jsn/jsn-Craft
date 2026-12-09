@@ -1,0 +1,343 @@
+{
+ "parent": "minecraft:block/block",
+ "ambientocclusion": false,
+ "textures": {
+  "bamboo_leaf": "jsn_craft:block/dish3d/bamboo_leaf",
+  "lemon_slice": "jsn_craft:block/dish3d/lemon_slice",
+  "matsutake_cap": "jsn_craft:block/dish3d/matsutake_cap",
+  "matsutake_m": "jsn_craft:block/dish3d/matsutake_m",
+  "salt_rim": "jsn_craft:block/dish3d/salt_rim",
+  "tray_wood": "jsn_craft:block/dish3d/tray_wood",
+  "particle": "jsn_craft:block/dish3d/bamboo_leaf"
+ },
+ "elements": [
+  {
+   "from": [
+    1.5,
+    0,
+    3.0
+   ],
+   "to": [
+    14.5,
+    1.2,
+    13.0
+   ],
+   "faces": {
+    "up": {
+     "texture": "#bamboo_leaf"
+    },
+    "down": {
+     "texture": "#tray_wood"
+    },
+    "north": {
+     "texture": "#tray_wood"
+    },
+    "south": {
+     "texture": "#tray_wood"
+    },
+    "east": {
+     "texture": "#tray_wood"
+    },
+    "west": {
+     "texture": "#tray_wood"
+    }
+   }
+  },
+  {
+   "from": [
+    2.4,
+    1.2,
+    4.4
+   ],
+   "to": [
+    9.8,
+    2.4,
+    6.0
+   ],
+   "faces": {
+    "up": {
+     "texture": "#matsutake_m"
+    },
+    "down": {
+     "texture": "#matsutake_m"
+    },
+    "north": {
+     "texture": "#matsutake_m"
+    },
+    "south": {
+     "texture": "#matsutake_m"
+    },
+    "east": {
+     "texture": "#matsutake_m"
+    },
+    "west": {
+     "texture": "#matsutake_m"
+    }
+   }
+  },
+  {
+   "from": [
+    9.8,
+    1.0,
+    4.0
+   ],
+   "to": [
+    12.0,
+    2.8,
+    6.4
+   ],
+   "faces": {
+    "up": {
+     "texture": "#matsutake_cap"
+    },
+    "down": {
+     "texture": "#matsutake_cap"
+    },
+    "north": {
+     "texture": "#matsutake_cap"
+    },
+    "south": {
+     "texture": "#matsutake_cap"
+    },
+    "east": {
+     "texture": "#matsutake_cap"
+    },
+    "west": {
+     "texture": "#matsutake_cap"
+    }
+   }
+  },
+  {
+   "from": [
+    3.2,
+    1.2,
+    8.0
+   ],
+   "to": [
+    10.6,
+    2.4,
+    9.6
+   ],
+   "faces": {
+    "up": {
+     "texture": "#matsutake_m"
+    },
+    "down": {
+     "texture": "#matsutake_m"
+    },
+    "north": {
+     "texture": "#matsutake_m"
+    },
+    "south": {
+     "texture": "#matsutake_m"
+    },
+    "east": {
+     "texture": "#matsutake_m"
+    },
+    "west": {
+     "texture": "#matsutake_m"
+    }
+   }
+  },
+  {
+   "from": [
+    10.6,
+    1.0,
+    7.6
+   ],
+   "to": [
+    12.8,
+    2.8,
+    10.0
+   ],
+   "faces": {
+    "up": {
+     "texture": "#matsutake_cap"
+    },
+    "down": {
+     "texture": "#matsutake_cap"
+    },
+    "north": {
+     "texture": "#matsutake_cap"
+    },
+    "south": {
+     "texture": "#matsutake_cap"
+    },
+    "east": {
+     "texture": "#matsutake_cap"
+    },
+    "west": {
+     "texture": "#matsutake_cap"
+    }
+   }
+  },
+  {
+   "from": [
+    3.0,
+    1.2,
+    10.6
+   ],
+   "to": [
+    5.4,
+    2.4,
+    12.4
+   ],
+   "faces": {
+    "up": {
+     "texture": "#lemon_slice"
+    },
+    "down": {
+     "texture": "#lemon_slice"
+    },
+    "north": {
+     "texture": "#lemon_slice"
+    },
+    "south": {
+     "texture": "#lemon_slice"
+    },
+    "east": {
+     "texture": "#lemon_slice"
+    },
+    "west": {
+     "texture": "#lemon_slice"
+    }
+   }
+  },
+  {
+   "from": [
+    11.0,
+    1.2,
+    10.8
+   ],
+   "to": [
+    12.6,
+    1.6,
+    12.4
+   ],
+   "faces": {
+    "up": {
+     "texture": "#salt_rim"
+    },
+    "down": {
+     "texture": "#salt_rim"
+    },
+    "north": {
+     "texture": "#salt_rim"
+    },
+    "south": {
+     "texture": "#salt_rim"
+    },
+    "east": {
+     "texture": "#salt_rim"
+    },
+    "west": {
+     "texture": "#salt_rim"
+    }
+   }
+  }
+ ],
+ "display": {
+  "gui": {
+   "rotation": [
+    30,
+    225,
+    0
+   ],
+   "translation": [
+    0,
+    2.5,
+    0
+   ],
+   "scale": [
+    0.8,
+    0.8,
+    0.8
+   ]
+  },
+  "ground": {
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "translation": [
+    0,
+    3,
+    0
+   ],
+   "scale": [
+    0.5,
+    0.5,
+    0.5
+   ]
+  },
+  "fixed": {
+   "rotation": [
+    -90,
+    0,
+    0
+   ],
+   "translation": [
+    0,
+    0,
+    -6
+   ],
+   "scale": [
+    0.8,
+    0.8,
+    0.8
+   ]
+  },
+  "thirdperson_righthand": {
+   "rotation": [
+    75,
+    45,
+    0
+   ],
+   "translation": [
+    0,
+    2.5,
+    0
+   ],
+   "scale": [
+    0.4,
+    0.4,
+    0.4
+   ]
+  },
+  "firstperson_righthand": {
+   "rotation": [
+    0,
+    45,
+    0
+   ],
+   "translation": [
+    0,
+    3,
+    0
+   ],
+   "scale": [
+    0.45,
+    0.45,
+    0.45
+   ]
+  },
+  "firstperson_lefthand": {
+   "rotation": [
+    0,
+    225,
+    0
+   ],
+   "translation": [
+    0,
+    3,
+    0
+   ],
+   "scale": [
+    0.45,
+    0.45,
+    0.45
+   ]
+  }
+ }
+}

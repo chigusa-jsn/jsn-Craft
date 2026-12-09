@@ -1,0 +1,23 @@
+{
+  "result": "jsn_craft:dish/shiitake_butter",
+  "ingredients": [
+    "jsn_craft:shiitake",
+    "jsn_craft:butter",
+    "jsn_craft:soy_sauce"
+  ],
+  "level": 8,
+  "time": 144,
+  "xp": 8,
+  "nutrition": 6,
+  "saturation": 0.8,
+  "buffs": [
+    {
+      "attribute": "minecraft:player.block_break_speed",
+      "amount": 0.1,
+      "operation": "add_multiplied_base",
+      "seconds": 240
+    }
+  ],
+  "rank": "normal",
+  "no": 127
+}

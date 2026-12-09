@@ -1,0 +1,29 @@
+{
+  "result": "jsn_craft:dish/yaki_matsutake",
+  "ingredients": [
+    "jsn_craft:matsutake",
+    "jsn_craft:salt",
+    "jsn_craft:lemon"
+  ],
+  "level": 28,
+  "time": 204,
+  "xp": 24,
+  "nutrition": 7,
+  "saturation": 1.0,
+  "buffs": [
+    {
+      "attribute": "minecraft:generic.luck",
+      "amount": 2,
+      "operation": "add_value",
+      "seconds": 480
+    },
+    {
+      "attribute": "jsn_craft:fishing_treasure",
+      "amount": 0.05,
+      "operation": "add_value",
+      "seconds": 480
+    }
+  ],
+  "rank": "fine",
+  "no": 128
+}

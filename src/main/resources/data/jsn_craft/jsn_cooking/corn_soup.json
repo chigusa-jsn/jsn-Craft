@@ -1,0 +1,29 @@
+{
+  "result": "jsn_craft:dish/corn_soup",
+  "ingredients": [
+    "jsn_craft:corn",
+    "minecraft:milk_bucket",
+    "jsn_craft:butter",
+    "jsn_craft:onion"
+  ],
+  "level": 6,
+  "time": 138,
+  "xp": 6,
+  "nutrition": 7,
+  "saturation": 0.8,
+  "buffs": [
+    {
+      "effect": "minecraft:regeneration",
+      "amplifier": 0,
+      "seconds": 10
+    },
+    {
+      "attribute": "jsn_craft:stamina_regen",
+      "amount": 0.3,
+      "operation": "add_value",
+      "seconds": 240
+    }
+  ],
+  "rank": "normal",
+  "no": 131
+}

@@ -1,0 +1,30 @@
+{
+  "result": "jsn_craft:dish/vongole",
+  "ingredients": [
+    "jsn_craft:dough",
+    "jsn_craft:clam",
+    "jsn_craft:garlic",
+    "jsn_craft:drink/wine"
+  ],
+  "level": 20,
+  "time": 180,
+  "xp": 18,
+  "nutrition": 12,
+  "saturation": 1.1,
+  "buffs": [
+    {
+      "attribute": "jsn_craft:crit_chance",
+      "amount": 0.05,
+      "operation": "add_value",
+      "seconds": 300
+    },
+    {
+      "attribute": "jsn_craft:fishing_zone",
+      "amount": 0.06,
+      "operation": "add_value",
+      "seconds": 300
+    }
+  ],
+  "rank": "feast",
+  "no": 134
+}

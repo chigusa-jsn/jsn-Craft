@@ -1,0 +1,28 @@
+{
+  "result": "jsn_craft:dish/asari_sakamushi",
+  "ingredients": [
+    "jsn_craft:clam",
+    "jsn_craft:drink/sake",
+    "jsn_craft:green_onion"
+  ],
+  "level": 12,
+  "time": 156,
+  "xp": 10,
+  "nutrition": 7,
+  "saturation": 0.8,
+  "buffs": [
+    {
+      "effect": "minecraft:water_breathing",
+      "amplifier": 0,
+      "seconds": 240
+    },
+    {
+      "attribute": "minecraft:generic.luck",
+      "amount": 0.5,
+      "operation": "add_value",
+      "seconds": 240
+    }
+  ],
+  "rank": "normal",
+  "no": 135
+}

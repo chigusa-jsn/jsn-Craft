@@ -52,6 +52,28 @@ DISHES = [
     ("fukagawa_meshi", "深川めし", "Fukagawa Clam Rice", "feast", 16, [RICE, J("clam"), J("miso"), J("green_onion")], 12, 1.1, 16, [A("fishing_zone", 0.1, 300), E("water_breathing", 180)]),
     ("corn_gohan", "とうもろこしご飯", "Corn Rice", "normal", 8, [RICE, J("corn"), J("butter"), J("salt")], 9, 0.9, 8, [A("max_stamina", 20, 300)]),
     ("kombu_onigiri", "昆布おにぎり", "Kombu Onigiri", "normal", 3, [RICE, J("kombu"), J("salt")], 7, 0.8, 5, [A("stamina_regen", 0.4, 240), A(HP, 2, 240)]),
+    # ---- 和食・洋食のおかず ----
+    ("oden", "おでん", "Oden", "feast", 18, [J("daikon"), MC("egg"), J("kombu"), J("dashi")], 12, 1.1, 16, [A("hp_regen", 0.4, 360), E("fire_resistance", 120)]),
+    ("buri_daikon", "ぶり大根", "Yellowtail and Daikon", "feast", 20, ["#c:foods/raw_fish", J("daikon"), J("soy_sauce"), J("ginger")], 12, 1.1, 18, [A("fishing_zone", 0.08, 300), A(HP, 4, 300)]),
+    ("furofuki_daikon", "ふろふき大根", "Simmered Daikon with Miso", "normal", 10, [J("daikon"), J("miso"), J("kombu")], 8, 0.9, 10, [A("hp_regen", 0.3, 300)]),
+    ("tonjiru", "豚汁", "Pork Miso Soup", "normal", 10, [MC("porkchop"), J("daikon"), J("green_onion"), J("miso")], 10, 1.0, 10, [A("max_stamina", 20, 300), A("hp_regen", 0.2, 300)]),
+    ("wakatakeni", "若竹煮", "Bamboo Shoots with Kombu", "normal", 12, [J("bamboo_shoot"), J("kombu"), J("dashi")], 7, 0.8, 10, [E("speed", 180), A("stamina_regen", 0.3, 240)]),
+    ("chawanmushi", "茶碗蒸し", "Chawanmushi", "feast", 16, [MC("egg"), J("shiitake"), J("dashi"), MC("chicken")], 9, 1.0, 14, [A("cooldown_reduction", 0.05, 300), A("hp_regen", 0.3, 300)]),
+    ("dobinmushi", "土瓶蒸し", "Matsutake Dobinmushi", "fine", 32, [J("matsutake"), J("dashi"), "#c:foods/raw_fish", J("lemon")], 10, 1.2, 28, [A("skill_damage", 0.1, 480), A(LUCK, 1.5, 480)]),
+    ("shiitake_butter", "しいたけのバター焼き", "Butter-Grilled Shiitake", "normal", 8, [J("shiitake"), J("butter"), J("soy_sauce")], 6, 0.8, 8, [A(MINE, 0.1, 240, "add_multiplied_base")]),
+    ("yaki_matsutake", "焼き松茸", "Grilled Matsutake", "fine", 28, [J("matsutake"), J("salt"), J("lemon")], 7, 1.0, 24, [A(LUCK, 2, 480), A("fishing_treasure", 0.05, 480)]),
+    ("yaki_nasu", "焼きなす", "Grilled Eggplant", "normal", 6, [J("eggplant"), J("ginger"), J("soy_sauce")], 6, 0.7, 6, [E("fire_resistance", 90)]),
+    ("ratatouille", "ラタトゥイユ", "Ratatouille", "feast", 18, [J("eggplant"), J("tomato"), J("onion"), J("garlic")], 10, 1.0, 16, [A("skill_damage", 0.06, 300), A("hp_regen", 0.3, 300)]),
+    ("corn_soup", "コーンスープ", "Corn Soup", "normal", 6, [J("corn"), MC("milk_bucket"), J("butter"), J("onion")], 7, 0.8, 6, [E("regeneration", 10), A("stamina_regen", 0.3, 240)]),
+    ("yaki_corn", "焼きとうもろこし", "Grilled Corn", "normal", 4, [J("corn"), J("soy_sauce"), J("butter")], 7, 0.7, 5, [E("speed", 120)]),
+    ("clam_chowder", "クラムチャウダー", "Clam Chowder", "feast", 16, [J("clam"), MC("milk_bucket"), MC("potato"), J("onion")], 11, 1.0, 15, [A("fishing_bite", 0.1, 300), A(HP, 4, 300)]),
+    ("vongole", "ボンゴレ", "Spaghetti Vongole", "feast", 20, [J("dough"), J("clam"), J("garlic"), J("drink/wine")], 12, 1.1, 18, [A("crit_chance", 0.05, 300), A("fishing_zone", 0.06, 300)]),
+    ("asari_sakamushi", "あさりの酒蒸し", "Sake-Steamed Clams", "normal", 12, [J("clam"), J("drink/sake"), J("green_onion")], 7, 0.8, 10, [E("water_breathing", 240), A(LUCK, 0.5, 240)]),
+    ("peperoncino", "ペペロンチーノ", "Peperoncino", "feast", 14, [J("dough"), J("garlic"), J("chili"), J("salt")], 11, 1.0, 14, [A(ATK, 1.5, 300), A(ASPD, 0.2, 300)]),
+    ("garlic_toast", "ガーリックトースト", "Garlic Toast", "normal", 5, [MC("bread"), J("garlic"), J("butter")], 7, 0.8, 6, [A(ATK, 1, 240)]),
+    ("walnut_bread", "くるみパン", "Walnut Bread", "normal", 8, [J("dough"), J("walnut"), J("butter")], 8, 0.9, 8, [A("max_stamina", 15, 300), A(LUCK, 0.5, 300)]),
+    ("inferno_ramen", "獄炎ラーメン", "Inferno Ramen", "fine", 35, [J("dough"), J("inferno_cap"), J("dashi"), MC("porkchop")], 14, 1.3, 34, [A(ATK, 3, 480), A("skill_damage", 0.1, 480), E("fire_resistance", 480)]),
+    ("inferno_skewer", "獄炎の串焼き", "Inferno Skewers", "fine", 30, [J("inferno_cap"), MC("beef"), J("chili")], 11, 1.1, 26, [A(ATK, 2, 480), E("strength", 60), E("fire_resistance", 300)]),
 ]
 
 

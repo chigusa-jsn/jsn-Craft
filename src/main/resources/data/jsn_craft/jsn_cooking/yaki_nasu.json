@@ -1,0 +1,22 @@
+{
+  "result": "jsn_craft:dish/yaki_nasu",
+  "ingredients": [
+    "jsn_craft:eggplant",
+    "jsn_craft:ginger",
+    "jsn_craft:soy_sauce"
+  ],
+  "level": 6,
+  "time": 138,
+  "xp": 6,
+  "nutrition": 6,
+  "saturation": 0.7,
+  "buffs": [
+    {
+      "effect": "minecraft:fire_resistance",
+      "amplifier": 0,
+      "seconds": 90
+    }
+  ],
+  "rank": "normal",
+  "no": 129
+}

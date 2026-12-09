@@ -1,0 +1,22 @@
+{
+  "result": "jsn_craft:dish/yaki_corn",
+  "ingredients": [
+    "jsn_craft:corn",
+    "jsn_craft:soy_sauce",
+    "jsn_craft:butter"
+  ],
+  "level": 4,
+  "time": 132,
+  "xp": 5,
+  "nutrition": 7,
+  "saturation": 0.7,
+  "buffs": [
+    {
+      "effect": "minecraft:speed",
+      "amplifier": 0,
+      "seconds": 120
+    }
+  ],
+  "rank": "normal",
+  "no": 132
+}

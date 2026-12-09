@@ -1,0 +1,30 @@
+{
+  "result": "jsn_craft:dish/dobinmushi",
+  "ingredients": [
+    "jsn_craft:matsutake",
+    "jsn_craft:dashi",
+    "#c:foods/raw_fish",
+    "jsn_craft:lemon"
+  ],
+  "level": 32,
+  "time": 216,
+  "xp": 28,
+  "nutrition": 10,
+  "saturation": 1.2,
+  "buffs": [
+    {
+      "attribute": "jsn_craft:skill_damage",
+      "amount": 0.1,
+      "operation": "add_value",
+      "seconds": 480
+    },
+    {
+      "attribute": "minecraft:generic.luck",
+      "amount": 1.5,
+      "operation": "add_value",
+      "seconds": 480
+    }
+  ],
+  "rank": "fine",
+  "no": 126
+}

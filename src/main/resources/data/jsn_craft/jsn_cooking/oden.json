@@ -1,0 +1,29 @@
+{
+  "result": "jsn_craft:dish/oden",
+  "ingredients": [
+    "jsn_craft:daikon",
+    "minecraft:egg",
+    "jsn_craft:kombu",
+    "jsn_craft:dashi"
+  ],
+  "level": 18,
+  "time": 174,
+  "xp": 16,
+  "nutrition": 12,
+  "saturation": 1.1,
+  "buffs": [
+    {
+      "attribute": "jsn_craft:hp_regen",
+      "amount": 0.4,
+      "operation": "add_value",
+      "seconds": 360
+    },
+    {
+      "effect": "minecraft:fire_resistance",
+      "amplifier": 0,
+      "seconds": 120
+    }
+  ],
+  "rank": "feast",
+  "no": 120
+}

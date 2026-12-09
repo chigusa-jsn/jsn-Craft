@@ -1,0 +1,23 @@
+{
+  "result": "jsn_craft:dish/garlic_toast",
+  "ingredients": [
+    "minecraft:bread",
+    "jsn_craft:garlic",
+    "jsn_craft:butter"
+  ],
+  "level": 5,
+  "time": 135,
+  "xp": 6,
+  "nutrition": 7,
+  "saturation": 0.8,
+  "buffs": [
+    {
+      "attribute": "minecraft:generic.attack_damage",
+      "amount": 1,
+      "operation": "add_value",
+      "seconds": 240
+    }
+  ],
+  "rank": "normal",
+  "no": 137
+}
