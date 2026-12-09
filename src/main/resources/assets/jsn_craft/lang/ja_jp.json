@@ -947,5 +947,7 @@
   "effect.jsn_craft.buff_magic": "魔力の高まり",
   "effect.jsn_craft.buff_luck": "幸運の風",
   "effect.jsn_craft.buff_other": "強化",
-  "key.jsn_craft.select_ally": "仲間をえらぶ（バフ・回復の相手）"
+  "key.jsn_craft.select_ally": "仲間をえらぶ（バフ・回復の相手）",
+  "item.jsn_craft.unidentified_armor": "未鑑定の防具",
+  "item.jsn_craft.unidentified_weapon": "未鑑定の武器"
 }

@@ -20,6 +20,11 @@ public final class ModAffix {
     public static final DeferredItem<DeferredSpawnEggItem> WORKSHOP_MASTER_EGG = ModEntities.ITEMS.register("workshop_master_spawn_egg",
             () -> new DeferredSpawnEggItem(WORKSHOP_MASTER, 0x6B4423, 0xD9C08A, new Item.Properties()));
 
+    public static final DeferredItem<UnidentifiedItem> UNID_ARMOR = ModEntities.ITEMS.register("unidentified_armor",
+            () -> new UnidentifiedItem("A", new Item.Properties().stacksTo(16)));
+    public static final DeferredItem<UnidentifiedItem> UNID_WEAPON = ModEntities.ITEMS.register("unidentified_weapon",
+            () -> new UnidentifiedItem("W", new Item.Properties().stacksTo(16)));
+
     public static void init() {}
 
     private ModAffix() {}

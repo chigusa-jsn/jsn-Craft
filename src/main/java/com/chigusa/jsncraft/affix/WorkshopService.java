@@ -61,6 +61,20 @@ public final class WorkshopService {
 
     private static String appraise(ServerPlayer p) {
         ItemStack s = p.getMainHandItem();
+        if (s.getItem() instanceof UnidentifiedItem ui) {
+            UnidentifiedItem.Info info = UnidentifiedItem.info(s);
+            int cost = UnidentifiedItem.cost(info);
+            if (!Money.pay(p, cost)) return "§cお金が足りない（チップ" + cost + "枚分）";
+            ItemStack gear = Affixes.pickGear(p.getRandom(), ui.kind, info.lo(), info.hi(), AffixDrops.favor(p));
+            if (gear.isEmpty()) return "§c中身が見つからなかった…";
+            int[] w = info.src() == 2 ? Affixes.OMINOUS_WEIGHT : info.src() == 1 ? Affixes.TOWER_WEIGHT : Affixes.RARITY_WEIGHT;
+            int r = Affixes.rollWithPity(p, w);
+            Affixes.write(gear, Affixes.roll(p.getRandom(), ui.kind, r));
+            s.shrink(1);
+            give(p, gear);
+            celebrate(p, gear, r, "鑑定");
+            return "§a鑑定した！ → " + gear.getHoverName().getString() + "（" + Affixes.RARITY_NAME[r] + "）";
+        }
         Affixes.Gear g = Affixes.gearOf(s.getItem());
         if (g == null || !Affixes.isUnidentified(s)) return "§c未鑑定の職業装備を手に持ってね";
         if (!Money.pay(p, appraiseCost(g.tier()))) return "§cお金が足りない（チップ" + appraiseCost(g.tier()) + "枚分）";
@@ -238,6 +252,21 @@ public final class WorkshopService {
         ItemStack s = p.getMainHandItem();
         Affixes.Gear g = Affixes.gearOf(s.getItem());
         o.addProperty("shards", count(p));
+        if (s.getItem() instanceof UnidentifiedItem) {
+            UnidentifiedItem.Info info = UnidentifiedItem.info(s);
+            JsonObject h = new JsonObject();
+            h.addProperty("item", BuiltInRegistries.ITEM.getKey(s.getItem()).toString());
+            h.addProperty("tier", info.hi());
+            h.addProperty("unidentified", true);
+            h.addProperty("rolled", false);
+            h.addProperty("rarity", -1);
+            h.add("affixes", new JsonArray());
+            h.addProperty("appraise", UnidentifiedItem.cost(info));
+            h.addProperty("shardYield", 0);
+            h.addProperty("upgrade", -1);
+            h.addProperty("place", UnidentifiedItem.placeName(info.place()) + "で見つけた（あと" + s.getCount() + "個）");
+            o.add("held", h);
+        }
         o.addProperty("pity", Affixes.pity(p));
         o.addProperty("pityMax", Affixes.PITY);
         o.addProperty("money", Money.walletInChips(p));

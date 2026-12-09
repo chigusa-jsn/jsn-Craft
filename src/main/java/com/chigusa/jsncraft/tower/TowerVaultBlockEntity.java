@@ -59,11 +59,7 @@ public class TowerVaultBlockEntity extends BlockEntity {
         setChanged();
         ServerLevel level = (ServerLevel) getLevel();
         int[] t = tiers();
-        ItemStack gear = Affixes.randomGear(p.getRandom(), t[0], t[1], AffixDrops.favor(p));
-        if (!gear.isEmpty()) {
-            Affixes.setUnidentified(gear, ominous ? 2 : 1);
-            eject(level, gear);
-        }
+        eject(level, Affixes.unidentified(p.getRandom(), (ominous ? "ominous_" : "tower_") + theme, t[0], t[1], ominous ? 2 : 1));
         int shards = ominous ? 5 + p.getRandom().nextInt(6) : 2 + p.getRandom().nextInt(4);
         eject(level, new ItemStack(ModAffix.SHARD.get(), shards * (size + 1)));
         if (ominous) eject(level, new ItemStack(Items.EMERALD, 2 + p.getRandom().nextInt(4)));

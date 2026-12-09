@@ -947,5 +947,7 @@
   "effect.jsn_craft.buff_magic": "Arcane",
   "effect.jsn_craft.buff_luck": "Fortune",
   "effect.jsn_craft.buff_other": "Boost",
-  "key.jsn_craft.select_ally": "Select Ally (buff/heal target)"
+  "key.jsn_craft.select_ally": "Select Ally (buff/heal target)",
+  "item.jsn_craft.unidentified_armor": "Unidentified Armor",
+  "item.jsn_craft.unidentified_weapon": "Unidentified Weapon"
 }

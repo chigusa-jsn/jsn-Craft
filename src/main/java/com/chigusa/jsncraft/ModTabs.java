@@ -65,6 +65,8 @@ public final class ModTabs {
                 out.accept(ModEntities.JOB_MASTER_EGG.get());
                 out.accept(com.chigusa.jsncraft.affix.ModAffix.WORKSHOP_MASTER_EGG.get());
                 out.accept(com.chigusa.jsncraft.affix.ModAffix.SHARD.get());
+                out.accept(com.chigusa.jsncraft.affix.ModAffix.UNID_ARMOR.get());
+                out.accept(com.chigusa.jsncraft.affix.ModAffix.UNID_WEAPON.get());
                 out.accept(ModEntities.OBLIVION_ORB.get());
                 out.accept(com.chigusa.jsncraft.warp.Monuments.ITEM.get());
                 out.accept(com.chigusa.jsncraft.bulletin.Bulletin.ITEM.get());

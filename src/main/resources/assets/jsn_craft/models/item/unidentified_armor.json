@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "jsn_craft:item/unidentified_armor",
+    "layer1": "jsn_craft:item/unidentified_armor_mark"
+  }
+}

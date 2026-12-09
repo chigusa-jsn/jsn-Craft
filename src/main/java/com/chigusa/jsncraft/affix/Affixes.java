@@ -196,6 +196,25 @@ public final class Affixes {
         return !s.isEmpty() && gearOf(s.getItem()) != null;
     }
 
+    /** 未鑑定の防具か武器（トルネコ風。中身は鑑定で決まる）。防具 55% / 武器 45% */
+    public static ItemStack unidentified(RandomSource r, String place, int lo, int hi, int src) {
+        return UnidentifiedItem.make(r.nextFloat() < 0.55F, place, lo, hi, src);
+    }
+
+    /** 鑑定したときの中身：kind（A/W）の段階 lo〜hi の職業装備（favor の職業 30%） */
+    public static ItemStack pickGear(RandomSource r, String kind, int lo, int hi, ArmorStyle favor) {
+        List<Gear> pool = new ArrayList<>();
+        boolean fav = favor != null && r.nextFloat() < 0.3F;
+        for (Gear g : gear()) {
+            if (!g.kind().equals(kind) || g.tier() < lo || g.tier() > hi) continue;
+            if (fav && g.style() != favor) continue;
+            pool.add(g);
+        }
+        if (pool.isEmpty()) for (Gear g : gear()) if (g.kind().equals(kind) && g.tier() >= lo && g.tier() <= hi) pool.add(g);
+        if (pool.isEmpty()) return ItemStack.EMPTY;
+        return new ItemStack(pool.get(r.nextInt(pool.size())).item());
+    }
+
     /** ランダムな職業装備（段階 lo〜hi）。favor の職業だけ 30% で出やすく */
     public static ItemStack randomGear(RandomSource r, int lo, int hi, ArmorStyle favor) {
         List<Gear> pool = new ArrayList<>();

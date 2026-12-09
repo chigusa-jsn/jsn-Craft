@@ -53,6 +53,13 @@ public final class AffixDrops {
         return new int[]{1, 2};
     }
 
+    public static String placeOf(ResourceKey<Level> dim) {
+        if (dim == Level.NETHER) return "nether";
+        if (dim == Level.END) return "end";
+        if (dim.location().getNamespace().equals("partydungeon")) return "dungeon";
+        return "overworld";
+    }
+
     public static ArmorStyle favor(ServerPlayer p) {
         ResourceLocation job = JobService.data(p).getJob(JobType.COMBAT);
         if (job == null) return null;
@@ -67,6 +74,7 @@ public final class AffixDrops {
         RandomSource r = p.getRandom();
         int[] t;
         boolean boss = false;
+        String place = placeOf(dead.level().dimension());
         String ns = BuiltInRegistries.ENTITY_TYPE.getKey(dead.getType()).getNamespace();
         if (dead instanceof EnderDragon) {
             t = new int[]{5, 6};
@@ -82,7 +90,7 @@ public final class AffixDrops {
             if (r.nextFloat() >= MONSTER_CHANCE + Affixes.sum(p, "hunter")) return;
             t = tiers(dead.level().dimension());
         }
-        ItemStack s = Affixes.randomGear(r, t[0], t[1], favor(p));
+        ItemStack s = Affixes.unidentified(r, boss ? "boss" : place, t[0], t[1], 0);
         if (s.isEmpty()) return;
         e.getDrops().add(new ItemEntity(dead.level(), dead.getX(), dead.getY() + 0.5, dead.getZ(), s));
         if (!boss) p.displayClientMessage(Component.literal("◆ 未鑑定の装備を見つけた！").withStyle(ChatFormatting.DARK_PURPLE), true);
@@ -123,7 +131,7 @@ public final class AffixDrops {
             if (chance <= 0 || ctx.getRandom().nextFloat() >= chance) return loot;
             int[] t = tiers(ctx.getLevel().dimension());
             ArmorStyle fav = ctx.getParamOrNull(net.minecraft.world.level.storage.loot.parameters.LootContextParams.THIS_ENTITY) instanceof ServerPlayer p ? favor(p) : null;
-            ItemStack s = Affixes.randomGear(ctx.getRandom(), t[0], t[1], fav);
+            ItemStack s = Affixes.unidentified(ctx.getRandom(), placeOf(ctx.getLevel().dimension()), t[0], t[1], 0);
             if (!s.isEmpty()) loot.add(s);
             return loot;
         }

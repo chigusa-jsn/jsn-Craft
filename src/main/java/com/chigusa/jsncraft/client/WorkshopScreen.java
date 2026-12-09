@@ -94,7 +94,7 @@ public class WorkshopScreen extends Screen {
                         .bounds(left + W - 66, top + 76 + i * 12, 56, 11).build());
             }
         }
-        addRenderableWidget(Button.builder(Component.literal(confirmShard ? "§c本当にかけらにする？" : "かけらにする（" + h.get("shardYield").getAsInt() + "個）"), b -> {
+        if (h.get("shardYield").getAsInt() > 0) addRenderableWidget(Button.builder(Component.literal(confirmShard ? "§c本当にかけらにする？" : "かけらにする（" + h.get("shardYield").getAsInt() + "個）"), b -> {
             if (!confirmShard) {
                 confirmShard = true;
                 rebuild();
@@ -152,7 +152,8 @@ public class WorkshopScreen extends Screen {
         g.drawString(font, s.getHoverName(), left + 30, top + 44, 0xFFFFFF, false);
         g.drawString(font, "§7段階 " + h.get("tier").getAsInt(), left + 30, top + 54, 0xFFFFFF, false);
         if (h.get("unidentified").getAsBoolean()) {
-            g.drawString(font, "§5◆ 未鑑定 ─ 能力：？？？", left + 10, top + 76, 0xFFFFFF, false);
+            g.drawString(font, "§5◆ 未鑑定 ─ 中身も能力も：？？？", left + 10, top + 76, 0xFFFFFF, false);
+            if (h.has("place")) g.drawString(font, "§7" + h.get("place").getAsString(), left + 10, top + 90, 0xFFFFFF, false);
             return;
         }
         if (!h.get("rolled").getAsBoolean()) {
