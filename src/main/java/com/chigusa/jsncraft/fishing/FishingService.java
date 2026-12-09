@@ -287,8 +287,8 @@ public final class FishingService {
         SkillDefinition sense = SkillService.passive(player, "fish_zone");
         if (sense != null) z += sense.power();
         SkillDefinition wave = SkillService.passive(player, "wave_rider");
-        if (wave != null && (player.isInWater() || player.getVehicle() instanceof Boat || subFinder(player) != null)) z += wave.power();
-        if (subFinder(player) != null) z += 0.15;   // 潜水艦の魚群探知機：良い魚が出やすい
+        if (wave != null && (player.isInWater() || player.getVehicle() instanceof Boat || player.getVehicle() instanceof com.chigusa.jsncraft.airship.Airship sa && sa.submarine())) z += wave.power();
+        if (player.getVehicle() instanceof com.chigusa.jsncraft.airship.Airship a) z += a.fishZone();   // 潜水艦：魚群探知機・魚群
         return z;
     }
 
@@ -318,15 +318,8 @@ public final class FishingService {
         double b = player.getAttributeValue(ModAttributes.FISHING_BITE) + buffPower(player, "bait");
         SkillDefinition rain = SkillService.passive(player, "rain_luck");
         if (rain != null && player.level().isRaining()) b += rain.bonus();
-        if (subFinder(player) != null) b += 0.3;   // 潜水艦の魚群探知機：かかりやすい
+        if (player.getVehicle() instanceof com.chigusa.jsncraft.airship.Airship a) b += a.fishBite();   // 潜水艦：魚群探知機・にぎわい・魚群
         return Math.min(0.9, b);
-    }
-
-    /** 魚群探知機つきの潜水艦に乗っているなら、その潜水艦 */
-    @Nullable
-    private static com.chigusa.jsncraft.airship.Airship subFinder(ServerPlayer player) {
-        return player.getVehicle() instanceof com.chigusa.jsncraft.airship.Airship a && a.submarine()
-                && a.has(com.chigusa.jsncraft.airship.VehicleAttachment.FISH_FINDER) ? a : null;
     }
 
     public static Kind classify(ItemStack stack) {

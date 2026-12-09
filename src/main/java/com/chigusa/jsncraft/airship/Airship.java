@@ -4,6 +4,7 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -59,6 +60,11 @@ public class Airship extends Entity {
     private static final EntityDataAccessor<net.minecraft.core.BlockPos> AUTO_POS = SynchedEntityData.defineId(Airship.class, EntityDataSerializers.BLOCK_POS);
     private static final EntityDataAccessor<String> AUTO_NAME = SynchedEntityData.defineId(Airship.class, EntityDataSerializers.STRING);
     private static final EntityDataAccessor<Integer> FISH = SynchedEntityData.defineId(Airship.class, EntityDataSerializers.INT);
+    /** 座標の自動操縦（高さがわからないので、近づいたら地面まで降りる） */
+    private static final EntityDataAccessor<Boolean> AUTO_GROUND = SynchedEntityData.defineId(Airship.class, EntityDataSerializers.BOOLEAN);
+    /** 席ごとに座っている人のエンティティID（-1 は空き）。席0が操縦席 */
+    private static final EntityDataAccessor<String> SEAT_MAP = SynchedEntityData.defineId(Airship.class, EntityDataSerializers.STRING);
+    private static final EntityDataAccessor<Boolean> SCHOOL = SynchedEntityData.defineId(Airship.class, EntityDataSerializers.BOOLEAN);
 
     public static final int MAX_FUEL = 20 * 60 * 20;   // 20分ぶん
     public static final int DEFAULT_HULL = 0xB8945F;    // オーク
@@ -83,6 +89,10 @@ public class Airship extends Entity {
     private final SimpleContainer items = new SimpleContainer(SIZE_ALL);
     private int autoIndex;
     private long lastShot;
+    /** 自動操縦の行き先に登録した場所（名前・世界・座標） */
+    private final java.util.List<CompoundTag> saved = new java.util.ArrayList<>();
+    public static final int SAVED_MAX = 8;
+    private int schoolTicks, schoolCooldown;
     @Nullable private UUID owner;
     private float yawDelta;
     private int lerpSteps;
@@ -110,6 +120,9 @@ public class Airship extends Entity {
         b.define(AUTO_POS, net.minecraft.core.BlockPos.ZERO);
         b.define(AUTO_NAME, "");
         b.define(FISH, 0);
+        b.define(AUTO_GROUND, false);
+        b.define(SEAT_MAP, "");
+        b.define(SCHOOL, false);
     }
 
     public int tier() { return Mth.clamp(entityData.get(TIER), 1, 3); }
@@ -165,6 +178,7 @@ public class Airship extends Entity {
         items.clearContent();
         ContainerHelper.loadAllItems(t, items.getItems(), registryAccess());
         if (t.hasUUID("owner")) owner = t.getUUID("owner");
+        loadSaved(t);
         else if (placer != null) owner = placer.getUUID();
         if (stack.has(DataComponents.CUSTOM_NAME)) setCustomName(stack.getHoverName());
         refreshDimensions();
@@ -179,6 +193,7 @@ public class Airship extends Entity {
         t.putInt("fuel", fuel());
         if (owner != null) t.putUUID("owner", owner);
         ContainerHelper.saveAllItems(t, items.getItems(), registryAccess());
+        if (!saved.isEmpty()) t.put("saved", savedTag());
         CustomData.update(DataComponents.CUSTOM_DATA, stack, root -> root.put("jsn_airship", t));
         if (hasCustomName()) stack.set(DataComponents.CUSTOM_NAME, getCustomName());
         return stack;
@@ -243,7 +258,10 @@ public class Airship extends Entity {
         if (getPassengers().size() >= seats()) return InteractionResult.PASS;
         if (!level().isClientSide) {
             if (player.startRiding(this) && !submarine() && player instanceof net.minecraft.server.level.ServerPlayer sp0) com.chigusa.jsncraft.bingo.Bingo.event(sp0, "airship");
-            if (getPassengers().size() == 1 && player.getVehicle() == this) {
+            if (player.getVehicle() == this && seatOf(player) != 0)
+                player.displayClientMessage(Component.literal(submarine() ? "釣り席：竿を使うと真下に糸を垂らせる・" : "").append(Component.keybind("key.jsn_craft.vehicle_seat"))
+                        .append(" で席を移る（操縦席へも）").withStyle(ChatFormatting.AQUA), true);
+            if (player.getVehicle() == this && seatOf(player) == 0) {
                 net.minecraft.network.chat.MutableComponent m = Component.literal("操縦：W/S 前後・A/D 旋回・スペース 上昇・ダッシュキー " + (submarine() ? "潜る" : "下降") + "・しゃがみで降りる");
                 if (boosterLevel() > 0) m.append("・").append(Component.keybind("key.jsn_craft.vehicle_boost")).append(" ブースト");
                 if (has(VehicleAttachment.CANNON)) m.append("・").append(Component.keybind("key.jsn_craft.vehicle_fire")).append(submarine() ? " 魚雷" : " 大砲");
@@ -273,16 +291,105 @@ public class Airship extends Entity {
         return getPassengers().size() < seats();
     }
 
+    // ================= 席 =================
+
+    private String seatCacheKey = null;
+    private int[] seatCache = new int[0];
+
+    /** 席ごとのエンティティID */
+    private int[] seatIds() {
+        String raw = entityData.get(SEAT_MAP);
+        if (!raw.equals(seatCacheKey)) {
+            int[] ids = new int[seats()];
+            java.util.Arrays.fill(ids, -1);
+            if (!raw.isEmpty()) {
+                String[] parts = raw.split(",");
+                for (int i = 0; i < Math.min(parts.length, ids.length); i++) {
+                    try { ids[i] = Integer.parseInt(parts[i]); } catch (NumberFormatException ignored) {}
+                }
+            }
+            seatCache = ids;
+            seatCacheKey = raw;
+        }
+        return seatCache;
+    }
+
+    private void setSeatIds(int[] ids) {
+        StringBuilder b = new StringBuilder();
+        for (int i = 0; i < ids.length; i++) b.append(i > 0 ? "," : "").append(ids[i]);
+        entityData.set(SEAT_MAP, b.toString());
+    }
+
+    /** その人の席（無ければ、乗った順） */
+    public int seatOf(Entity e) {
+        int[] ids = seatIds();
+        for (int i = 0; i < ids.length; i++) if (ids[i] == e.getId()) return i;
+        return Math.max(0, getPassengers().indexOf(e));
+    }
+
+    private boolean seatTaken(int[] ids, int i) {
+        if (ids[i] < 0) return false;
+        for (Entity e : getPassengers()) if (e.getId() == ids[i]) return true;
+        return false;
+    }
+
+    @Override
+    protected void addPassenger(Entity passenger) {
+        super.addPassenger(passenger);
+        if (level().isClientSide) return;
+        int[] ids = seatIds().clone();
+        for (int i = 0; i < ids.length; i++) if (ids[i] == passenger.getId()) return;
+        for (int i = 0; i < ids.length; i++) {
+            if (!seatTaken(ids, i)) {
+                ids[i] = passenger.getId();
+                setSeatIds(ids);
+                return;
+            }
+        }
+    }
+
+    /** 席を移る：次の空いている席へ（席0は操縦席） */
+    public void moveSeat(ServerPlayer p) {
+        if (!hasPassenger(p)) return;
+        int[] ids = seatIds().clone();
+        int cur = -1;
+        for (int i = 0; i < ids.length; i++) if (ids[i] == p.getId()) cur = i;
+        int n = ids.length;
+        for (int k = 1; k < n; k++) {
+            int to = Math.floorMod(cur + k, n);
+            if (seatTaken(ids, to)) continue;
+            if (cur >= 0) ids[cur] = -1;
+            ids[to] = p.getId();
+            setSeatIds(ids);
+            if (cur == 0) entityData.set(BOOSTING, false);
+            String name = to == 0 ? "操縦席" : submarine() ? "釣り席" + to : "席" + (to + 1);
+            p.displayClientMessage(Component.literal("「" + name + "」に移った").withStyle(ChatFormatting.AQUA), true);
+            level().playSound(null, p.blockPosition(), SoundEvents.ARMOR_EQUIP_LEATHER.value(), SoundSource.PLAYERS, 0.6F, 1.2F);
+            return;
+        }
+        p.displayClientMessage(Component.literal("空いている席がない").withStyle(ChatFormatting.GRAY), true);
+    }
+
     @Nullable
     @Override
     public LivingEntity getControllingPassenger() {
-        return getFirstPassenger() instanceof Player p ? p : null;
+        int[] ids = seatIds();
+        if (ids.length == 0 || ids[0] < 0) return null;
+        for (Entity e : getPassengers()) if (e.getId() == ids[0]) return e instanceof Player p ? p : null;
+        return null;
+    }
+
+    /** 席の場所（ワールド座標） */
+    public Vec3 seatPos(Entity e) {
+        Vec3[] seats = SEATS[tier() - 1];
+        Vec3 s = seats[Math.min(seatOf(e), seats.length - 1)].yRot(-getYRot() * Mth.DEG_TO_RAD);
+        return position().add(s);
     }
 
     @Override
     protected void positionRider(Entity passenger, MoveFunction callback) {
         if (!hasPassenger(passenger)) return;
-        int i = Math.max(0, getPassengers().indexOf(passenger));
+        int i = seatOf(passenger);
         Vec3[] seats = SEATS[tier() - 1];
         Vec3 s = seats[Math.min(i, seats.length - 1)].yRot(-getYRot() * Mth.DEG_TO_RAD);
         Vec3 attach = passenger.getVehicleAttachmentPoint(this);
@@ -295,6 +402,9 @@ public class Airship extends Entity {
     protected void removePassenger(Entity passenger) {
         super.removePassenger(passenger);
         if (level().isClientSide) return;
+        int[] ids = seatIds().clone();
+        for (int i = 0; i < ids.length; i++) if (ids[i] == passenger.getId()) ids[i] = -1;
+        setSeatIds(ids);
         if (getPassengers().isEmpty() || getControllingPassenger() == null) entityData.set(BOOSTING, false);
         // 落下傘：空の上で降りたらゆっくり落ちる
         if (!submarine() && has(VehicleAttachment.PARACHUTE) && !onGround() && passenger instanceof LivingEntity le)
@@ -404,8 +514,13 @@ public class Airship extends Entity {
             float diff = Mth.wrapDegrees(want - getYRot());
             setYRot(getYRot() + Mth.clamp(diff, -3F, 3F));
             fwd = Math.abs(diff) < 30 ? (dist > 10 ? 1F : 0.35F) : 0.15F;
-            double wantY = dist > 20 ? Math.max(goal.getY() + 12, getY()) : goal.getY() + 1;
-            autoVy = horizontalCollision ? 0.2 : Mth.clamp((wantY - getY()) * 0.1, -0.2, 0.2);
+            if (entityData.get(AUTO_GROUND)) {
+                // 座標だけ：遠いうちは今の高さのまま、近づいたら地面まで降りる
+                autoVy = horizontalCollision ? 0.2 : dist > 12 ? 0.0 : onGround() ? 0.0 : -0.15;
+            } else {
+                double wantY = dist > 20 ? Math.max(goal.getY() + 12, getY()) : goal.getY() + 1;
+                autoVy = horizontalCollision ? 0.2 : Mth.clamp((wantY - getY()) * 0.1, -0.2, 0.2);
+            }
             turn = 0;
         }
         setYRot(getYRot() - turn * (3.2F - t * 0.5F));
@@ -455,36 +570,137 @@ public class Airship extends Entity {
                 SoundSource.NEUTRAL, 1.0F, submarine() ? 0.8F : 1.0F);
     }
 
+    /** 自動操縦の行き先（ワープ地点と、登録した場所） */
+    private record Dest(String name, int x, int y, int z) {}
+
     /** 自動操縦の画面ボタン：-1 前の地点 / +1 次の地点 / 0 出発・止める */
     public void autopilot(ServerPlayer p, int action) {
         if (submarine() || !has(VehicleAttachment.AUTOPILOT)) return;
-        java.util.List<com.chigusa.jsncraft.warp.WarpData.Point> pts = autoPoints();
+        if (action == 0 && autoOn()) {
+            entityData.set(AUTO, false);
+            p.displayClientMessage(Component.literal("自動操縦を止めた").withStyle(ChatFormatting.YELLOW), true);
+            return;
+        }
+        java.util.List<Dest> pts = autoPoints();
         if (pts.isEmpty()) {
             entityData.set(AUTO_NAME, "");
-            p.displayClientMessage(Component.literal("この世界にはワープ地点がない").withStyle(ChatFormatting.RED), true);
+            p.displayClientMessage(Component.literal("行き先がない（座標を入れるか「登録」しよう）").withStyle(ChatFormatting.RED), true);
             return;
         }
         if (action != 0) {
             autoIndex = Math.floorMod(autoIndex + action, pts.size());
             entityData.set(AUTO, false);
-        } else if (autoOn()) {
-            entityData.set(AUTO, false);
-            p.displayClientMessage(Component.literal("自動操縦を止めた").withStyle(ChatFormatting.YELLOW), true);
         } else {
-            com.chigusa.jsncraft.warp.WarpData.Point pt = pts.get(Math.floorMod(autoIndex, pts.size()));
-            entityData.set(AUTO_POS, net.minecraft.core.BlockPos.containing(pt.x, pt.y, pt.z));
-            entityData.set(AUTO, true);
-            p.displayClientMessage(Component.literal("自動操縦：「" + pt.name + "」へ出発（操縦すると一時的に手動になる）").withStyle(ChatFormatting.AQUA), true);
+            Dest d = pts.get(Math.floorMod(autoIndex, pts.size()));
+            startAuto(p, d.name, d.x, d.y, d.z, false);
         }
         entityData.set(AUTO_NAME, pts.get(Math.floorMod(autoIndex, pts.size())).name);
     }
 
-    private java.util.List<com.chigusa.jsncraft.warp.WarpData.Point> autoPoints() {
+    private void startAuto(ServerPlayer p, String name, int x, int y, int z, boolean ground) {
+        entityData.set(AUTO_POS, new net.minecraft.core.BlockPos(x, y, z));
+        entityData.set(AUTO_GROUND, ground);
+        entityData.set(AUTO_NAME, name);
+        entityData.set(AUTO, true);
+        p.displayClientMessage(Component.literal("自動操縦：「" + name + "」へ出発（操縦すると一時的に手動になる）").withStyle(ChatFormatting.AQUA), true);
+    }
+
+    /** 座標を指定して出発 */
+    public void autopilotTo(ServerPlayer p, int x, int z) {
+        if (submarine() || !has(VehicleAttachment.AUTOPILOT)) return;
+        if (Math.abs(x) > 30_000_000 || Math.abs(z) > 30_000_000) return;
+        startAuto(p, "X " + x + " / Z " + z, x, (int) getY(), z, true);
+    }
+
+    /** 今いる場所を行き先に登録 */
+    public void autopilotSave(ServerPlayer p) {
+        if (submarine() || !has(VehicleAttachment.AUTOPILOT)) return;
+        if (saved.size() >= SAVED_MAX) saved.remove(0);
+        CompoundTag t = new CompoundTag();
+        t.putString("name", "登録" + (saved.isEmpty() ? 1 : saved.get(saved.size() - 1).getInt("no") + 1));
+        t.putInt("no", saved.isEmpty() ? 1 : saved.get(saved.size() - 1).getInt("no") + 1);
+        t.putString("dim", level().dimension().location().toString());
+        t.putInt("x", getBlockX());
+        t.putInt("y", getBlockY());
+        t.putInt("z", getBlockZ());
+        saved.add(t);
+        var pts = autoPoints();
+        autoIndex = pts.size() - 1;
+        entityData.set(AUTO_NAME, pts.get(autoIndex).name);
+        p.displayClientMessage(Component.literal("「" + t.getString("name") + "」として登録した（X " + getBlockX() + " / Z " + getBlockZ() + "）").withStyle(ChatFormatting.GREEN), true);
+    }
+
+    private java.util.List<Dest> autoPoints() {
         if (!(level() instanceof ServerLevel sl)) return java.util.List.of();
         String dim = sl.dimension().location().toString();
-        java.util.List<com.chigusa.jsncraft.warp.WarpData.Point> out = new java.util.ArrayList<>();
-        for (var pt : com.chigusa.jsncraft.warp.WarpData.get(sl.getServer()).points) if (dim.equals(pt.dim)) out.add(pt);
+        java.util.List<Dest> out = new java.util.ArrayList<>();
+        for (var pt : com.chigusa.jsncraft.warp.WarpData.get(sl.getServer()).points)
+            if (dim.equals(pt.dim)) out.add(new Dest(pt.name, (int) Math.floor(pt.x), (int) Math.floor(pt.y), (int) Math.floor(pt.z)));
+        for (CompoundTag t : saved)
+            if (dim.equals(t.getString("dim"))) out.add(new Dest(t.getString("name"), t.getInt("x"), t.getInt("y"), t.getInt("z")));
         return out;
+    }
+
+    private ListTag savedTag() {
+        ListTag l = new ListTag();
+        for (CompoundTag t : saved) l.add(t.copy());
+        return l;
+    }
+
+    private void loadSaved(CompoundTag tag) {
+        saved.clear();
+        for (var e : tag.getList("saved", 10)) saved.add((CompoundTag) e);
+    }
+
+    // ================= みんなで釣り（潜水艦） =================
+
+    /** 今釣りをしている乗客の数（操縦席は除く） */
+    public int anglers() {
+        int n = 0;
+        for (Entity e : getPassengers()) if (e instanceof Player p && p.fishing != null && seatOf(p) != 0) n++;
+        return n;
+    }
+
+    public boolean school() {
+        return entityData.get(SCHOOL);
+    }
+
+    /** かかりやすさの上乗せ（魚群探知機・にぎわい・魚群） */
+    public double fishBite() {
+        if (!submarine()) return 0;
+        double b = has(VehicleAttachment.FISH_FINDER) ? 0.3 : 0;
+        b += Math.min(0.4, 0.1 * Math.max(0, anglers() - 1));
+        if (school()) b += 0.5;
+        return b;
+    }
+
+    /** 良い魚の出やすさの上乗せ */
+    public double fishZone() {
+        if (!submarine()) return 0;
+        return (has(VehicleAttachment.FISH_FINDER) ? 0.15 : 0) + (school() ? 0.2 : 0);
+    }
+
+    private void tickSchool() {
+        if (schoolTicks > 0) {
+            if (--schoolTicks == 0) {
+                entityData.set(SCHOOL, false);
+                schoolCooldown = 20 * 180;
+                for (Entity e : getPassengers()) if (e instanceof Player pl)
+                    pl.displayClientMessage(Component.literal("魚群が去っていった…").withStyle(ChatFormatting.GRAY), true);
+            } else if (tickCount % 5 == 0 && level() instanceof ServerLevel sl) {
+                sl.sendParticles(ParticleTypes.BUBBLE_COLUMN_UP, getX(), getY() - 1.5, getZ(), 12, 1.5 + tier(), 0.5, 1.5 + tier(), 0.1);
+            }
+            return;
+        }
+        if (schoolCooldown > 0) { schoolCooldown--; return; }
+        if (tickCount % 20 != 0 || !isInWater() || anglers() < 3) return;
+        int chance = has(VehicleAttachment.FISH_FINDER) ? 60 : 120;   // 1秒ごとに 1/60（探知機あり）か 1/120
+        if (random.nextInt(chance) != 0) return;
+        schoolTicks = 20 * 30;
+        entityData.set(SCHOOL, true);
+        level().playSound(null, blockPosition(), SoundEvents.DOLPHIN_PLAY, SoundSource.NEUTRAL, 1.0F, 1.0F);
+        for (Entity e : getPassengers()) if (e instanceof Player pl)
+            pl.displayClientMessage(Component.literal("🐟 魚群が来た！ 30秒間入れ食い！").withStyle(ChatFormatting.GOLD), false);
     }
 
     private int hudTick;
@@ -492,6 +708,7 @@ public class Airship extends Entity {
 
     private void serverTick() {
         if (tickCount % 10 == 0 || tickCount < 3) refreshAttachments();
+        if (submarine()) tickSchool();
         // 燃料の枠から燃料を補給
         ItemStack f = items.getItem(0);
         int fuel = fuel();
@@ -540,7 +757,10 @@ public class Airship extends Entity {
             if (autoOn()) {
                 net.minecraft.core.BlockPos g = entityData.get(AUTO_POS);
                 double dx = g.getX() + 0.5 - getX(), dz = g.getZ() + 0.5 - getZ();
-                if (dx * dx + dz * dz < 9 && Math.abs(g.getY() + 1 - getY()) < 3) {
+                boolean ground = entityData.get(AUTO_GROUND);
+                boolean landed = ground ? !level().getBlockState(blockPosition().below()).getCollisionShape(level(), blockPosition().below()).isEmpty() || onGround()
+                        : Math.abs(g.getY() + 1 - getY()) < 3;
+                if (dx * dx + dz * dz < 9 && landed) {
                     entityData.set(AUTO, false);
                     for (Entity e : getPassengers()) if (e instanceof Player pl)
                         pl.displayClientMessage(Component.literal("自動操縦：「" + autoName() + "」に着いた").withStyle(ChatFormatting.GREEN), false);
@@ -554,7 +774,7 @@ public class Airship extends Entity {
         // 操縦していない人にも魚の数を見せる
         if (sub && has(VehicleAttachment.FISH_FINDER) && tickCount % 20 == 0)
             for (Entity e : getPassengers()) if (e instanceof ServerPlayer sp && e != getControllingPassenger())
-                sp.displayClientMessage(Component.literal("🐟 近くの魚 " + fishNearby() + " 匹").withStyle(ChatFormatting.AQUA), true);
+                if (sp.fishing == null) sp.displayClientMessage(Component.literal("🐟 近くの魚 " + fishNearby() + " 匹" + (school() ? "  魚群！" : "")).withStyle(ChatFormatting.AQUA), true);
     }
 
     private Component hud(int fuel, int max) {
@@ -571,6 +791,7 @@ public class Airship extends Entity {
             c.append(Component.literal("  🧭" + autoName() + " " + d + "m").withStyle(ChatFormatting.AQUA));
         }
         if (submarine() && has(VehicleAttachment.FISH_FINDER)) c.append(Component.literal("  🐟" + fishNearby()).withStyle(ChatFormatting.AQUA));
+        if (school()) c.append(Component.literal("  魚群！").withStyle(ChatFormatting.GOLD));
         return c;
     }
 
@@ -658,6 +879,8 @@ public class Airship extends Entity {
         tag.putBoolean("auto", autoOn());
         tag.putLong("auto_pos", entityData.get(AUTO_POS).asLong());
         tag.putString("auto_name", autoName());
+        tag.putBoolean("auto_ground", entityData.get(AUTO_GROUND));
+        tag.put("saved", savedTag());
     }
 
     @Override
@@ -673,6 +896,8 @@ public class Airship extends Entity {
         entityData.set(AUTO, tag.getBoolean("auto"));
         entityData.set(AUTO_POS, net.minecraft.core.BlockPos.of(tag.getLong("auto_pos")));
         entityData.set(AUTO_NAME, tag.getString("auto_name"));
+        entityData.set(AUTO_GROUND, tag.getBoolean("auto_ground"));
+        loadSaved(tag);
         refreshDimensions();
     }
 

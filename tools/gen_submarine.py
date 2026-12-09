@@ -51,9 +51,12 @@ def sub(tier):
     yc = Hh / 2 + 0.5                       # 船の高さのまん中
     steps = 2 + tier                        # 船首・船尾のまるみの段の数
     hull = Part("hull_0"); P.append(hull)
-    hull.box(-hw + 2, -1, -hl + 1, W - 4, 1, L - 2, "plate_dark")       # 船底のふくらみ
-    hull.box(-hw + 1, 0, -hl, W - 2, 2, L, "plate_dark")                 # 船底
-    hull.box(-hw + 1, 2, -hl, W - 2, 0.5, L, "deck")                     # 床
+    # 船底と床。まん中に細長い釣り穴（ムーンプール）をあける
+    ph, pz0, pz1 = 1.5, -hl + 3, hl - 4                                   # 穴の半分の幅・前後の端
+    for (y, h, x0, mat) in ((-1, 1, hw - 2, "plate_dark"), (0, 2, hw - 1, "plate_dark"), (2, 0.5, hw - 1, "deck")):
+        sym(hull, ph, y, pz0, x0 - ph, h, pz1 - pz0, mat)                 # 穴の左右
+        hull.box(-x0, y, -hl + (1 if y < 0 else 0), 2 * x0, h, pz0 + hl - (1 if y < 0 else 0), mat)      # 穴の後ろ
+        hull.box(-x0, y, pz1, 2 * x0, h, hl - pz1 - (1 if y < 0 else 0), mat)                             # 穴の前
     sym(hull, hw - 1, 1, -hl, 1, Hh - 2, L, "plate")                     # 左右の壁
     sym(hull, hw - 2, Hh - 1, -hl, 1.5, 1, L, "plate")                   # 壁の上（まるく内側へ）
     # 船首と船尾：まん中に向かって細くなる（まるい）
@@ -78,6 +81,9 @@ def sub(tier):
     sym(tower, 0, yc - 0.5, tail - 1 - round(4 * k), round(5 * k), 1, round(4 * k), "fabric")   # 横の尾びれ
     sym(tower, hw - 0.3, 3, -hl + 2, 0.6, 1.2, L - 4, "fabric")                  # 横の帯
     fx = Part("fixed_0"); P.append(fx)
+    sym(fx, ph, 2.5, pz0, 0.5, 0.6, pz1 - pz0, "brass")                  # 釣り穴のふち
+    fx.box(-ph, 2.5, pz0 - 0.5, 2 * ph, 0.6, 0.5, "brass")
+    fx.box(-ph, 2.5, pz1, 2 * ph, 0.6, 0.5, "brass")
     n = 2 + tier
     for i in range(n):                                                           # 丸窓
         z = -hl + 3 + i * (L - 10) / max(1, n - 1)

@@ -13,10 +13,11 @@ import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
 import org.lwjgl.glfw.GLFW;
 
-/** 飛空艇・潜水艦のキー：上昇（ジャンプ）・下降（ダッシュ）・ブースト（X）・大砲（C）。X と C は操作設定で変えられる */
+/** 飛空艇・潜水艦のキー：上昇（ジャンプ）・下降（ダッシュ）・ブースト（X）・大砲（C）・席を移る（J）。X・C・J は操作設定で変えられる */
 public final class AirshipInput {
     public static final KeyMapping BOOST = new KeyMapping("key.jsn_craft.vehicle_boost", GLFW.GLFW_KEY_X, "key.categories.jsn_craft");
     public static final KeyMapping FIRE = new KeyMapping("key.jsn_craft.vehicle_fire", GLFW.GLFW_KEY_C, "key.categories.jsn_craft");
+    public static final KeyMapping SEAT = new KeyMapping("key.jsn_craft.vehicle_seat", GLFW.GLFW_KEY_J, "key.categories.jsn_craft");
     private static boolean sentBoost;
 
     public static boolean up() {
@@ -37,6 +38,7 @@ public final class AirshipInput {
         public static void onKeys(RegisterKeyMappingsEvent e) {
             e.register(BOOST);
             e.register(FIRE);
+            e.register(SEAT);
         }
     }
 
@@ -51,6 +53,9 @@ public final class AirshipInput {
                 sentBoost = b;
                 PacketDistributor.sendToServer(new VehicleControlPayload(VehicleControlPayload.BOOST, b ? 1 : 0));
             }
+            while (SEAT.consumeClick())
+                if (mc.player != null && mc.player.getVehicle() instanceof Airship && mc.screen == null)
+                    PacketDistributor.sendToServer(new VehicleControlPayload(VehicleControlPayload.SEAT, 0));
             while (FIRE.consumeClick())
                 if (pilot && mc.screen == null) PacketDistributor.sendToServer(new VehicleControlPayload(VehicleControlPayload.FIRE, 0));
         }

@@ -13,7 +13,7 @@ import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 
 public final class ModNetwork {
     public static void register(RegisterPayloadHandlersEvent event) {
-        PayloadRegistrar registrar = event.registrar("28");
+        PayloadRegistrar registrar = event.registrar("29");
         com.chigusa.jsncraft.casino.CasinoNetwork.register(registrar);
         // サーバー → クライアント
         registrar.playToClient(JobSyncPayload.TYPE, JobSyncPayload.STREAM_CODEC, ModNetwork::handleJobSync);
@@ -30,6 +30,10 @@ public final class ModNetwork {
         registrar.playToServer(com.chigusa.jsncraft.affix.WorkshopPayloads.Action.TYPE, com.chigusa.jsncraft.affix.WorkshopPayloads.Action.STREAM_CODEC,
                 (p, c) -> c.enqueueWork(() -> {
                     if (c.player() instanceof ServerPlayer sp) com.chigusa.jsncraft.affix.WorkshopService.handle(sp, p.action(), p.arg(), p.item());
+                }));
+        registrar.playToServer(com.chigusa.jsncraft.airship.AutopilotPayload.TYPE, com.chigusa.jsncraft.airship.AutopilotPayload.STREAM_CODEC,
+                (p, c) -> c.enqueueWork(() -> {
+                    if (c.player() instanceof ServerPlayer sp) com.chigusa.jsncraft.airship.AutopilotPayload.handle(sp, p);
                 }));
         registrar.playToServer(com.chigusa.jsncraft.airship.VehicleControlPayload.TYPE, com.chigusa.jsncraft.airship.VehicleControlPayload.STREAM_CODEC,
                 (p, c) -> c.enqueueWork(() -> {

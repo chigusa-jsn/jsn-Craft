@@ -983,5 +983,6 @@
   "entity.jsn_craft.submarine": "Submarine",
   "entity.jsn_craft.ship_shell": "Ship Shell",
   "key.jsn_craft.vehicle_boost": "Vehicle: Boost",
-  "key.jsn_craft.vehicle_fire": "Vehicle: Fire"
+  "key.jsn_craft.vehicle_fire": "Vehicle: Fire",
+  "key.jsn_craft.vehicle_seat": "Vehicle: Change seat"
 }

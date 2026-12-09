@@ -983,5 +983,6 @@
   "entity.jsn_craft.submarine": "潜水艦",
   "entity.jsn_craft.ship_shell": "砲弾",
   "key.jsn_craft.vehicle_boost": "乗り物：ブースト",
-  "key.jsn_craft.vehicle_fire": "乗り物：大砲・魚雷"
+  "key.jsn_craft.vehicle_fire": "乗り物：大砲・魚雷",
+  "key.jsn_craft.vehicle_seat": "乗り物：席を移る"
 }

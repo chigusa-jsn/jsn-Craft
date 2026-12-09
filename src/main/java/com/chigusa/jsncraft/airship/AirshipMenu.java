@@ -19,7 +19,7 @@ import org.jetbrains.annotations.Nullable;
  * data: 0 燃料（秒） / 1 持ち主か / 2 燃料の上限（秒）。ボタン：0 仕舞う / 1 前の地点 / 2 次の地点 / 3 出発・止める
  */
 public class AirshipMenu extends AbstractContainerMenu {
-    public static final int ATT_Y = 52, CARGO_Y = 84;
+    public static final int ATT_Y = 52;
     @Nullable private final Airship ship;
     private final Container container;
     private final ContainerData data;
@@ -89,14 +89,17 @@ public class AirshipMenu extends AbstractContainerMenu {
                 }
             });
         }
-        for (int r = 0; r < this.rows; r++) for (int c = 0; c < 9; c++) addSlot(new Slot(container, 1 + c + r * 9, 8 + c * 18, CARGO_Y + r * 18));
-        int py = CARGO_Y + this.rows * 18 + 14;
+        int cy = cargoY();
+        for (int r = 0; r < this.rows; r++) for (int c = 0; c < 9; c++) addSlot(new Slot(container, 1 + c + r * 9, 8 + c * 18, cy + r * 18));
+        int py = cy + this.rows * 18 + 14;
         for (int r = 0; r < 3; r++) for (int c = 0; c < 9; c++) addSlot(new Slot(inv, c + r * 9 + 9, 8 + c * 18, py + r * 18));
         for (int c = 0; c < 9; c++) addSlot(new Slot(inv, c, 8 + c * 18, py + 58));
         addDataSlots(data);
     }
 
     public int rows() { return rows; }
+    /** 荷物の枠の上の端（飛空艇は自動操縦の行があるので下げる） */
+    public int cargoY() { return sub ? 84 : 104; }
     public int tier() { return tier; }
     public boolean submarine() { return sub; }
     public int entityId() { return entityId; }

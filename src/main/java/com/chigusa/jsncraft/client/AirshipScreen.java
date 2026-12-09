@@ -14,13 +14,15 @@ import org.jetbrains.annotations.Nullable;
 
 /** 飛空艇・潜水艦の画面：上に燃料と「仕舞う」、アタッチメントと自動操縦、真ん中に荷物、下に持ち物。 */
 public class AirshipScreen extends AbstractContainerScreen<AirshipMenu> {
-    private Button packBtn, prevBtn, goBtn, nextBtn;
+    private Button packBtn, prevBtn, goBtn, nextBtn, coordBtn, saveBtn;
+    private net.minecraft.client.gui.components.EditBox xBox, zBox;
+    private String err = "";
 
     public AirshipScreen(AirshipMenu menu, Inventory inv, Component title) {
         super(menu, inv, title);
         imageWidth = 176;
-        imageHeight = AirshipMenu.CARGO_Y + menu.rows() * 18 + 14 + 76 + 6;
-        inventoryLabelY = AirshipMenu.CARGO_Y + menu.rows() * 18 + 3;
+        imageHeight = menu.cargoY() + menu.rows() * 18 + 14 + 76 + 6;
+        inventoryLabelY = menu.cargoY() + menu.rows() * 18 + 3;
     }
 
     @Nullable
@@ -44,6 +46,45 @@ public class AirshipScreen extends AbstractContainerScreen<AirshipMenu> {
         goBtn = addRenderableWidget(Button.builder(Component.literal("出発"), b -> press(3))
                 .tooltip(Tooltip.create(Component.literal("選んだワープ地点まで自動で飛ぶ（操縦すると一時的に手動になる）"))).bounds(leftPos + 82, ay, 70, 18).build());
         nextBtn = addRenderableWidget(Button.builder(Component.literal("▶"), b -> press(2)).bounds(leftPos + 154, ay, 14, 18).build());
+        int cy = topPos + AirshipMenu.ATT_Y + 20;
+        xBox = addRenderableWidget(new net.minecraft.client.gui.components.EditBox(font, leftPos + 18, cy + 1, 42, 16, Component.literal("X")));
+        zBox = addRenderableWidget(new net.minecraft.client.gui.components.EditBox(font, leftPos + 72, cy + 1, 42, 16, Component.literal("Z")));
+        for (var box : new net.minecraft.client.gui.components.EditBox[]{xBox, zBox}) {
+            box.setMaxLength(9);
+            box.setFilter(t -> t.matches("-?\\d*"));
+            box.setResponder(t -> err = "");
+        }
+        if (minecraft != null && minecraft.player != null) {
+            xBox.setValue(String.valueOf(minecraft.player.getBlockX()));
+            zBox.setValue(String.valueOf(minecraft.player.getBlockZ()));
+        }
+        coordBtn = addRenderableWidget(Button.builder(Component.literal("行く"), b -> goCoord())
+                .tooltip(Tooltip.create(Component.literal("この座標へ自動で飛ぶ（近づいたら地面まで降りる）"))).bounds(leftPos + 117, cy, 25, 18).build());
+        saveBtn = addRenderableWidget(Button.builder(Component.literal("登録"), b -> send(com.chigusa.jsncraft.airship.AutopilotPayload.SAVE, 0, 0))
+                .tooltip(Tooltip.create(Component.literal("今いる場所を行き先に登録する（◀ ▶ で選べる・8か所まで）"))).bounds(leftPos + 144, cy, 25, 18).build());
+    }
+
+    private void send(int action, int x, int z) {
+        net.neoforged.neoforge.network.PacketDistributor.sendToServer(new com.chigusa.jsncraft.airship.AutopilotPayload(menu.entityId(), action, x, z));
+    }
+
+    private void goCoord() {
+        try {
+            int x = Integer.parseInt(xBox.getValue()), z = Integer.parseInt(zBox.getValue());
+            send(com.chigusa.jsncraft.airship.AutopilotPayload.GO, x, z);
+            err = "";
+        } catch (NumberFormatException e) {
+            err = "座標を数字で入れてね";
+        }
+    }
+
+    @Override
+    public boolean keyPressed(int key, int scan, int mods) {
+        if ((xBox.isFocused() || zBox.isFocused()) && key != org.lwjgl.glfw.GLFW.GLFW_KEY_ESCAPE) {
+            if (key == org.lwjgl.glfw.GLFW.GLFW_KEY_ENTER) { goCoord(); return true; }
+            return (xBox.isFocused() ? xBox : zBox).keyPressed(key, scan, mods) || true;
+        }
+        return super.keyPressed(key, scan, mods);
     }
 
     @Override
@@ -53,6 +94,7 @@ public class AirshipScreen extends AbstractContainerScreen<AirshipMenu> {
         Airship a = ship();
         boolean auto = a != null && !menu.submarine() && a.has(VehicleAttachment.AUTOPILOT);
         prevBtn.visible = goBtn.visible = nextBtn.visible = auto;
+        xBox.visible = zBox.visible = coordBtn.visible = saveBtn.visible = auto;
         if (auto) goBtn.setMessage(Component.literal(a.autoOn() ? "止める" : "出発"));
     }
 
@@ -62,7 +104,7 @@ public class AirshipScreen extends AbstractContainerScreen<AirshipMenu> {
         boolean sub = menu.submarine();
         g.fill(x, y, x + imageWidth, y + imageHeight, 0xFF1E1E22);
         g.fill(x + 2, y + 2, x + imageWidth - 2, y + imageHeight - 2, sub ? 0xFF5E7A86 : 0xFF8A7A62);
-        g.fill(x + 4, y + 4, x + imageWidth - 4, y + 72, sub ? 0xFF2F4A58 : 0xFF5A4A36);
+        g.fill(x + 4, y + 4, x + imageWidth - 4, y + menu.cargoY() - 12, sub ? 0xFF2F4A58 : 0xFF5A4A36);
         int attEnd = 1 + menu.tier();
         for (Slot s : menu.slots) {
             int c = s.index == 0 ? 0xFFC07020 : s.index < attEnd ? 0xFF9060C0 : s.index < attEnd + menu.rows() * 9 ? (sub ? 0xFF3E5A68 : 0xFF6A5A40) : 0xFF3A3A42;
@@ -88,8 +130,14 @@ public class AirshipScreen extends AbstractContainerScreen<AirshipMenu> {
         if (a != null && !menu.submarine() && a.has(VehicleAttachment.AUTOPILOT)) {
             String name = a.autoName().isEmpty() ? "（ワープ地点なし）" : a.autoName();
             g.drawString(font, "§b🧭 " + font.plainSubstrByWidth(name, 84), 66, AirshipMenu.ATT_Y - 10, 0xFFFFFFFF, false);
+            int cy = AirshipMenu.ATT_Y + 25;
+            g.drawString(font, "X", 9, cy, 0xFFE0E0E0, false);
+            g.drawString(font, "Z", 63, cy, 0xFFE0E0E0, false);
+            if (!err.isEmpty()) g.drawString(font, "§c" + err, 66, menu.cargoY() - 10, 0xFFFFFFFF, false);
+        } else if (!menu.submarine()) {
+            g.drawString(font, "§7自動操縦装置を付けると行き先を選べる", 8, AirshipMenu.ATT_Y + 25, 0xFFFFFFFF, false);
         }
-        g.drawString(font, "荷物", 8, AirshipMenu.CARGO_Y - 10, 0xFFE8E0D0, false);
+        g.drawString(font, "荷物", 8, menu.cargoY() - 10, 0xFFE8E0D0, false);
         g.drawString(font, playerInventoryTitle, 8, inventoryLabelY, 0xFF2A2A2A, false);
         if (!menu.owner()) g.drawString(font, "§7持ち主だけ仕舞える", 92, 6, 0xFFFFFF, false);
     }
