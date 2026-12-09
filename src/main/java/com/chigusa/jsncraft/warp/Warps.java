@@ -66,7 +66,35 @@ public final class Warps {
     }
 
     public static void openList(ServerPlayer p) {
+        prune(p.server, false);
         PacketDistributor.sendToPlayer(p, WarpListPayload.of(p));
+    }
+
+    /** モニュメントで作った地点か、そのモニュメントがまだあるか（force=false なら読み込み済みの場所だけ確かめる） */
+    private static boolean monumentGone(net.minecraft.server.MinecraftServer server, WarpData.Point pt, boolean force) {
+        if (!pt.monument) return false;
+        ResourceLocation dimId = ResourceLocation.tryParse(pt.dim);
+        ServerLevel lv = dimId == null ? null : server.getLevel(ResourceKey.create(Registries.DIMENSION, dimId));
+        if (lv == null) return false;   // ディメンションごと無いときは消さない（一時的かもしれない）
+        BlockPos c = new BlockPos(pt.mx, pt.my, pt.mz);
+        if (!force && !lv.isLoaded(c)) return false;
+        return !lv.getBlockState(c).is(Monuments.BLOCK.get());
+    }
+
+    /** モニュメントがなくなった地点（リソースワールドの作り直しなど）を一覧から消す。消した数 */
+    public static int prune(net.minecraft.server.MinecraftServer server, boolean force) {
+        WarpData d = WarpData.get(server);
+        java.util.List<String> gone = new java.util.ArrayList<>();
+        d.points.removeIf(pt -> {
+            boolean g = monumentGone(server, pt, force);
+            if (g) gone.add(pt.name);
+            return g;
+        });
+        if (!gone.isEmpty()) {
+            d.setDirty();
+            com.chigusa.jsncraft.JsnCraft.LOGGER.info("[jsn-Craft] モニュメントが無くなったワープ地点を消しました: {}", gone);
+        }
+        return gone.size();
     }
 
     public static void go(ServerPlayer p, int index) {
@@ -81,6 +109,13 @@ public final class Warps {
         Long last = COOLDOWN.get(p.getUUID());
         if (last != null && now - last < 60 && !op) return;
         WarpData.Point pt = d.points.get(index);
+        if (monumentGone(p.server, pt, true)) {
+            d.points.remove(pt);
+            d.setDirty();
+            p.displayClientMessage(Component.literal("「" + pt.name + "」のモニュメントがなくなっていたので、一覧から消しました").withStyle(ChatFormatting.YELLOW), false);
+            openList(p);
+            return;
+        }
         ResourceLocation dimId = ResourceLocation.tryParse(pt.dim);
         ServerLevel target = dimId == null ? null : p.server.getLevel(ResourceKey.create(Registries.DIMENSION, dimId));
         if (target == null) {
@@ -159,6 +194,10 @@ public final class Warps {
                             data.setDirty();
                             return msg(ctx.getSource(), "「" + n + "」を「" + nn + "」に変えた");
                         }))))
+                .then(Commands.literal("prune").executes(ctx -> {
+                    int n = prune(ctx.getSource().getServer(), true);
+                    return msg(ctx.getSource(), n > 0 ? "モニュメントがなくなった地点を " + n + " か所消した" : "消す地点はなかった");
+                }))
                 .then(Commands.literal("remove").then(name.executes(ctx -> {
                     String n = StringArgumentType.getString(ctx, "name");
                     WarpData data = WarpData.get(ctx.getSource().getServer());
