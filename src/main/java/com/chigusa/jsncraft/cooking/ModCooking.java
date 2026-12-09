@@ -76,7 +76,10 @@ public final class ModCooking {
             // 2026/12：おかず
             "oden", "buri_daikon", "furofuki_daikon", "tonjiru", "wakatakeni", "chawanmushi", "dobinmushi", "shiitake_butter",
             "yaki_matsutake", "yaki_nasu", "ratatouille", "corn_soup", "yaki_corn", "clam_chowder", "vongole", "asari_sakamushi",
-            "peperoncino", "garlic_toast", "walnut_bread", "inferno_ramen", "inferno_skewer"};
+            "peperoncino", "garlic_toast", "walnut_bread", "inferno_ramen", "inferno_skewer",
+            // 2026/12：デザート
+            "yaki_imo", "daigaku_imo", "sweet_potato_cake", "strawberry_parfait", "ichigo_daifuku", "shortcake", "melon_pan",
+            "melon_kakigori", "mont_blanc", "kuri_kinton", "brownie", "kurumi_yubeshi", "ginger_cookie", "star_tart", "stardust_jelly"};
 
     public static final List<DeferredItem<Item>> DISH_ITEMS = new ArrayList<>();
 

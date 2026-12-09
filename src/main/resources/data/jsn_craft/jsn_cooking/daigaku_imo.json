@@ -1,0 +1,23 @@
+{
+  "result": "jsn_craft:dish/daigaku_imo",
+  "ingredients": [
+    "jsn_craft:sweet_potato",
+    "minecraft:sugar",
+    "minecraft:honey_bottle"
+  ],
+  "level": 8,
+  "time": 144,
+  "xp": 8,
+  "nutrition": 7,
+  "saturation": 0.8,
+  "buffs": [
+    {
+      "attribute": "jsn_craft:stamina_regen",
+      "amount": 0.4,
+      "operation": "add_value",
+      "seconds": 240
+    }
+  ],
+  "rank": "normal",
+  "no": 142
+}

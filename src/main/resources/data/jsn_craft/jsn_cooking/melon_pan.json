@@ -1,0 +1,24 @@
+{
+  "result": "jsn_craft:dish/melon_pan",
+  "ingredients": [
+    "jsn_craft:dough",
+    "jsn_craft:muskmelon_slice",
+    "minecraft:sugar",
+    "jsn_craft:butter"
+  ],
+  "level": 10,
+  "time": 150,
+  "xp": 8,
+  "nutrition": 8,
+  "saturation": 0.8,
+  "buffs": [
+    {
+      "attribute": "jsn_craft:stamina_regen",
+      "amount": 0.4,
+      "operation": "add_value",
+      "seconds": 240
+    }
+  ],
+  "rank": "normal",
+  "no": 147
+}

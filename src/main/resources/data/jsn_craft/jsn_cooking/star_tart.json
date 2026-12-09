@@ -1,0 +1,34 @@
+{
+  "result": "jsn_craft:dish/star_tart",
+  "ingredients": [
+    "jsn_craft:star_fruit",
+    "jsn_craft:flour",
+    "jsn_craft:butter",
+    "minecraft:sugar"
+  ],
+  "level": 32,
+  "time": 216,
+  "xp": 28,
+  "nutrition": 9,
+  "saturation": 1.2,
+  "buffs": [
+    {
+      "effect": "minecraft:slow_falling",
+      "amplifier": 0,
+      "seconds": 300
+    },
+    {
+      "effect": "minecraft:jump_boost",
+      "amplifier": 1,
+      "seconds": 300
+    },
+    {
+      "attribute": "jsn_craft:skill_damage",
+      "amount": 0.08,
+      "operation": "add_value",
+      "seconds": 480
+    }
+  ],
+  "rank": "fine",
+  "no": 154
+}

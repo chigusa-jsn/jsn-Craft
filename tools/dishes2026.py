@@ -74,6 +74,22 @@ DISHES = [
     ("walnut_bread", "くるみパン", "Walnut Bread", "normal", 8, [J("dough"), J("walnut"), J("butter")], 8, 0.9, 8, [A("max_stamina", 15, 300), A(LUCK, 0.5, 300)]),
     ("inferno_ramen", "獄炎ラーメン", "Inferno Ramen", "fine", 35, [J("dough"), J("inferno_cap"), J("dashi"), MC("porkchop")], 14, 1.3, 34, [A(ATK, 3, 480), A("skill_damage", 0.1, 480), E("fire_resistance", 480)]),
     ("inferno_skewer", "獄炎の串焼き", "Inferno Skewers", "fine", 30, [J("inferno_cap"), MC("beef"), J("chili")], 11, 1.1, 26, [A(ATK, 2, 480), E("strength", 60), E("fire_resistance", 300)]),
+    # ---- デザート ----
+    ("yaki_imo", "焼き芋", "Roasted Sweet Potato", "normal", 2, [J("sweet_potato"), MC("charcoal")], 6, 0.7, 3, [A("hp_regen", 0.2, 180)]),
+    ("daigaku_imo", "大学いも", "Candied Sweet Potato", "normal", 8, [J("sweet_potato"), MC("sugar"), MC("honey_bottle")], 7, 0.8, 8, [A("stamina_regen", 0.4, 240)]),
+    ("sweet_potato_cake", "スイートポテト", "Sweet Potato Cake", "normal", 12, [J("sweet_potato"), J("butter"), MC("egg"), MC("sugar")], 7, 0.8, 10, [E("haste", 180), A(LUCK, 0.5, 240)]),
+    ("strawberry_parfait", "いちごパフェ", "Strawberry Parfait", "feast", 16, [J("strawberry"), MC("milk_bucket"), MC("sugar"), MC("cookie")], 8, 0.9, 14, [E("speed", 240), A("cooldown_reduction", 0.05, 300)]),
+    ("ichigo_daifuku", "いちご大福", "Strawberry Daifuku", "feast", 14, [J("strawberry"), RICE, J("soybean"), MC("sugar")], 7, 0.9, 12, [A("max_stamina", 20, 300), A(LUCK, 0.5, 300)]),
+    ("shortcake", "ショートケーキ", "Strawberry Shortcake", "feast", 20, [J("flour"), MC("egg"), MC("milk_bucket"), J("strawberry")], 9, 1.0, 18, [A(HP, 4, 360), E("regeneration", 20)]),
+    ("melon_pan", "メロンパン", "Melon Pan", "normal", 10, [J("dough"), J("muskmelon_slice"), MC("sugar"), J("butter")], 8, 0.8, 8, [A("stamina_regen", 0.4, 240)]),
+    ("melon_kakigori", "メロンかき氷", "Melon Shaved Ice", "normal", 8, [MC("ice"), J("muskmelon_slice"), MC("sugar")], 5, 0.6, 6, [E("fire_resistance", 180), E("speed", 120)]),
+    ("mont_blanc", "モンブラン", "Mont Blanc", "feast", 18, [J("chestnut"), MC("milk_bucket"), MC("sugar"), J("flour")], 8, 1.0, 16, [A("skill_damage", 0.05, 300), A(LUCK, 1, 300)]),
+    ("kuri_kinton", "栗きんとん", "Kuri Kinton", "normal", 10, [J("chestnut"), J("sweet_potato"), MC("sugar")], 7, 0.8, 8, [A(LUCK, 1, 300)]),
+    ("brownie", "ブラウニー", "Walnut Brownie", "feast", 14, [MC("cocoa_beans"), J("walnut"), J("flour"), MC("egg")], 8, 0.9, 12, [A(ATK, 1, 300), E("haste", 180)]),
+    ("kurumi_yubeshi", "くるみゆべし", "Walnut Yubeshi", "normal", 10, [J("walnut"), RICE, MC("sugar"), J("soy_sauce")], 6, 0.8, 8, [A("max_stamina", 15, 300)]),
+    ("ginger_cookie", "ジンジャークッキー", "Ginger Cookies", "normal", 6, [J("flour"), J("ginger"), MC("sugar"), J("butter")], 5, 0.6, 6, [E("fire_resistance", 120), A("stamina_regen", 0.3, 180)]),
+    ("star_tart", "星のタルト", "Star Fruit Tart", "fine", 32, [J("star_fruit"), J("flour"), J("butter"), MC("sugar")], 9, 1.2, 28, [E("slow_falling", 300), E("jump_boost", 300, 1), A("skill_damage", 0.08, 480)]),
+    ("stardust_jelly", "星くずゼリー", "Stardust Jelly", "fine", 28, [J("star_fruit"), MC("sugar"), MC("slime_ball"), MC("glowstone_dust")], 7, 1.0, 24, [E("night_vision", 480), E("slow_falling", 240), A("cooldown_reduction", 0.08, 480)]),
 ]
 
 

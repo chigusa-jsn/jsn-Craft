@@ -1,0 +1,308 @@
+{
+ "parent": "minecraft:block/block",
+ "ambientocclusion": false,
+ "textures": {
+  "imo_flesh": "jsn_craft:block/dish3d/imo_flesh",
+  "imo_skin": "jsn_craft:block/dish3d/imo_skin",
+  "newspaper": "jsn_craft:block/dish3d/newspaper",
+  "particle": "jsn_craft:block/dish3d/imo_flesh"
+ },
+ "elements": [
+  {
+   "from": [
+    1.5,
+    0,
+    3.0
+   ],
+   "to": [
+    14.5,
+    0.6,
+    13.0
+   ],
+   "faces": {
+    "up": {
+     "texture": "#newspaper"
+    },
+    "down": {
+     "texture": "#newspaper"
+    },
+    "north": {
+     "texture": "#newspaper"
+    },
+    "south": {
+     "texture": "#newspaper"
+    },
+    "east": {
+     "texture": "#newspaper"
+    },
+    "west": {
+     "texture": "#newspaper"
+    }
+   }
+  },
+  {
+   "from": [
+    2.4,
+    0.6,
+    4.0
+   ],
+   "to": [
+    13.0,
+    3.0,
+    7.0
+   ],
+   "faces": {
+    "up": {
+     "texture": "#imo_skin"
+    },
+    "down": {
+     "texture": "#imo_skin"
+    },
+    "north": {
+     "texture": "#imo_skin"
+    },
+    "south": {
+     "texture": "#imo_skin"
+    },
+    "east": {
+     "texture": "#imo_skin"
+    },
+    "west": {
+     "texture": "#imo_skin"
+    }
+   }
+  },
+  {
+   "from": [
+    3.4,
+    3.0,
+    4.6
+   ],
+   "to": [
+    12.0,
+    3.2,
+    6.4
+   ],
+   "faces": {
+    "up": {
+     "texture": "#imo_flesh"
+    },
+    "down": {
+     "texture": "#imo_flesh"
+    },
+    "north": {
+     "texture": "#imo_flesh"
+    },
+    "south": {
+     "texture": "#imo_flesh"
+    },
+    "east": {
+     "texture": "#imo_flesh"
+    },
+    "west": {
+     "texture": "#imo_flesh"
+    }
+   }
+  },
+  {
+   "from": [
+    3.0,
+    0.6,
+    8.4
+   ],
+   "to": [
+    12.6,
+    3.0,
+    11.4
+   ],
+   "faces": {
+    "up": {
+     "texture": "#imo_skin"
+    },
+    "down": {
+     "texture": "#imo_skin"
+    },
+    "north": {
+     "texture": "#imo_skin"
+    },
+    "south": {
+     "texture": "#imo_skin"
+    },
+    "east": {
+     "texture": "#imo_skin"
+    },
+    "west": {
+     "texture": "#imo_skin"
+    }
+   }
+  },
+  {
+   "from": [
+    4.0,
+    3.0,
+    9.0
+   ],
+   "to": [
+    11.6,
+    3.2,
+    10.8
+   ],
+   "faces": {
+    "up": {
+     "texture": "#imo_flesh"
+    },
+    "down": {
+     "texture": "#imo_flesh"
+    },
+    "north": {
+     "texture": "#imo_flesh"
+    },
+    "south": {
+     "texture": "#imo_flesh"
+    },
+    "east": {
+     "texture": "#imo_flesh"
+    },
+    "west": {
+     "texture": "#imo_flesh"
+    }
+   }
+  },
+  {
+   "from": [
+    5.0,
+    0.6,
+    11.8
+   ],
+   "to": [
+    9.0,
+    2.4,
+    12.8
+   ],
+   "faces": {
+    "up": {
+     "texture": "#imo_flesh"
+    },
+    "down": {
+     "texture": "#imo_skin"
+    },
+    "north": {
+     "texture": "#imo_skin"
+    },
+    "south": {
+     "texture": "#imo_skin"
+    },
+    "east": {
+     "texture": "#imo_skin"
+    },
+    "west": {
+     "texture": "#imo_skin"
+    }
+   }
+  }
+ ],
+ "display": {
+  "gui": {
+   "rotation": [
+    30,
+    225,
+    0
+   ],
+   "translation": [
+    0,
+    2.5,
+    0
+   ],
+   "scale": [
+    0.8,
+    0.8,
+    0.8
+   ]
+  },
+  "ground": {
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "translation": [
+    0,
+    3,
+    0
+   ],
+   "scale": [
+    0.5,
+    0.5,
+    0.5
+   ]
+  },
+  "fixed": {
+   "rotation": [
+    -90,
+    0,
+    0
+   ],
+   "translation": [
+    0,
+    0,
+    -6
+   ],
+   "scale": [
+    0.8,
+    0.8,
+    0.8
+   ]
+  },
+  "thirdperson_righthand": {
+   "rotation": [
+    75,
+    45,
+    0
+   ],
+   "translation": [
+    0,
+    2.5,
+    0
+   ],
+   "scale": [
+    0.4,
+    0.4,
+    0.4
+   ]
+  },
+  "firstperson_righthand": {
+   "rotation": [
+    0,
+    45,
+    0
+   ],
+   "translation": [
+    0,
+    3,
+    0
+   ],
+   "scale": [
+    0.45,
+    0.45,
+    0.45
+   ]
+  },
+  "firstperson_lefthand": {
+   "rotation": [
+    0,
+    225,
+    0
+   ],
+   "translation": [
+    0,
+    3,
+    0
+   ],
+   "scale": [
+    0.45,
+    0.45,
+    0.45
+   ]
+  }
+ }
+}

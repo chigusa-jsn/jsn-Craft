@@ -1,0 +1,29 @@
+{
+  "result": "jsn_craft:dish/sweet_potato_cake",
+  "ingredients": [
+    "jsn_craft:sweet_potato",
+    "jsn_craft:butter",
+    "minecraft:egg",
+    "minecraft:sugar"
+  ],
+  "level": 12,
+  "time": 156,
+  "xp": 10,
+  "nutrition": 7,
+  "saturation": 0.8,
+  "buffs": [
+    {
+      "effect": "minecraft:haste",
+      "amplifier": 0,
+      "seconds": 180
+    },
+    {
+      "attribute": "minecraft:generic.luck",
+      "amount": 0.5,
+      "operation": "add_value",
+      "seconds": 240
+    }
+  ],
+  "rank": "normal",
+  "no": 143
+}

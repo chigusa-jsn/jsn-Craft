@@ -172,7 +172,7 @@ LIQ = {"beer_liquid": "#e8a020", "mead_liquid": "#d88a18", "wine_liquid": "#7a0e
        "shochu_liquid": "#eef4f4", "rum_liquid": "#8a4210", "umeshu_liquid": "#e0a830", "whisky_liquid": "#c06a14",
        "soda_liquid": "#cfeaff", "highball_liquid": "#f0c060", "sour_liquid": "#fff4b0", "sangria_liquid": "#a01830",
        "mojito_liquid": "#c8f0c0", "nether_liquid": "#e83a0c", "ender_liquid": "#6a1aa8", "lemonade_liquid": "#fff080",
-       "grape_jelly_m": "#7a2a9a", "void_jelly_m": "#3a1a6a",
+       "grape_jelly_m": "#7a2a9a", "void_jelly_m": "#3a1a6a", "star_jelly": "#6a4ab0",
        "milk_liquid": "#f8f6f0", "shake_liquid": "#fff0c8", "cocoa_liquid": "#6a3a1e", "melon_juice": "#ff5a6a",
        "smoothie_liquid": "#c84a8a", "amazake_liquid": "#f4f0e4", "greentea_liquid": "#a8c060", "coffee_liquid": "#3a2010",
        "matcha_liquid": "#7ab040", "hotwine_liquid": "#8a1a24", "cider_liquid": "#f0d070", "honeylemon_liquid": "#f8d878",
@@ -1424,6 +1424,150 @@ def inferno_skewer(d):
             d.box([x, 1.0, z], [x + 2.4, 2.8, z + 1.6], mat=m)
         d.box([7.2, 2.8, z + 0.4], [7.8, 3.6, z + 1.0], mat="flame")
     d.box([12.0, 1, 11.6], [13.2, 1.6, 12.8], mat="chili_m")
+
+# ======================== 2026/12 デザート ========================
+
+def _star(d, cx, cz, y, s, mat):
+    """星の形（十字を2つ重ねる）"""
+    d.box([cx - s, y, cz - s * 0.3], [cx + s, y + 0.6, cz + s * 0.3], mat=mat)
+    d.box([cx - s * 0.3, y, cz - s], [cx + s * 0.3, y + 0.6, cz + s], mat=mat)
+    d.box([cx - s * 0.6, y, cz - s * 0.6], [cx + s * 0.6, y + 0.6, cz + s * 0.6], mat=mat)
+
+@dish
+def yaki_imo(d):
+    d.box([1.5, 0, 3.0], [14.5, 0.6, 13.0], mat="newspaper")
+    for (z, x0, x1) in ((4.0, 2.4, 13.0), (8.4, 3.0, 12.6)):
+        d.box([x0, 0.6, z], [x1, 3.0, z + 3.0], mat="imo_skin")
+        d.box([x0 + 1, 3.0, z + 0.6], [x1 - 1, 3.2, z + 2.4], mat="imo_flesh")
+    d.box([5.0, 0.6, 11.8], [9.0, 2.4, 12.8], top="imo_flesh", side="imo_skin", bottom="imo_skin")
+
+@dish
+def daigaku_imo(d):
+    d.plate(r=6.8)
+    for (x, z, y) in ((4.2, 5.0, 1), (7.0, 4.4, 1), (9.8, 5.6, 1), (5.0, 8.0, 1), (8.0, 7.6, 1), (10.4, 9.0, 1), (6.4, 10.6, 1), (6.4, 6.4, 2.4), (8.6, 9.6, 2.4)):
+        d.box([x, y, z], [x + 2.4, y + 1.6, z + 1.8], top="imo_candied", side="imo_skin", bottom="imo_candied")
+    for (x, z) in ((6.0, 6.0), (9.0, 8.0)):
+        d.box([x, 4.0, z], [x + 0.4, 4.2, z + 0.4], mat="sesame_bun")
+
+@dish
+def sweet_potato_cake(d):
+    d.plate(r=6.4)
+    for (x, z) in ((3.6, 5.0), (8.4, 5.0), (6.0, 9.2)):
+        d.box([x, 1, z], [x + 3.6, 2.0, z + 2.6], mat="paper")
+        d.box([x + 0.2, 2.0, z + 0.2], [x + 3.4, 3.6, z + 2.4], mat="sweet_potato_m")
+        d.box([x + 0.6, 3.6, z + 0.6], [x + 3.0, 4.0, z + 2.0], mat="imo_candied")
+
+@dish
+def strawberry_parfait(d):
+    d.disc(8, 8, 2.6, 0, 0.6, mat="parfait_glass")
+    d.disc(8, 8, 0.8, 0.6, 3.0, mat="parfait_glass")
+    layers = (("strawberry_cut", 3.0, 4.6, 3.4), ("whipped", 4.6, 6.0, 3.6), ("cookie_crust", 6.0, 6.8, 3.8), ("strawberry_cut", 6.8, 8.4, 3.9), ("whipped", 8.4, 9.8, 4.0))
+    for (m, y1, y2, r) in layers:
+        d.disc(8, 8, r, y1, y2, mat=m)
+    d.disc(8, 8, 2.6, 9.8, 11.0, mat="whipped")
+    for (x, z) in ((6.0, 6.2), (9.0, 6.0), (7.4, 9.2)):
+        d.box([x, 9.8, z], [x + 1.6, 11.6, z + 1.6], mat="strawberry")
+    d.box([7.6, 11.0, 7.6], [8.4, 11.6, 8.4], mat="mint")
+    d.box([10.2, 9.0, 7.2], [10.8, 13.0, 8.0], mat="cookie_crust")
+
+@dish
+def ichigo_daifuku(d):
+    d.plate(r=6.6, top="clay_plate_top", side="clay_side")
+    for (cx, cz) in ((5.2, 6.0), (10.6, 6.6)):
+        d.disc(cx, cz, 2.6, 1.0, 3.4, mat="mochi")
+        d.disc(cx, cz, 1.8, 3.4, 4.2, mat="mochi")
+    d.disc(7.6, 10.6, 2.6, 1.0, 3.0, mat="mochi")
+    d.box([5.4, 1.4, 10.2], [7.8, 2.8, 11.2], mat="anko")
+    d.box([6.4, 2.0, 9.8], [8.4, 3.4, 10.6], mat="strawberry_cut")
+
+@dish
+def shortcake(d):
+    d.plate(r=6.2)
+    d.box([4.0, 1.0, 4.4], [10.6, 2.6, 11.6], mat="sponge")
+    d.box([4.0, 2.6, 4.4], [10.6, 3.2, 11.6], top="whipped", side="strawberry_cut", bottom="whipped")
+    d.box([4.0, 3.2, 4.4], [10.6, 4.8, 11.6], mat="sponge")
+    d.box([4.0, 4.8, 4.4], [10.6, 5.6, 11.6], mat="whipped")
+    d.box([6.4, 5.6, 6.6], [8.4, 7.4, 8.6], mat="strawberry")
+    d.box([5.0, 5.6, 9.6], [6.4, 6.4, 11.0], mat="whipped"); d.box([8.6, 5.6, 9.6], [10.0, 6.4, 11.0], mat="whipped")
+    d.box([11.4, 1, 6.0], [12.6, 2.2, 7.2], mat="strawberry")
+
+@dish
+def melon_pan(d):
+    d.box([1.5, 0, 3.0], [14.5, 0.6, 13.0], mat="paper")
+    for (cx, cz, s) in ((5.4, 6.4, 1.0), (10.6, 9.6, 0.9)):
+        for (r, y1, y2) in ((3.4, 0.6, 2.6), (2.8, 2.6, 3.8), (1.8, 3.8, 4.4)):
+            d.disc(cx, cz, r * s, y1, y2 * s + (1 - s) * 0.6, mat="melon_crust")
+        d.box([cx - 2.4 * s, 3.0 * s, cz - 0.15], [cx + 2.4 * s, 4.2 * s, cz + 0.15], mat="tart_side")
+        d.box([cx - 0.15, 3.0 * s, cz - 2.4 * s], [cx + 0.15, 4.2 * s, cz + 2.4 * s], mat="tart_side")
+
+@dish
+def melon_kakigori(d):
+    d.small_bowl(8, 8, 5.6, 3.0, "shaved_ice", "glass", "glass", "glass")
+    for (r, y1, y2) in ((4.4, 2.6, 4.6), (3.4, 4.6, 6.4), (2.2, 6.4, 7.8), (1.0, 7.8, 8.6)):
+        d.disc(8, 8, r, y1, y2, top="melon_syrup", side="shaved_ice", bottom="shaved_ice")
+    d.box([7.2, 8.6, 7.2], [8.8, 9.8, 8.8], top="melon_m", side="melon_rind", bottom="melon_rind")
+    d.box([11.6, 1.0, 7.6], [12.2, 6.0, 8.2], mat="iron")
+
+@dish
+def mont_blanc(d):
+    d.plate(r=6.0)
+    d.disc(8, 8, 3.6, 1.0, 2.2, top="tart_top", side="tart_side", bottom="tart_side")
+    for (r, y1, y2) in ((3.4, 2.2, 3.8), (2.8, 3.8, 5.2), (2.0, 5.2, 6.4), (1.2, 6.4, 7.2)):
+        d.disc(8, 8, r, y1, y2, mat="mont_cream")
+    d.disc(8, 8, 1.0, 7.2, 7.6, mat="whipped")
+    d.box([7.2, 7.6, 7.2], [8.8, 8.8, 8.8], mat="chestnut_m")
+
+@dish
+def kuri_kinton(d):
+    d.small_bowl(8, 8, 6.0, 3.2, "kinton", "lacquer_black", "lacquer_red", "lacquer_gold")
+    for (r, y1, y2) in ((3.8, 2.7, 3.6), (2.6, 3.6, 4.4)):
+        d.disc(8, 8, r, y1, y2, mat="kinton")
+    for (x, z) in ((6.4, 6.6), (8.6, 8.4), (7.0, 9.2)):
+        d.box([x, 3.8, z], [x + 1.6, 4.8, z + 1.4], mat="chestnut_m")
+
+@dish
+def brownie(d):
+    d.box([1.5, 0, 3.0], [14.5, 0.8, 13.0], top="board_top", side="board_side", bottom="board_side")
+    for (x, z) in ((2.6, 4.0), (6.6, 4.0), (10.6, 4.0), (4.6, 8.4), (8.6, 8.4)):
+        d.box([x, 0.8, z], [x + 3.4, 2.8, z + 3.4], mat="brownie_m")
+        d.box([x + 0.6, 2.8, z + 0.8], [x + 1.4, 3.2, z + 1.6], mat="walnut_bit")
+        d.box([x + 2.0, 2.8, z + 2.0], [x + 2.8, 3.2, z + 2.8], mat="walnut_bit")
+    d.box([12.6, 0.8, 9.0], [14.0, 2.0, 10.4], mat="whipped")
+
+@dish
+def kurumi_yubeshi(d):
+    d.box([2.0, 0, 3.6], [14.0, 0.6, 12.4], mat="bamboo_leaf")
+    for (x, z) in ((3.0, 4.6), (6.8, 4.6), (10.6, 4.6), (4.8, 8.4), (8.6, 8.4)):
+        d.box([x, 0.6, z], [x + 3.0, 2.4, z + 3.0], mat="yubeshi")
+        d.box([x + 0.8, 2.4, z + 0.8], [x + 1.6, 2.6, z + 1.6], mat="walnut_bit")
+
+@dish
+def ginger_cookie(d):
+    d.plate(r=6.6)
+    for (x, z) in ((3.6, 4.4), (8.4, 4.0), (5.2, 8.6), (9.8, 8.4)):
+        d.box([x + 0.8, 1, z], [x + 2.2, 1.6, z + 1.4], mat="ginger_cookie_m")              # 頭
+        d.box([x, 1, z + 1.4], [x + 3.0, 1.6, z + 2.6], mat="ginger_cookie_m")              # 腕
+        d.box([x + 0.6, 1, z + 2.6], [x + 2.4, 1.6, z + 4.0], mat="ginger_cookie_m")        # 足
+        d.box([x + 1.2, 1.6, z + 1.6], [x + 1.8, 1.8, z + 2.2], mat="icing")
+        d.box([x + 0.4, 1.6, z + 1.8], [x + 0.8, 1.8, z + 2.2], mat="icing")
+        d.box([x + 2.2, 1.6, z + 1.8], [x + 2.6, 1.8, z + 2.2], mat="icing")
+
+@dish
+def star_tart(d):
+    d.plate(top="navy_plate_top", side="navy_side")
+    d.disc(8, 8, 5.4, 1, 2.8, top="custard", side="tart_side", bottom="tart_side")
+    for (x, z) in ((5.4, 5.8), (10.4, 6.2), (6.4, 10.2), (10.0, 10.2), (8.0, 8.0)):
+        _star(d, x, z, 2.8, 1.4, "star_fruit_m")
+    for (x, z, y) in ((4.0, 9.4, 4.0), (11.6, 4.6, 4.4), (8.0, 4.0, 4.8)):
+        d.box([x, y, z], [x + 0.5, y + 0.5, z + 0.5], mat="glow_purple")
+
+@dish
+def stardust_jelly(d):
+    d.glass(8, 8, 4.4, 7.0, "star_jelly", 6.2)
+    _star(d, 8, 8, 6.2, 1.6, "star_fruit_m")
+    for (x, z, y) in ((5.4, 9.8, 7.4), (10.6, 5.4, 7.8), (8.0, 10.6, 8.2), (6.0, 5.4, 8.6), (10.2, 10.0, 9.0)):
+        d.box([x, y, z], [x + 0.5, y + 0.5, z + 0.5], mat="glow_purple")
+    d.box([5.4, 3.0, 5.4], [6.0, 3.6, 6.0], mat="star_fruit_m"); d.box([9.6, 4.4, 9.2], [10.2, 5.0, 9.8], mat="star_fruit_m")
 
 # ======================== 出力 ========================
 

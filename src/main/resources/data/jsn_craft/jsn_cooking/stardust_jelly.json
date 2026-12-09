@@ -1,0 +1,34 @@
+{
+  "result": "jsn_craft:dish/stardust_jelly",
+  "ingredients": [
+    "jsn_craft:star_fruit",
+    "minecraft:sugar",
+    "minecraft:slime_ball",
+    "minecraft:glowstone_dust"
+  ],
+  "level": 28,
+  "time": 204,
+  "xp": 24,
+  "nutrition": 7,
+  "saturation": 1.0,
+  "buffs": [
+    {
+      "effect": "minecraft:night_vision",
+      "amplifier": 0,
+      "seconds": 480
+    },
+    {
+      "effect": "minecraft:slow_falling",
+      "amplifier": 0,
+      "seconds": 240
+    },
+    {
+      "attribute": "jsn_craft:cooldown_reduction",
+      "amount": 0.08,
+      "operation": "add_value",
+      "seconds": 480
+    }
+  ],
+  "rank": "fine",
+  "no": 155
+}

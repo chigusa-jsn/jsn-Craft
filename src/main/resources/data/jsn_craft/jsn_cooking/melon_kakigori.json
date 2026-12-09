@@ -1,0 +1,27 @@
+{
+  "result": "jsn_craft:dish/melon_kakigori",
+  "ingredients": [
+    "minecraft:ice",
+    "jsn_craft:muskmelon_slice",
+    "minecraft:sugar"
+  ],
+  "level": 8,
+  "time": 144,
+  "xp": 6,
+  "nutrition": 5,
+  "saturation": 0.6,
+  "buffs": [
+    {
+      "effect": "minecraft:fire_resistance",
+      "amplifier": 0,
+      "seconds": 180
+    },
+    {
+      "effect": "minecraft:speed",
+      "amplifier": 0,
+      "seconds": 120
+    }
+  ],
+  "rank": "normal",
+  "no": 148
+}

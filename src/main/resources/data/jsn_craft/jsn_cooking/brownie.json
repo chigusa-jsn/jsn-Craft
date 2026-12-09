@@ -1,0 +1,29 @@
+{
+  "result": "jsn_craft:dish/brownie",
+  "ingredients": [
+    "minecraft:cocoa_beans",
+    "jsn_craft:walnut",
+    "jsn_craft:flour",
+    "minecraft:egg"
+  ],
+  "level": 14,
+  "time": 162,
+  "xp": 12,
+  "nutrition": 8,
+  "saturation": 0.9,
+  "buffs": [
+    {
+      "attribute": "minecraft:generic.attack_damage",
+      "amount": 1,
+      "operation": "add_value",
+      "seconds": 300
+    },
+    {
+      "effect": "minecraft:haste",
+      "amplifier": 0,
+      "seconds": 180
+    }
+  ],
+  "rank": "feast",
+  "no": 151
+}
