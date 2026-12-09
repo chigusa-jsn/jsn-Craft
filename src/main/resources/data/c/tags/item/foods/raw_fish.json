@@ -70,6 +70,10 @@
     "jsn_craft:fish/moray",
     "jsn_craft:fish/octopus",
     "jsn_craft:fish/spiny_lobster",
-    "jsn_craft:fish/giant_clam"
+    "jsn_craft:fish/giant_clam",
+    "jsn_craft:fish_fillet",
+    "jsn_craft:deep_fish_fillet",
+    "jsn_craft:nether_fish_fillet",
+    "jsn_craft:end_fish_fillet"
   ]
 }

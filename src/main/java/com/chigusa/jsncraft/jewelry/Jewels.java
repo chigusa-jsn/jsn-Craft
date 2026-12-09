@@ -62,7 +62,7 @@ public final class Jewels {
 
     // ================= 宝石 =================
 
-    /** rarity：0 よく出る / 1 ふつう / 2 めずらしい。affinity：相性のいい装飾品（効果 ×1.25） */
+    /** rarity：0 よく出る / 1 ふつう / 2 めずらしい / 3 掘っても出ない（真珠：魚や貝から）。affinity：相性のいい装飾品（効果 ×1.25） */
     public record Gem(int index, String id, String name, int color, int rarity, String affinity, List<Stat> stats) {}
 
     public static final List<Gem> GEMS = List.of(
@@ -77,7 +77,12 @@ public final class Jewels {
             new Gem(8, "moonstone", "ムーンストーン", 0xC8D8F8, 2, "necklace",
                     List.of(add(ModAttributes.MANA_REGEN, 0.2, "マナ回復/秒"), pct(ModAttributes.HEALING_POWER, 0.02, "回復の力"))),
             new Gem(9, "opal", "オパール", 0xF0E0F0, 2, "charm",
-                    List.of(add(Attributes.LUCK, 0.3, "幸運"), pct(ModAttributes.JOB_XP_BONUS, 0.02, "職業経験値"))));
+                    List.of(add(Attributes.LUCK, 0.3, "幸運"), pct(ModAttributes.JOB_XP_BONUS, 0.02, "職業経験値"))),
+            // 真珠：あさりを掘ると・シャコガイを包丁でさばくと出る（掘っても出ない）
+            new Gem(10, "pearl", "真珠", 0xF4F0E8, 3, "necklace",
+                    List.of(add(ModAttributes.HP_REGEN, 0.15, "HP回復/秒"), pct(ModAttributes.HEALING_POWER, 0.02, "回復の力"))),
+            new Gem(11, "black_pearl", "黒真珠", 0x2A2A3A, 3, "charm",
+                    List.of(add(Attributes.LUCK, 0.4, "幸運"), pct(ModAttributes.MAGIC_POWER, 0.02, "魔法の威力"), pct(ModAttributes.COOLDOWN_REDUCTION, 0.01, "クールタイム短縮"))));
 
     // ================= 特別な装飾品（宝飾師だけ） =================
 

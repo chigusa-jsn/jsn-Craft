@@ -44,6 +44,12 @@ public final class FishItems {
         }
     }
 
+    /** 名前から魚アイテム（無ければ null） */
+    public static Item byName(String name) {
+        for (DeferredItem<Item> d : ALL) if (d.getId().getPath().equals("fish/" + name)) return d.get();
+        return null;
+    }
+
     /** JsnCraft から呼んで、登録を確実に済ませる */
     public static void init() {}
 

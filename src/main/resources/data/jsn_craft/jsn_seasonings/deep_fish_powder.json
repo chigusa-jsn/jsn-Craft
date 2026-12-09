@@ -1,0 +1,16 @@
+{
+  "item": "jsn_craft:deep_fish_powder",
+  "name": "深海魚粉",
+  "buffs": [
+    {
+      "effect": "minecraft:water_breathing",
+      "amplifier": 0,
+      "seconds": 180
+    },
+    {
+      "effect": "minecraft:night_vision",
+      "amplifier": 0,
+      "seconds": 180
+    }
+  ]
+}

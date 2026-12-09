@@ -209,6 +209,8 @@ public final class ModCrops {
                 give = ingredient("bamboo_shoot");                                                                                     // たけのこ
             } else if ((st.is(Blocks.SAND) || st.is(Blocks.GRAVEL) || st.is(Blocks.MUD)) && nearWater(level, pos) && r.nextInt(8) == 0) {
                 give = ingredient("clam");                                                                                             // あさり
+                if (r.nextInt(25) == 0) event.getDrops().add(new ItemEntity(level, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5,
+                        new ItemStack(com.chigusa.jsncraft.jewelry.ModJewelry.rawGem("pearl"))));                                     // たまに真珠
             } else if ((st.is(Blocks.KELP) || st.is(Blocks.KELP_PLANT)) && r.nextInt(4) == 0) {
                 give = ingredient("kombu");                                                                                            // 昆布
             } else if ((st.is(Blocks.CRIMSON_FUNGUS) || st.is(Blocks.WARPED_FUNGUS) || st.is(Blocks.NETHER_WART)) && r.nextInt(6) == 0) {

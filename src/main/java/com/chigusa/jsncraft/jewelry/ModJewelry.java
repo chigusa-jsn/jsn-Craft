@@ -52,7 +52,7 @@ public final class ModJewelry {
 
     static {
         for (Jewels.Gem g : Jewels.GEMS) {
-            Rarity r = g.rarity() == 2 ? Rarity.RARE : g.rarity() == 1 ? Rarity.UNCOMMON : Rarity.COMMON;
+            Rarity r = g.rarity() >= 2 ? Rarity.RARE : g.rarity() == 1 ? Rarity.UNCOMMON : Rarity.COMMON;
             RAW_GEMS.add(ModEntities.ITEMS.registerSimpleItem("raw_" + g.id(), new Item.Properties()));
             GEMS.add(ModEntities.ITEMS.registerSimpleItem(g.id(), new Item.Properties().rarity(r)));
         }
@@ -69,6 +69,11 @@ public final class ModJewelry {
     }
 
     /** 宝石のアイテムから種類を探す（原石なら raw = true のときだけ） */
+    /** 宝石の名前から原石 */
+    public static Item rawGem(String id) {
+        return RAW_GEMS.get(Jewels.gem(id).index()).get();
+    }
+
     public static Jewels.Gem gemOf(Item item, boolean raw) {
         List<DeferredItem<Item>> list = raw ? RAW_GEMS : GEMS;
         for (int i = 0; i < list.size(); i++) if (list.get(i).get() == item) return Jewels.GEMS.get(i);

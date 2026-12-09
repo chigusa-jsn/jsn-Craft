@@ -10,7 +10,7 @@ TEX = os.path.join(ROOT, "src/main/resources/assets/jsn_craft/textures")
 OUT = os.path.join(TEX, "item/jewelry")
 
 GEMS = [("garnet", 0x9A1A2A), ("peridot", 0x9AD040), ("aquamarine", 0x70D8E8), ("onyx", 0x2A2A30), ("ruby", 0xE02040),
-        ("sapphire", 0x2050E0), ("topaz", 0xF0A020), ("crystal", 0xE8E0F8), ("moonstone", 0xC8D8F8), ("opal", 0xF0E0F0)]
+        ("sapphire", 0x2050E0), ("topaz", 0xF0A020), ("crystal", 0xE8E0F8), ("moonstone", 0xC8D8F8), ("opal", 0xF0E0F0), ("pearl", 0xF4F0E8), ("black_pearl", 0x2A2A3A)]
 TIERS = [("copper", 0xC8784A), ("iron", 0xD8D8D8), ("gold", 0xF0C840), ("diamond", 0x5AE0D8), ("netherite", 0x5A4A50),
          ("moon_silver", 0xB8C8F0), ("star_silver", 0xF8F0D0)]
 KINDS = ["ring", "necklace", "bracelet", "earring", "charm"]

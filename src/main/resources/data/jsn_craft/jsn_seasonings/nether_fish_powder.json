@@ -1,0 +1,17 @@
+{
+  "item": "jsn_craft:nether_fish_powder",
+  "name": "ネザー魚粉",
+  "buffs": [
+    {
+      "effect": "minecraft:fire_resistance",
+      "amplifier": 0,
+      "seconds": 180
+    },
+    {
+      "attribute": "minecraft:generic.attack_damage",
+      "amount": 1,
+      "operation": "add_value",
+      "seconds": 180
+    }
+  ]
+}

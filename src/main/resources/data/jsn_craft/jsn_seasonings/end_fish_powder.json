@@ -1,0 +1,17 @@
+{
+  "item": "jsn_craft:end_fish_powder",
+  "name": "エンド魚粉",
+  "buffs": [
+    {
+      "effect": "minecraft:slow_falling",
+      "amplifier": 0,
+      "seconds": 180
+    },
+    {
+      "attribute": "jsn_craft:skill_damage",
+      "amount": 0.04,
+      "operation": "add_value",
+      "seconds": 180
+    }
+  ]
+}

@@ -69,10 +69,10 @@ public final class JewelryEvents {
         double[] w = new double[Jewels.GEMS.size()];
         double sum = 0;
         for (Jewels.Gem g : Jewels.GEMS) {
-            double v = g.rarity() == 0 ? 5 : g.rarity() == 1 ? 3 : 1;
+            double v = g.rarity() == 0 ? 5 : g.rarity() == 1 ? 3 : g.rarity() == 2 ? 1 : 0;   // 3（真珠）は掘っても出ない
             if (deep && g.rarity() == 2) v *= 3;
             if (deep && g.rarity() == 1) v *= 1.5;
-            if (rareFind && g.rarity() >= 1) v *= 2;
+            if (rareFind && g.rarity() >= 1 && g.rarity() <= 2) v *= 2;
             w[g.index()] = v;
             sum += v;
         }

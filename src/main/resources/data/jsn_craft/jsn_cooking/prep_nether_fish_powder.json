@@ -1,0 +1,11 @@
+{
+  "result": "jsn_craft:nether_fish_powder",
+  "count": 3,
+  "ingredients": [
+    "jsn_craft:nether_fish_fillet",
+    "jsn_craft:nether_fish_fillet"
+  ],
+  "level": 13,
+  "time": 60,
+  "xp": 2
+}

@@ -1,0 +1,11 @@
+{
+  "result": "jsn_craft:end_fish_powder",
+  "count": 3,
+  "ingredients": [
+    "jsn_craft:end_fish_fillet",
+    "jsn_craft:end_fish_fillet"
+  ],
+  "level": 18,
+  "time": 60,
+  "xp": 2
+}

@@ -78,7 +78,10 @@ public final class ModTabs {
             });
 
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> FISHING = tab("fishing", "jsn-Craft：釣り",
-            () -> new ItemStack(FishItems.ALL.get(0).get()), out -> all(out, FishItems.ALL));
+            () -> new ItemStack(FishItems.ALL.get(0).get()), out -> {
+                all(out, FishItems.ALL);
+                for (var d : com.chigusa.jsncraft.fishing.FishParts.all()) out.accept(d.get());
+            });
 
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> FARMING = tab("farming", "jsn-Craft：農業",
             () -> new ItemStack(ModCrops.PRODUCE.get("tomato").get()), out -> {

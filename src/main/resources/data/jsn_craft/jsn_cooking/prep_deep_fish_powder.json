@@ -1,0 +1,11 @@
+{
+  "result": "jsn_craft:deep_fish_powder",
+  "count": 3,
+  "ingredients": [
+    "jsn_craft:deep_fish_fillet",
+    "jsn_craft:deep_fish_fillet"
+  ],
+  "level": 8,
+  "time": 60,
+  "xp": 2
+}

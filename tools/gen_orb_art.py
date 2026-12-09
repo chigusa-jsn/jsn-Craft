@@ -3,7 +3,7 @@ import math, os
 from PIL import Image
 OUT = os.path.join(os.path.dirname(__file__), "..", "src/main/resources/assets/jsn_craft/textures/item/jewelry")
 GEMS = {"garnet": 0x9A1A2A, "peridot": 0x9AD040, "aquamarine": 0x70D8E8, "onyx": 0x2A2A30, "ruby": 0xE02040,
-        "sapphire": 0x2050E0, "topaz": 0xF0A020, "crystal": 0xE8E0F8, "moonstone": 0xC8D8F8, "opal": 0xF0E0F0}
+        "sapphire": 0x2050E0, "topaz": 0xF0A020, "crystal": 0xE8E0F8, "moonstone": 0xC8D8F8, "opal": 0xF0E0F0, "pearl": 0xF4F0E8, "black_pearl": 0x2A2A3A}
 def rgb(h): return ((h >> 16) & 255, (h >> 8) & 255, h & 255)
 def mix(a, b, t): return tuple(int(a[i] + (b[i] - a[i]) * t) for i in range(3))
 def orb(color, grade):
