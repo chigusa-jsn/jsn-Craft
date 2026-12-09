@@ -10,6 +10,10 @@ final class AirshipInputBridge {
         return com.chigusa.jsncraft.client.AirshipInput.down();
     }
 
+    static void sendThrottle(int v) {
+        net.neoforged.neoforge.network.PacketDistributor.sendToServer(new VehicleControlPayload(VehicleControlPayload.THROTTLE, v));
+    }
+
     static boolean boost() {
         return com.chigusa.jsncraft.client.AirshipInput.boost();
     }

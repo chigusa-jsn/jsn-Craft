@@ -129,11 +129,41 @@ def torpedo():
     return im
 
 
+def fish_net():
+    im, d = new()
+    d.polygon([(1, 2), (14, 2), (11, 14), (4, 14)], fill=(0, 0, 0, 0), outline=(200, 190, 160, 255))
+    for i in range(3, 14, 3):
+        d.line([1 + i // 4, i, 14 - i // 4, i], fill=(200, 190, 160, 255))
+    for x in (4, 7, 10):
+        d.line([x, 2, x - (x - 7) // 3, 14], fill=(200, 190, 160, 255))
+    d.ellipse([5, 8, 10, 11], fill=(120, 170, 220, 255)); d.point([10, 9], fill=(120, 170, 220, 255))
+    d.line([1, 2, 14, 2], fill=BR)
+    return im
+
+
+def icebreaker():
+    im, d = new()
+    d.polygon([(1, 13), (9, 2), (15, 13)], fill=IR, outline=IRD)
+    d.line([9, 3, 9, 12], fill=(220, 225, 235, 255))
+    d.polygon([(0, 7), (3, 5), (4, 9)], fill=(180, 220, 250, 255)); d.polygon([(13, 4), (15, 2), (15, 6)], fill=(180, 220, 250, 255))
+    return im
+
+
+def ship_lamp():
+    im, d = new()
+    d.rectangle([7, 0, 8, 2], fill=IRD)
+    d.rectangle([4, 2, 11, 3], fill=BRD)
+    d.rectangle([5, 4, 10, 12], fill=(255, 210, 110, 255), outline=BRD)
+    d.rectangle([7, 6, 8, 10], fill=(255, 250, 220, 255))
+    d.rectangle([4, 12, 11, 14], fill=BRD)
+    return im
+
+
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
     arts = {"booster_1": booster(1), "booster_2": booster(2), "booster_3": booster(3), "searchlight": searchlight(),
             "anchor": anchor(), "tank": tank(), "cargo": cargo(), "net": net(), "solar": solar(), "parachute": parachute(),
-            "autopilot": autopilot(), "cannon": cannon(), "fish_finder": fish_finder(), "torpedo": torpedo()}
+            "autopilot": autopilot(), "cannon": cannon(), "fish_finder": fish_finder(), "torpedo": torpedo(), "fish_net": fish_net(), "icebreaker": icebreaker(), "ship_lamp": ship_lamp()}
     for k, im in arts.items():
         im.save(os.path.join(OUT, k + ".png"))
     print("ok")

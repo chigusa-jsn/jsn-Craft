@@ -984,5 +984,12 @@
   "entity.jsn_craft.ship_shell": "砲弾",
   "key.jsn_craft.vehicle_boost": "乗り物：ブースト",
   "key.jsn_craft.vehicle_fire": "乗り物：大砲・魚雷",
-  "key.jsn_craft.vehicle_seat": "乗り物：席を移る"
+  "key.jsn_craft.vehicle_seat": "乗り物：席を移る",
+  "item.jsn_craft.vehicle_fish_net": "漁網",
+  "item.jsn_craft.vehicle_icebreaker": "砕氷装置",
+  "item.jsn_craft.vehicle_ship_lamp": "船灯",
+  "item.jsn_craft.ship_small": "小型船（漁船）",
+  "item.jsn_craft.ship_medium": "中型船（帆船）",
+  "item.jsn_craft.ship_large": "大型船（ガレオン船）",
+  "entity.jsn_craft.ship": "船"
 }

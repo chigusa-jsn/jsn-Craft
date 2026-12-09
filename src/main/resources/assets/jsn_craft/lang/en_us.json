@@ -984,5 +984,12 @@
   "entity.jsn_craft.ship_shell": "Ship Shell",
   "key.jsn_craft.vehicle_boost": "Vehicle: Boost",
   "key.jsn_craft.vehicle_fire": "Vehicle: Fire",
-  "key.jsn_craft.vehicle_seat": "Vehicle: Change seat"
+  "key.jsn_craft.vehicle_seat": "Vehicle: Change seat",
+  "item.jsn_craft.vehicle_fish_net": "Fishing Net",
+  "item.jsn_craft.vehicle_icebreaker": "Icebreaker",
+  "item.jsn_craft.vehicle_ship_lamp": "Ship Lantern",
+  "item.jsn_craft.ship_small": "Fishing Boat",
+  "item.jsn_craft.ship_medium": "Sailing Ship",
+  "item.jsn_craft.ship_large": "Galleon",
+  "entity.jsn_craft.ship": "Ship"
 }

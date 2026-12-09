@@ -78,6 +78,13 @@ public class Airship extends Entity {
                     new Vec3(0.4, 0.25, -0.3), new Vec3(-0.4, 0.25, -0.3), new Vec3(0.4, 0.25, -1.0), new Vec3(-0.4, 0.25, -1.0)}};
     private static final float[][] SIZE = {{1.5F, 0.6F}, {2.2F, 0.8F}, {2.9F, 1.0F}};
     private static final float[][] SUB_SIZE = {{1.5F, 1.0F}, {2.2F, 1.2F}, {2.9F, 1.4F}};
+    private static final float[][] SHIP_SIZE = {{1.5F, 0.8F}, {2.2F, 1.0F}, {2.9F, 1.2F}};
+    private static final double[] SHIP_SPEED = {0.40, 0.48, 0.56};
+    /** 船の速度レバー：後進・停止・微速・半速・全速 */
+    private static final double[] THROTTLE = {-0.35, 0, 0.35, 0.7, 1.0};
+    public static final String[] THROTTLE_NAME = {"後進", "停止", "微速", "半速", "全速"};
+    /** 船の沈む深さ（ブロック） */
+    private static final double DRAFT = 0.25;
     private static final double[] SPEED = {0.42, 0.52, 0.62};
     private static final double[] SUB_SPEED = {0.30, 0.38, 0.46};
     private static final double[] BOOST = {1, 1.5, 1.8, 2.2};
@@ -112,7 +119,7 @@ public class Airship extends Entity {
         b.define(TIER, 1);
         b.define(FUEL, 0);
         boolean sub = getType() == ModAirships.SUBMARINE.get();
-        b.define(BALLOON, sub ? 0xFFF0C030 : 0xFFF0F0F0);   // 潜水艦は黄色
+        b.define(BALLOON, sub ? 0xFFF0C030 : 0xFFF0F0F0);   // 潜水艦は黄色、飛空艇の気球と船の帆は白
         b.define(HULL, sub ? DEFAULT_SUB_HULL : DEFAULT_HULL);
         b.define(ATTACH, 0);
         b.define(BOOSTING, false);
@@ -133,6 +140,11 @@ public class Airship extends Entity {
     public int cargoRows() { return Math.min(4, tier() + (has(VehicleAttachment.CARGO) ? 1 : 0)); }
     public int cargoSlots() { return 9 * cargoRows(); }
     public boolean submarine() { return getType() == ModAirships.SUBMARINE.get(); }
+    public boolean ship() { return getType() == ModAirships.SHIP.get(); }
+    /** 0 飛空艇 / 1 潜水艦 / 2 船 */
+    public int kind() { return submarine() ? 1 : ship() ? 2 : 0; }
+    /** 水に浮く乗り物（潜水艦・船）：釣りのボーナスや魚群がある */
+    public boolean watercraft() { return kind() != 0; }
     public boolean has(VehicleAttachment a) { return (entityData.get(ATTACH) & a.bit()) != 0; }
     public int boosterLevel() {
         return has(VehicleAttachment.BOOSTER_3) ? 3 : has(VehicleAttachment.BOOSTER_2) ? 2 : has(VehicleAttachment.BOOSTER_1) ? 1 : 0;
@@ -157,7 +169,7 @@ public class Airship extends Entity {
 
     @Override
     public EntityDimensions getDimensions(Pose pose) {
-        float[] s = (submarine() ? SUB_SIZE : SIZE)[tier() - 1];
+        float[] s = (submarine() ? SUB_SIZE : ship() ? SHIP_SIZE : SIZE)[tier() - 1];
         return EntityDimensions.scalable(s[0], s[1]);
     }
 
@@ -186,7 +198,7 @@ public class Airship extends Entity {
 
     /** 仕舞う：飛空艇のアイテムにする */
     public ItemStack toItem() {
-        ItemStack stack = new ItemStack(ModAirships.item(tier(), submarine()));
+        ItemStack stack = new ItemStack(ModAirships.item(tier(), kind()));
         CompoundTag t = new CompoundTag();
         t.putInt("balloon", balloonColor());
         t.putInt("hull", hullColor());
@@ -208,7 +220,7 @@ public class Airship extends Entity {
         ItemStack stack = toItem();
         if (!p.getInventory().add(stack)) p.drop(stack, false);
         level().playSound(null, getX(), getY(), getZ(), SoundEvents.BUNDLE_INSERT, SoundSource.NEUTRAL, 1.0F, 0.8F);
-        ((ServerLevel) level()).sendParticles(submarine() ? ParticleTypes.BUBBLE_COLUMN_UP : ParticleTypes.CLOUD, getX(), getY() + 1, getZ(), 30, 1.0, 0.8, 1.0, 0.05);
+        ((ServerLevel) level()).sendParticles(submarine() ? ParticleTypes.BUBBLE_COLUMN_UP : ship() ? ParticleTypes.SPLASH : ParticleTypes.CLOUD, getX(), getY() + 1, getZ(), 30, 1.0, 0.8, 1.0, 0.05);
         discard();
         return true;
     }
@@ -223,7 +235,7 @@ public class Airship extends Entity {
                 sp.openMenu(new SimpleMenuProvider((id, inv, pl) -> new AirshipMenu(id, inv, this), getDisplayName()), buf -> {
                     buf.writeVarInt(getId());
                     buf.writeVarInt(tier());
-                    buf.writeBoolean(submarine());
+                    buf.writeVarInt(kind());
                     buf.writeVarInt(cargoRows());
                 });
             }
@@ -259,12 +271,14 @@ public class Airship extends Entity {
         if (!level().isClientSide) {
             if (player.startRiding(this) && !submarine() && player instanceof net.minecraft.server.level.ServerPlayer sp0) com.chigusa.jsncraft.bingo.Bingo.event(sp0, "airship");
             if (player.getVehicle() == this && seatOf(player) != 0)
-                player.displayClientMessage(Component.literal(submarine() ? "釣り席：竿を使うと真下に糸を垂らせる・" : "").append(Component.keybind("key.jsn_craft.vehicle_seat"))
+                player.displayClientMessage(Component.literal(submarine() ? "釣り席：竿を使うと真下に糸を垂らせる・" : ship() ? "甲板からみんなで釣れる・" : "").append(Component.keybind("key.jsn_craft.vehicle_seat"))
                         .append(" で席を移る（操縦席へも）").withStyle(ChatFormatting.AQUA), true);
             if (player.getVehicle() == this && seatOf(player) == 0) {
-                net.minecraft.network.chat.MutableComponent m = Component.literal("操縦：W/S 前後・A/D 旋回・スペース 上昇・ダッシュキー " + (submarine() ? "潜る" : "下降") + "・しゃがみで降りる");
+                net.minecraft.network.chat.MutableComponent m = Component.literal(ship()
+                        ? "操縦：W/S 速度レバー（押すたびに1段・手を離しても進む）・A/D 旋回・しゃがみで降りる"
+                        : "操縦：W/S 前後・A/D 旋回・スペース 上昇・ダッシュキー " + (submarine() ? "潜る" : "下降") + "・しゃがみで降りる");
                 if (boosterLevel() > 0) m.append("・").append(Component.keybind("key.jsn_craft.vehicle_boost")).append(" ブースト");
-                if (has(VehicleAttachment.CANNON)) m.append("・").append(Component.keybind("key.jsn_craft.vehicle_fire")).append(submarine() ? " 魚雷" : " 大砲");
+                if (has(VehicleAttachment.CANNON)) m.append("・").append(Component.keybind("key.jsn_craft.vehicle_fire")).append(submarine() ? " 魚雷" : ship() ? " 舷側砲" : " 大砲");
                 player.displayClientMessage(m.withStyle(ChatFormatting.AQUA), true);
             }
         }
@@ -412,7 +426,7 @@ public class Airship extends Entity {
     }
 
     @Override
-    public boolean isPushedByFluid() { return !submarine(); }
+    public boolean isPushedByFluid() { return kind() == 0; }
 
         @Override
     public boolean canBeCollidedWith() { return true; }
@@ -482,6 +496,7 @@ public class Airship extends Entity {
 
     /** 操縦（操縦する人のパソコン、または誰も乗っていないときはサーバー） */
     private void control() {
+        if (ship()) { controlShip(); return; }
         Vec3 v = getDeltaMovement();
         boolean hasFuel = fuel() > 0;
         boolean sub = submarine();
@@ -541,6 +556,73 @@ public class Airship extends Entity {
         setDeltaMovement(Mth.lerp(boost ? 0.15 : 0.08, v.x, dir.x), Mth.lerp(0.25, v.y, vy), Mth.lerp(boost ? 0.15 : 0.08, v.z, dir.z));
     }
 
+    // ================= 船 =================
+
+    /** 速度レバー（-1 後進 〜 3 全速）。操縦する人のパソコンが持つ */
+    private int throttle;
+    private boolean lastFwd, lastBack;
+    private int throttlePilot = -1;
+    /** サーバーが知っている速度レバー（表示用） */
+    private int shownThrottle;
+
+    /** 水面の高さ（近くに水が無ければ NaN） */
+    private double waterSurface() {
+        net.minecraft.core.BlockPos.MutableBlockPos p = new net.minecraft.core.BlockPos.MutableBlockPos();
+        for (int dy = 1; dy >= -1; dy--) {
+            p.set(getX(), getY() + dy, getZ());
+            if (!level().getFluidState(p).is(net.minecraft.tags.FluidTags.WATER)) continue;
+            while (level().getFluidState(p.above()).is(net.minecraft.tags.FluidTags.WATER) && p.getY() < getY() + 4) p.move(0, 1, 0);
+            return p.getY() + level().getFluidState(p).getHeight(level(), p);
+        }
+        return Double.NaN;
+    }
+
+    private void controlShip() {
+        Vec3 v = getDeltaMovement();
+        boolean hasFuel = fuel() > 0;
+        double surf = waterSurface();
+        boolean afloat = !Double.isNaN(surf);
+        // 浮かぶ：水面から少し沈んだ高さに合わせる。水が無ければ落ちる
+        double vy = afloat ? Mth.clamp((surf - DRAFT - getY()) * 0.25, -0.15, 0.2) : onGround() ? 0 : Math.max(-0.8, v.y - 0.08);
+        if (!(getControllingPassenger() instanceof Player pilot)) {
+            throttle = 0;
+            throttlePilot = -1;
+            setDeltaMovement(v.x * 0.9, vy, v.z * 0.9);
+            return;
+        }
+        int t = tier() - 1;
+        boolean client = level().isClientSide;
+        if (client) {
+            if (pilot.getId() != throttlePilot) {   // 操縦する人が替わったら停止から
+                throttlePilot = pilot.getId();
+                throttle = 0;
+                AirshipInputBridge.sendThrottle(0);
+            }
+            // 速度レバー：W/S を押すたびに1段ずつ
+            boolean f = pilot.zza > 0, b = pilot.zza < 0;
+            int before = throttle;
+            if (f && !lastFwd) throttle = Math.min(3, throttle + 1);
+            if (b && !lastBack) throttle = Math.max(-1, throttle - 1);
+            lastFwd = f;
+            lastBack = b;
+            if (throttle != before) AirshipInputBridge.sendThrottle(throttle);
+        }
+        boolean boost = client && hasFuel && boosterLevel() > 0 && throttle > 0 && AirshipInputBridge.boost();
+        setYRot(getYRot() - pilot.xxa * (2.6F - t * 0.5F));
+        double max = SHIP_SPEED[t] * (hasFuel ? 1 : 0.25) * (boost ? BOOST[boosterLevel()] : 1);
+        if (!afloat) max *= onGround() ? 0.1 : 0.5;
+        double speed = THROTTLE[throttle + 1] * max;
+        float yaw = getYRot() * Mth.DEG_TO_RAD;
+        Vec3 dir = new Vec3(-Mth.sin(yaw), 0, Mth.cos(yaw)).scale(speed);
+        double k = boost ? 0.1 : 0.05;   // 船はゆっくり加速する
+        setDeltaMovement(Mth.lerp(k, v.x, dir.x), vy, Mth.lerp(k, v.z, dir.z));
+    }
+
+    /** 操縦する人の速度レバー（表示用） */
+    public void setThrottle(ServerPlayer p, int value) {
+        if (getControllingPassenger() == p) shownThrottle = Mth.clamp(value, -1, 3);
+    }
+
     // ================= ブースト・大砲・自動操縦（サーバー） =================
 
     /** 操縦する人のブーストキーの状態（燃料の減り方とほかの人に見える炎のため） */
@@ -562,6 +644,18 @@ public class Airship extends Entity {
         entityData.set(FUEL, fuel() - SHOT_FUEL);
         float yaw = getYRot() * Mth.DEG_TO_RAD;
         Vec3 fwd = new Vec3(-Mth.sin(yaw), 0, Mth.cos(yaw));
+        if (ship()) {
+            // 舷側砲：左右に一斉射撃（大型は片側2門）
+            Vec3 side = new Vec3(fwd.z, 0, -fwd.x);
+            double[] along = tier() >= 3 ? new double[]{-0.6, 0.6} : new double[]{0};
+            for (int sgn : new int[]{1, -1})
+                for (double a : along) {
+                    Vec3 from = position().add(side.scale(sgn * (getBbWidth() / 2 + 0.6))).add(fwd.scale(a)).add(0, 0.5, 0);
+                    ShipShell.fire(level(), p, this, from, side.scale(sgn).add(0, 0.05, 0), false);
+                }
+            level().playSound(null, getX(), getY(), getZ(), SoundEvents.GENERIC_EXPLODE.value(), SoundSource.NEUTRAL, 0.8F, 1.4F);
+            return;
+        }
         double pitch = Mth.clamp(p.getXRot(), -45F, 45F) * Mth.DEG_TO_RAD;
         Vec3 dir = fwd.scale(Math.cos(pitch)).add(0, -Math.sin(pitch), 0);
         Vec3 from = position().add(fwd.scale(1.2 + tier() * 0.9)).add(0, submarine() ? 0.5 : 0.4, 0);
@@ -667,7 +761,7 @@ public class Airship extends Entity {
 
     /** かかりやすさの上乗せ（魚群探知機・にぎわい・魚群） */
     public double fishBite() {
-        if (!submarine()) return 0;
+        if (!watercraft()) return 0;
         double b = has(VehicleAttachment.FISH_FINDER) ? 0.3 : 0;
         b += Math.min(0.4, 0.1 * Math.max(0, anglers() - 1));
         if (school()) b += 0.5;
@@ -676,7 +770,7 @@ public class Airship extends Entity {
 
     /** 良い魚の出やすさの上乗せ */
     public double fishZone() {
-        if (!submarine()) return 0;
+        if (!watercraft()) return 0;
         return (has(VehicleAttachment.FISH_FINDER) ? 0.15 : 0) + (school() ? 0.2 : 0);
     }
 
@@ -708,7 +802,8 @@ public class Airship extends Entity {
 
     private void serverTick() {
         if (tickCount % 10 == 0 || tickCount < 3) refreshAttachments();
-        if (submarine()) tickSchool();
+        if (watercraft()) tickSchool();
+        if (ship()) shipTick();
         // 燃料の枠から燃料を補給
         ItemStack f = items.getItem(0);
         int fuel = fuel();
@@ -738,14 +833,14 @@ public class Airship extends Entity {
         // 荷物入れが小さくなったら、はみ出た荷物を空いている所へ（無ければ落とす）
         if (tickCount % 40 == 0) tidyCargo();
         // 魚群探知機
-        if (sub && has(VehicleAttachment.FISH_FINDER) && tickCount % 40 == 0)
+        if (watercraft() && has(VehicleAttachment.FISH_FINDER) && tickCount % 40 == 0)
             entityData.set(FISH, level().getEntitiesOfClass(net.minecraft.world.entity.animal.AbstractFish.class, getBoundingBox().inflate(24)).size());
 
         // 操縦して動いていれば燃料を使う
         boolean moving = position().distanceToSqr(lastPos) > 0.0004;
         lastPos = position();
         if (getControllingPassenger() instanceof ServerPlayer pilot) {
-            boolean floating = sub ? isInWater() : !onGround();
+            boolean floating = ship() ? false : sub ? isInWater() : !onGround();   // 船は浮いているだけなら燃料を使わない
             if (fuel > 0) {
                 int use = 0;
                 if (moving) use = 1 + (boosting() ? boosterLevel() + 1 : 0);
@@ -772,27 +867,91 @@ public class Airship extends Entity {
                 level().playSound(null, getX(), getY(), getZ(), SoundEvents.MINECART_RIDING, SoundSource.NEUTRAL, 0.15F, 0.6F + tier() * 0.1F);
         } else if (boosting()) entityData.set(BOOSTING, false);
         // 操縦していない人にも魚の数を見せる
-        if (sub && has(VehicleAttachment.FISH_FINDER) && tickCount % 20 == 0)
+        if (watercraft() && has(VehicleAttachment.FISH_FINDER) && tickCount % 20 == 0)
             for (Entity e : getPassengers()) if (e instanceof ServerPlayer sp && e != getControllingPassenger())
                 if (sp.fishing == null) sp.displayClientMessage(Component.literal("🐟 近くの魚 " + fishNearby() + " 匹" + (school() ? "  魚群！" : "")).withStyle(ChatFormatting.AQUA), true);
     }
 
     private Component hud(int fuel, int max) {
         if (fuel <= 0)
-            return Component.literal(submarine() ? "⛽ 燃料切れ…ゆっくり浮かんでいく（しゃがんで右クリックで燃料を入れよう）" : "⛽ 燃料切れ…ゆっくり降りていく（しゃがんで右クリックで燃料を入れよう）").withStyle(ChatFormatting.RED);
+            return Component.literal(submarine() ? "⛽ 燃料切れ…ゆっくり浮かんでいく（しゃがんで右クリックで燃料を入れよう）"
+                    : ship() ? "⛽ 燃料切れ…とてもゆっくりしか進めない（しゃがんで右クリックで燃料を入れよう）"
+                    : "⛽ 燃料切れ…ゆっくり降りていく（しゃがんで右クリックで燃料を入れよう）").withStyle(ChatFormatting.RED);
         int bars = (int) Math.ceil(10.0 * fuel / max);
         int sec = fuel / 20;
         net.minecraft.network.chat.MutableComponent c = Component.literal("⛽ 燃料 ").withStyle(ChatFormatting.GOLD).append(Component.literal("■".repeat(bars)).withStyle(ChatFormatting.YELLOW))
                 .append(Component.literal("■".repeat(10 - bars)).withStyle(ChatFormatting.DARK_GRAY)).append(Component.literal(String.format(" %d:%02d", sec / 60, sec % 60)).withStyle(ChatFormatting.WHITE));
+        if (ship()) c.append(Component.literal("  ⚙" + THROTTLE_NAME[shownThrottle + 1]).withStyle(shownThrottle == 0 ? ChatFormatting.GRAY : ChatFormatting.GREEN));
         if (boosting()) c.append(Component.literal("  🔥ブースト").withStyle(ChatFormatting.RED));
         if (autoOn()) {
             net.minecraft.core.BlockPos g = entityData.get(AUTO_POS);
             int d = (int) Math.sqrt(Math.pow(g.getX() + 0.5 - getX(), 2) + Math.pow(g.getZ() + 0.5 - getZ(), 2));
             c.append(Component.literal("  🧭" + autoName() + " " + d + "m").withStyle(ChatFormatting.AQUA));
         }
-        if (submarine() && has(VehicleAttachment.FISH_FINDER)) c.append(Component.literal("  🐟" + fishNearby()).withStyle(ChatFormatting.AQUA));
+        if (watercraft() && has(VehicleAttachment.FISH_FINDER)) c.append(Component.literal("  🐟" + fishNearby()).withStyle(ChatFormatting.AQUA));
         if (school()) c.append(Component.literal("  魚群！").withStyle(ChatFormatting.GOLD));
         return c;
+    }
+
+    // ---- 船のアタッチメント ----
+    @Nullable private net.minecraft.core.BlockPos lightPos;
+
+    private void shipTick() {
+        if (!(level() instanceof ServerLevel sl)) return;
+        boolean moving = getDeltaMovement().horizontalDistanceSqr() > 0.002;
+        // 漁網：進んでいる間、20秒ごとに 60% で魚が入る
+        if (has(VehicleAttachment.FISH_NET) && moving && isInWater() && tickCount % 400 == 0 && random.nextFloat() < 0.6F) {
+            var table = sl.getServer().reloadableRegistries().getLootTable(net.minecraft.world.level.storage.loot.BuiltInLootTables.FISHING_FISH);
+            var params = new net.minecraft.world.level.storage.loot.LootParams.Builder(sl)
+                    .withParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.ORIGIN, position())
+                    .withParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.TOOL, new ItemStack(net.minecraft.world.item.Items.FISHING_ROD))
+                    .create(net.minecraft.world.level.storage.loot.parameters.LootContextParamSets.FISHING);
+            for (ItemStack st : table.getRandomItems(params)) {
+                insertCargo(st);
+                if (!st.isEmpty()) spawnAtLocation(st);
+            }
+            sl.playSound(null, blockPosition(), SoundEvents.FISHING_BOBBER_SPLASH, SoundSource.NEUTRAL, 0.6F, 1.0F);
+        }
+        // 砕氷装置：前の氷を割る
+        if (has(VehicleAttachment.ICEBREAKER) && tickCount % 2 == 0) {
+            float yaw = getYRot() * Mth.DEG_TO_RAD;
+            Vec3 fwd = new Vec3(-Mth.sin(yaw), 0, Mth.cos(yaw));
+            Vec3 side = new Vec3(fwd.z, 0, -fwd.x);
+            double reach = getBbWidth() / 2 + 1.2;
+            int half = (int) Math.ceil(getBbWidth() / 2);
+            for (int w = -half; w <= half; w++)
+                for (int dy = -1; dy <= 1; dy++) {
+                    Vec3 at = position().add(fwd.scale(reach)).add(side.scale(w)).add(0, dy + 0.2, 0);
+                    net.minecraft.core.BlockPos bp = net.minecraft.core.BlockPos.containing(at);
+                    net.minecraft.world.level.block.state.BlockState st = sl.getBlockState(bp);
+                    if (st.is(net.minecraft.tags.BlockTags.ICE)) {
+                        sl.levelEvent(2001, bp, net.minecraft.world.level.block.Block.getId(st));
+                        sl.setBlock(bp, net.minecraft.world.level.block.Blocks.WATER.defaultBlockState(), 3);
+                    }
+                }
+        }
+        // 船灯：船の上に見えない光を置く
+        if (tickCount % 5 == 0) {
+            net.minecraft.core.BlockPos want = has(VehicleAttachment.SHIP_LAMP) ? net.minecraft.core.BlockPos.containing(getX(), getY() + 1.5, getZ()) : null;
+            if (want != null && want.equals(lightPos)) return;
+            clearLight();
+            if (want != null && sl.getBlockState(want).isAir()) {
+                sl.setBlock(want, net.minecraft.world.level.block.Blocks.LIGHT.defaultBlockState().setValue(net.minecraft.world.level.block.LightBlock.LEVEL, 15), 3);
+                lightPos = want;
+            }
+        }
+    }
+
+    private void clearLight() {
+        if (lightPos != null && !level().isClientSide && level().getBlockState(lightPos).is(net.minecraft.world.level.block.Blocks.LIGHT))
+            level().setBlock(lightPos, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 3);
+        lightPos = null;
+    }
+
+    @Override
+    public void remove(RemovalReason reason) {
+        if (reason != RemovalReason.UNLOADED_TO_CHUNK && reason != RemovalReason.UNLOADED_WITH_PLAYER) clearLight();
+        super.remove(reason);
     }
 
     /** アタッチメントの枠を読み直す */
@@ -800,7 +959,7 @@ public class Airship extends Entity {
         int mask = 0;
         for (int i = 0; i < tier(); i++) {
             ItemStack st = items.getItem(ATTACH_START + i);
-            if (st.getItem() instanceof AttachmentItem ai && ai.kind().fits(submarine())) mask |= ai.kind().bit();
+            if (st.getItem() instanceof AttachmentItem ai && ai.kind().fits(kind())) mask |= ai.kind().bit();
         }
         // 枠より後ろ（段階が下がった等）に入っている物は荷物へ
         for (int i = tier(); i < 3; i++) {
@@ -881,6 +1040,7 @@ public class Airship extends Entity {
         tag.putString("auto_name", autoName());
         tag.putBoolean("auto_ground", entityData.get(AUTO_GROUND));
         tag.put("saved", savedTag());
+        if (lightPos != null) tag.putLong("light", lightPos.asLong());
     }
 
     @Override
@@ -898,6 +1058,7 @@ public class Airship extends Entity {
         entityData.set(AUTO_NAME, tag.getString("auto_name"));
         entityData.set(AUTO_GROUND, tag.getBoolean("auto_ground"));
         loadSaved(tag);
+        if (tag.contains("light")) lightPos = net.minecraft.core.BlockPos.of(tag.getLong("light"));
         refreshDimensions();
     }
 

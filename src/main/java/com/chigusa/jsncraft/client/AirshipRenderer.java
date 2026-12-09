@@ -32,22 +32,30 @@ public class AirshipRenderer extends EntityRenderer<Airship> {
             new ModelLayerLocation(JsnCraft.id("submarine"), "tier1"),
             new ModelLayerLocation(JsnCraft.id("submarine"), "tier2"),
             new ModelLayerLocation(JsnCraft.id("submarine"), "tier3")};
+    public static final ModelLayerLocation[] SHIP_LAYERS = {
+            new ModelLayerLocation(JsnCraft.id("ship"), "tier1"),
+            new ModelLayerLocation(JsnCraft.id("ship"), "tier2"),
+            new ModelLayerLocation(JsnCraft.id("ship"), "tier3")};
     private final ModelPart[] roots = new ModelPart[3];
+    /** 0 飛空艇 / 1 潜水艦 / 2 船 */
+    private final int kind;
     private final boolean sub;
 
     public AirshipRenderer(EntityRendererProvider.Context ctx) {
-        this(ctx, false);
+        this(ctx, 0);
     }
 
-    public AirshipRenderer(EntityRendererProvider.Context ctx, boolean sub) {
+    public AirshipRenderer(EntityRendererProvider.Context ctx, int kind) {
         super(ctx);
-        this.sub = sub;
-        for (int i = 0; i < 3; i++) roots[i] = ctx.bakeLayer((sub ? SUB_LAYERS : LAYERS)[i]);
+        this.kind = kind;
+        this.sub = kind == 1;
+        for (int i = 0; i < 3; i++) roots[i] = ctx.bakeLayer((kind == 1 ? SUB_LAYERS : kind == 2 ? SHIP_LAYERS : LAYERS)[i]);
         shadowRadius = 1.2F;
     }
 
     @Override
     public ResourceLocation getTextureLocation(Airship ship) {
+        if (kind == 2) return JsnCraft.id("textures/entity/ship/ship_" + ship.tier() + ".png");
         return sub ? JsnCraft.id("textures/entity/submarine/submarine_" + ship.tier() + ".png")
                 : JsnCraft.id("textures/entity/airship/airship_" + ship.tier() + ".png");
     }
@@ -55,9 +63,10 @@ public class AirshipRenderer extends EntityRenderer<Airship> {
     @Override
     public void render(Airship ship, float yaw, float pt, PoseStack pose, MultiBufferSource buffers, int light) {
         pose.pushPose();
-        float bob = Mth.sin((ship.tickCount + pt) * (sub ? 0.05F : 0.08F)) * (sub ? 0.03F : 0.04F);
+        float bob = Mth.sin((ship.tickCount + pt) * (sub ? 0.05F : kind == 2 ? 0.1F : 0.08F)) * (sub ? 0.03F : 0.04F);
         pose.translate(0, bob, 0);
         pose.mulPose(Axis.YP.rotationDegrees(-Mth.rotLerp(pt, ship.yRotO, ship.getYRot())));
+        if (kind == 2) pose.mulPose(Axis.ZP.rotationDegrees(Mth.sin((ship.tickCount + pt) * 0.06F) * 1.5F));   // 船はゆっくり左右に揺れる
         pose.scale(-1, -1, 1);
         int t = ship.tier();
         ModelPart root = roots[t - 1];
@@ -65,7 +74,7 @@ public class AirshipRenderer extends EntityRenderer<Airship> {
         float prop = Mth.lerp(pt, ship.propAnglePrev, ship.propAngle) * Mth.DEG_TO_RAD;
         int hull = 0xFF000000 | ship.hullColor();
         int balloon = 0xFF000000 | ship.balloonColor();
-        for (String name : (sub ? com.chigusa.jsncraft.airship.SubmarineModels.PARTS : AirshipModels.PARTS)[t - 1]) {
+        for (String name : (sub ? com.chigusa.jsncraft.airship.SubmarineModels.PARTS : kind == 2 ? com.chigusa.jsncraft.airship.ShipModels.PARTS : AirshipModels.PARTS)[t - 1]) {
             ModelPart part = root.getChild(name);
             int color = -1;
             if (name.startsWith("hull_")) color = hull;
@@ -87,12 +96,16 @@ public class AirshipRenderer extends EntityRenderer<Airship> {
             event.registerLayerDefinition(SUB_LAYERS[0], com.chigusa.jsncraft.airship.SubmarineModels::tier1);
             event.registerLayerDefinition(SUB_LAYERS[1], com.chigusa.jsncraft.airship.SubmarineModels::tier2);
             event.registerLayerDefinition(SUB_LAYERS[2], com.chigusa.jsncraft.airship.SubmarineModels::tier3);
+            event.registerLayerDefinition(SHIP_LAYERS[0], com.chigusa.jsncraft.airship.ShipModels::tier1);
+            event.registerLayerDefinition(SHIP_LAYERS[1], com.chigusa.jsncraft.airship.ShipModels::tier2);
+            event.registerLayerDefinition(SHIP_LAYERS[2], com.chigusa.jsncraft.airship.ShipModels::tier3);
         }
 
         @SubscribeEvent
         public static void onRenderers(EntityRenderersEvent.RegisterRenderers event) {
             event.registerEntityRenderer(ModAirships.AIRSHIP.get(), AirshipRenderer::new);
-            event.registerEntityRenderer(ModAirships.SUBMARINE.get(), c -> new AirshipRenderer(c, true));
+            event.registerEntityRenderer(ModAirships.SUBMARINE.get(), c -> new AirshipRenderer(c, 1));
+            event.registerEntityRenderer(ModAirships.SHIP.get(), c -> new AirshipRenderer(c, 2));
             event.registerEntityRenderer(ModAirships.SHELL.get(), c -> new net.minecraft.client.renderer.entity.ThrownItemRenderer<>(c, 1.2F, true));
         }
 

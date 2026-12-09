@@ -24,7 +24,11 @@ public class AttachmentItem extends Item {
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext ctx, List<Component> tip, TooltipFlag flag) {
         tip.add(Component.literal(kind.desc).withStyle(ChatFormatting.GRAY));
-        String where = kind.airship && kind.submarine ? "飛空艇・潜水艦" : kind.airship ? "飛空艇だけ" : "潜水艦だけ";
+        java.util.List<String> w = new java.util.ArrayList<>();
+        if (kind.airship) w.add("飛空艇");
+        if (kind.submarine) w.add("潜水艦");
+        if (kind.ship) w.add("船");
+        String where = w.size() == 1 ? w.get(0) + "だけ" : String.join("・", w);
         tip.add(Component.literal("使える乗り物：" + where).withStyle(ChatFormatting.DARK_AQUA));
         tip.add(Component.literal("乗り物の画面（しゃがんで右クリック）のアタッチメント枠に入れる").withStyle(ChatFormatting.DARK_GRAY));
     }

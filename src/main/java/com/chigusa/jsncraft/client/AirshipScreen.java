@@ -37,7 +37,7 @@ public class AirshipScreen extends AbstractContainerScreen<AirshipMenu> {
     @Override
     protected void init() {
         super.init();
-        String what = menu.submarine() ? "潜水艦" : "飛空艇";
+        String what = menu.submarine() ? "潜水艦" : menu.ship() ? "船" : "飛空艇";
         packBtn = addRenderableWidget(Button.builder(Component.literal("仕舞う"), b -> press(0))
                 .tooltip(Tooltip.create(Component.literal(what + "をアイテムに戻す（荷物・燃料・色・アタッチメントはそのまま）")))
                 .bounds(leftPos + 118, topPos + 19, 50, 18).build());
@@ -92,7 +92,7 @@ public class AirshipScreen extends AbstractContainerScreen<AirshipMenu> {
         super.containerTick();
         packBtn.active = menu.owner();
         Airship a = ship();
-        boolean auto = a != null && !menu.submarine() && a.has(VehicleAttachment.AUTOPILOT);
+        boolean auto = a != null && menu.kind() == 0 && a.has(VehicleAttachment.AUTOPILOT);
         prevBtn.visible = goBtn.visible = nextBtn.visible = auto;
         xBox.visible = zBox.visible = coordBtn.visible = saveBtn.visible = auto;
         if (auto) goBtn.setMessage(Component.literal(a.autoOn() ? "止める" : "出発"));
@@ -101,10 +101,10 @@ public class AirshipScreen extends AbstractContainerScreen<AirshipMenu> {
     @Override
     protected void renderBg(GuiGraphics g, float pt, int mx, int my) {
         int x = leftPos, y = topPos;
-        boolean sub = menu.submarine();
+        boolean sub = menu.submarine(), ship = menu.ship();
         g.fill(x, y, x + imageWidth, y + imageHeight, 0xFF1E1E22);
-        g.fill(x + 2, y + 2, x + imageWidth - 2, y + imageHeight - 2, sub ? 0xFF5E7A86 : 0xFF8A7A62);
-        g.fill(x + 4, y + 4, x + imageWidth - 4, y + menu.cargoY() - 12, sub ? 0xFF2F4A58 : 0xFF5A4A36);
+        g.fill(x + 2, y + 2, x + imageWidth - 2, y + imageHeight - 2, sub ? 0xFF5E7A86 : ship ? 0xFF6E86A0 : 0xFF8A7A62);
+        g.fill(x + 4, y + 4, x + imageWidth - 4, y + menu.cargoY() - 12, sub ? 0xFF2F4A58 : ship ? 0xFF3C5068 : 0xFF5A4A36);
         int attEnd = 1 + menu.tier();
         for (Slot s : menu.slots) {
             int c = s.index == 0 ? 0xFFC07020 : s.index < attEnd ? 0xFF9060C0 : s.index < attEnd + menu.rows() * 9 ? (sub ? 0xFF3E5A68 : 0xFF6A5A40) : 0xFF3A3A42;
@@ -127,14 +127,14 @@ public class AirshipScreen extends AbstractContainerScreen<AirshipMenu> {
         g.drawString(font, s, 30, 14, 0xFFFFFFFF, false);
         g.drawString(font, "アタッチメント", 8, AirshipMenu.ATT_Y - 10, 0xFFE0D0FF, false);
         Airship a = ship();
-        if (a != null && !menu.submarine() && a.has(VehicleAttachment.AUTOPILOT)) {
+        if (a != null && menu.kind() == 0 && a.has(VehicleAttachment.AUTOPILOT)) {
             String name = a.autoName().isEmpty() ? "（ワープ地点なし）" : a.autoName();
             g.drawString(font, "§b🧭 " + font.plainSubstrByWidth(name, 84), 66, AirshipMenu.ATT_Y - 10, 0xFFFFFFFF, false);
             int cy = AirshipMenu.ATT_Y + 25;
             g.drawString(font, "X", 9, cy, 0xFFE0E0E0, false);
             g.drawString(font, "Z", 63, cy, 0xFFE0E0E0, false);
             if (!err.isEmpty()) g.drawString(font, "§c" + err, 66, menu.cargoY() - 10, 0xFFFFFFFF, false);
-        } else if (!menu.submarine()) {
+        } else if (menu.kind() == 0) {
             g.drawString(font, "§7自動操縦装置を付けると行き先を選べる", 8, AirshipMenu.ATT_Y + 25, 0xFFFFFFFF, false);
         }
         g.drawString(font, "荷物", 8, menu.cargoY() - 10, 0xFFE8E0D0, false);

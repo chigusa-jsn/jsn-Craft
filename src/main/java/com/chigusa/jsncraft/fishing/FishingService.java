@@ -287,7 +287,7 @@ public final class FishingService {
         SkillDefinition sense = SkillService.passive(player, "fish_zone");
         if (sense != null) z += sense.power();
         SkillDefinition wave = SkillService.passive(player, "wave_rider");
-        if (wave != null && (player.isInWater() || player.getVehicle() instanceof Boat || player.getVehicle() instanceof com.chigusa.jsncraft.airship.Airship sa && sa.submarine())) z += wave.power();
+        if (wave != null && (player.isInWater() || player.getVehicle() instanceof Boat || player.getVehicle() instanceof com.chigusa.jsncraft.airship.Airship sa && sa.watercraft())) z += wave.power();
         if (player.getVehicle() instanceof com.chigusa.jsncraft.airship.Airship a) z += a.fishZone();   // 潜水艦：魚群探知機・魚群
         return z;
     }

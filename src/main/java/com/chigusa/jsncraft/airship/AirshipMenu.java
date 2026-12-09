@@ -25,21 +25,24 @@ public class AirshipMenu extends AbstractContainerMenu {
     private final ContainerData data;
     private final int tier, rows, entityId;
     private final boolean sub;
+    /** 0 飛空艇 / 1 潜水艦 / 2 船 */
+    private final int kind;
 
     public AirshipMenu(int id, Inventory inv, RegistryFriendlyByteBuf buf) {
-        this(id, inv, null, buf.readVarInt(), buf.readVarInt(), buf.readBoolean(), buf.readVarInt());
+        this(id, inv, null, buf.readVarInt(), buf.readVarInt(), buf.readVarInt(), buf.readVarInt());
     }
 
     public AirshipMenu(int id, Inventory inv, Airship ship) {
-        this(id, inv, ship, ship.getId(), ship.tier(), ship.submarine(), ship.cargoRows());
+        this(id, inv, ship, ship.getId(), ship.tier(), ship.kind(), ship.cargoRows());
     }
 
-    private AirshipMenu(int id, Inventory inv, @Nullable Airship ship, int entityId, int tier, boolean sub, int rows) {
+    private AirshipMenu(int id, Inventory inv, @Nullable Airship ship, int entityId, int tier, int kind, int rows) {
         super(ModAirships.MENU.get(), id);
         this.ship = ship;
         this.entityId = entityId;
         this.tier = Math.max(1, Math.min(3, tier));
-        this.sub = sub;
+        this.kind = kind;
+        this.sub = kind == 1;
         this.rows = Math.max(1, Math.min(4, rows));
         this.container = ship != null ? ship.items() : new SimpleContainer(Airship.SIZE_ALL);
         Player player = inv.player;
@@ -74,7 +77,7 @@ public class AirshipMenu extends AbstractContainerMenu {
             addSlot(new Slot(container, me, 8 + i * 18, ATT_Y) {
                 @Override
                 public boolean mayPlace(ItemStack stack) {
-                    if (!(stack.getItem() instanceof AttachmentItem ai) || !ai.kind().fits(AirshipMenu.this.sub)) return false;
+                    if (!(stack.getItem() instanceof AttachmentItem ai) || !ai.kind().fits(AirshipMenu.this.kind)) return false;
                     for (int j = 0; j < 3; j++) {
                         int idx = Airship.ATTACH_START + j;
                         if (idx == me) continue;
@@ -99,9 +102,11 @@ public class AirshipMenu extends AbstractContainerMenu {
 
     public int rows() { return rows; }
     /** 荷物の枠の上の端（飛空艇は自動操縦の行があるので下げる） */
-    public int cargoY() { return sub ? 84 : 104; }
+    public int cargoY() { return kind != 0 ? 84 : 104; }
     public int tier() { return tier; }
     public boolean submarine() { return sub; }
+    public boolean ship() { return kind == 2; }
+    public int kind() { return kind; }
     public int entityId() { return entityId; }
     /** 燃料（秒） */
     public int fuelSeconds() { return data.get(0) & 0xFFFF; }
