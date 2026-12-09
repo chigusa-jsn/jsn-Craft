@@ -51,6 +51,11 @@ public class TowerPiece extends StructurePiece {
         this.seed = tag.getLong("seed");
     }
 
+    public BlockPos origin() { return origin; }
+    public String theme() { return theme; }
+    public int floors() { return FLOORS[size]; }
+    public int floorHeight() { return FLOOR_H[size]; }
+
     private static BoundingBox box(BlockPos o, int size) {
         int r = RADIUS[size] + 1;
         int h = FLOORS[size] * FLOOR_H[size] + 4;
