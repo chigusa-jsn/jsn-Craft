@@ -877,7 +877,7 @@ public class Airship extends Entity {
             return Component.literal(submarine() ? "⛽ 燃料切れ…ゆっくり浮かんでいく（しゃがんで右クリックで燃料を入れよう）"
                     : ship() ? "⛽ 燃料切れ…とてもゆっくりしか進めない（しゃがんで右クリックで燃料を入れよう）"
                     : "⛽ 燃料切れ…ゆっくり降りていく（しゃがんで右クリックで燃料を入れよう）").withStyle(ChatFormatting.RED);
-        int bars = (int) Math.ceil(10.0 * fuel / max);
+        int bars = Math.max(0, Math.min(10, (int) Math.ceil(10.0 * fuel / Math.max(1, max))));   // 予備タンクを外して上限を超えていても10まで
         int sec = fuel / 20;
         net.minecraft.network.chat.MutableComponent c = Component.literal("⛽ 燃料 ").withStyle(ChatFormatting.GOLD).append(Component.literal("■".repeat(bars)).withStyle(ChatFormatting.YELLOW))
                 .append(Component.literal("■".repeat(10 - bars)).withStyle(ChatFormatting.DARK_GRAY)).append(Component.literal(String.format(" %d:%02d", sec / 60, sec % 60)).withStyle(ChatFormatting.WHITE));
