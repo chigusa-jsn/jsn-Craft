@@ -178,8 +178,8 @@ public class Airship extends Entity {
         items.clearContent();
         ContainerHelper.loadAllItems(t, items.getItems(), registryAccess());
         if (t.hasUUID("owner")) owner = t.getUUID("owner");
-        loadSaved(t);
         else if (placer != null) owner = placer.getUUID();
+        loadSaved(t);
         if (stack.has(DataComponents.CUSTOM_NAME)) setCustomName(stack.getHoverName());
         refreshDimensions();
     }
