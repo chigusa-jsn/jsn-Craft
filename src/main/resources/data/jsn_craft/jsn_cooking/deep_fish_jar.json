@@ -1,0 +1,29 @@
+{
+  "result": "jsn_craft:dish/deep_fish_jar",
+  "ingredients": [
+    "#jsn_craft:deep_fish",
+    "minecraft:glass_bottle",
+    "jsn_craft:salt",
+    "jsn_craft:fish_sauce"
+  ],
+  "level": 22,
+  "time": 186,
+  "xp": 20,
+  "nutrition": 11,
+  "saturation": 1.1,
+  "buffs": [
+    {
+      "effect": "minecraft:water_breathing",
+      "amplifier": 0,
+      "seconds": 600
+    },
+    {
+      "attribute": "jsn_craft:hp_regen",
+      "amount": 0.3,
+      "operation": "add_value",
+      "seconds": 600
+    }
+  ],
+  "rank": "feast",
+  "no": 166
+}

@@ -1154,5 +1154,19 @@
   "item.jsn_craft.mermaid_necklace": "人魚の首飾り",
   "item.jsn_craft.flame_scale_bracelet": "炎鱗の腕輪",
   "item.jsn_craft.abyss_earring": "深淵の耳飾り",
-  "item.jsn_craft.star_scale_charm": "星鱗のお守り"
+  "item.jsn_craft.star_scale_charm": "星鱗のお守り",
+  "item.jsn_craft.himono": "干物",
+  "item.jsn_craft.niboshi": "煮干し",
+  "item.jsn_craft.fish_sauce": "魚醤",
+  "item.jsn_craft.dish.kawazakana_shioyaki": "川魚の塩焼き",
+  "item.jsn_craft.dish.aozakana_misoni": "青魚の味噌煮",
+  "item.jsn_craft.dish.deep_acqua_pazza": "深海魚のアクアパッツァ",
+  "item.jsn_craft.dish.nether_spice_grill": "ネザー魚のスパイス焼き",
+  "item.jsn_craft.dish.end_fish_aspic": "エンド魚のゼリー寄せ",
+  "item.jsn_craft.dish.himono_teishoku": "干物定食",
+  "item.jsn_craft.dish.niboshi_ramen": "煮干しラーメン",
+  "item.jsn_craft.dish.miso_ramen": "味噌ラーメン",
+  "item.jsn_craft.dish.gyosho_fried_rice": "魚醤チャーハン",
+  "item.jsn_craft.dish.fish_jar": "魚の瓶詰",
+  "item.jsn_craft.dish.deep_fish_jar": "深海魚の瓶詰"
 }

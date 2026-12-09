@@ -1643,6 +1643,121 @@ def melon_soda(d):
     d.box([7.4, 9.4, 7.4], [8.6, 10.4, 8.6], mat="cherry_red")
     d.box([9.0, 8.0, 6.2], [9.4, 12.4, 6.6], mat="straw_red")
 
+# ======================== 2026/12 魚料理 ========================
+
+def _jar(d, cx, cz, fill):
+    d.disc(cx, cz, 2.2, 0, 5.2, top=fill, side="jar_glass", bottom="jar_glass")
+    d.disc(cx, cz, 2.0, 0.4, 4.6, mat=fill)
+    d.disc(cx, cz, 1.6, 5.2, 5.8, mat="jar_glass")
+    d.disc(cx, cz, 1.8, 5.8, 6.6, mat="jar_lid")
+    d.box([cx - 2.25, 1.8, cz - 1.0], [cx - 2.15, 3.6, cz + 1.0], mat="label")
+
+@dish
+def kawazakana_shioyaki(d):
+    d.box([1.5, 0, 3.0], [14.5, 1.0, 13.0], top="bamboo_leaf", side="tray_wood", bottom="tray_wood")
+    for z in (5.4, 9.8):
+        d.fish(3.0, 11.6, z, 1.0, 1.6, 2.4, "grilled_fish", tail="steak_side", head="coal_bit")
+        d.box([1.2, 1.8, z - 0.2], [14.6, 2.2, z + 0.2], mat="stick")
+    d.box([12.0, 1.0, 11.6], [13.4, 1.4, 12.8], mat="salt_rim")
+
+@dish
+def aozakana_misoni(d):
+    d.small_bowl(8, 8, 6.8, 3.2, "miso_sauce", "clay_side", "clay_side", "clay_side")
+    for (x, z) in ((3.8, 5.0), (8.4, 5.4)):
+        d.box([x, 2.7, z], [x + 4.0, 4.0, z + 3.0], top="mackerel_skin", side="white_fish", bottom="white_fish")
+    d.box([5.0, 2.8, 9.4], [7.2, 3.4, 11.2], mat="miso_sauce")
+    for (x, z) in ((9.6, 9.6), (10.6, 10.4)):
+        d.box([x, 2.8, z], [x + 0.6, 3.6, z + 1.6], mat="takuan")
+
+@dish
+def deep_acqua_pazza(d):
+    d.pot(8, 8, 6.6, 3.2, "acqua_broth", "iron", "iron", soup_y=2.4)
+    d.fish(3.0, 11.4, 7.6, 2.4, 1.8, 3.0, "deep_fish_m", tail="deep_fish_m", head="coal_bit")
+    for (x, z) in ((3.6, 11.2), (10.2, 11.0), (11.4, 4.0)):
+        d.box([x, 2.4, z], [x + 1.6, 3.2, z + 1.2], mat="clam_shell")
+    for (x, z) in ((6.0, 11.4), (12.4, 7.0), (4.2, 3.8)):
+        d.box([x, 2.4, z], [x + 1.2, 3.4, z + 1.2], mat="tomato")
+    d.box([7.4, 4.2, 7.2], [8.2, 4.4, 8.0], mat="parsley")
+
+@dish
+def nether_spice_grill(d):
+    d.plate(top="black_plate_top", side="black_side")
+    d.fish(2.6, 11.8, 8, 1.0, 2.0, 3.2, "nether_fish_m", tail="nether_fish_m", head="coal_bit")
+    for (x, z) in ((4.6, 7.2), (6.8, 8.4), (9.0, 7.4)):
+        d.box([x, 3.0, z], [x + 1.0, 3.2, z + 0.8], mat="spice")
+    for (x, z) in ((3.4, 11.4), (11.0, 11.0), (12.4, 4.6)):
+        d.box([x, 1.0, z], [x + 0.6, 1.4, z + 1.6], mat="chili_m")
+    d.box([7.2, 3.0, 6.6], [7.8, 4.2, 7.2], mat="flame")
+
+@dish
+def end_fish_aspic(d):
+    d.plate(top="navy_plate_top", side="navy_side")
+    d.box([3.0, 1.0, 4.0], [13.0, 3.6, 12.0], mat="aspic")
+    for (x, z) in ((4.4, 5.4), (8.4, 5.6), (5.6, 8.8), (9.6, 8.6)):
+        d.box([x, 3.0, z], [x + 2.4, 4.0, z + 1.8], mat="end_fish_m")
+        d.box([x - 0.2, 3.6, z - 0.2], [x + 2.6, 4.4, z + 2.0], mat="aspic")
+    for (x, z) in ((7.0, 7.4), (10.6, 10.6)):
+        d.box([x, 3.6, z], [x + 1.0, 4.4, z + 1.0], mat="chorus_m")
+    d.box([4.0, 3.6, 10.6], [4.5, 4.1, 11.1], mat="glow_purple")
+
+@dish
+def himono_teishoku(d):
+    d.tray(1, 1.5, 15, 14.5, 0.8, "tray_wood")
+    d.box([1.8, 0.8, 2.2], [11.2, 1.4, 7.4], top="porcelain_side", side="porcelain_side")
+    d.box([2.6, 1.4, 3.0], [10.4, 2.2, 6.6], top="himono_m", side="grilled_fish", bottom="grilled_fish")
+    d.box([8.6, 2.2, 5.0], [10.0, 2.6, 6.2], mat="daikon")
+    d.small_bowl(5.0, 10.8, 2.9, 3.0, "rice", "lacquer_black", "lacquer_black", "lacquer_red")
+    d.small_bowl(11.6, 10.8, 2.6, 2.8, "miso_broth", "lacquer_red", "lacquer_black", "lacquer_black")
+    d.box([12.0, 0.8, 2.6], [14.4, 1.6, 4.4], mat="takuan")
+
+@dish
+def niboshi_ramen(d):
+    y = 3.9
+    d.bowl(soup="niboshi_broth", soup_y=y)
+    d.disc(8, 8.6, 3.8, y, y + 0.3, rz=3.2, mat="noodles")
+    d.box([2.4, y, 5.0], [6.0, y + 0.7, 8.6], top="chashu", side="chashu_side", bottom="chashu_side", fit=("up",))
+    for (x, z) in ((9.4, 5.4), (10.6, 7.0), (9.0, 9.4)):
+        d.box([x, y + 0.2, z], [x + 2.0, y + 0.6, z + 0.6], mat="niboshi_m")
+    d.box([8.4, y - 0.4, 2.0], [12.4, y + 3.6, 2.5], mat="nori")
+    for (x, z) in ((7.4, 11.6), (6.2, 12.4), (5.2, 9.6), (11.0, 12.2)):
+        d.box([x, y + 0.25, z], [x + 0.8, y + 0.55, z + 0.8], top="negi", side="parsley", bottom="parsley", fit=("up",))
+
+@dish
+def miso_ramen(d):
+    y = 3.9
+    d.bowl(soup="miso_ramen_broth", soup_y=y, outer="clay_side", inner="clay_side", rim="clay_side")
+    d.disc(8, 8.6, 3.8, y, y + 0.3, rz=3.2, mat="noodles")
+    d.box([2.4, y, 5.0], [6.0, y + 0.7, 8.6], top="chashu", side="chashu_side", bottom="chashu_side", fit=("up",))
+    for (x, z) in ((9.0, 5.0), (10.0, 5.8), (9.6, 6.8), (10.8, 6.6), (9.2, 7.6)):
+        d.box([x, y + 0.2, z], [x + 0.8, y + 0.6, z + 0.8], mat="corn_kernel")
+    d.box([9.4, y + 0.5, 9.0], [11.4, y + 1.1, 10.6], mat="butter")
+    d.box([5.4, y + 0.2, 9.8], [8.0, y + 0.6, 11.4], mat="cabbage_shred")
+    d.box([8.4, y - 0.4, 2.0], [12.4, y + 3.6, 2.5], mat="nori")
+
+@dish
+def gyosho_fried_rice(d):
+    d.plate()
+    for (r, y1, y2) in ((5.0, 1.0, 2.2), (4.0, 2.2, 3.2), (2.8, 3.2, 4.0), (1.6, 4.0, 4.6)):
+        d.disc(8, 8, r, y1, y2, mat="fried_rice")
+    for (x, z, y) in ((5.4, 6.4, 2.2), (9.6, 7.0, 3.2), (7.0, 9.8, 3.2), (10.4, 9.6, 2.2), (7.6, 7.4, 4.6)):
+        d.box([x, y, z], [x + 1.0, y + 0.4, z + 1.0], mat="egg_yolk")
+    for (x, z, y) in ((6.6, 5.4, 2.2), (8.8, 9.0, 3.2), (4.8, 9.2, 2.2), (8.4, 6.6, 4.0)):
+        d.box([x, y, z], [x + 0.8, y + 0.3, z + 0.8], mat="negi")
+    d.box([12.0, 1.0, 11.2], [13.4, 1.6, 12.6], mat="lemon_slice")
+
+@dish
+def fish_jar(d):
+    d.box([1.5, 0, 4.0], [14.5, 0.6, 12.0], mat="tray_wood")
+    _jar(d, 5.4, 8, "jar_fish")
+    _jar(d, 10.6, 8, "jar_fish")
+
+@dish
+def deep_fish_jar(d):
+    d.box([1.5, 0, 4.0], [14.5, 0.6, 12.0], mat="lacquer_black")
+    _jar(d, 5.4, 8, "jar_deep")
+    _jar(d, 10.6, 8, "jar_deep")
+    d.box([7.8, 0.6, 11.0], [8.3, 1.1, 11.5], mat="glow_cyan")
+
 # ======================== 出力 ========================
 
 def build(preview_dir=None):

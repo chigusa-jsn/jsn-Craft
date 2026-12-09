@@ -20,6 +20,13 @@ RICE = J("cooked_rice")
 # 下ごしらえ：id, 日本語, 英語, 材料, Lv, 数
 PREPS = [
     ("panko", "パン粉", "Panko", [MC("bread")], 5, 2),
+    ("himono", "干物", "Dried Fish", ["#c:foods/raw_fish", J("salt")], 4, 1),
+    ("niboshi", "煮干し", "Niboshi", ["#c:foods/raw_fish", MC("water_bucket")], 4, 3),
+    ("fish_sauce", "魚醤", "Fish Sauce", [J("fish_fillet"), J("salt"), J("salt")], 10, 2),
+]
+# 下ごしらえの別の作り方（ファイル名, 結果, 材料, Lv, 数）
+PREP_ALT = [
+    ("prep_dashi_niboshi", "dashi", [J("niboshi"), J("kombu")], 3, 3),
 ]
 
 # 料理：id, 日本語, 英語, ランク, Lv, 材料, 満腹度, 持ち, xp, バフ
@@ -90,6 +97,18 @@ DISHES = [
     ("ginger_cookie", "ジンジャークッキー", "Ginger Cookies", "normal", 6, [J("flour"), J("ginger"), MC("sugar"), J("butter")], 5, 0.6, 6, [E("fire_resistance", 120), A("stamina_regen", 0.3, 180)]),
     ("star_tart", "星のタルト", "Star Fruit Tart", "fine", 32, [J("star_fruit"), J("flour"), J("butter"), MC("sugar")], 9, 1.2, 28, [E("slow_falling", 300), E("jump_boost", 300, 1), A("skill_damage", 0.08, 480)]),
     ("stardust_jelly", "星くずゼリー", "Stardust Jelly", "fine", 28, [J("star_fruit"), MC("sugar"), MC("slime_ball"), MC("glowstone_dust")], 7, 1.0, 24, [E("night_vision", 480), E("slow_falling", 240), A("cooldown_reduction", 0.08, 480)]),
+    # ---- 魚料理（2026/12） ----
+    ("kawazakana_shioyaki", "川魚の塩焼き", "Salt-Grilled River Fish", "normal", 6, ["#jsn_craft:river_fish", J("salt"), MC("stick")], 8, 0.9, 7, [A("fishing_bite", 0.08, 240), E("speed", 120)]),
+    ("aozakana_misoni", "青魚の味噌煮", "Miso-Simmered Mackerel", "feast", 14, ["#jsn_craft:sea_fish", J("miso"), J("ginger")], 11, 1.0, 14, [A(HP, 4, 300), A("fishing_zone", 0.06, 300)]),
+    ("deep_acqua_pazza", "深海魚のアクアパッツァ", "Deep-Sea Acqua Pazza", "fine", 30, ["#jsn_craft:deep_fish", J("tomato"), J("garlic"), J("clam")], 14, 1.3, 28, [E("water_breathing", 480), E("night_vision", 480), A("skill_damage", 0.08, 480)]),
+    ("nether_spice_grill", "ネザー魚のスパイス焼き", "Spicy Nether Fish Grill", "feast", 24, ["#jsn_craft:nether_fish", J("chili"), J("garlic")], 12, 1.1, 22, [E("fire_resistance", 300), A(ATK, 2, 300)]),
+    ("end_fish_aspic", "エンド魚のゼリー寄せ", "End Fish Aspic", "fine", 30, ["#jsn_craft:end_fish", MC("slime_ball"), MC("chorus_fruit")], 10, 1.2, 26, [E("slow_falling", 300), A("cooldown_reduction", 0.08, 360)]),
+    ("himono_teishoku", "干物定食", "Dried Fish Set Meal", "feast", 12, [J("himono"), RICE, J("miso"), J("dashi")], 13, 1.2, 12, [A("max_stamina", 25, 360), A("hp_regen", 0.3, 360)]),
+    ("niboshi_ramen", "煮干しラーメン", "Niboshi Ramen", "feast", 20, [J("dough"), J("niboshi"), J("soy_sauce"), J("green_onion")], 13, 1.2, 18, [A("max_stamina", 30, 360), A("fishing_zone", 0.06, 360)]),
+    ("miso_ramen", "味噌ラーメン", "Miso Ramen", "feast", 20, [J("dough"), J("miso"), J("dashi"), J("corn")], 13, 1.2, 18, [A(HP, 4, 360), A("stamina_regen", 0.5, 360)]),
+    ("gyosho_fried_rice", "魚醤チャーハン", "Fish Sauce Fried Rice", "normal", 12, [RICE, J("fish_sauce"), MC("egg"), J("green_onion")], 11, 1.0, 12, [A(ATK, 1, 300), A("crit_chance", 0.03, 300)]),
+    ("fish_jar", "魚の瓶詰", "Jarred Fish", "normal", 8, ["#c:foods/raw_fish", MC("glass_bottle"), J("salt"), J("fish_sauce")], 10, 1.0, 8, [A("hp_regen", 0.3, 600)]),
+    ("deep_fish_jar", "深海魚の瓶詰", "Jarred Deep-Sea Fish", "feast", 22, ["#jsn_craft:deep_fish", MC("glass_bottle"), J("salt"), J("fish_sauce")], 11, 1.1, 20, [E("water_breathing", 600), A("hp_regen", 0.3, 600)]),
 ]
 
 # お酒・飲み物：id, 日本語, 英語, ランク, Lv, 材料, 満腹度, 持ち, xp, バフ, どこで（brew 醸造樽 / cook 調理台）, 度数（0 はノンアル）, 数, 時間
@@ -126,6 +145,9 @@ def write():
         json.dump({"result": J(id_), "count": cnt, "ingredients": ing, "level": lv, "time": 40, "xp": 2},
                   open(os.path.join(rec, "prep_" + id_ + ".json"), "w"), indent=2)
         lang["ja_jp"]["item.jsn_craft." + id_] = jn; lang["en_us"]["item.jsn_craft." + id_] = en
+    for (fname, res, ing, lv, cnt) in PREP_ALT:
+        json.dump({"result": J(res), "count": cnt, "ingredients": ing, "level": lv, "time": 60, "xp": 2},
+                  open(os.path.join(rec, fname + ".json"), "w"), indent=2)
     for no, (id_, jn, en, rank, lv, ing, n, s, xp, buffs) in enumerate(DISHES, start):
         assert len(ing) <= 4, id_
         json.dump({"result": J("dish/" + id_), "ingredients": ing, "level": lv, "time": 120 + lv * 3, "xp": xp,

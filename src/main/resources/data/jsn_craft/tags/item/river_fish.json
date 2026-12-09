@@ -1,0 +1,23 @@
+{
+  "replace": false,
+  "values": [
+    "jsn_craft:fish/crucian_carp",
+    "jsn_craft:fish/carp",
+    "jsn_craft:fish/goby",
+    "jsn_craft:fish/bluegill",
+    "jsn_craft:fish/yamame",
+    "jsn_craft:fish/iwana",
+    "jsn_craft:fish/ayu",
+    "jsn_craft:fish/catfish",
+    "jsn_craft:fish/eel",
+    "jsn_craft:fish/piranha",
+    "jsn_craft:fish/goldfish",
+    "jsn_craft:fish/moonlight_crucian",
+    "jsn_craft:fish/rainbow_trout",
+    "jsn_craft:fish/arapaima",
+    "jsn_craft:fish/golden_carp",
+    "jsn_craft:fish/arowana",
+    "minecraft:salmon",
+    "jsn_craft:fish_fillet"
+  ]
+}

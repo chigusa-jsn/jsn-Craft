@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "jsn_craft:fish/anglerfish",
+    "jsn_craft:fish/coelacanth",
+    "jsn_craft:fish/giant_squid",
+    "jsn_craft:fish/oarfish",
+    "jsn_craft:fish/dumbo_octopus",
+    "jsn_craft:fish/giant_isopod",
+    "jsn_craft:fish/frilled_shark",
+    "jsn_craft:fish/giant_clam",
+    "jsn_craft:deep_fish_fillet"
+  ]
+}

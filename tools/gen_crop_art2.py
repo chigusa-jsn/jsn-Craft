@@ -126,6 +126,10 @@ ITEMS = {
                                  [c.set(x, y, hx("#f8f4e8")) for x, y in ((5, 9), (8, 8), (10, 10), (6, 11))]),
     "muskmelon_slice": lambda c: ([c.rect(3 + k, 13 - k, 13 - k, 13 - k, hx("#f0a050") if k > 1 else hx("#d8e8a0")) for k in range(6)], c.rect(2, 14, 14, 14, hx("#a8c080")), [c.set(x, 11, hx("#f8f0d0")) for x in (6, 8, 10)]),
     "muskmelon_seeds": seeds_of("#f8f0d0"),
+    "himono": lambda c: (c.ellipse(8, 9, 6, 3.4, hx("#b8804a")), c.ellipse(8, 9, 4, 2, hx("#e8c088")), [c.set(x, 9, hx("#f0d8a8")) for x in range(4, 13, 2)], c.rect(13, 7, 15, 11, hx("#9a6a3a"))),
+    "niboshi": lambda c: ([c.ellipse(5 + k * 3, 6 + (k % 2) * 4, 2.6, 1.0, hx("#a8b0b8")) for k in range(3)], [c.set(3 + k * 3, 6 + (k % 2) * 4, hx("#303030")) for k in range(3)],
+                          c.ellipse(9, 13, 3, 1, hx("#98a0a8")), c.set(7, 13, hx("#303030"))),
+    "fish_sauce": lambda c: (c.rect(5, 5, 10, 14, hx("#9a5a1a")), c.rect(6, 6, 9, 13, hx("#c88030")), c.rect(6, 2, 9, 4, hx("#e8e8e8")), c.rect(6, 9, 9, 11, hx("#f0e8d0")), c.set(7, 10, hx("#3a6aa0"))),
     "panko": lambda c: (c.rect(3, 8, 12, 13, hx("#c8a070")), c.ellipse(7.5, 8, 4.5, 2, hx("#f0d090")), grains(c, hx("#e0b060"), n=10, seed=9, cy=8, r=4)),
 }
 

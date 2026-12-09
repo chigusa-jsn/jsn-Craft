@@ -1,0 +1,568 @@
+{
+ "parent": "minecraft:block/block",
+ "ambientocclusion": false,
+ "textures": {
+  "bamboo_leaf": "jsn_craft:block/dish3d/bamboo_leaf",
+  "coal_bit": "jsn_craft:block/dish3d/coal_bit",
+  "grilled_fish": "jsn_craft:block/dish3d/grilled_fish",
+  "salt_rim": "jsn_craft:block/dish3d/salt_rim",
+  "steak_side": "jsn_craft:block/dish3d/steak_side",
+  "stick": "jsn_craft:block/dish3d/stick",
+  "tray_wood": "jsn_craft:block/dish3d/tray_wood",
+  "particle": "jsn_craft:block/dish3d/bamboo_leaf"
+ },
+ "elements": [
+  {
+   "from": [
+    1.5,
+    0,
+    3.0
+   ],
+   "to": [
+    14.5,
+    1.0,
+    13.0
+   ],
+   "faces": {
+    "up": {
+     "texture": "#bamboo_leaf"
+    },
+    "down": {
+     "texture": "#tray_wood"
+    },
+    "north": {
+     "texture": "#tray_wood"
+    },
+    "south": {
+     "texture": "#tray_wood"
+    },
+    "east": {
+     "texture": "#tray_wood"
+    },
+    "west": {
+     "texture": "#tray_wood"
+    }
+   }
+  },
+  {
+   "from": [
+    3.0,
+    1.0,
+    4.2
+   ],
+   "to": [
+    11.6,
+    1.533,
+    6.6
+   ],
+   "faces": {
+    "up": {
+     "texture": "#grilled_fish"
+    },
+    "down": {
+     "texture": "#grilled_fish"
+    },
+    "north": {
+     "texture": "#grilled_fish"
+    },
+    "south": {
+     "texture": "#grilled_fish"
+    },
+    "east": {
+     "texture": "#grilled_fish"
+    },
+    "west": {
+     "texture": "#grilled_fish"
+    }
+   }
+  },
+  {
+   "from": [
+    3.258,
+    1.533,
+    4.5
+   ],
+   "to": [
+    11.342,
+    2.067,
+    6.3
+   ],
+   "faces": {
+    "up": {
+     "texture": "#grilled_fish"
+    },
+    "down": {
+     "texture": "#grilled_fish"
+    },
+    "north": {
+     "texture": "#grilled_fish"
+    },
+    "south": {
+     "texture": "#grilled_fish"
+    },
+    "east": {
+     "texture": "#grilled_fish"
+    },
+    "west": {
+     "texture": "#grilled_fish"
+    }
+   }
+  },
+  {
+   "from": [
+    3.516,
+    2.067,
+    4.8
+   ],
+   "to": [
+    11.084,
+    2.6,
+    6.0
+   ],
+   "faces": {
+    "up": {
+     "texture": "#grilled_fish"
+    },
+    "down": {
+     "texture": "#grilled_fish"
+    },
+    "north": {
+     "texture": "#grilled_fish"
+    },
+    "south": {
+     "texture": "#grilled_fish"
+    },
+    "east": {
+     "texture": "#grilled_fish"
+    },
+    "west": {
+     "texture": "#grilled_fish"
+    }
+   }
+  },
+  {
+   "from": [
+    11.6,
+    1.16,
+    4.08
+   ],
+   "to": [
+    13.2,
+    1.96,
+    6.72
+   ],
+   "faces": {
+    "up": {
+     "texture": "#steak_side"
+    },
+    "down": {
+     "texture": "#steak_side"
+    },
+    "north": {
+     "texture": "#steak_side"
+    },
+    "south": {
+     "texture": "#steak_side"
+    },
+    "east": {
+     "texture": "#steak_side"
+    },
+    "west": {
+     "texture": "#steak_side"
+    }
+   }
+  },
+  {
+   "from": [
+    2.99,
+    1.64,
+    4.68
+   ],
+   "to": [
+    3.4,
+    2.12,
+    5.28
+   ],
+   "faces": {
+    "up": {
+     "texture": "#coal_bit"
+    },
+    "down": {
+     "texture": "#coal_bit"
+    },
+    "north": {
+     "texture": "#coal_bit"
+    },
+    "south": {
+     "texture": "#coal_bit"
+    },
+    "east": {
+     "texture": "#coal_bit"
+    },
+    "west": {
+     "texture": "#coal_bit"
+    }
+   }
+  },
+  {
+   "from": [
+    1.2,
+    1.8,
+    5.2
+   ],
+   "to": [
+    14.6,
+    2.2,
+    5.6
+   ],
+   "faces": {
+    "up": {
+     "texture": "#stick"
+    },
+    "down": {
+     "texture": "#stick"
+    },
+    "north": {
+     "texture": "#stick"
+    },
+    "south": {
+     "texture": "#stick"
+    },
+    "east": {
+     "texture": "#stick"
+    },
+    "west": {
+     "texture": "#stick"
+    }
+   }
+  },
+  {
+   "from": [
+    3.0,
+    1.0,
+    8.6
+   ],
+   "to": [
+    11.6,
+    1.533,
+    11.0
+   ],
+   "faces": {
+    "up": {
+     "texture": "#grilled_fish"
+    },
+    "down": {
+     "texture": "#grilled_fish"
+    },
+    "north": {
+     "texture": "#grilled_fish"
+    },
+    "south": {
+     "texture": "#grilled_fish"
+    },
+    "east": {
+     "texture": "#grilled_fish"
+    },
+    "west": {
+     "texture": "#grilled_fish"
+    }
+   }
+  },
+  {
+   "from": [
+    3.258,
+    1.533,
+    8.9
+   ],
+   "to": [
+    11.342,
+    2.067,
+    10.7
+   ],
+   "faces": {
+    "up": {
+     "texture": "#grilled_fish"
+    },
+    "down": {
+     "texture": "#grilled_fish"
+    },
+    "north": {
+     "texture": "#grilled_fish"
+    },
+    "south": {
+     "texture": "#grilled_fish"
+    },
+    "east": {
+     "texture": "#grilled_fish"
+    },
+    "west": {
+     "texture": "#grilled_fish"
+    }
+   }
+  },
+  {
+   "from": [
+    3.516,
+    2.067,
+    9.2
+   ],
+   "to": [
+    11.084,
+    2.6,
+    10.4
+   ],
+   "faces": {
+    "up": {
+     "texture": "#grilled_fish"
+    },
+    "down": {
+     "texture": "#grilled_fish"
+    },
+    "north": {
+     "texture": "#grilled_fish"
+    },
+    "south": {
+     "texture": "#grilled_fish"
+    },
+    "east": {
+     "texture": "#grilled_fish"
+    },
+    "west": {
+     "texture": "#grilled_fish"
+    }
+   }
+  },
+  {
+   "from": [
+    11.6,
+    1.16,
+    8.48
+   ],
+   "to": [
+    13.2,
+    1.96,
+    11.12
+   ],
+   "faces": {
+    "up": {
+     "texture": "#steak_side"
+    },
+    "down": {
+     "texture": "#steak_side"
+    },
+    "north": {
+     "texture": "#steak_side"
+    },
+    "south": {
+     "texture": "#steak_side"
+    },
+    "east": {
+     "texture": "#steak_side"
+    },
+    "west": {
+     "texture": "#steak_side"
+    }
+   }
+  },
+  {
+   "from": [
+    2.99,
+    1.64,
+    9.08
+   ],
+   "to": [
+    3.4,
+    2.12,
+    9.68
+   ],
+   "faces": {
+    "up": {
+     "texture": "#coal_bit"
+    },
+    "down": {
+     "texture": "#coal_bit"
+    },
+    "north": {
+     "texture": "#coal_bit"
+    },
+    "south": {
+     "texture": "#coal_bit"
+    },
+    "east": {
+     "texture": "#coal_bit"
+    },
+    "west": {
+     "texture": "#coal_bit"
+    }
+   }
+  },
+  {
+   "from": [
+    1.2,
+    1.8,
+    9.6
+   ],
+   "to": [
+    14.6,
+    2.2,
+    10.0
+   ],
+   "faces": {
+    "up": {
+     "texture": "#stick"
+    },
+    "down": {
+     "texture": "#stick"
+    },
+    "north": {
+     "texture": "#stick"
+    },
+    "south": {
+     "texture": "#stick"
+    },
+    "east": {
+     "texture": "#stick"
+    },
+    "west": {
+     "texture": "#stick"
+    }
+   }
+  },
+  {
+   "from": [
+    12.0,
+    1.0,
+    11.6
+   ],
+   "to": [
+    13.4,
+    1.4,
+    12.8
+   ],
+   "faces": {
+    "up": {
+     "texture": "#salt_rim"
+    },
+    "down": {
+     "texture": "#salt_rim"
+    },
+    "north": {
+     "texture": "#salt_rim"
+    },
+    "south": {
+     "texture": "#salt_rim"
+    },
+    "east": {
+     "texture": "#salt_rim"
+    },
+    "west": {
+     "texture": "#salt_rim"
+    }
+   }
+  }
+ ],
+ "display": {
+  "gui": {
+   "rotation": [
+    30,
+    225,
+    0
+   ],
+   "translation": [
+    0,
+    2.5,
+    0
+   ],
+   "scale": [
+    0.8,
+    0.8,
+    0.8
+   ]
+  },
+  "ground": {
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "translation": [
+    0,
+    3,
+    0
+   ],
+   "scale": [
+    0.5,
+    0.5,
+    0.5
+   ]
+  },
+  "fixed": {
+   "rotation": [
+    -90,
+    0,
+    0
+   ],
+   "translation": [
+    0,
+    0,
+    -6
+   ],
+   "scale": [
+    0.8,
+    0.8,
+    0.8
+   ]
+  },
+  "thirdperson_righthand": {
+   "rotation": [
+    75,
+    45,
+    0
+   ],
+   "translation": [
+    0,
+    2.5,
+    0
+   ],
+   "scale": [
+    0.4,
+    0.4,
+    0.4
+   ]
+  },
+  "firstperson_righthand": {
+   "rotation": [
+    0,
+    45,
+    0
+   ],
+   "translation": [
+    0,
+    3,
+    0
+   ],
+   "scale": [
+    0.45,
+    0.45,
+    0.45
+   ]
+  },
+  "firstperson_lefthand": {
+   "rotation": [
+    0,
+    225,
+    0
+   ],
+   "translation": [
+    0,
+    3,
+    0
+   ],
+   "scale": [
+    0.45,
+    0.45,
+    0.45
+   ]
+  }
+ }
+}

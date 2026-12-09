@@ -91,7 +91,7 @@ public final class ModCrops {
             // メロン（切ったもの）
             {"muskmelon_slice", 3, 0.5F},
             // 下ごしらえ（2026/12）
-            {"panko", 0, 0F},
+            {"panko", 0, 0F}, {"himono", 4, 0.6F}, {"niboshi", 1, 0.2F}, {"fish_sauce", 0, 0F},
     };
 
     public static final Map<String, DeferredBlock<JsnCropBlock>> CROP_BLOCKS = new LinkedHashMap<>();

@@ -1,0 +1,28 @@
+{
+  "result": "jsn_craft:dish/nether_spice_grill",
+  "ingredients": [
+    "#jsn_craft:nether_fish",
+    "jsn_craft:chili",
+    "jsn_craft:garlic"
+  ],
+  "level": 24,
+  "time": 192,
+  "xp": 22,
+  "nutrition": 12,
+  "saturation": 1.1,
+  "buffs": [
+    {
+      "effect": "minecraft:fire_resistance",
+      "amplifier": 0,
+      "seconds": 300
+    },
+    {
+      "attribute": "minecraft:generic.attack_damage",
+      "amount": 2,
+      "operation": "add_value",
+      "seconds": 300
+    }
+  ],
+  "rank": "feast",
+  "no": 159
+}

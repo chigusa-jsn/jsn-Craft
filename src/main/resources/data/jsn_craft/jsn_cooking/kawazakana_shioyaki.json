@@ -1,0 +1,28 @@
+{
+  "result": "jsn_craft:dish/kawazakana_shioyaki",
+  "ingredients": [
+    "#jsn_craft:river_fish",
+    "jsn_craft:salt",
+    "minecraft:stick"
+  ],
+  "level": 6,
+  "time": 138,
+  "xp": 7,
+  "nutrition": 8,
+  "saturation": 0.9,
+  "buffs": [
+    {
+      "attribute": "jsn_craft:fishing_bite",
+      "amount": 0.08,
+      "operation": "add_value",
+      "seconds": 240
+    },
+    {
+      "effect": "minecraft:speed",
+      "amplifier": 0,
+      "seconds": 120
+    }
+  ],
+  "rank": "normal",
+  "no": 156
+}

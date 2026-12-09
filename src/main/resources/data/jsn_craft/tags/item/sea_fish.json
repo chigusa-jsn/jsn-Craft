@@ -1,0 +1,25 @@
+{
+  "replace": false,
+  "values": [
+    "jsn_craft:fish/sardine",
+    "jsn_craft:fish/horse_mackerel",
+    "jsn_craft:fish/mackerel",
+    "jsn_craft:fish/red_sea_bream",
+    "jsn_craft:fish/flounder",
+    "jsn_craft:fish/squid",
+    "jsn_craft:fish/tuna",
+    "jsn_craft:fish/swordfish",
+    "jsn_craft:fish/saury",
+    "jsn_craft:fish/skipjack",
+    "jsn_craft:fish/yellowtail",
+    "jsn_craft:fish/mahi_mahi",
+    "jsn_craft:fish/sunfish",
+    "jsn_craft:fish/clownfish",
+    "jsn_craft:fish/moray",
+    "jsn_craft:fish/octopus",
+    "jsn_craft:fish/spiny_lobster",
+    "minecraft:cod",
+    "minecraft:tropical_fish",
+    "jsn_craft:fish_fillet"
+  ]
+}

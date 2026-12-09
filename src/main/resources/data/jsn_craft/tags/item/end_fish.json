@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "jsn_craft:fish/hollow_goby",
+    "jsn_craft:fish/chorus_fish",
+    "jsn_craft:fish/purpur_pleco",
+    "jsn_craft:fish/ender_medaka",
+    "jsn_craft:fish/stardust_sardine",
+    "jsn_craft:fish/crystal_shrimp",
+    "jsn_craft:fish/shulker_fish",
+    "jsn_craft:fish/void_jelly",
+    "jsn_craft:fish/elytra_ray",
+    "jsn_craft:end_fish_fillet"
+  ]
+}

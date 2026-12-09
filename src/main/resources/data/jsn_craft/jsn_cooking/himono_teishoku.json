@@ -1,0 +1,30 @@
+{
+  "result": "jsn_craft:dish/himono_teishoku",
+  "ingredients": [
+    "jsn_craft:himono",
+    "jsn_craft:cooked_rice",
+    "jsn_craft:miso",
+    "jsn_craft:dashi"
+  ],
+  "level": 12,
+  "time": 156,
+  "xp": 12,
+  "nutrition": 13,
+  "saturation": 1.2,
+  "buffs": [
+    {
+      "attribute": "jsn_craft:max_stamina",
+      "amount": 25,
+      "operation": "add_value",
+      "seconds": 360
+    },
+    {
+      "attribute": "jsn_craft:hp_regen",
+      "amount": 0.3,
+      "operation": "add_value",
+      "seconds": 360
+    }
+  ],
+  "rank": "feast",
+  "no": 161
+}
