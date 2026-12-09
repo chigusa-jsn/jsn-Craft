@@ -34,6 +34,7 @@ public class ReceptionistRenderer extends HumanoidMobRenderer<ReceptionistEntity
             event.registerEntityRenderer(ModEntities.RECEPTIONIST.get(), ReceptionistRenderer::new);
             event.registerEntityRenderer(ModEntities.JOB_MASTER.get(), JobMasterRenderer::new);
             event.registerEntityRenderer(com.chigusa.jsncraft.affix.ModAffix.WORKSHOP_MASTER.get(), WorkshopMasterRenderer::new);
+            event.registerEntityRenderer(com.chigusa.jsncraft.fishing.FishShopReg.FISHMONGER.get(), FishmongerRenderer::new);
         }
     }
 }

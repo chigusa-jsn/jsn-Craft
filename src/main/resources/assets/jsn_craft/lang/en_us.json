@@ -1168,5 +1168,7 @@
   "item.jsn_craft.dish.miso_ramen": "Miso Ramen",
   "item.jsn_craft.dish.gyosho_fried_rice": "Fish Sauce Fried Rice",
   "item.jsn_craft.dish.fish_jar": "Jarred Fish",
-  "item.jsn_craft.dish.deep_fish_jar": "Jarred Deep-Sea Fish"
+  "item.jsn_craft.dish.deep_fish_jar": "Jarred Deep-Sea Fish",
+  "entity.jsn_craft.fishmonger": "Fishmonger",
+  "item.jsn_craft.fishmonger_spawn_egg": "Fishmonger Spawn Egg"
 }

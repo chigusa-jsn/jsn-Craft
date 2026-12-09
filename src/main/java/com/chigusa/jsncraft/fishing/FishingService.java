@@ -211,8 +211,13 @@ public final class FishingService {
         ItemStack main = s.drops().get(0);
         FishSpecies sp = s.species() == null ? null : FishSpeciesManager.INSTANCE.get(s.species());
         int dexResult = sp == null ? -1 : FishSpeciesManager.dex(player).record(s.species().toString(), s.size());
+        int grade = sp == null ? -1 : FishShop.gradeOf(sp, s.size());
         for (int t = 0; t < times; t++) {
-            for (ItemStack stack : s.drops()) give(player, stack.copy());
+            for (ItemStack stack : s.drops()) {
+                ItemStack c = stack.copy();
+                if (grade >= 0 && sp != null && c.is(BuiltInRegistries.ITEM.get(sp.item()))) FishShop.setGrade(c, grade);
+                give(player, c);
+            }
         }
         SkillDefinition jackpot = SkillService.passive(player, "upper_sea_jackpot");
         if (jackpot != null && s.kind() != Kind.JUNK && r.nextDouble() < jackpot.chance()) {

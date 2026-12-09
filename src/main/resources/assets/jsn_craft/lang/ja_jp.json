@@ -1168,5 +1168,7 @@
   "item.jsn_craft.dish.miso_ramen": "味噌ラーメン",
   "item.jsn_craft.dish.gyosho_fried_rice": "魚醤チャーハン",
   "item.jsn_craft.dish.fish_jar": "魚の瓶詰",
-  "item.jsn_craft.dish.deep_fish_jar": "深海魚の瓶詰"
+  "item.jsn_craft.dish.deep_fish_jar": "深海魚の瓶詰",
+  "entity.jsn_craft.fishmonger": "魚屋の大将",
+  "item.jsn_craft.fishmonger_spawn_egg": "魚屋の大将のスポーンエッグ"
 }

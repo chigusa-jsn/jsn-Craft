@@ -52,6 +52,7 @@ public final class ModEntities {
         event.put(RECEPTIONIST.get(), ReceptionistEntity.createAttributes().build());
         event.put(JOB_MASTER.get(), ReceptionistEntity.createAttributes().build());
         event.put(com.chigusa.jsncraft.affix.ModAffix.WORKSHOP_MASTER.get(), ReceptionistEntity.createAttributes().build());
+        event.put(com.chigusa.jsncraft.fishing.FishShopReg.FISHMONGER.get(), ReceptionistEntity.createAttributes().build());
     }
 
     private ModEntities() {}

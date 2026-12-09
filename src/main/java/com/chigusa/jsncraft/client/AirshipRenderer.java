@@ -111,6 +111,7 @@ public class AirshipRenderer extends EntityRenderer<Airship> {
 
         @SubscribeEvent
         public static void onScreens(RegisterMenuScreensEvent event) {
+            event.register(com.chigusa.jsncraft.fishing.FishShopReg.MENU.get(), FishShopScreen::new);
             event.register(ModAirships.MENU.get(), AirshipScreen::new);
         }
     }
