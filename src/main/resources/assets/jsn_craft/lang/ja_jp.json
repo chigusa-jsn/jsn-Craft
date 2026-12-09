@@ -939,6 +939,7 @@
   "entity.jsn_craft.workshop_master": "工房の親方",
   "item.jsn_craft.workshop_master_spawn_egg": "工房の親方のスポーンエッグ",
   "attribute.name.jsn_craft.dodge_distance": "ドッジロールの距離",
+  "block.jsn_craft.tower_return": "帰還の魔法陣",
   "block.jsn_craft.tower_vault": "塔の宝物庫",
   "effect.jsn_craft.buff_guard": "守りの加護",
   "effect.jsn_craft.buff_armor": "鉄壁",

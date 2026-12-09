@@ -939,6 +939,7 @@
   "entity.jsn_craft.workshop_master": "Workshop Master",
   "item.jsn_craft.workshop_master_spawn_egg": "Workshop Master Spawn Egg",
   "attribute.name.jsn_craft.dodge_distance": "Dodge Distance",
+  "block.jsn_craft.tower_return": "Return Circle",
   "block.jsn_craft.tower_vault": "Tower Vault",
   "effect.jsn_craft.buff_guard": "Guard",
   "effect.jsn_craft.buff_armor": "Fortify",

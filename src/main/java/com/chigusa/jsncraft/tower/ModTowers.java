@@ -33,6 +33,10 @@ public final class ModTowers {
     public static final Supplier<BlockEntityType<TowerVaultBlockEntity>> VAULT_BE = ModCooking.BLOCK_ENTITIES.register("tower_vault",
             () -> BlockEntityType.Builder.of(TowerVaultBlockEntity::new, VAULT.get()).build(null));
 
+    public static final DeferredBlock<TowerReturnBlock> RETURN = ModCooking.BLOCKS.register("tower_return", () -> new TowerReturnBlock(
+            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_BLUE).strength(-1F, 3600000F).noCollission()
+                    .noOcclusion().pushReaction(PushReaction.BLOCK).noLootTable().lightLevel(s -> 10)));
+
     public static void register(IEventBus bus) {
         STRUCTURE_TYPES.register(bus);
         PIECES.register(bus);

@@ -55,6 +55,7 @@ public class TowerPiece extends StructurePiece {
     public String theme() { return theme; }
     public int floors() { return FLOORS[size]; }
     public int floorHeight() { return FLOOR_H[size]; }
+    public int radius() { return RADIUS[size]; }
 
     private static BoundingBox box(BlockPos o, int size) {
         int r = RADIUS[size] + 1;
@@ -225,6 +226,8 @@ public class TowerPiece extends StructurePiece {
             level.setBlock(vp, ModTowers.VAULT.get().defaultBlockState(), 2);
             if (level.getBlockEntity(vp) instanceof TowerVaultBlockEntity v) v.setup(theme, size);
         }
+        // 帰還の魔法陣（宝物庫の西。3×3 の絵、乗ると入口へ）
+        put(level, chunk, cx - 4, top + 1, cz, ModTowers.RETURN.get().defaultBlockState());
         // 地上の塔はツタ
         if (theme.equals("overworld")) {
             RandomSource vr = RandomSource.create(seed ^ 0x5EED);
