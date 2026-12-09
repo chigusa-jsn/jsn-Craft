@@ -24,6 +24,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.world.item.Item;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.neoforged.neoforge.network.PacketDistributor;
@@ -229,7 +230,9 @@ public class JobScreen extends Screen {
 
     @Override
     public void renderBackground(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
-        super.renderBackground(g, mouseX, mouseY, partialTick);
+        // 後ろの景色をぼかすと毎フレームGPUが重いので、暗くするだけにする（バニラのインベントリと同じ）
+        if (minecraft != null && minecraft.level != null) renderTransparentBackground(g);
+        else super.renderBackground(g, mouseX, mouseY, partialTick);
         // パネル（ボタンより先に描く）
         g.fill(left, top + 26, left + panelW, top + panelH, 0xE0101018);
         outline(g, left, top + 26, panelW, panelH - 26, 0xFF5A5A78);
@@ -345,6 +348,16 @@ public class JobScreen extends Screen {
         return n.big() ? HEX_R_BIG : HEX_R;
     }
 
+    /** アイコン用のアイテムは毎フレーム作らずに使い回す */
+    private static final java.util.Map<ResourceLocation, ItemStack> ICON_STACKS = new java.util.HashMap<>();
+
+    private static ItemStack iconStack(ResourceLocation id) {
+        return ICON_STACKS.computeIfAbsent(id, k -> {
+            Item it = BuiltInRegistries.ITEM.get(k);
+            return it == Items.AIR ? ItemStack.EMPTY : new ItemStack(it);
+        });
+    }
+
     private static boolean overNode(BoardView v, NodeView n, int cx, int cy, double mx, double my) {
         int r = nodeRadius(v, n);
         if (isHex(v)) return (mx - cx) * (mx - cx) + (my - cy) * (my - cy) <= r * r;
@@ -372,6 +385,10 @@ public class JobScreen extends Screen {
         g.pose().translate(-originX, -originY, 0);
         double mx = originX + (mouseX - originX) / zoom, my = originY + (mouseY - originY) / zoom;
 
+        // 見えている範囲（拡大前の座標で）。外にあるものは描かない
+        double visL = originX + (areaL - originX) / zoom, visR = originX + (areaR - originX) / zoom;
+        double visT = originY + (areaT - originY) / zoom, visB = originY + (areaB - originY) / zoom;
+
         // 線（同じ線を2回描かない・探すのは表で）
         java.util.Map<String, NodeView> byId = new java.util.HashMap<>();
         for (NodeView n : v.nodes()) byId.put(n.id(), n);
@@ -382,26 +399,36 @@ public class JobScreen extends Screen {
                 if (other == null) continue;
                 String key = n.id().compareTo(linkId) < 0 ? n.id() + "|" + linkId : linkId + "|" + n.id();
                 if (!drawn.add(key)) continue;
-                boolean lit = v.isUnlocked(n.id()) && v.isUnlocked(other.id());
-                int color = lit ? 0xFFFFC14D : 0xFF3A3A4A;
                 int ax = nodeX(v, originX, other), ay = nodeY(v, originY, other);
                 int bx = nodeX(v, originX, n), by = nodeY(v, originY, n);
+                if (Math.max(ax, bx) < visL - 2 || Math.min(ax, bx) > visR + 2
+                        || Math.max(ay, by) < visT - 2 || Math.min(ay, by) > visB + 2) continue;
+                boolean lit = v.isUnlocked(n.id()) && v.isUnlocked(other.id());
+                int color = lit ? 0xFFFFC14D : 0xFF3A3A4A;
                 if (hex) straight(g, ax, ay, bx, by, color);
                 else connect(g, ax, ay, bx, by, color);
             }
         }
 
-        // パネル
+        // パネル：①枠を全部 → ②アイコンを全部 → ③暗くする・文字を全部（まとめて描いてGPUに送る回数を減らす）
         NodeView hovered = null;
         boolean inArea = mouseX >= areaL && mouseX < areaR && mouseY >= areaT && mouseY < areaB;
+        List<NodeView> shown = new ArrayList<>();
         for (NodeView n : v.nodes()) {
+            int cx = nodeX(v, originX, n), cy = nodeY(v, originY, n);
+            int r = nodeRadius(v, n) + 2;
+            if (cx + r < visL || cx - r > visR || cy + r < visT || cy - r > visB) continue;
+            shown.add(n);
+            if (inArea && overNode(v, n, cx, cy, mx, my)) hovered = n;
+        }
+
+        for (NodeView n : shown) {
             int cx = nodeX(v, originX, n), cy = nodeY(v, originY, n);
             int r = nodeRadius(v, n);
             boolean unlocked = v.isUnlocked(n.id());
             boolean reachable = v.isReachable(n);
             boolean levelOk = v.level() >= n.minLevel();
             boolean affordable = v.points() >= n.cost();
-
             int border = unlocked ? 0xFFFFC14D
                     : !levelOk && reachable ? 0xFF994444
                     : reachable && affordable ? 0xFF55DD77
@@ -416,36 +443,49 @@ public class JobScreen extends Screen {
                 g.fill(cx - r - 1, cy - r - 1, cx + r + 1, cy + r + 1, border);
                 g.fill(cx - r + 1, cy - r + 1, cx + r - 1, cy + r - 1, inner);
             }
+        }
+        g.flush();
 
-            boolean custom = n.icon().map(SkillIcons::isCustom).orElse(false);
-            Item item = custom ? Items.AIR : n.icon().map(BuiltInRegistries.ITEM::get).orElse(Items.AIR);
+        for (NodeView n : shown) {
+            if (n.masked() || n.icon().isEmpty()) continue;
+            int cx = nodeX(v, originX, n), cy = nodeY(v, originY, n);
+            ResourceLocation icon = n.icon().get();
+            if (SkillIcons.isCustom(icon)) SkillIcons.draw(g, icon, cx - 8, cy - 8);
+            else {
+                ItemStack st = iconStack(icon);
+                if (!st.isEmpty()) g.renderItem(st, cx - 8, cy - 8);
+            }
+        }
+
+        g.pose().pushPose();
+        g.pose().translate(0, 0, 200);
+        for (NodeView n : shown) {
+            int cx = nodeX(v, originX, n), cy = nodeY(v, originY, n);
+            int r = nodeRadius(v, n);
+            boolean unlocked = v.isUnlocked(n.id());
+            boolean hasIcon = !n.masked() && n.icon().isPresent()
+                    && (SkillIcons.isCustom(n.icon().get()) || !iconStack(n.icon().get()).isEmpty());
             if (n.masked()) {
                 g.drawCenteredString(font, "？", cx, cy - 4, 0xD0A0FF);
-            } else if (custom || item != Items.AIR) {
-                if (custom) SkillIcons.draw(g, n.icon().get(), cx - 8, cy - 8);
-                else g.renderItem(new ItemStack(item), cx - 8, cy - 8);
+            } else if (hasIcon) {
                 if (!unlocked) {
-                    g.pose().pushPose();
-                    g.pose().translate(0, 0, 200);
                     if (hex) fillHex(g, cx, cy, r - 2, 0x88000000);
                     else g.fill(cx - r + 1, cy - r + 1, cx + r - 1, cy + r - 1, 0x88000000);
-                    g.pose().popPose();
                 }
             } else {
                 String c = n.name().getString().isEmpty() ? "?" : n.name().getString().substring(0, 1);
                 g.drawCenteredString(font, c, cx, cy - 4, unlocked ? 0xFFE08A : 0x888888);
             }
-            if (!levelOk && !unlocked) {
-                g.pose().pushPose();
-                g.pose().translate(0, 0, 250);
-                g.pose().scale(0.5F, 0.5F, 1F);
-                String lv = "Lv" + n.minLevel();
-                g.drawString(font, lv, (cx * 2) - font.width(lv) / 2, (cy + r - 6) * 2, 0xFFFF7777);
-                g.pose().popPose();
-            }
-
-            if (inArea && overNode(v, n, cx, cy, mx, my)) hovered = n;
         }
+        g.pose().translate(0, 0, 50);
+        g.pose().scale(0.5F, 0.5F, 1F);
+        for (NodeView n : shown) {
+            if (v.level() >= n.minLevel() || v.isUnlocked(n.id())) continue;
+            int cx = nodeX(v, originX, n), cy = nodeY(v, originY, n);
+            String lv = "Lv" + n.minLevel();
+            g.drawString(font, lv, (cx * 2) - font.width(lv) / 2, (cy + nodeRadius(v, n) - 6) * 2, 0xFFFF7777);
+        }
+        g.pose().popPose();
 
         g.pose().popPose();
         g.disableScissor();
