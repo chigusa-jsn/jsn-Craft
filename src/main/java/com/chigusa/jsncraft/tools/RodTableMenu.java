@@ -78,7 +78,44 @@ public class RodTableMenu extends AbstractContainerMenu {
     @Override
     public boolean clickMenuButton(Player player, int id) {
         if (be == null || !(player instanceof ServerPlayer sp)) return false;
+        if (id == 2) return autoFill(sp);
         return id == 0 ? be.attach(sp) : id == 1 && be.detach(sp);
+    }
+
+    /** 自動で並べる：竿がなければ持ち物の釣り竿、空いている部品の枠にはいちばん段の高い部品 */
+    private boolean autoFill(ServerPlayer sp) {
+        var inv = sp.getInventory();
+        boolean any = false;
+        if (container.getItem(0).isEmpty()) {
+            for (int i = 0; i < inv.getContainerSize(); i++) {
+                ItemStack s = inv.getItem(i);
+                if (s.getItem() instanceof FishingRodItem) {
+                    container.setItem(0, s.split(1));
+                    any = true;
+                    break;
+                }
+            }
+        }
+        for (RodPart part : RodPart.values()) {
+            int slot = 1 + part.ordinal();
+            if (!container.getItem(slot).isEmpty()) continue;
+            int best = -1, bestGrade = -1;
+            for (int i = 0; i < inv.getContainerSize(); i++) {
+                ItemStack s = inv.getItem(i);
+                if (s.getItem() instanceof RodPartItem pi && pi.part == part && pi.grade > bestGrade) {
+                    best = i;
+                    bestGrade = pi.grade;
+                }
+            }
+            if (best >= 0) {
+                container.setItem(slot, inv.getItem(best).split(1));
+                any = true;
+            }
+        }
+        container.setChanged();
+        inv.setChanged();
+        if (!any) sp.displayClientMessage(net.minecraft.network.chat.Component.literal("並べられる竿や部品が持ち物にない").withStyle(net.minecraft.ChatFormatting.GRAY), true);
+        return any;
     }
 
     @Override

@@ -19,7 +19,7 @@ import org.jetbrains.annotations.Nullable;
  * data：0 選んだ種類 / 1 選んだ特別 / 2 細工の腕 / 3〜6 状態（作る・研磨・はめ込み・特別）/ 7 宝飾師か
  */
 public class JewelMenu extends AbstractContainerMenu {
-    public static final int BTN_MAKE = 0, BTN_POLISH = 1, BTN_SOCKET = 2, BTN_UNIQUE = 3, BTN_UNSOCKET = 4, BTN_KIND = 100, BTN_PICK_UNIQUE = 200;
+    public static final int BTN_MAKE = 0, BTN_POLISH = 1, BTN_SOCKET = 2, BTN_UNIQUE = 3, BTN_UNSOCKET = 4, BTN_KIND = 100, BTN_PICK_UNIQUE = 200, BTN_FILL_TIER = 400, BTN_FILL_GEM = 500;
     private static final int COUNT = 9;
 
     private final Container container;
@@ -89,9 +89,26 @@ public class JewelMenu extends AbstractContainerMenu {
     @Override
     public boolean clickMenuButton(Player player, int id) {
         if (be == null || !(player instanceof ServerPlayer sp)) return false;
+        if (id >= BTN_FILL_GEM) {
+            if (id - BTN_FILL_GEM >= Jewels.GEMS.size()) return false;
+            var gemItem = com.chigusa.jsncraft.jewelry.ModJewelry.GEMS.get(id - BTN_FILL_GEM).get();
+            for (int i = 1; i <= 4; i++) {
+                if (be.get(i).isEmpty()) return com.chigusa.jsncraft.cooking.SlotFill.fill(sp, container, i, s -> s.is(gemItem), 1, new ItemStack(gemItem).getHoverName().getString());
+            }
+            sp.displayClientMessage(net.minecraft.network.chat.Component.literal("宝石の枠がいっぱい"), true);
+            return false;
+        }
+        if (id >= BTN_FILL_TIER) {
+            if (id - BTN_FILL_TIER >= Jewels.TIERS.size()) return false;
+            Jewels.Tier t = Jewels.TIERS.get(id - BTN_FILL_TIER);
+            return com.chigusa.jsncraft.cooking.SlotFill.fill(sp, container, 0, s -> s.is(t.metal().get()), t.count(), t.name());
+        }
         if (id >= BTN_PICK_UNIQUE) {
             if (id - BTN_PICK_UNIQUE >= Jewels.UNIQUES.size()) return false;
             unique = id - BTN_PICK_UNIQUE;
+            Jewels.Unique u = Jewels.UNIQUES.get(unique);
+            com.chigusa.jsncraft.cooking.SlotFill.fill(sp, container, 0, s -> s.is(u.a().get()), u.aCount(), new ItemStack(u.a().get()).getHoverName().getString());
+            com.chigusa.jsncraft.cooking.SlotFill.fill(sp, container, 1, s -> s.is(u.b().get()), u.bCount(), new ItemStack(u.b().get()).getHoverName().getString());
             return true;
         }
         if (id >= BTN_KIND) {

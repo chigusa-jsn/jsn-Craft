@@ -314,6 +314,8 @@ public class JewelScreen extends AbstractContainerScreen<JewelMenu> {
                 int r = rows.get(i);
                 if (r >= 0 && r < 100) click(JewelMenu.BTN_KIND + r);
                 else if (r >= 300) click(JewelMenu.BTN_PICK_UNIQUE + (r - 300));
+                else if (r >= 200) click(JewelMenu.BTN_FILL_GEM + (r - 200));   // 宝石を枠に入れる
+                else if (r >= 100) click(JewelMenu.BTN_FILL_TIER + (r - 100));  // 台座の金属を枠に入れる
             }
             return true;
         }

@@ -35,6 +35,8 @@ public class RodTableScreen extends AbstractContainerScreen<RodTableMenu> {
         super.init();
         attach = addRenderableWidget(Button.builder(Component.literal("取り付ける"), b -> click(0)).bounds(leftPos + 70, topPos + 54, 52, 14).build());
         detach = addRenderableWidget(Button.builder(Component.literal("外す"), b -> click(1)).bounds(leftPos + 124, topPos + 54, 42, 14).build());
+        addRenderableWidget(Button.builder(Component.literal("自動で並べる"), b -> click(2)).bounds(leftPos + 6, topPos + 54, 62, 14)
+                .tooltip(net.minecraft.client.gui.components.Tooltip.create(Component.literal("持ち物の釣り竿と、いちばん段の高い部品を枠に並べる"))).build());
     }
 
     private void click(int id) {

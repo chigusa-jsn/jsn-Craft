@@ -108,8 +108,12 @@ public class AlchemyMenu extends AbstractContainerMenu {
     public boolean clickMenuButton(Player player, int id) {
         if (be == null || !(player instanceof ServerPlayer sp)) return false;
         if (id >= BTN_RECIPE) {
-            if (Transmutes.get(id - BTN_RECIPE) == null) return false;
+            Transmutes.Recipe rec = Transmutes.get(id - BTN_RECIPE);
+            if (rec == null) return false;
             selected = id - BTN_RECIPE;
+            // 選んだら、材料を持ち物から枠に並べる
+            com.chigusa.jsncraft.cooking.SlotFill.fill(sp, container, 1, s -> s.is(rec.a().get()), rec.aCount(), new ItemStack(rec.a().get()).getHoverName().getString());
+            if (rec.hasB()) com.chigusa.jsncraft.cooking.SlotFill.fill(sp, container, 2, s -> s.is(rec.b().get()), rec.bCount(), new ItemStack(rec.b().get()).getHoverName().getString());
             return true;
         }
         return switch (id) {
