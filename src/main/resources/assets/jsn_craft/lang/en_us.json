@@ -949,5 +949,17 @@
   "effect.jsn_craft.buff_other": "Boost",
   "key.jsn_craft.select_ally": "Select Ally (buff/heal target)",
   "item.jsn_craft.unidentified_armor": "Unidentified Armor",
-  "item.jsn_craft.unidentified_weapon": "Unidentified Weapon"
+  "item.jsn_craft.unidentified_weapon": "Unidentified Weapon",
+  "entity.jsn_craft.golden_creeper": "Golden Creeper",
+  "item.jsn_craft.golden_creeper_spawn_egg": "Golden Creeper Spawn Egg",
+  "entity.jsn_craft.silver_creeper": "Silver Creeper",
+  "item.jsn_craft.silver_creeper_spawn_egg": "Silver Creeper Spawn Egg",
+  "entity.jsn_craft.crystal_creeper": "Crystal Creeper",
+  "item.jsn_craft.crystal_creeper_spawn_egg": "Crystal Creeper Spawn Egg",
+  "entity.jsn_craft.treasure_creeper": "Treasure Creeper",
+  "item.jsn_craft.treasure_creeper_spawn_egg": "Treasure Creeper Spawn Egg",
+  "entity.jsn_craft.gold_carrier_creeper": "Gold Carrier Creeper",
+  "item.jsn_craft.gold_carrier_creeper_spawn_egg": "Gold Carrier Creeper Spawn Egg",
+  "entity.jsn_craft.shulker_carrier_creeper": "Shulker Carrier Creeper",
+  "item.jsn_craft.shulker_carrier_creeper_spawn_egg": "Shulker Carrier Creeper Spawn Egg"
 }

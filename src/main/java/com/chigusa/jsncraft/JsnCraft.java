@@ -41,6 +41,7 @@ public class JsnCraft {
         com.chigusa.jsncraft.armor.ModArmor.MATERIALS.register(modEventBus);
         com.chigusa.jsncraft.down.ModGraves.init(); // 墓
         com.chigusa.jsncraft.affix.ModAffix.init(); // ハクスラ装備（かけら・工房の親方）
+        com.chigusa.jsncraft.rare.ModRare.init(); // レアなクリーパー
         com.chigusa.jsncraft.affix.AffixDrops.register(modEventBus); // 宝箱に未鑑定の装備
         com.chigusa.jsncraft.tower.ModTowers.register(modEventBus); // 試練の塔
         com.chigusa.jsncraft.buff.BuffEffects.register(modEventBus); // スキルの強化を見せるエフェクト

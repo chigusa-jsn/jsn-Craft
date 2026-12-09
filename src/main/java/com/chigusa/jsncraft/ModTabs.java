@@ -67,6 +67,8 @@ public final class ModTabs {
                 out.accept(com.chigusa.jsncraft.affix.ModAffix.SHARD.get());
                 out.accept(com.chigusa.jsncraft.affix.ModAffix.UNID_ARMOR.get());
                 out.accept(com.chigusa.jsncraft.affix.ModAffix.UNID_WEAPON.get());
+                for (var k : com.chigusa.jsncraft.rare.RareKind.values())
+                    net.minecraft.core.registries.BuiltInRegistries.ITEM.getOptional(com.chigusa.jsncraft.JsnCraft.id(k.id + "_spawn_egg")).ifPresent(out::accept);
                 out.accept(ModEntities.OBLIVION_ORB.get());
                 out.accept(com.chigusa.jsncraft.warp.Monuments.ITEM.get());
                 out.accept(com.chigusa.jsncraft.bulletin.Bulletin.ITEM.get());
