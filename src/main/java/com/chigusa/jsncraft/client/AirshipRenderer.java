@@ -74,6 +74,7 @@ public class AirshipRenderer extends EntityRenderer<Airship> {
         float prop = Mth.lerp(pt, ship.propAnglePrev, ship.propAngle) * Mth.DEG_TO_RAD;
         int hull = 0xFF000000 | ship.hullColor();
         int balloon = 0xFF000000 | ship.balloonColor();
+        boolean glint = ship.hullGlint();
         for (String name : (sub ? com.chigusa.jsncraft.airship.SubmarineModels.PARTS : kind == 2 ? com.chigusa.jsncraft.airship.ShipModels.PARTS : AirshipModels.PARTS)[t - 1]) {
             ModelPart part = root.getChild(name);
             int color = -1;
@@ -81,6 +82,7 @@ public class AirshipRenderer extends EntityRenderer<Airship> {
             else if (name.startsWith("balloon_")) color = balloon;
             else if (name.startsWith("prop_")) part.zRot = name.equals("prop_0") ? prop : -prop * 1.3F;
             part.render(pose, vc, light, OverlayTexture.NO_OVERLAY, color);
+            if (glint && name.startsWith("hull_")) part.render(pose, buffers.getBuffer(RenderType.entityGlint()), light, OverlayTexture.NO_OVERLAY);
         }
         pose.popPose();
         super.render(ship, yaw, pt, pose, buffers, light);

@@ -53,6 +53,8 @@ public class Airship extends Entity implements net.minecraft.world.entity.HasCus
     private static final EntityDataAccessor<Integer> FUEL = SynchedEntityData.defineId(Airship.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> BALLOON = SynchedEntityData.defineId(Airship.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> HULL = SynchedEntityData.defineId(Airship.class, EntityDataSerializers.INT);
+    /** 船体のキラキラ塗装（金ブロック・ダイヤブロック） */
+    private static final EntityDataAccessor<Boolean> GLINT = SynchedEntityData.defineId(Airship.class, EntityDataSerializers.BOOLEAN);
     /** 付いているアタッチメント（VehicleAttachment.bit の合計） */
     private static final EntityDataAccessor<Integer> ATTACH = SynchedEntityData.defineId(Airship.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Boolean> BOOSTING = SynchedEntityData.defineId(Airship.class, EntityDataSerializers.BOOLEAN);
@@ -121,6 +123,7 @@ public class Airship extends Entity implements net.minecraft.world.entity.HasCus
         boolean sub = getType() == ModAirships.SUBMARINE.get();
         b.define(BALLOON, sub ? 0xFFF0C030 : 0xFFF0F0F0);   // 潜水艦は黄色、飛空艇の気球と船の帆は白
         b.define(HULL, sub ? DEFAULT_SUB_HULL : DEFAULT_HULL);
+        b.define(GLINT, false);
         b.define(ATTACH, 0);
         b.define(BOOSTING, false);
         b.define(AUTO, false);
@@ -136,6 +139,7 @@ public class Airship extends Entity implements net.minecraft.world.entity.HasCus
     public int fuel() { return entityData.get(FUEL); }
     public int balloonColor() { return entityData.get(BALLOON); }
     public int hullColor() { return entityData.get(HULL); }
+    public boolean hullGlint() { return entityData.get(GLINT); }
     public int seats() { return SEATS[tier() - 1].length; }
     public int cargoRows() { return Math.min(4, tier() + (has(VehicleAttachment.CARGO) ? 1 : 0)); }
     public int cargoSlots() { return 9 * cargoRows(); }
@@ -186,6 +190,7 @@ public class Airship extends Entity implements net.minecraft.world.entity.HasCus
         CompoundTag t = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag().getCompound("jsn_airship");
         if (t.contains("balloon")) entityData.set(BALLOON, t.getInt("balloon"));
         if (t.contains("hull")) entityData.set(HULL, t.getInt("hull"));
+        entityData.set(GLINT, t.getBoolean("glint"));
         entityData.set(FUEL, t.getInt("fuel"));
         items.clearContent();
         ContainerHelper.loadAllItems(t, items.getItems(), registryAccess());
@@ -202,6 +207,7 @@ public class Airship extends Entity implements net.minecraft.world.entity.HasCus
         CompoundTag t = new CompoundTag();
         t.putInt("balloon", balloonColor());
         t.putInt("hull", hullColor());
+        if (hullGlint()) t.putBoolean("glint", true);
         t.putInt("fuel", fuel());
         if (owner != null) t.putUUID("owner", owner);
         ContainerHelper.saveAllItems(t, items.getItems(), registryAccess());
@@ -245,31 +251,39 @@ public class Airship extends Entity implements net.minecraft.world.entity.HasCus
     @Override
     public InteractionResult interact(Player player, InteractionHand hand) {
         ItemStack held = player.getItemInHand(hand);
-        if (player.isSecondaryUseActive()) {
-            if (!level().isClientSide && player instanceof ServerPlayer sp) openCargo(sp);
-            return InteractionResult.sidedSuccess(level().isClientSide);
-        }
+        // 染料：そのまま右クリックで気球・帆、しゃがみ＋右クリックで船体
         if (held.getItem() instanceof DyeItem dye) {
             if (!level().isClientSide) {
                 if (!isOwner(player)) return InteractionResult.FAIL;
-                entityData.set(BALLOON, 0xFF000000 | dye.getDyeColor().getTextureDiffuseColor());
+                int c = 0xFF000000 | dye.getDyeColor().getTextureDiffuseColor();
+                if (player.isSecondaryUseActive()) paintHull(c & 0xFFFFFF, false);
+                else entityData.set(BALLOON, c);
                 if (!player.getAbilities().instabuild) held.shrink(1);
                 level().playSound(null, blockPosition(), SoundEvents.DYE_USE, SoundSource.PLAYERS, 1.0F, 1.0F);
             }
             return InteractionResult.sidedSuccess(level().isClientSide);
         }
-        if (submarine() && held.is(net.minecraft.world.item.Items.IRON_INGOT) && isOwner(player)) {
+        if (player.isSecondaryUseActive()) {
+            if (!level().isClientSide && player instanceof ServerPlayer sp) openCargo(sp);
+            return InteractionResult.sidedSuccess(level().isClientSide);
+        }
+        // 特別な塗装（素材を1個使う）
+        int[] special = specialPaint(held);
+        if (special != null) {
             if (!level().isClientSide) {
-                entityData.set(HULL, DEFAULT_SUB_HULL);
+                if (!isOwner(player)) return InteractionResult.FAIL;
+                paintHull(special[0], special[1] != 0);
                 if (!player.getAbilities().instabuild) held.shrink(1);
-                level().playSound(null, blockPosition(), SoundEvents.ANVIL_USE, SoundSource.PLAYERS, 0.5F, 1.4F);
+                level().playSound(null, blockPosition(), special[1] != 0 ? SoundEvents.AMETHYST_BLOCK_CHIME : SoundEvents.ANVIL_USE,
+                        SoundSource.PLAYERS, special[1] != 0 ? 1.2F : 0.5F, special[1] != 0 ? 1.0F : 1.4F);
+                if (special[1] != 0) ((ServerLevel) level()).sendParticles(ParticleTypes.WAX_ON, getX(), getY() + 0.6, getZ(), 30, getBbWidth() / 2, 0.4, getBbWidth() / 2, 0.5);
             }
             return InteractionResult.sidedSuccess(level().isClientSide);
         }
         if (held.is(ItemTags.PLANKS)) {
             if (!level().isClientSide) {
                 if (!isOwner(player)) return InteractionResult.FAIL;
-                entityData.set(HULL, woodColor(held));
+                paintHull(woodColor(held), false);
                 if (!player.getAbilities().instabuild) held.shrink(1);
                 level().playSound(null, blockPosition(), SoundEvents.WOOD_PLACE, SoundSource.PLAYERS, 1.0F, 1.0F);
             }
@@ -291,6 +305,22 @@ public class Airship extends Entity implements net.minecraft.world.entity.HasCus
             }
         }
         return InteractionResult.sidedSuccess(level().isClientSide);
+    }
+
+    private void paintHull(int rgb, boolean glint) {
+        entityData.set(HULL, rgb & 0xFFFFFF);
+        entityData.set(GLINT, glint);
+    }
+
+    /** 特別な塗装：{色, キラキラ(1/0)}。当てはまらなければ null */
+    @Nullable
+    private int[] specialPaint(ItemStack held) {
+        if (held.is(net.minecraft.world.item.Items.GOLD_INGOT)) return new int[]{0xF2C94C, 0};
+        if (held.is(net.minecraft.world.item.Items.GOLD_BLOCK)) return new int[]{0xFFD75A, 1};
+        if (held.is(net.minecraft.world.item.Items.DIAMOND_BLOCK)) return new int[]{0x7FE8E0, 1};
+        if (held.is(net.minecraft.world.item.Items.NETHERITE_INGOT)) return new int[]{0x4A4448, 0};
+        if (held.is(net.minecraft.world.item.Items.IRON_INGOT)) return new int[]{DEFAULT_SUB_HULL, 0};   // 鉄の色に戻す
+        return null;
     }
 
     private static int woodColor(ItemStack planks) {
@@ -1048,6 +1078,7 @@ public class Airship extends Entity implements net.minecraft.world.entity.HasCus
         tag.putInt("fuel", fuel());
         tag.putInt("balloon", balloonColor());
         tag.putInt("hull", hullColor());
+        tag.putBoolean("glint", hullGlint());
         if (owner != null) tag.putUUID("owner", owner);
         ContainerHelper.saveAllItems(tag, items.getItems(), registryAccess());
         tag.putInt("auto_index", autoIndex);
@@ -1065,6 +1096,7 @@ public class Airship extends Entity implements net.minecraft.world.entity.HasCus
         entityData.set(FUEL, tag.getInt("fuel"));
         if (tag.contains("balloon")) entityData.set(BALLOON, tag.getInt("balloon"));
         if (tag.contains("hull")) entityData.set(HULL, tag.getInt("hull"));
+        entityData.set(GLINT, tag.getBoolean("glint"));
         owner = tag.hasUUID("owner") ? tag.getUUID("owner") : null;
         items.clearContent();
         ContainerHelper.loadAllItems(tag, items.getItems(), registryAccess());
