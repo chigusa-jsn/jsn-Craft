@@ -1,0 +1,18 @@
+{
+  "no": 67,
+  "item": "jsn_craft:fish/yellowtail",
+  "rank": "uncommon",
+  "biomes": [
+    "minecraft:cold_ocean",
+    "minecraft:deep_cold_ocean",
+    "minecraft:ocean",
+    "minecraft:deep_ocean",
+    "@ship"
+  ],
+  "size": [
+    50,
+    100
+  ],
+  "behavior": "dart",
+  "hint": "船で、ふつう〜冷たい海"
+}

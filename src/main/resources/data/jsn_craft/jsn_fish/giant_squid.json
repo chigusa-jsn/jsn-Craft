@@ -1,0 +1,20 @@
+{
+  "no": 60,
+  "item": "jsn_craft:fish/giant_squid",
+  "rank": "epic",
+  "biomes": [
+    "#minecraft:is_deep_ocean",
+    "@submarine"
+  ],
+  "y": [
+    -64,
+    40
+  ],
+  "size": [
+    300,
+    1200
+  ],
+  "behavior": "sinker",
+  "time": "night",
+  "hint": "潜水艦で、夜の深海の底"
+}

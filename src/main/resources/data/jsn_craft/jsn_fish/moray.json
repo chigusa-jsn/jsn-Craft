@@ -1,0 +1,17 @@
+{
+  "no": 71,
+  "item": "jsn_craft:fish/moray",
+  "rank": "uncommon",
+  "biomes": [
+    "minecraft:warm_ocean",
+    "minecraft:lukewarm_ocean",
+    "minecraft:deep_lukewarm_ocean"
+  ],
+  "size": [
+    50,
+    150
+  ],
+  "behavior": "sinker",
+  "time": "night",
+  "hint": "夜の暖かい海"
+}

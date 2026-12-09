@@ -1,0 +1,19 @@
+{
+  "no": 63,
+  "item": "jsn_craft:fish/giant_isopod",
+  "rank": "rare",
+  "biomes": [
+    "#minecraft:is_deep_ocean",
+    "@submarine"
+  ],
+  "y": [
+    -64,
+    38
+  ],
+  "size": [
+    20,
+    45
+  ],
+  "behavior": "sinker",
+  "hint": "潜水艦で、深海の底"
+}

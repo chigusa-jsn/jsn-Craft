@@ -1,0 +1,19 @@
+{
+  "no": 62,
+  "item": "jsn_craft:fish/dumbo_octopus",
+  "rank": "rare",
+  "biomes": [
+    "#minecraft:is_deep_ocean",
+    "@submarine"
+  ],
+  "y": [
+    -64,
+    45
+  ],
+  "size": [
+    10,
+    20
+  ],
+  "behavior": "floater",
+  "hint": "潜水艦で、深海"
+}

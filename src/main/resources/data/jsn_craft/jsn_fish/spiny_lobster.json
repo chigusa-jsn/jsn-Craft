@@ -1,0 +1,17 @@
+{
+  "no": 73,
+  "item": "jsn_craft:fish/spiny_lobster",
+  "rank": "rare",
+  "biomes": [
+    "minecraft:warm_ocean",
+    "minecraft:lukewarm_ocean",
+    "minecraft:deep_lukewarm_ocean"
+  ],
+  "size": [
+    20,
+    40
+  ],
+  "behavior": "sinker",
+  "time": "night",
+  "hint": "夜の暖かい海"
+}

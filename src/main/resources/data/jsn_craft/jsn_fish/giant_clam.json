@@ -1,0 +1,21 @@
+{
+  "no": 74,
+  "item": "jsn_craft:fish/giant_clam",
+  "rank": "rare",
+  "biomes": [
+    "minecraft:warm_ocean",
+    "minecraft:lukewarm_ocean",
+    "minecraft:deep_lukewarm_ocean",
+    "@submarine"
+  ],
+  "y": [
+    -64,
+    50
+  ],
+  "size": [
+    30,
+    120
+  ],
+  "behavior": "sinker",
+  "hint": "潜水艦で、暖かい海の底（真珠が入っていることも）"
+}

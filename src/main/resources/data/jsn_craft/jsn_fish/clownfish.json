@@ -1,0 +1,16 @@
+{
+  "no": 70,
+  "item": "jsn_craft:fish/clownfish",
+  "rank": "common",
+  "biomes": [
+    "minecraft:warm_ocean",
+    "minecraft:lukewarm_ocean",
+    "minecraft:deep_lukewarm_ocean"
+  ],
+  "size": [
+    6,
+    12
+  ],
+  "behavior": "smooth",
+  "hint": "暖かい海（サンゴのそば）"
+}

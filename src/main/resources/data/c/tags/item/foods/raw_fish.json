@@ -55,6 +55,21 @@
     "jsn_craft:fish/tuna",
     "jsn_craft:fish/void_jelly",
     "jsn_craft:fish/warped_catfish",
-    "jsn_craft:fish/yamame"
+    "jsn_craft:fish/yamame",
+    "jsn_craft:fish/giant_squid",
+    "jsn_craft:fish/oarfish",
+    "jsn_craft:fish/dumbo_octopus",
+    "jsn_craft:fish/giant_isopod",
+    "jsn_craft:fish/frilled_shark",
+    "jsn_craft:fish/saury",
+    "jsn_craft:fish/skipjack",
+    "jsn_craft:fish/yellowtail",
+    "jsn_craft:fish/mahi_mahi",
+    "jsn_craft:fish/sunfish",
+    "jsn_craft:fish/clownfish",
+    "jsn_craft:fish/moray",
+    "jsn_craft:fish/octopus",
+    "jsn_craft:fish/spiny_lobster",
+    "jsn_craft:fish/giant_clam"
   ]
 }

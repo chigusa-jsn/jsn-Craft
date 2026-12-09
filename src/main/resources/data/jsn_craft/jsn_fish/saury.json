@@ -1,0 +1,16 @@
+{
+  "no": 65,
+  "item": "jsn_craft:fish/saury",
+  "rank": "common",
+  "biomes": [
+    "#minecraft:is_ocean",
+    "@ship"
+  ],
+  "size": [
+    25,
+    40
+  ],
+  "behavior": "dart",
+  "time": "night",
+  "hint": "船で、夜の海"
+}

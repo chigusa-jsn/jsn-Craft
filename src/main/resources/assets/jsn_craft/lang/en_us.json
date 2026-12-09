@@ -1104,5 +1104,20 @@
   "item.jsn_craft.drink.inferno_sake": "Inferno Sake",
   "item.jsn_craft.drink.star_champagne": "Star Champagne",
   "item.jsn_craft.drink.ginger_ale": "Ginger Ale",
-  "item.jsn_craft.drink.melon_soda": "Melon Soda"
+  "item.jsn_craft.drink.melon_soda": "Melon Soda",
+  "item.jsn_craft.fish.giant_squid": "Giant Squid",
+  "item.jsn_craft.fish.oarfish": "Oarfish",
+  "item.jsn_craft.fish.dumbo_octopus": "Dumbo Octopus",
+  "item.jsn_craft.fish.giant_isopod": "Giant Isopod",
+  "item.jsn_craft.fish.frilled_shark": "Frilled Shark",
+  "item.jsn_craft.fish.saury": "Pacific Saury",
+  "item.jsn_craft.fish.skipjack": "Skipjack Tuna",
+  "item.jsn_craft.fish.yellowtail": "Yellowtail",
+  "item.jsn_craft.fish.mahi_mahi": "Mahi-mahi",
+  "item.jsn_craft.fish.sunfish": "Ocean Sunfish",
+  "item.jsn_craft.fish.clownfish": "Clownfish",
+  "item.jsn_craft.fish.moray": "Moray Eel",
+  "item.jsn_craft.fish.octopus": "Octopus",
+  "item.jsn_craft.fish.spiny_lobster": "Spiny Lobster",
+  "item.jsn_craft.fish.giant_clam": "Giant Clam"
 }

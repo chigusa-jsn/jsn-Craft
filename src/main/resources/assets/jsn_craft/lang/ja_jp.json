@@ -1104,5 +1104,20 @@
   "item.jsn_craft.drink.inferno_sake": "獄炎酒",
   "item.jsn_craft.drink.star_champagne": "星のシャンパン",
   "item.jsn_craft.drink.ginger_ale": "ジンジャーエール",
-  "item.jsn_craft.drink.melon_soda": "メロンソーダ"
+  "item.jsn_craft.drink.melon_soda": "メロンソーダ",
+  "item.jsn_craft.fish.giant_squid": "ダイオウイカ",
+  "item.jsn_craft.fish.oarfish": "リュウグウノツカイ",
+  "item.jsn_craft.fish.dumbo_octopus": "メンダコ",
+  "item.jsn_craft.fish.giant_isopod": "ダイオウグソクムシ",
+  "item.jsn_craft.fish.frilled_shark": "ラブカ",
+  "item.jsn_craft.fish.saury": "サンマ",
+  "item.jsn_craft.fish.skipjack": "カツオ",
+  "item.jsn_craft.fish.yellowtail": "ブリ",
+  "item.jsn_craft.fish.mahi_mahi": "シイラ",
+  "item.jsn_craft.fish.sunfish": "マンボウ",
+  "item.jsn_craft.fish.clownfish": "クマノミ",
+  "item.jsn_craft.fish.moray": "ウツボ",
+  "item.jsn_craft.fish.octopus": "タコ",
+  "item.jsn_craft.fish.spiny_lobster": "イセエビ",
+  "item.jsn_craft.fish.giant_clam": "シャコガイ"
 }

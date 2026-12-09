@@ -222,7 +222,19 @@ def ray(cv, f):
     cv.set(6, 5, (16, 16, 16)); cv.set(10, 5, (16, 16, 16))
     for x, y in ((3, 7), (13, 7), (8, 8), (5, 8), (11, 8)): cv.set(x, y, acc)
 
-SHAPES = {"jelly": jelly, "ray": ray, "shrimp": shrimp, "turtle": turtle, "fish": fish, "eel": eel, "flat": flat, "squid": squid, "crab": crab, "angler": angler}
+def clam(cv, f):
+    """二枚貝（シャコガイ）：波打つ殻と、すき間から見える身"""
+    body = hx(f["body"]); acc = hx(f.get("accent", "#40c0c0"))
+    for x in range(16):
+        for y in range(16):
+            if inside_ellipse(x, y, 8.0, 9.0, 7.0, 5.0):
+                wave = (x // 2) % 2
+                cv.set(x, y, light(body, 0.15) if wave else body)
+    for x in range(2, 14):
+        cv.set(x, 9, acc); cv.set(x, 8 + (x % 2), light(acc, 0.3))
+    for x in range(3, 13, 2): cv.set(x, 5, dark(body, 0.2)); cv.set(x, 13, dark(body, 0.2))
+
+SHAPES = {"clam": clam, "jelly": jelly, "ray": ray, "shrimp": shrimp, "turtle": turtle, "fish": fish, "eel": eel, "flat": flat, "squid": squid, "crab": crab, "angler": angler}
 
 def make(f):
     cv = Canvas()
@@ -294,6 +306,22 @@ FISH = [
     dict(id="void_jelly", shape="jelly", body="#5a3a8a", accent="#e0a0ff"),
     dict(id="elytra_ray", shape="ray", body="#7a7aa8", accent="#c0c0e8"),
     dict(id="ender_dragonfish", body="#1a1020", fin="#a040e0", h=7, rx=6.0, dorsal=2, tail=1.3, crown="#c060ff", pattern="zigzag", accent="#c060ff", eye_glow="#ff80ff", outline="#000000"),
+    # ---- 2026/12：潜水艦の深海・船の沖合・暖かい海 ----
+    dict(id="giant_squid", shape="squid", body="#c04a3a", accent="#f0a080"),
+    dict(id="oarfish", shape="eel", body="#d8dce8", pattern="zigzag", accent="#e03040"),
+    dict(id="dumbo_octopus", shape="jelly", body="#f0a050", accent="#ffd0a0"),
+    dict(id="giant_isopod", shape="turtle", body="#b8b0a8", shell="#a8a098", accent="#7a7068", glow="#d8d0c8"),
+    dict(id="frilled_shark", shape="eel", body="#6a5040", pattern="spots", accent="#c08060"),
+    dict(id="saury", body="#5a6a90", belly="#e0e8f0", h=3.5, rx=6.0, bill=True, bill_color="#e0c040", pattern="line", accent="#2a3050"),
+    dict(id="skipjack", body="#2a3a5a", belly="#d8dce4", h=6, pattern="stripes", accent="#1a2030"),
+    dict(id="yellowtail", body="#5a7a9a", belly="#e8ecf0", h=5.5, rx=5.5, pattern="line", accent="#f0d040"),
+    dict(id="mahi_mahi", body="#40a060", belly="#f0e040", fin="#3080d0", h=7, dorsal=2, pattern="spots", accent="#3080d0", n=6),
+    dict(id="sunfish", body="#9aa8b4", fin="#7a8894", h=10, rx=5.0, tail=0.5, dorsal=2),
+    dict(id="clownfish", body="#ff7a20", fin="#202020", h=6, pattern="stripes", accent="#ffffff"),
+    dict(id="moray", shape="eel", body="#7a8a3a", pattern="spots", accent="#e0e070"),
+    dict(id="octopus", shape="squid", body="#e07a9a", accent="#fff0f4"),
+    dict(id="spiny_lobster", shape="shrimp", body="#a03a2a", accent="#f0c060"),
+    dict(id="giant_clam", shape="clam", body="#c8c0b0", accent="#30b0c0"),
     dict(id="ice_queen", body="#e0f6ff", fin="#80d0ff", h=6.5, dorsal=0, crown="#ffd040", pattern="spots", accent="#a0e8ff", n=4, outline="#3a7aa0"),
 ]
 

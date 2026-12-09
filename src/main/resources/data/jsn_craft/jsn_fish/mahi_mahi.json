@@ -1,0 +1,17 @@
+{
+  "no": 68,
+  "item": "jsn_craft:fish/mahi_mahi",
+  "rank": "uncommon",
+  "biomes": [
+    "minecraft:warm_ocean",
+    "minecraft:lukewarm_ocean",
+    "minecraft:deep_lukewarm_ocean",
+    "@ship"
+  ],
+  "size": [
+    60,
+    150
+  ],
+  "behavior": "dart",
+  "hint": "船で、暖かい海"
+}

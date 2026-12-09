@@ -1,0 +1,20 @@
+{
+  "no": 64,
+  "item": "jsn_craft:fish/frilled_shark",
+  "rank": "rare",
+  "biomes": [
+    "#minecraft:is_deep_ocean",
+    "@submarine"
+  ],
+  "y": [
+    -64,
+    45
+  ],
+  "size": [
+    100,
+    200
+  ],
+  "behavior": "dart",
+  "time": "night",
+  "hint": "潜水艦で、夜の深海"
+}

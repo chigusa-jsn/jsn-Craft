@@ -1,0 +1,17 @@
+{
+  "no": 72,
+  "item": "jsn_craft:fish/octopus",
+  "rank": "uncommon",
+  "biomes": [
+    "minecraft:warm_ocean",
+    "minecraft:lukewarm_ocean",
+    "minecraft:deep_lukewarm_ocean",
+    "minecraft:ocean"
+  ],
+  "size": [
+    30,
+    80
+  ],
+  "behavior": "sinker",
+  "hint": "暖かい海の岩場"
+}

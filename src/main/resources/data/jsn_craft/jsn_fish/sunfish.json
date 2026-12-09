@@ -1,0 +1,16 @@
+{
+  "no": 69,
+  "item": "jsn_craft:fish/sunfish",
+  "rank": "rare",
+  "biomes": [
+    "#minecraft:is_deep_ocean",
+    "@ship"
+  ],
+  "size": [
+    100,
+    300
+  ],
+  "behavior": "floater",
+  "weather": "clear",
+  "hint": "船で、晴れた日の深い海"
+}

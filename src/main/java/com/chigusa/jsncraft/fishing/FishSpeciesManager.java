@@ -91,7 +91,7 @@ public class FishSpeciesManager extends SimpleJsonResourceReloadListener {
         double total = 0;
         for (var e : species.entrySet()) {
             FishSpecies s = e.getValue();
-            if (!unlocked(player, s.rankEnum()) || !s.matches(level, pos, fluid)) continue;
+            if (!unlocked(player, s.rankEnum()) || !s.matches(level, pos, fluid) || !s.vehicleOk(player)) continue;
             if (!BuiltInRegistries.ITEM.containsKey(s.item())) continue;
             double w = s.baseWeight();
             if (s.rankEnum().ordinal() >= FishRank.RARE.ordinal()) w *= 1 + luck * 0.1;

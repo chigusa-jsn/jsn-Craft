@@ -25,6 +25,7 @@ import java.util.List;
  * dimension … ディメンション（minecraft:overworld / the_nether / the_end）
  * fluid     … water（水） / lava（溶岩）
  * biomes    … バイオームID か "#タグ"。"freshwater" は海と浜辺以外。空ならどこでも
+ *             "@submarine" / "@ship" を入れると、潜水艦・船に乗って釣ったときだけ（ほかの条件とは「かつ」）
  * time      … any / day / night      weather … any / clear / rain / thunder
  * moon      … 月の満ち欠け（-1 なら関係なし、0 満月 〜 4 新月）
  * y         … 釣り針の高さの範囲 [下, 上]     size … 大きさの範囲 [最小cm, 最大cm]
@@ -90,9 +91,10 @@ public record FishSpecies(int no, ResourceLocation item, String rank, double wei
             var end = level.getServer().getLevel(Level.END);
             if (end == null || end.getDragonFight() == null || !end.getDragonFight().hasPreviouslyKilledDragon()) return false;
         }
-        if (biomes.isEmpty()) return true;
+        if (biomes.stream().allMatch(b -> b.startsWith("@"))) return true;
         Holder<Biome> biome = level.getBiome(pos);
         for (String b : biomes) {
+            if (b.startsWith("@")) continue;
             if (b.equals("freshwater")) {
                 if (!biome.is(BiomeTags.IS_OCEAN) && !biome.is(BiomeTags.IS_BEACH)) return true;
             } else if (b.startsWith("#")) {
@@ -104,6 +106,14 @@ public record FishSpecies(int no, ResourceLocation item, String rank, double wei
             }
         }
         return false;
+    }
+
+    /** 乗り物の条件（"@submarine" / "@ship"） */
+    public boolean vehicleOk(net.minecraft.world.entity.player.Player player) {
+        boolean sub = biomes.contains("@submarine"), ship = biomes.contains("@ship");
+        if (!sub && !ship) return true;
+        if (!(player.getVehicle() instanceof com.chigusa.jsncraft.airship.Airship a)) return false;
+        return (sub && a.submarine()) || (ship && a.ship());
     }
 
     public float rollSize(net.minecraft.util.RandomSource r) {

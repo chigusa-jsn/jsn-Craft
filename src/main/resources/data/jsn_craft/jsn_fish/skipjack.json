@@ -1,0 +1,16 @@
+{
+  "no": 66,
+  "item": "jsn_craft:fish/skipjack",
+  "rank": "uncommon",
+  "biomes": [
+    "#minecraft:is_ocean",
+    "@ship"
+  ],
+  "size": [
+    40,
+    90
+  ],
+  "behavior": "dart",
+  "time": "day",
+  "hint": "船で、昼の海"
+}
