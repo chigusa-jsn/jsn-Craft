@@ -642,23 +642,31 @@ public class Airship extends Entity {
         }
         lastShot = now;
         entityData.set(FUEL, fuel() - SHOT_FUEL);
+        // 砲口は全方向：見ている方向へ撃つ。撃ち出し位置は船体の外側
         float yaw = getYRot() * Mth.DEG_TO_RAD;
         Vec3 fwd = new Vec3(-Mth.sin(yaw), 0, Mth.cos(yaw));
+        Vec3 side = new Vec3(fwd.z, 0, -fwd.x);
+        Vec3 dir = p.getLookAngle().normalize();
+        Vec3 flat = new Vec3(dir.x, 0, dir.z);
+        double h = flat.length();
+        Vec3 flatN = h > 1e-4 ? flat.scale(1 / h) : fwd;
+        double len = ship() ? getBbWidth() / 2 + 1.0 + tier() * 0.6 : 1.2 + tier() * 0.9;   // 前後の半径
+        double wid = getBbWidth() / 2 + 0.6;                                                 // 左右の半径
+        double a = flatN.dot(fwd), b = flatN.dot(side);
+        double r = Math.sqrt(a * a * len * len + b * b * wid * wid);
+        double baseY = ship() ? 0.5 : submarine() ? 0.5 : 0.4;
+        Vec3 center = position().add(0, baseY, 0);
+        Vec3 out = flatN.scale(r * h).add(0, dir.y * (getBbHeight() / 2 + 0.9), 0);
         if (ship()) {
-            // 舷側砲：左右に一斉射撃（大型は片側2門）
-            Vec3 side = new Vec3(fwd.z, 0, -fwd.x);
-            double[] along = tier() >= 3 ? new double[]{-0.6, 0.6} : new double[]{0};
-            for (int sgn : new int[]{1, -1})
-                for (double a : along) {
-                    Vec3 from = position().add(side.scale(sgn * (getBbWidth() / 2 + 0.6))).add(fwd.scale(a)).add(0, 0.5, 0);
-                    ShipShell.fire(level(), p, this, from, side.scale(sgn).add(0, 0.05, 0), false);
-                }
+            // 船：見ている方向へ（大型は2門並べて撃つ）
+            Vec3 perp = new Vec3(flatN.z, 0, -flatN.x);
+            double[] offs = tier() >= 3 ? new double[]{-0.6, 0.6} : new double[]{0};
+            for (double o : offs)
+                ShipShell.fire(level(), p, this, center.add(out).add(perp.scale(o)), dir.add(0, 0.05, 0), false);
             level().playSound(null, getX(), getY(), getZ(), SoundEvents.GENERIC_EXPLODE.value(), SoundSource.NEUTRAL, 0.8F, 1.4F);
             return;
         }
-        double pitch = Mth.clamp(p.getXRot(), -45F, 45F) * Mth.DEG_TO_RAD;
-        Vec3 dir = fwd.scale(Math.cos(pitch)).add(0, -Math.sin(pitch), 0);
-        Vec3 from = position().add(fwd.scale(1.2 + tier() * 0.9)).add(0, submarine() ? 0.5 : 0.4, 0);
+        Vec3 from = center.add(out);
         ShipShell.fire(level(), p, this, from, dir, submarine());
         level().playSound(null, from.x, from.y, from.z, submarine() ? SoundEvents.TRIDENT_RIPTIDE_1.value() : SoundEvents.FIRECHARGE_USE,
                 SoundSource.NEUTRAL, 1.0F, submarine() ? 0.8F : 1.0F);
