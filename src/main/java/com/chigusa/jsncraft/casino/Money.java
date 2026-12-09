@@ -216,6 +216,55 @@ public final class Money {
         }
     }
 
+    // ================= ライトマンの銀行口座（ATM） =================
+    private static final String BANK = "io.github.lightman314.lightmanscurrency.api.money.bank.";
+
+    private static Object bankAccount(ServerPlayer p) throws Exception {
+        Object ref = Class.forName(BANK + "reference.builtin.PlayerBankReference").getMethod("of", java.util.UUID.class).invoke(null, p.getUUID());
+        return ref == null ? null : Class.forName(BANK + "reference.BankReference").getMethod("get").invoke(ref);
+    }
+
+    /** 口座の残高（銅コインの枚数ぶん）。口座が使えなければ -1 */
+    public static long bankCopper(ServerPlayer p) {
+        if (!hasLightman()) return -1;
+        try {
+            Object acc = bankAccount(p);
+            if (acc == null) return -1;
+            Object st = Class.forName(BANK + "IBankAccount").getMethod("getMoneyStorage").invoke(acc);
+            String unique = (String) Class.forName(MONEY_VALUE).getMethod("getUniqueName").invoke(value(1));
+            Object v = st.getClass().getMethod("valueOf", String.class).invoke(st, unique);
+            return coreValue(v);
+        } catch (Throwable t) {
+            return -1;
+        }
+    }
+
+    /** 口座から copper 引き出して消す（足りなければ何もせず false） */
+    public static boolean bankTake(ServerPlayer p, long copper) {
+        if (copper <= 0) return true;
+        if (bankCopper(p) < copper) return false;
+        try {
+            Object acc = bankAccount(p);
+            Object got = Class.forName(BANK + "IBankAccount").getMethod("withdrawMoney", Class.forName(MONEY_VALUE)).invoke(acc, value(copper));
+            return got != null && !isEmpty(got) && coreValue(got) >= copper;
+        } catch (Throwable t) {
+            return false;
+        }
+    }
+
+    /** 口座に copper 入れる */
+    public static boolean bankGive(ServerPlayer p, long copper) {
+        if (copper <= 0) return true;
+        try {
+            Object acc = bankAccount(p);
+            if (acc == null) return false;
+            Class.forName(BANK + "IBankAccount").getMethod("depositMoney", Class.forName(MONEY_VALUE)).invoke(acc, value(copper));
+            return true;
+        } catch (Throwable t) {
+            return false;
+        }
+    }
+
     /** 両替1回で動かせるチップの単位（ライトマンがないときはエメラルド1個＝10枚） */
     public static int unit() {
         return hasLightman() ? 1 : CHIPS_PER_EMERALD;

@@ -107,7 +107,8 @@ public final class PhoneBridge {
     }
 
     // ---------------- スマホの「チップ」アプリ ----------------
-    /** action: get / charge（持ち物を全部入れる）/ withdraw（amount 枚を実物に）/ auto（amount=1 でオン） */
+    /** action: get / charge（持ち物を全部入れる）/ withdraw（amount 枚を実物に）/ auto（amount=1 でオン）
+     *  / buy（口座のお金 → チップ）/ sell（チップ → 口座のお金）。1枚 ＝ 鉄コイン1枚 */
     public static String chips(ServerPlayer p, String action, long amount) {
         JsonObject o = new JsonObject();
         com.chigusa.jsncraft.casino.ChipBank bank = com.chigusa.jsncraft.casino.ChipBank.get(p.server);
@@ -124,11 +125,33 @@ public final class PhoneBridge {
                 else o.addProperty("error", "スマホの中のチップが足りないよ");
             }
             case "auto" -> bank.setAuto(p.getUUID(), amount == 1);
+            case "buy" -> {   // 口座（なければ財布・持ち物のお金）→ スマホのチップ
+                if (amount <= 0 || amount > 1_000_000) break;
+                boolean ok = com.chigusa.jsncraft.casino.Money.bankTake(p, amount * com.chigusa.jsncraft.casino.Money.COPPER_PER_CHIP)
+                        || com.chigusa.jsncraft.casino.Money.pay(p, amount);
+                if (ok) {
+                    bank.set(p.getUUID(), bank.balance(p.getUUID()) + amount);
+                    o.addProperty("msg", String.format("%,d 枚に両替したよ", amount));
+                } else o.addProperty("error", "お金が足りないよ");
+            }
+            case "sell" -> {  // スマホのチップ → 口座（口座がなければ財布）
+                if (amount <= 0 || amount > bank.balance(p.getUUID())) {
+                    o.addProperty("error", "スマホの中のチップが足りないよ");
+                    break;
+                }
+                bank.set(p.getUUID(), bank.balance(p.getUUID()) - amount);
+                if (!com.chigusa.jsncraft.casino.Money.bankGive(p, amount * com.chigusa.jsncraft.casino.Money.COPPER_PER_CHIP))
+                    com.chigusa.jsncraft.casino.Money.give(p, amount);
+                o.addProperty("msg", String.format("%,d 枚をお金に戻したよ", amount));
+            }
             default -> {}
         }
         o.addProperty("bank", bank.balance(p.getUUID()));
         o.addProperty("items", Chips.itemCount(p));
         o.addProperty("auto", bank.auto(p.getUUID()));
+        long bc = com.chigusa.jsncraft.casino.Money.bankCopper(p);
+        o.addProperty("money", bc < 0 ? -1 : bc / com.chigusa.jsncraft.casino.Money.COPPER_PER_CHIP);
+        o.addProperty("wallet", com.chigusa.jsncraft.casino.Money.walletInChips(p));
         p.containerMenu.broadcastChanges();
         return o.toString();
     }
