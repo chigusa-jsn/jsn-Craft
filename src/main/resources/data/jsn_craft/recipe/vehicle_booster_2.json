@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " G ",
+    "GBG",
+    "RFR"
+  ],
+  "key": {
+    "G": {
+      "item": "minecraft:gold_ingot"
+    },
+    "B": {
+      "item": "jsn_craft:vehicle_booster_1"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    },
+    "F": {
+      "item": "minecraft:blaze_rod"
+    }
+  },
+  "result": {
+    "id": "jsn_craft:vehicle_booster_2",
+    "count": 1
+  }
+}

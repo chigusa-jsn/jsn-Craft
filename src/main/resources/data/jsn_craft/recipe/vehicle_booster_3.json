@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " D ",
+    "DBD",
+    "NFN"
+  ],
+  "key": {
+    "D": {
+      "item": "minecraft:diamond"
+    },
+    "B": {
+      "item": "jsn_craft:vehicle_booster_2"
+    },
+    "N": {
+      "item": "minecraft:netherite_scrap"
+    },
+    "F": {
+      "item": "minecraft:ghast_tear"
+    }
+  },
+  "result": {
+    "id": "jsn_craft:vehicle_booster_3",
+    "count": 1
+  }
+}

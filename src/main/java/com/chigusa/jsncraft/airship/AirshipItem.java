@@ -22,14 +22,54 @@ import java.util.List;
 /** 仕舞った飛空艇。地面に向けて使うと、そこに出てくる（中の荷物・燃料・色はそのまま）。 */
 public class AirshipItem extends Item {
     private final int tier;
+    private final boolean sub;
 
     public AirshipItem(int tier, Properties props) {
+        this(tier, false, props);
+    }
+
+    public AirshipItem(int tier, boolean sub, Properties props) {
         super(props);
         this.tier = tier;
+        this.sub = sub;
     }
 
     public int tier() {
         return tier;
+    }
+
+    public boolean submarine() {
+        return sub;
+    }
+
+    /** 潜水艦：水の面に向けて使うと、水の中に出てくる */
+    @Override
+    public net.minecraft.world.InteractionResultHolder<ItemStack> use(Level level, Player player, net.minecraft.world.InteractionHand hand) {
+        ItemStack stack = player.getItemInHand(hand);
+        if (!sub) return net.minecraft.world.InteractionResultHolder.pass(stack);
+        net.minecraft.world.phys.BlockHitResult hit = getPlayerPOVHitResult(level, player, net.minecraft.world.level.ClipContext.Fluid.SOURCE_ONLY);
+        if (hit.getType() != net.minecraft.world.phys.HitResult.Type.BLOCK || !level.getFluidState(hit.getBlockPos()).is(net.minecraft.tags.FluidTags.WATER))
+            return net.minecraft.world.InteractionResultHolder.pass(stack);
+        if (!(level instanceof ServerLevel sl)) return net.minecraft.world.InteractionResultHolder.success(stack);
+        return spawn(sl, player, stack, hit.getBlockPos().below()) ? net.minecraft.world.InteractionResultHolder.consume(stack)
+                : net.minecraft.world.InteractionResultHolder.fail(stack);
+    }
+
+    private boolean spawn(ServerLevel sl, @org.jetbrains.annotations.Nullable Player player, ItemStack stack, BlockPos pos) {
+        Airship ship = (sub ? ModAirships.SUBMARINE : ModAirships.AIRSHIP).get().create(sl);
+        if (ship == null) return false;
+        ship.loadFrom(stack, player);
+        ship.moveTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, player != null ? player.getYRot() : 0, 0);
+        if (!sl.noCollision(ship, ship.getBoundingBox())) {
+            if (player != null) player.displayClientMessage(Component.literal("ここは狭くて出せない（広い所で使おう）").withStyle(ChatFormatting.RED), true);
+            return false;
+        }
+        sl.addFreshEntity(ship);
+        sl.playSound(null, pos, sub ? SoundEvents.PLAYER_SPLASH : SoundEvents.BUNDLE_DROP_CONTENTS, SoundSource.NEUTRAL, 1.0F, 0.8F);
+        sl.sendParticles(sub ? net.minecraft.core.particles.ParticleTypes.BUBBLE_COLUMN_UP : net.minecraft.core.particles.ParticleTypes.CLOUD,
+                pos.getX() + 0.5, pos.getY() + 1, pos.getZ() + 0.5, 30, 1.0, 0.8, 1.0, 0.05);
+        stack.shrink(1);
+        return true;
     }
 
     @Override
@@ -38,34 +78,29 @@ public class AirshipItem extends Item {
         Player player = ctx.getPlayer();
         BlockPos pos = ctx.getClickedPos().relative(ctx.getClickedFace());
         if (!(level instanceof ServerLevel sl)) return InteractionResult.SUCCESS;
-        Airship ship = ModAirships.AIRSHIP.get().create(sl);
-        if (ship == null) return InteractionResult.FAIL;
-        ItemStack stack = ctx.getItemInHand();
-        ship.loadFrom(stack, player);
-        ship.moveTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, player != null ? player.getYRot() : 0, 0);
-        if (!sl.noCollision(ship, ship.getBoundingBox())) {
-            if (player != null) player.displayClientMessage(Component.literal("ここは狭くて出せない（広い所で使おう）").withStyle(ChatFormatting.RED), true);
-            return InteractionResult.FAIL;
-        }
-        sl.addFreshEntity(ship);
-        sl.playSound(null, pos, SoundEvents.BUNDLE_DROP_CONTENTS, SoundSource.NEUTRAL, 1.0F, 0.8F);
-        sl.sendParticles(net.minecraft.core.particles.ParticleTypes.CLOUD, pos.getX() + 0.5, pos.getY() + 1, pos.getZ() + 0.5, 30, 1.0, 0.8, 1.0, 0.05);
-        stack.shrink(1);
-        return InteractionResult.CONSUME;
+        return spawn(sl, player, ctx.getItemInHand(), pos) ? InteractionResult.CONSUME : InteractionResult.FAIL;
     }
 
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext ctx, List<Component> tip, TooltipFlag flag) {
         int seats = Airship.seatsOf(tier).size();
-        tip.add(Component.literal(seats + "人乗り・荷物 " + 9 * tier + " 枠").withStyle(ChatFormatting.GRAY));
+        tip.add(Component.literal(seats + "人乗り・荷物 " + 9 * tier + " 枠・アタッチメント " + tier + " 枠").withStyle(ChatFormatting.GRAY));
         CompoundTag t = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag().getCompound("jsn_airship");
         int fuel = t.getInt("fuel");
         int sec = fuel / 20;
         tip.add(Component.literal(String.format("燃料 %d:%02d", sec / 60, sec % 60)).withStyle(fuel > 0 ? ChatFormatting.GOLD : ChatFormatting.DARK_GRAY));
-        if (t.contains("Items")) tip.add(Component.literal("荷物が入っている").withStyle(ChatFormatting.AQUA));
-        tip.add(Component.literal("地面に向けて使うと出てくる").withStyle(ChatFormatting.DARK_AQUA));
-        tip.add(Component.literal("乗る：右クリック／荷物・燃料・仕舞う：しゃがんで右クリック").withStyle(ChatFormatting.DARK_GRAY));
-        tip.add(Component.literal("染料で気球、木材で船体の色が変わる").withStyle(ChatFormatting.DARK_GRAY));
+        boolean cargo = false;
+        for (var e : t.getList("Items", 10)) {
+            int slot = ((CompoundTag) e).getByte("Slot") & 255;
+            if (slot >= 1 && slot < Airship.ATTACH_START) cargo = true;
+        }
+        if (cargo) tip.add(Component.literal("荷物が入っている").withStyle(ChatFormatting.AQUA));
+        int att = 0;
+        for (var e : t.getList("Items", 10)) if ((((CompoundTag) e).getByte("Slot") & 255) >= Airship.ATTACH_START) att++;
+        if (att > 0) tip.add(Component.literal("アタッチメント " + att + " 個付き").withStyle(ChatFormatting.LIGHT_PURPLE));
+        tip.add(Component.literal(sub ? "水に向けて使うと出てくる（水の中を進む）" : "地面に向けて使うと出てくる").withStyle(ChatFormatting.DARK_AQUA));
+        tip.add(Component.literal("乗る：右クリック／荷物・燃料・アタッチメント・仕舞う：しゃがんで右クリック").withStyle(ChatFormatting.DARK_GRAY));
+        tip.add(Component.literal(sub ? "染料で塔の色、木材で船体の色が変わる" : "染料で気球、木材で船体の色が変わる").withStyle(ChatFormatting.DARK_GRAY));
         if (tier < 3) tip.add(Component.literal("鍛冶師が鍛冶台で大きくできる").withStyle(ChatFormatting.DARK_GRAY));
     }
 }

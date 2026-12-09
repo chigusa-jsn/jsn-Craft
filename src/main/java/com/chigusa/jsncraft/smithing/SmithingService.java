@@ -303,6 +303,9 @@ public final class SmithingService {
         l.add(new Craft(() -> net.minecraft.world.item.Items.WHITE_WOOL, 16, () -> net.minecraft.world.item.Items.PHANTOM_MEMBRANE, 4, com.chigusa.jsncraft.airship.ModAirships.SMALL, 1, 25, "小型飛空艇", false));
         l.add(new Craft(com.chigusa.jsncraft.airship.ModAirships.SMALL, 1, () -> net.minecraft.world.item.Items.IRON_BLOCK, 4, com.chigusa.jsncraft.airship.ModAirships.MEDIUM, 1, 45, "中型飛空艇", false));
         l.add(new Craft(com.chigusa.jsncraft.airship.ModAirships.MEDIUM, 1, () -> net.minecraft.world.item.Items.NETHERITE_INGOT, 1, com.chigusa.jsncraft.airship.ModAirships.LARGE, 1, 60, "大型飛空艇", false));
+        l.add(new Craft(() -> net.minecraft.world.item.Items.IRON_INGOT, 16, () -> net.minecraft.world.item.Items.PRISMARINE_SHARD, 8, com.chigusa.jsncraft.airship.ModAirships.SUB_SMALL, 1, 25, "小型潜水艦", false));
+        l.add(new Craft(com.chigusa.jsncraft.airship.ModAirships.SUB_SMALL, 1, () -> net.minecraft.world.item.Items.IRON_BLOCK, 4, com.chigusa.jsncraft.airship.ModAirships.SUB_MEDIUM, 1, 45, "中型潜水艦", false));
+        l.add(new Craft(com.chigusa.jsncraft.airship.ModAirships.SUB_MEDIUM, 1, () -> net.minecraft.world.item.Items.NETHERITE_INGOT, 1, com.chigusa.jsncraft.airship.ModAirships.SUB_LARGE, 1, 60, "大型潜水艦", false));
         l.sort(java.util.Comparator.comparingInt(Craft::minLevel));
         CRAFTS = List.copyOf(l);
     }

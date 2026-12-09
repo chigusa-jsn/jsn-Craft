@@ -10,5 +10,9 @@ final class AirshipInputBridge {
         return com.chigusa.jsncraft.client.AirshipInput.down();
     }
 
+    static boolean boost() {
+        return com.chigusa.jsncraft.client.AirshipInput.boost();
+    }
+
     private AirshipInputBridge() {}
 }
