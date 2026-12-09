@@ -1,0 +1,37 @@
+{
+  "result": "jsn_craft:drink/inferno_sake",
+  "count": 3,
+  "ingredients": [
+    "jsn_craft:inferno_cap",
+    "jsn_craft:inferno_cap",
+    "jsn_craft:drink/sake",
+    "minecraft:blaze_powder"
+  ],
+  "level": 38,
+  "time": 24000,
+  "xp": 44,
+  "nutrition": 1,
+  "saturation": 0.4,
+  "buffs": [
+    {
+      "attribute": "minecraft:generic.attack_damage",
+      "amount": 3,
+      "operation": "add_value",
+      "seconds": 480
+    },
+    {
+      "attribute": "jsn_craft:skill_damage",
+      "amount": 0.1,
+      "operation": "add_value",
+      "seconds": 480
+    },
+    {
+      "effect": "minecraft:fire_resistance",
+      "amplifier": 0,
+      "seconds": 480
+    }
+  ],
+  "rank": "fine",
+  "no": 161,
+  "alcohol": 4
+}

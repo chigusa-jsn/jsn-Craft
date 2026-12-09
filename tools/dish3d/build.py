@@ -176,7 +176,10 @@ LIQ = {"beer_liquid": "#e8a020", "mead_liquid": "#d88a18", "wine_liquid": "#7a0e
        "milk_liquid": "#f8f6f0", "shake_liquid": "#fff0c8", "cocoa_liquid": "#6a3a1e", "melon_juice": "#ff5a6a",
        "smoothie_liquid": "#c84a8a", "amazake_liquid": "#f4f0e4", "greentea_liquid": "#a8c060", "coffee_liquid": "#3a2010",
        "matcha_liquid": "#7ab040", "hotwine_liquid": "#8a1a24", "cider_liquid": "#f0d070", "honeylemon_liquid": "#f8d878",
-       "berryorange_liquid": "#f07a3a", "blue_liquid": "#3aa8f0", "martini_liquid": "#e8f0e0"}
+       "berryorange_liquid": "#f07a3a", "blue_liquid": "#3aa8f0", "martini_liquid": "#e8f0e0",
+       "imo_shochu_liquid": "#f2eee4", "bourbon_liquid": "#b0601a", "strawberry_liquid": "#e84060", "melonliq_liquid": "#58c838",
+       "kuri_liquid": "#e8d4a8", "inferno_liquid": "#ff4010", "champagne_liquid": "#f8e890", "gingerale_liquid": "#e8c060",
+       "melonsoda_liquid": "#40d040"}
 
 DISHES = {}
 def dish(f): DISHES[f.__name__] = f; return f
@@ -1568,6 +1571,77 @@ def stardust_jelly(d):
     for (x, z, y) in ((5.4, 9.8, 7.4), (10.6, 5.4, 7.8), (8.0, 10.6, 8.2), (6.0, 5.4, 8.6), (10.2, 10.0, 9.0)):
         d.box([x, y, z], [x + 0.5, y + 0.5, z + 0.5], mat="glow_purple")
     d.box([5.4, 3.0, 5.4], [6.0, 3.6, 6.0], mat="star_fruit_m"); d.box([9.6, 4.4, 9.2], [10.2, 5.0, 9.8], mat="star_fruit_m")
+
+# ======================== 2026/12 お酒・飲み物 ========================
+
+@drink
+def imo_shochu(d):
+    d.box([1.5, 0, 4.0], [14.5, 0.6, 12.0], mat="tray_wood")
+    d.glass(6, 8, 3.0, 5.0, "imo_shochu_liquid", 4.0, y0=0.6)
+    d.box([5.0, 3.6, 7.0], [6.6, 4.8, 8.6], mat="ice")
+    d.box([10.0, 0.6, 6.6], [13.6, 2.6, 9.4], top="imo_flesh", side="imo_skin", bottom="imo_skin")
+
+@drink
+def bourbon(d):
+    d.box([9.6, 0, 3.0], [13.6, 8.0, 7.0], top="bottle_brown", side="bottle_brown", bottom="bottle_brown")
+    d.box([9.5, 2.4, 2.9], [13.7, 5.6, 7.1], top="bottle_brown", side="label", bottom="bottle_brown")
+    d.box([10.8, 8.0, 4.2], [12.4, 10.6, 5.8], mat="bottle_brown"); d.box([10.6, 10.6, 4.0], [12.6, 11.6, 6.0], mat="cap_red")
+    d.glass(6, 10, 3.2, 4.0, "bourbon_liquid", 2.8)
+    d.box([5.0, 2.0, 9.0], [7.4, 4.4, 11.4], mat="ice")
+    d.box([3.4, 0, 3.6], [6.6, 1.2, 5.2], top="corn_cob", side="corn_cob", bottom="corn_cob")
+
+@drink
+def strawberry_liqueur(d):
+    d.disc(8, 8, 2.2, 0, 0.4, mat="glass"); d.box([7.6, 0.4, 7.6], [8.4, 3.6, 8.4], mat="glass")
+    d.glass(8, 8, 3.0, 4.6, "strawberry_liquid", 3.4, y0=3.6)
+    d.box([9.4, 6.6, 7.2], [11.0, 8.4, 8.8], mat="strawberry")
+
+@drink
+def melon_liqueur(d):
+    d.bottle(5.8, 7, 2.4, 11, "bottle_green")
+    d.glass(11.4, 10, 2.2, 3.8, "melonliq_liquid", 2.8)
+    d.box([10.2, 2.0, 9.2], [12.0, 3.6, 10.8], mat="ice")
+
+@drink
+def kuri_shochu(d):
+    d.box([1.5, 0, 4.0], [14.5, 0.6, 12.0], mat="lacquer_black")
+    d.glass(6, 8, 3.0, 5.0, "kuri_liquid", 4.0, mat="porcelain_side", y0=0.6)
+    for (x, z) in ((10.4, 6.0), (11.8, 8.4), (10.2, 9.8)):
+        d.box([x, 0.6, z], [x + 1.6, 1.8, z + 1.4], mat="chestnut_m")
+
+@drink
+def inferno_sake(d):
+    d.box([1.5, 0, 4.0], [14.5, 0.6, 12.0], mat="black_side")
+    for (r, y1, y2) in ((2.6, 0.6, 4.6), (2.0, 4.6, 6.0), (1.2, 6.0, 8.2), (1.6, 8.2, 8.8)):
+        d.disc(6, 8, r, y1, y2, top="inferno_liquid" if y2 == 8.8 else "black_side", side="black_side", bottom="black_side")
+    d.box([4.4, 2.0, 10.0], [7.6, 3.6, 10.2], mat="lacquer_red")
+    d.glass(11.6, 8, 1.6, 1.8, "inferno_liquid", 1.4, mat="black_side", y0=0.6)
+    for (x, z, h) in ((11.2, 7.6, 1.6), (12.0, 8.2, 2.2)):
+        d.box([x, 2.0, z], [x + 0.6, 2.0 + h, z + 0.6], mat="flame")
+
+@drink
+def star_champagne(d):
+    for cx in (5.6, 10.4):
+        d.disc(cx, 8, 2.0, 0, 0.4, mat="glass"); d.box([cx - 0.4, 0.4, 7.6], [cx + 0.4, 4.0, 8.4], mat="glass")
+        d.glass(cx, 8, 1.8, 6.0, "champagne_liquid", 5.0, y0=4.0)
+        d.box([cx - 0.3, 9.4, 7.7], [cx + 0.3, 10.0, 8.3], mat="star_fruit_m")
+    for (x, z, y) in ((8.0, 6.0, 11.0), (7.4, 10.4, 10.2), (3.4, 9.6, 9.6), (12.6, 6.4, 10.6)):
+        d.box([x, y, z], [x + 0.5, y + 0.5, z + 0.5], mat="glow_purple")
+
+@drink
+def ginger_ale(d):
+    d.glass(8, 8, 2.8, 10.0, "gingerale_liquid", 9.0)
+    for (x, z, y) in ((6.8, 6.8, 7.4), (8.2, 7.6, 8.0)):
+        d.box([x, y, z], [x + 1.4, y + 1.2, z + 1.4], mat="ice")
+    d.box([9.6, 8.2, 5.2], [11.2, 10.6, 5.6], top="lemon_slice", side="lemon_m", fit=("north", "south"))
+    d.box([6.4, 9.0, 8.8], [6.8, 12.4, 9.2], mat="straw_red")
+
+@drink
+def melon_soda(d):
+    d.glass(8, 8, 2.8, 9.0, "melonsoda_liquid", 7.6)
+    d.disc(8, 8, 2.4, 7.6, 9.4, mat="ice_cream")
+    d.box([7.4, 9.4, 7.4], [8.6, 10.4, 8.6], mat="cherry_red")
+    d.box([9.0, 8.0, 6.2], [9.4, 12.4, 6.6], mat="straw_red")
 
 # ======================== 出力 ========================
 

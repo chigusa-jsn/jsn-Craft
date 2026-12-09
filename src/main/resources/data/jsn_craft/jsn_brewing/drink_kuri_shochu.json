@@ -1,0 +1,32 @@
+{
+  "result": "jsn_craft:drink/kuri_shochu",
+  "count": 3,
+  "ingredients": [
+    "jsn_craft:chestnut",
+    "jsn_craft:chestnut",
+    "jsn_craft:koji",
+    "minecraft:water_bucket"
+  ],
+  "level": 24,
+  "time": 12000,
+  "xp": 24,
+  "nutrition": 1,
+  "saturation": 0.3,
+  "buffs": [
+    {
+      "attribute": "minecraft:generic.luck",
+      "amount": 1.5,
+      "operation": "add_value",
+      "seconds": 360
+    },
+    {
+      "attribute": "jsn_craft:job_xp_bonus",
+      "amount": 0.05,
+      "operation": "add_value",
+      "seconds": 360
+    }
+  ],
+  "rank": "feast",
+  "no": 160,
+  "alcohol": 3
+}

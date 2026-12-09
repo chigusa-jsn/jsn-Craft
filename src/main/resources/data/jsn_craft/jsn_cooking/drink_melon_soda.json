@@ -1,0 +1,29 @@
+{
+  "result": "jsn_craft:drink/melon_soda",
+  "count": 2,
+  "ingredients": [
+    "jsn_craft:muskmelon_slice",
+    "jsn_craft:drink/soda_water",
+    "minecraft:sugar"
+  ],
+  "level": 6,
+  "time": 60,
+  "xp": 6,
+  "nutrition": 2,
+  "saturation": 0.3,
+  "buffs": [
+    {
+      "effect": "minecraft:jump_boost",
+      "amplifier": 0,
+      "seconds": 180
+    },
+    {
+      "attribute": "jsn_craft:stamina_regen",
+      "amount": 0.3,
+      "operation": "add_value",
+      "seconds": 180
+    }
+  ],
+  "rank": "normal",
+  "no": 164
+}

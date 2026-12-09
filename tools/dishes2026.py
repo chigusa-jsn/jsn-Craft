@@ -92,12 +92,35 @@ DISHES = [
     ("stardust_jelly", "星くずゼリー", "Stardust Jelly", "fine", 28, [J("star_fruit"), MC("sugar"), MC("slime_ball"), MC("glowstone_dust")], 7, 1.0, 24, [E("night_vision", 480), E("slow_falling", 240), A("cooldown_reduction", 0.08, 480)]),
 ]
 
+# お酒・飲み物：id, 日本語, 英語, ランク, Lv, 材料, 満腹度, 持ち, xp, バフ, どこで（brew 醸造樽 / cook 調理台）, 度数（0 はノンアル）, 数, 時間
+DRINKS = [
+    ("imo_shochu", "芋焼酎", "Sweet Potato Shochu", "feast", 20, [J("sweet_potato"), J("sweet_potato"), J("koji"), MC("water_bucket")], 1, 0.3, 22,
+     [A("max_stamina", 40, 360), A("hp_regen", 0.3, 360)], "brew", 3, 3, 12000),
+    ("bourbon", "バーボン", "Bourbon", "fine", 32, [J("corn"), J("corn"), J("malt"), MC("oak_log")], 1, 0.3, 40,
+     [A(ATK, 2, 360), A("crit_chance", 0.06, 360)], "brew", 4, 3, 24000),
+    ("strawberry_liqueur", "いちごのお酒", "Strawberry Liqueur", "feast", 18, [J("strawberry"), J("strawberry"), MC("sugar"), J("drink/shochu")], 2, 0.4, 20,
+     [A(LUCK, 1, 360), E("speed", 240)], "brew", 2, 3, 12000),
+    ("melon_liqueur", "メロンリキュール", "Melon Liqueur", "feast", 22, [J("muskmelon_slice"), J("muskmelon_slice"), MC("sugar"), J("drink/shochu")], 2, 0.4, 22,
+     [A("stamina_regen", 0.5, 360), A("cooldown_reduction", 0.05, 360)], "brew", 2, 3, 12000),
+    ("kuri_shochu", "栗焼酎", "Chestnut Shochu", "feast", 24, [J("chestnut"), J("chestnut"), J("koji"), MC("water_bucket")], 1, 0.3, 24,
+     [A(LUCK, 1.5, 360), A("job_xp_bonus", 0.05, 360)], "brew", 3, 3, 12000),
+    ("inferno_sake", "獄炎酒", "Inferno Sake", "fine", 38, [J("inferno_cap"), J("inferno_cap"), J("drink/sake"), MC("blaze_powder")], 1, 0.4, 44,
+     [A(ATK, 3, 480), A("skill_damage", 0.1, 480), E("fire_resistance", 480)], "brew", 4, 3, 24000),
+    ("star_champagne", "星のシャンパン", "Star Champagne", "legend", 40, [J("star_fruit"), J("star_fruit"), MC("sugar"), J("drink/wine")], 2, 0.6, 60,
+     [E("slow_falling", 480), A(LUCK, 2, 600), A("cooldown_reduction", 0.1, 600)], "brew", 2, 3, 24000),
+    ("ginger_ale", "ジンジャーエール", "Ginger Ale", "normal", 6, [J("ginger"), MC("sugar"), J("drink/soda_water"), J("lemon")], 2, 0.3, 6,
+     [E("speed", 180), A("stamina_regen", 0.3, 180)], "cook", 0, 2, 60),
+    ("melon_soda", "メロンソーダ", "Melon Soda", "normal", 6, [J("muskmelon_slice"), J("drink/soda_water"), MC("sugar")], 2, 0.3, 6,
+     [E("jump_boost", 180), A("stamina_regen", 0.3, 180)], "cook", 0, 2, 60),
+]
+
 
 def write():
     rec = os.path.join(R, "data/jsn_craft/jsn_cooking")
-    nos = [json.load(open(f)).get("no", 0) for f in glob.glob(os.path.join(rec, "*.json"))]
-    ours = {d[0] for d in DISHES}
-    start = max([n for f, n in zip(glob.glob(os.path.join(rec, "*.json")), nos) if os.path.basename(f)[:-5] not in ours] + [0]) + 1
+    brew = os.path.join(R, "data/jsn_craft/jsn_brewing")
+    ours = {d[0] for d in DISHES} | {"drink_" + d[0] for d in DRINKS}
+    files = glob.glob(os.path.join(rec, "*.json")) + glob.glob(os.path.join(brew, "*.json"))
+    start = max([json.load(open(f)).get("no", 0) for f in files if os.path.basename(f)[:-5] not in ours] + [0]) + 1
     lang = {"ja_jp": {}, "en_us": {}}
     for id_, jn, en, ing, lv, cnt in PREPS:
         json.dump({"result": J(id_), "count": cnt, "ingredients": ing, "level": lv, "time": 40, "xp": 2},
@@ -109,6 +132,15 @@ def write():
                    "nutrition": n, "saturation": s, "buffs": buffs, "rank": rank, "no": no},
                   open(os.path.join(rec, id_ + ".json"), "w"), indent=2, ensure_ascii=False)
         lang["ja_jp"]["item.jsn_craft.dish." + id_] = jn; lang["en_us"]["item.jsn_craft.dish." + id_] = en
+    no = start + len(DISHES)
+    for (id_, jn, en, rank, lv, ing, n, s, xp, buffs, where, alc, cnt, time) in DRINKS:
+        assert len(ing) <= 4, id_
+        d = {"result": J("drink/" + id_), "count": cnt, "ingredients": ing, "level": lv, "time": time, "xp": xp,
+             "nutrition": n, "saturation": s, "buffs": buffs, "rank": rank, "no": no}
+        if alc: d["alcohol"] = alc
+        json.dump(d, open(os.path.join(brew if where == "brew" else rec, "drink_" + id_ + ".json"), "w"), indent=2, ensure_ascii=False)
+        lang["ja_jp"]["item.jsn_craft.drink." + id_] = jn; lang["en_us"]["item.jsn_craft.drink." + id_] = en
+        no += 1
     for code, vals in lang.items():
         p = os.path.join(R, f"assets/jsn_craft/lang/{code}.json")
         d = json.load(open(p)); d.update(vals)

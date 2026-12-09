@@ -88,7 +88,9 @@ public final class ModCooking {
             "soda_water", "beer", "mead", "wine", "sake", "shochu", "rum", "umeshu",
             "highball", "lemon_sour", "sangria", "mojito", "whisky", "nether_fire", "ender_elixir",
             "milk", "milkshake", "hot_cocoa", "watermelon_juice", "berry_smoothie", "amazake", "green_tea", "coffee",
-            "matcha", "hot_wine", "cider", "honey_lemon_sour", "berry_orange", "tequila", "blue_lagoon", "martini"};
+            "matcha", "hot_wine", "cider", "honey_lemon_sour", "berry_orange", "tequila", "blue_lagoon", "martini",
+            // 2026/12
+            "imo_shochu", "bourbon", "strawberry_liqueur", "melon_liqueur", "kuri_shochu", "inferno_sake", "star_champagne", "ginger_ale", "melon_soda"};
 
     public static final List<DeferredItem<Item>> DRINK_ITEMS = new ArrayList<>();
 

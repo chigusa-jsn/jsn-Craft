@@ -1,0 +1,37 @@
+{
+  "result": "jsn_craft:drink/star_champagne",
+  "count": 3,
+  "ingredients": [
+    "jsn_craft:star_fruit",
+    "jsn_craft:star_fruit",
+    "minecraft:sugar",
+    "jsn_craft:drink/wine"
+  ],
+  "level": 40,
+  "time": 24000,
+  "xp": 60,
+  "nutrition": 2,
+  "saturation": 0.6,
+  "buffs": [
+    {
+      "effect": "minecraft:slow_falling",
+      "amplifier": 0,
+      "seconds": 480
+    },
+    {
+      "attribute": "minecraft:generic.luck",
+      "amount": 2,
+      "operation": "add_value",
+      "seconds": 600
+    },
+    {
+      "attribute": "jsn_craft:cooldown_reduction",
+      "amount": 0.1,
+      "operation": "add_value",
+      "seconds": 600
+    }
+  ],
+  "rank": "legend",
+  "no": 162,
+  "alcohol": 2
+}
