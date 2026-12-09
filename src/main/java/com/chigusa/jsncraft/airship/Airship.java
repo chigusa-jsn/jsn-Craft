@@ -48,7 +48,7 @@ import java.util.UUID;
  * 右クリックで乗る（最初に乗った人が操縦）、しゃがんで右クリックで荷物と燃料の画面（ここから仕舞える）。
  * 染料で気球の色、木材で船体の色を変えられる。
  */
-public class Airship extends Entity {
+public class Airship extends Entity implements net.minecraft.world.entity.HasCustomInventoryScreen {
     private static final EntityDataAccessor<Integer> TIER = SynchedEntityData.defineId(Airship.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> FUEL = SynchedEntityData.defineId(Airship.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> BALLOON = SynchedEntityData.defineId(Airship.class, EntityDataSerializers.INT);
@@ -227,18 +227,26 @@ public class Airship extends Entity {
 
     // ================= 乗る・さわる =================
 
+    /** 乗っている間にインベントリキー（E）を押すと、荷室の画面が開く（チェスト付きボートと同じ） */
+    @Override
+    public void openCustomInventoryScreen(Player player) {
+        if (!level().isClientSide && player instanceof ServerPlayer sp) openCargo(sp);
+    }
+
+    private void openCargo(ServerPlayer sp) {
+        sp.openMenu(new SimpleMenuProvider((id, inv, pl) -> new AirshipMenu(id, inv, this), getDisplayName()), buf -> {
+            buf.writeVarInt(getId());
+            buf.writeVarInt(tier());
+            buf.writeVarInt(kind());
+            buf.writeVarInt(cargoRows());
+        });
+    }
+
     @Override
     public InteractionResult interact(Player player, InteractionHand hand) {
         ItemStack held = player.getItemInHand(hand);
         if (player.isSecondaryUseActive()) {
-            if (!level().isClientSide && player instanceof ServerPlayer sp) {
-                sp.openMenu(new SimpleMenuProvider((id, inv, pl) -> new AirshipMenu(id, inv, this), getDisplayName()), buf -> {
-                    buf.writeVarInt(getId());
-                    buf.writeVarInt(tier());
-                    buf.writeVarInt(kind());
-                    buf.writeVarInt(cargoRows());
-                });
-            }
+            if (!level().isClientSide && player instanceof ServerPlayer sp) openCargo(sp);
             return InteractionResult.sidedSuccess(level().isClientSide);
         }
         if (held.getItem() instanceof DyeItem dye) {
@@ -278,7 +286,7 @@ public class Airship extends Entity {
                         ? "操縦：W/S 速度レバー（押すたびに1段・手を離しても進む）・A/D 旋回・しゃがみで降りる"
                         : "操縦：W/S 前後・A/D 旋回・スペース 上昇・ダッシュキー " + (submarine() ? "潜る" : "下降") + "・しゃがみで降りる");
                 if (boosterLevel() > 0) m.append("・").append(Component.keybind("key.jsn_craft.vehicle_boost")).append(" ブースト入／切");
-                if (has(VehicleAttachment.CANNON)) m.append("・").append(Component.keybind("key.jsn_craft.vehicle_fire")).append(submarine() ? " 魚雷" : ship() ? " 舷側砲" : " 大砲");
+                if (has(VehicleAttachment.CANNON)) m.append("・").append(Component.keybind("key.jsn_craft.vehicle_fire")).append(submarine() ? " 魚雷" : ship() ? " 大砲（全方向）" : " 大砲");
                 player.displayClientMessage(m.withStyle(ChatFormatting.AQUA), true);
             }
         }
