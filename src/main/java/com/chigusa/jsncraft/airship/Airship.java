@@ -277,7 +277,7 @@ public class Airship extends Entity {
                 net.minecraft.network.chat.MutableComponent m = Component.literal(ship()
                         ? "操縦：W/S 速度レバー（押すたびに1段・手を離しても進む）・A/D 旋回・しゃがみで降りる"
                         : "操縦：W/S 前後・A/D 旋回・スペース 上昇・ダッシュキー " + (submarine() ? "潜る" : "下降") + "・しゃがみで降りる");
-                if (boosterLevel() > 0) m.append("・").append(Component.keybind("key.jsn_craft.vehicle_boost")).append(" ブースト");
+                if (boosterLevel() > 0) m.append("・").append(Component.keybind("key.jsn_craft.vehicle_boost")).append(" ブースト入／切");
                 if (has(VehicleAttachment.CANNON)) m.append("・").append(Component.keybind("key.jsn_craft.vehicle_fire")).append(submarine() ? " 魚雷" : ship() ? " 舷側砲" : " 大砲");
                 player.displayClientMessage(m.withStyle(ChatFormatting.AQUA), true);
             }

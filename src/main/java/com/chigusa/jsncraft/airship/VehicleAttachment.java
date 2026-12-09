@@ -2,9 +2,9 @@ package com.chigusa.jsncraft.airship;
 
 /** 飛空艇・潜水艦のアタッチメントの種類。group が同じものは1つまで（ブースターⅠ〜Ⅲ） */
 public enum VehicleAttachment {
-    BOOSTER_1("booster_1", "ブースターⅠ", "booster", true, true, true, "ブーストキーで一時的に速くなる（×1.5・燃料3倍）"),
-    BOOSTER_2("booster_2", "ブースターⅡ", "booster", true, true, true, "ブーストキーで一時的に速くなる（×1.8・燃料4倍）"),
-    BOOSTER_3("booster_3", "ブースターⅢ", "booster", true, true, true, "ブーストキーで一時的に速くなる（×2.2・燃料5倍）"),
+    BOOSTER_1("booster_1", "ブースターⅠ", "booster", true, true, true, "ブーストキー（X）で入／切。入れている間は速くなる（×1.5・燃料3倍）"),
+    BOOSTER_2("booster_2", "ブースターⅡ", "booster", true, true, true, "ブーストキー（X）で入／切。入れている間は速くなる（×1.8・燃料4倍）"),
+    BOOSTER_3("booster_3", "ブースターⅢ", "booster", true, true, true, "ブーストキー（X）で入／切。入れている間は速くなる（×2.2・燃料5倍）"),
     SEARCHLIGHT("searchlight", "探照灯", "searchlight", true, true, true, "乗っている人に暗視がつく"),
     ANCHOR("anchor", "錨", "anchor", true, true, true, "止まっている間は燃料を使わない"),
     TANK("tank", "予備タンク", "tank", true, true, true, "燃料の上限が2倍"),
