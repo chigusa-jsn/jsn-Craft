@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "jsn_craft:block/gyotaku"
+    },
+    "facing=south": {
+      "model": "jsn_craft:block/gyotaku"
+    },
+    "facing=east": {
+      "model": "jsn_craft:block/gyotaku"
+    },
+    "facing=west": {
+      "model": "jsn_craft:block/gyotaku"
+    }
+  }
+}

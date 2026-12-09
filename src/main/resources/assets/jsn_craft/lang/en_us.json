@@ -1170,5 +1170,9 @@
   "item.jsn_craft.dish.fish_jar": "Jarred Fish",
   "item.jsn_craft.dish.deep_fish_jar": "Jarred Deep-Sea Fish",
   "entity.jsn_craft.fishmonger": "Fishmonger",
-  "item.jsn_craft.fishmonger_spawn_egg": "Fishmonger Spawn Egg"
+  "item.jsn_craft.fishmonger_spawn_egg": "Fishmonger Spawn Egg",
+  "block.jsn_craft.aquarium": "Aquarium",
+  "block.jsn_craft.gyotaku": "Gyotaku",
+  "item.jsn_craft.gyotaku": "Gyotaku",
+  "item.jsn_craft.gyotaku_paper": "Gyotaku Paper"
 }

@@ -26,6 +26,7 @@ public class JsnCraft {
         com.chigusa.jsncraft.fishing.FishItems.init(); // 魚アイテム
         com.chigusa.jsncraft.fishing.FishParts.init(); // 包丁・鱗・ヒレ・切り身・魚粉
         com.chigusa.jsncraft.fishing.FishShopReg.init(); // 魚屋
+        com.chigusa.jsncraft.fishing.deco.FishDeco.init(); // 水槽・魚拓
         com.chigusa.jsncraft.smithing.ModSmithing.init(); // 鍛冶台と強化石（登録先は調理台と共通なので先に読み込む）
         com.chigusa.jsncraft.enchanting.ModEnchanting.init(); // 魔紋の祭壇と魔紋の書
         com.chigusa.jsncraft.alchemy.ModAlchemy.init(); // 調合台と薬
