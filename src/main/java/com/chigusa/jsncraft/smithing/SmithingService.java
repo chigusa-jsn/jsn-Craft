@@ -309,6 +309,12 @@ public final class SmithingService {
         l.add(new Craft(() -> net.minecraft.world.item.Items.OAK_PLANKS, 32, () -> net.minecraft.world.item.Items.WHITE_WOOL, 8, com.chigusa.jsncraft.airship.ModAirships.SHIP_SMALL, 1, 25, "小型船（漁船）", false));
         l.add(new Craft(com.chigusa.jsncraft.airship.ModAirships.SHIP_SMALL, 1, () -> net.minecraft.world.item.Items.IRON_BLOCK, 4, com.chigusa.jsncraft.airship.ModAirships.SHIP_MEDIUM, 1, 45, "中型船（帆船）", false));
         l.add(new Craft(com.chigusa.jsncraft.airship.ModAirships.SHIP_MEDIUM, 1, () -> net.minecraft.world.item.Items.NETHERITE_INGOT, 1, com.chigusa.jsncraft.airship.ModAirships.SHIP_LARGE, 1, 60, "大型船（ガレオン船）", false));
+        // ---- 魚の鱗・ヒレから（2026/12） ----
+        l.add(new Craft(() -> net.minecraft.world.item.Items.IRON_INGOT, 4, () -> net.minecraft.core.registries.BuiltInRegistries.ITEM.get(com.chigusa.jsncraft.JsnCraft.id("fish_scale")), 16, () -> net.minecraft.world.item.Items.TURTLE_HELMET, 1, 15, "鱗の兜（カメの甲羅）", false));
+        l.add(new Craft(() -> net.minecraft.world.item.Items.NAUTILUS_SHELL, 4, () -> net.minecraft.core.registries.BuiltInRegistries.ITEM.get(com.chigusa.jsncraft.JsnCraft.id("deep_fish_fin")), 16, () -> net.minecraft.world.item.Items.HEART_OF_THE_SEA, 1, 35, "海洋の心", false));
+        l.add(new Craft(() -> net.minecraft.world.item.Items.DIAMOND, 2, () -> net.minecraft.core.registries.BuiltInRegistries.ITEM.get(com.chigusa.jsncraft.JsnCraft.id("deep_fish_scale")), 12, () -> net.minecraft.world.item.Items.TRIDENT, 1, 40, "トライデント", false));
+        l.add(new Craft(() -> net.minecraft.world.item.Items.MAGMA_CREAM, 4, () -> net.minecraft.core.registries.BuiltInRegistries.ITEM.get(com.chigusa.jsncraft.JsnCraft.id("nether_fish_scale")), 12, () -> net.minecraft.world.item.Items.BLAZE_ROD, 3, 25, "ブレイズロッド", false));
+        l.add(new Craft(() -> net.minecraft.world.item.Items.PHANTOM_MEMBRANE, 4, () -> net.minecraft.core.registries.BuiltInRegistries.ITEM.get(com.chigusa.jsncraft.JsnCraft.id("end_fish_scale")), 12, () -> net.minecraft.world.item.Items.SHULKER_SHELL, 2, 35, "シュルカーの殻", false));
         l.sort(java.util.Comparator.comparingInt(Craft::minLevel));
         CRAFTS = List.copyOf(l);
     }

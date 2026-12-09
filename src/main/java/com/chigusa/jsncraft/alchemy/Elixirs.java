@@ -66,6 +66,10 @@ public final class Elixirs {
         TYPES_RW.add(new Type(TYPES_RW.size(), id, name, dust, main, unlock, color, kind, amount, seconds, List.of(buffs)));
     }
 
+    private static Supplier<Item> fish(String name) {
+        return () -> net.minecraft.core.registries.BuiltInRegistries.ITEM.get(com.chigusa.jsncraft.JsnCraft.id(name));
+    }
+
     private static Supplier<Item> crop(String name) {
         return () -> ModCrops.PRODUCE.get(name).get();
     }
@@ -105,6 +109,16 @@ public final class Elixirs {
                 add(Attributes.LUCK, 3, "幸運"), pct(ModAttributes.HARVEST_FORTUNE, 0.2, "収穫の幸運"));
         type("xp", "経験値の薬", "経験値の香", () -> Items.LAPIS_LAZULI, 10, 0x9AF040, "xp", 30, 0);
         type("recall", "帰還薬", "", () -> Items.ENDER_PEARL, 25, 0x20A0A0, "recall", 0, 0);
+        // ---- 魚の鱗から（2026/12） ----
+        type("swim", "水泳の薬", "水泳の香", fish("fish_scale"), 10, 0x60B0E0, "buff", 0, 300,
+                add(Attributes.WATER_MOVEMENT_EFFICIENCY, 0.5, "水中の移動"), add(Attributes.OXYGEN_BONUS, 2, "息の長さ"));
+        type("abyss", "深海の薬", "深海の香", fish("deep_fish_scale"), 25, 0x2A3A90, "buff", 0, 300,
+                add(Attributes.OXYGEN_BONUS, 6, "息の長さ"), add(Attributes.SUBMERGED_MINING_SPEED, 0.8, "水中で掘る速さ"),
+                add(Attributes.WATER_MOVEMENT_EFFICIENCY, 0.3, "水中の移動"));
+        type("heatproof", "耐熱の薬", "耐熱の香", fish("nether_fish_scale"), 25, 0xE05A2A, "buff", 0, 240,
+                mult(Attributes.BURNING_TIME, -0.7, "燃える時間"), add(Attributes.ATTACK_DAMAGE, 1, "攻撃力"));
+        type("featherlight", "軽身の薬", "軽身の香", fish("end_fish_scale"), 35, 0xC8A0E0, "buff", 0, 180,
+                mult(Attributes.GRAVITY, -0.3, "重力"), add(Attributes.SAFE_FALL_DISTANCE, 6, "落下に強い"), mult(Attributes.JUMP_STRENGTH, 0.2, "ジャンプ力"));
 
         // ---- 追加素材 ----
         ADDS_RW.add(new Additive("strong", () -> Items.GLOWSTONE_DUST, "strong", "効き目 ×1.5"));
@@ -118,6 +132,10 @@ public final class Elixirs {
         ADDS_RW.add(new Additive("might", crop("fire_herb"), "extra", "攻撃力 +1（60秒）"));
         ADDS_RW.add(new Additive("regen", () -> Items.GHAST_TEAR, "extra", "再生II（10秒）"));
         ADDS_RW.add(new Additive("absorb", () -> Items.GOLDEN_APPLE, "extra", "衝撃吸収（60秒）"));
+        ADDS_RW.add(new Additive("fin_dolphin", fish("fish_fin"), "extra", "イルカの好意（60秒）"));
+        ADDS_RW.add(new Additive("fin_night", fish("deep_fish_fin"), "extra", "暗視（180秒）"));
+        ADDS_RW.add(new Additive("fin_fire", fish("nether_fish_fin"), "extra", "火炎耐性（120秒）"));
+        ADDS_RW.add(new Additive("fin_feather", fish("end_fish_fin"), "extra", "低速落下（90秒）"));
         ADDS_RW.add(new Additive("night", () -> Items.GOLDEN_CARROT, "extra", "暗視（3分）"));
         ADDS_RW.add(new Additive("fire", () -> Items.MAGMA_CREAM, "extra", "火炎耐性（3分）"));
         ADDS_RW.add(new Additive("water", () -> Items.PUFFERFISH, "extra", "水中呼吸（3分）"));
@@ -133,6 +151,10 @@ public final class Elixirs {
             case "fire" -> new Object[]{MobEffects.FIRE_RESISTANCE, 180, 0};
             case "water" -> new Object[]{MobEffects.WATER_BREATHING, 180, 0};
             case "feather" -> new Object[]{MobEffects.SLOW_FALLING, 60, 0};
+            case "fin_dolphin" -> new Object[]{MobEffects.DOLPHINS_GRACE, 60, 0};
+            case "fin_night" -> new Object[]{MobEffects.NIGHT_VISION, 180, 0};
+            case "fin_fire" -> new Object[]{MobEffects.FIRE_RESISTANCE, 120, 0};
+            case "fin_feather" -> new Object[]{MobEffects.SLOW_FALLING, 90, 0};
             default -> null;
         };
     }

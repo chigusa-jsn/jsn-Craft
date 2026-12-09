@@ -125,7 +125,16 @@ public final class Jewels {
             new Unique(15, "star_earring", "星詠みの耳飾り", 3, () -> Items.ECHO_SHARD, 8, () -> ModJewelry.STAR_SILVER.get(), 2, 65,
                     "", "", List.of(pct(ModAttributes.COOLDOWN_REDUCTION, 0.15, "クールタイム短縮"), pct(ModAttributes.MAGIC_POWER, 0.15, "魔法の威力"), add(ModAttributes.MAX_MANA, 30, "最大マナ"))),
             new Unique(16, "world_tree_charm", "世界樹のお守り", 4, () -> Items.ENCHANTED_GOLDEN_APPLE, 1, () -> ModJewelry.STAR_SILVER.get(), 3, 85,
-                    "", "", List.of(add(Attributes.MAX_HEALTH, 50, "最大HP"), add(ModAttributes.HP_REGEN, 1.0, "HP回復/秒"))));
+                    "", "", List.of(add(Attributes.MAX_HEALTH, 50, "最大HP"), add(ModAttributes.HP_REGEN, 1.0, "HP回復/秒"))),
+            // ---- 魚の鱗・ヒレ・真珠から（2026/12） ----
+            new Unique(17, "mermaid_necklace", "人魚の首飾り", 1, () -> net.minecraft.core.registries.BuiltInRegistries.ITEM.get(com.chigusa.jsncraft.JsnCraft.id("pearl")), 2, () -> net.minecraft.core.registries.BuiltInRegistries.ITEM.get(com.chigusa.jsncraft.JsnCraft.id("fish_scale")), 16, 20,
+                    "water", "水の中で息ができる", List.of(add(ModAttributes.MAX_MANA, 20, "最大マナ"), mult(Attributes.WATER_MOVEMENT_EFFICIENCY, 0.5, "水中の移動"))),
+            new Unique(18, "flame_scale_bracelet", "炎鱗の腕輪", 2, () -> net.minecraft.core.registries.BuiltInRegistries.ITEM.get(com.chigusa.jsncraft.JsnCraft.id("nether_fish_scale")), 16, () -> Items.GOLD_INGOT, 4, 30,
+                    "", "", List.of(add(Attributes.ARMOR, 4, "防御力"), mult(Attributes.BURNING_TIME, -0.5, "燃える時間"), add(Attributes.ATTACK_DAMAGE, 1.5, "攻撃力"))),
+            new Unique(19, "abyss_earring", "深淵の耳飾り", 3, () -> net.minecraft.core.registries.BuiltInRegistries.ITEM.get(com.chigusa.jsncraft.JsnCraft.id("black_pearl")), 1, () -> net.minecraft.core.registries.BuiltInRegistries.ITEM.get(com.chigusa.jsncraft.JsnCraft.id("deep_fish_fin")), 8, 40,
+                    "night", "暗いところでもよく見える", List.of(pct(ModAttributes.CRIT_CHANCE, 0.08, "会心率"), pct(ModAttributes.COOLDOWN_REDUCTION, 0.06, "クールタイム短縮"))),
+            new Unique(20, "star_scale_charm", "星鱗のお守り", 4, () -> net.minecraft.core.registries.BuiltInRegistries.ITEM.get(com.chigusa.jsncraft.JsnCraft.id("end_fish_scale")), 16, () -> net.minecraft.core.registries.BuiltInRegistries.ITEM.get(com.chigusa.jsncraft.JsnCraft.id("end_fish_fin")), 8, 45,
+                    "fall", "落下ダメージを受けない", List.of(pct(ModAttributes.MAGIC_POWER, 0.1, "魔法の威力"), add(Attributes.LUCK, 1, "幸運"))));
 
     // ================= 便利 =================
 

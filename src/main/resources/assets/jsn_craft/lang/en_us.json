@@ -1146,5 +1146,13 @@
   "item.jsn_craft.raw_black_pearl": "Raw Black Pearl",
   "item.jsn_craft.orb_black_pearl_1": "Black Pearl Small Orb",
   "item.jsn_craft.orb_black_pearl_2": "Black Pearl Orb",
-  "item.jsn_craft.orb_black_pearl_3": "Black Pearl Great Orb"
+  "item.jsn_craft.orb_black_pearl_3": "Black Pearl Great Orb",
+  "item.jsn_craft.elixir_swim": "Swimming Elixir",
+  "item.jsn_craft.elixir_abyss": "Abyss Elixir",
+  "item.jsn_craft.elixir_heatproof": "Heatproof Elixir",
+  "item.jsn_craft.elixir_featherlight": "Featherlight Elixir",
+  "item.jsn_craft.mermaid_necklace": "Mermaid Necklace",
+  "item.jsn_craft.flame_scale_bracelet": "Flame Scale Bracelet",
+  "item.jsn_craft.abyss_earring": "Abyss Earring",
+  "item.jsn_craft.star_scale_charm": "Star Scale Charm"
 }

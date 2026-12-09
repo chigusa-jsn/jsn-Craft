@@ -1,4 +1,5 @@
-"""包丁・鱗・ヒレ・切り身・魚粉と、真珠・黒真珠（丸い粒に描き直す）の絵。 python3 tools/gen_fish_parts_art.py"""
+"""包丁・鱗・ヒレ・切り身・魚粉と、真珠・黒真珠（丸い粒に描き直す）の絵。
+    python3 tools/gen_fish_parts_art.py   ※ gen_jewel_art.py を回したあとにもう一度回す（真珠の絵を上書きするため）"""
 import os, math
 from PIL import Image, ImageDraw
 

@@ -178,7 +178,9 @@ UNIQUES = [("wanderer_ring", "ring", 0x8A5AC8, 0x40E0D0), ("harvest_charm", "cha
            ("dragon_necklace", "necklace", 0x6A2A8A, 0xE070FF), ("sovereign_ring", "ring", 0xF0C840, 0xFF2040),
            ("life_ring", "ring", 0xD8D8D8, 0xFF5060), ("gale_earring", "earring", 0xF0C840, 0xA0F0E0), ("miner_charm", "charm", 0xD8D8D8, 0xE04030),
            ("guardian_bracelet", "bracelet", 0x6A6A78, 0x40A0E0), ("spring_necklace", "necklace", 0xC8B8F0, 0x3060E0), ("fury_ring", "ring", 0xF0C840, 0xFF7020),
-           ("titan_bracelet", "bracelet", 0xB8C8F0, 0xF0D040), ("star_earring", "earring", 0xF8F0D0, 0x7060FF), ("world_tree_charm", "charm", 0xF8F0D0, 0x40E060)]
+           ("titan_bracelet", "bracelet", 0xB8C8F0, 0xF0D040), ("star_earring", "earring", 0xF8F0D0, 0x7060FF), ("world_tree_charm", "charm", 0xF8F0D0, 0x40E060),
+           ("mermaid_necklace", "necklace", 0xC8E8F0, 0xF4F0E8), ("flame_scale_bracelet", "bracelet", 0xF0C840, 0xE05A2A),
+           ("abyss_earring", "earring", 0x2A3A60, 0x3A3A4E), ("star_scale_charm", "charm", 0xC8A0E0, 0xFFE060)]
 
 def ingot(col):
     rows = [
