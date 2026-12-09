@@ -1,0 +1,35 @@
+{
+  "result": "jsn_craft:dish/gokujo_oyakodon",
+  "ingredients": [
+    "jsn_craft:cooked_rice",
+    "jsn_craft:premium_chicken",
+    "jsn_craft:golden_egg",
+    "jsn_craft:green_onion"
+  ],
+  "level": 40,
+  "time": 240,
+  "xp": 50,
+  "nutrition": 18,
+  "saturation": 1.6,
+  "buffs": [
+    {
+      "attribute": "minecraft:generic.max_health",
+      "amount": 8,
+      "operation": "add_value",
+      "seconds": 600
+    },
+    {
+      "attribute": "jsn_craft:damage_reduction",
+      "amount": 0.08,
+      "operation": "add_value",
+      "seconds": 600
+    },
+    {
+      "effect": "minecraft:regeneration",
+      "amplifier": 0,
+      "seconds": 30
+    }
+  ],
+  "rank": "legend",
+  "no": 113
+}

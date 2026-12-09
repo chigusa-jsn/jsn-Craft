@@ -134,12 +134,22 @@ public final class GuardSkills {
         return true;
     }
 
-    /** 鉄壁の構え：しばらくほとんどダメージを受けない。ただし動けない */
+    /** 鉄壁の構えの間、ジャンプできなくする修飾 */
+    public static final net.minecraft.resources.ResourceLocation IRON_WALL_JUMP = com.chigusa.jsncraft.JsnCraft.id("iron_wall_no_jump");
+
+    /** 鉄壁の構え：しばらくほとんどダメージを受けない。ただし動けない（ジャンプも不可） */
     private static boolean ironWall(ServerPlayer p, SkillDefinition s) {
         ServerLevel level = p.serverLevel();
         int ticks = (int) Math.round(s.duration() * 20);
         TimedFlags.set(p, "guard_iron_wall", s.power(), s.duration());
         p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, ticks, 9, false, false));
+        // ジャンプもできなくする（構えが終わったら GuardEvents で外す）
+        var jump = p.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.JUMP_STRENGTH);
+        if (jump != null) {
+            jump.removeModifier(IRON_WALL_JUMP);
+            jump.addTransientModifier(new net.minecraft.world.entity.ai.attributes.AttributeModifier(IRON_WALL_JUMP, -1.0,
+                    net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
+        }
         MageSpells.repeat(p, 4, ticks / 4, i -> {
             for (int k = 0; k < 10; k++) {
                 double a = i * 0.4 + k * Math.PI / 5;

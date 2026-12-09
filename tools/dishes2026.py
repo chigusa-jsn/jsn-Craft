@@ -1,0 +1,75 @@
+"""
+2026/12 に増やした料理のデータ（レシピJSON・言語ファイル・料理の一覧）。
+    python3 tools/dishes2026.py
+立体の見た目は tools/dish3d/build.py。料理の一覧（Java）は ModCooking.DISHES に手で足す。
+"""
+import json, os, glob
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+R = os.path.join(ROOT, "src/main/resources/")
+J = lambda n: "jsn_craft:" + n
+MC = lambda n: "minecraft:" + n
+E = lambda e, s, a=0: {"effect": "minecraft:" + e, "amplifier": a, "seconds": s}
+def A(a, v, s, op="add_value"):
+    a = a if ":" in a else ("jsn_craft:" + a)
+    return {"attribute": a, "amount": v, "operation": op, "seconds": s}
+HP, ATK, ASPD = "minecraft:generic.max_health", "minecraft:generic.attack_damage", "minecraft:generic.attack_speed"
+LUCK, MINE = "minecraft:generic.luck", "minecraft:player.block_break_speed"
+RICE = J("cooked_rice")
+
+# 下ごしらえ：id, 日本語, 英語, 材料, Lv, 数
+PREPS = [
+    ("panko", "パン粉", "Panko", [MC("bread")], 5, 2),
+]
+
+# 料理：id, 日本語, 英語, ランク, Lv, 材料, 満腹度, 持ち, xp, バフ
+DISHES = [
+    # ---- お肉料理 ----
+    ("shogayaki", "生姜焼き", "Ginger Pork", "feast", 14, [MC("porkchop"), J("ginger"), J("soy_sauce"), J("cabbage")], 12, 1.0, 14, [A(ATK, 1.5, 300), A("stamina_regen", 0.4, 300)]),
+    ("kakuni", "豚の角煮", "Braised Pork Belly", "feast", 20, [MC("porkchop"), J("ginger"), J("soy_sauce"), MC("sugar")], 13, 1.2, 18, [A(HP, 4, 360), A("hp_regen", 0.3, 360)]),
+    ("yakitori", "焼き鳥", "Yakitori", "normal", 8, [MC("chicken"), J("green_onion"), J("soy_sauce")], 9, 0.9, 8, [A("stamina_regen", 0.4, 240), E("speed", 120)]),
+    ("gyoza", "餃子", "Gyoza", "feast", 16, [J("dough"), MC("porkchop"), J("garlic"), J("cabbage")], 11, 1.0, 15, [A("crit_chance", 0.05, 300), A(ATK, 1, 300)]),
+    ("sukiyaki", "すき焼き", "Sukiyaki", "feast", 24, [MC("beef"), J("green_onion"), J("shiitake"), MC("egg")], 15, 1.2, 22, [A(HP, 6, 360), A(ATK, 1.5, 360)]),
+    ("tonkatsu", "とんかつ", "Tonkatsu", "feast", 18, [MC("porkchop"), J("panko"), MC("egg"), J("cabbage")], 13, 1.1, 16, [A(ATK, 2, 300), E("absorption", 120)]),
+    ("roast_chicken", "ローストチキン", "Roast Chicken", "feast", 20, [MC("chicken"), J("garlic"), J("herb"), J("butter")], 14, 1.2, 18, [A(HP, 4, 360), E("regeneration", 15)]),
+    ("beef_stew", "ビーフシチュー", "Beef Stew", "feast", 26, [MC("beef"), J("drink/wine"), J("onion"), MC("carrot")], 15, 1.3, 24, [A("damage_reduction", 0.06, 360), A(HP, 4, 360)]),
+    ("jingisukan", "ジンギスカン", "Genghis Khan Grill", "feast", 18, [MC("mutton"), J("cabbage"), J("onion"), J("soy_sauce")], 13, 1.1, 16, [A("max_stamina", 30, 300), A(ATK, 1, 300)]),
+    ("mabo_nasu", "麻婆茄子", "Mapo Eggplant", "feast", 16, [J("eggplant"), MC("porkchop"), J("chili"), J("miso")], 12, 1.0, 15, [A("skill_damage", 0.06, 300), E("fire_resistance", 120)]),
+    ("katsudon", "カツ丼", "Katsudon", "feast", 20, [RICE, MC("porkchop"), J("panko"), MC("egg")], 15, 1.2, 18, [A(ATK, 2, 360), A(HP, 2, 360)]),
+    ("oyakodon", "親子丼", "Oyakodon", "feast", 16, [RICE, MC("chicken"), MC("egg"), J("onion")], 13, 1.1, 15, [A(HP, 4, 300), A("stamina_regen", 0.3, 300)]),
+    ("butadon", "豚丼", "Butadon", "feast", 14, [RICE, MC("porkchop"), J("soy_sauce"), J("onion")], 13, 1.1, 14, [A("max_stamina", 20, 300), A(ATK, 1, 300)]),
+    ("negishio_butadon", "ねぎ塩豚丼", "Scallion Salt Pork Bowl", "feast", 18, [RICE, MC("porkchop"), J("green_onion"), J("salt")], 13, 1.1, 16, [E("speed", 180), A("stamina_regen", 0.4, 300)]),
+    # ---- 特上（上質なお肉専用） ----
+    ("tokujo_rosukatsu", "特上ロースかつ", "Premium Loin Katsu", "fine", 32, [J("premium_pork"), J("panko"), MC("egg"), J("salt")], 16, 1.4, 30, [A(ATK, 3, 480), A("crit_chance", 0.08, 480)]),
+    ("shimofuri_sukiyaki", "霜降りすき焼き", "Marbled Sukiyaki", "fine", 36, [J("premium_beef"), J("green_onion"), J("shiitake"), MC("egg")], 18, 1.5, 34, [A(HP, 8, 480), A(ATK, 2, 480)]),
+    ("jidori_sumibiyaki", "地鶏の炭火焼き", "Charcoal-Grilled Jidori", "fine", 30, [J("premium_chicken"), J("salt"), J("green_onion"), MC("charcoal")], 15, 1.3, 28, [A("max_stamina", 40, 480), A("stamina_regen", 0.6, 480)]),
+    ("lamb_chop_garlic", "ラムチョップのにんにく焼き", "Garlic Lamb Chops", "fine", 32, [J("premium_mutton"), J("garlic"), J("herb"), J("butter")], 16, 1.4, 30, [A("lifesteal", 0.05, 480), A(ATK, 2, 480)]),
+    ("gokujo_oyakodon", "極上親子丼", "Supreme Oyakodon", "legend", 40, [RICE, J("premium_chicken"), J("golden_egg"), J("green_onion")], 18, 1.6, 50, [A(HP, 8, 600), A("damage_reduction", 0.08, 600), E("regeneration", 30)]),
+]
+
+
+def write():
+    rec = os.path.join(R, "data/jsn_craft/jsn_cooking")
+    nos = [json.load(open(f)).get("no", 0) for f in glob.glob(os.path.join(rec, "*.json"))]
+    ours = {d[0] for d in DISHES}
+    start = max([n for f, n in zip(glob.glob(os.path.join(rec, "*.json")), nos) if os.path.basename(f)[:-5] not in ours] + [0]) + 1
+    lang = {"ja_jp": {}, "en_us": {}}
+    for id_, jn, en, ing, lv, cnt in PREPS:
+        json.dump({"result": J(id_), "count": cnt, "ingredients": ing, "level": lv, "time": 40, "xp": 2},
+                  open(os.path.join(rec, "prep_" + id_ + ".json"), "w"), indent=2)
+        lang["ja_jp"]["item.jsn_craft." + id_] = jn; lang["en_us"]["item.jsn_craft." + id_] = en
+    for no, (id_, jn, en, rank, lv, ing, n, s, xp, buffs) in enumerate(DISHES, start):
+        assert len(ing) <= 4, id_
+        json.dump({"result": J("dish/" + id_), "ingredients": ing, "level": lv, "time": 120 + lv * 3, "xp": xp,
+                   "nutrition": n, "saturation": s, "buffs": buffs, "rank": rank, "no": no},
+                  open(os.path.join(rec, id_ + ".json"), "w"), indent=2, ensure_ascii=False)
+        lang["ja_jp"]["item.jsn_craft.dish." + id_] = jn; lang["en_us"]["item.jsn_craft.dish." + id_] = en
+    for code, vals in lang.items():
+        p = os.path.join(R, f"assets/jsn_craft/lang/{code}.json")
+        d = json.load(open(p)); d.update(vals)
+        json.dump(d, open(p, "w"), indent=2, ensure_ascii=False)
+    print("dishes:", ", ".join('"' + d[0] + '"' for d in DISHES))
+
+
+if __name__ == "__main__":
+    write()

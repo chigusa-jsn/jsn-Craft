@@ -1,0 +1,30 @@
+{
+  "result": "jsn_craft:dish/katsudon",
+  "ingredients": [
+    "jsn_craft:cooked_rice",
+    "minecraft:porkchop",
+    "jsn_craft:panko",
+    "minecraft:egg"
+  ],
+  "level": 20,
+  "time": 180,
+  "xp": 18,
+  "nutrition": 15,
+  "saturation": 1.2,
+  "buffs": [
+    {
+      "attribute": "minecraft:generic.attack_damage",
+      "amount": 2,
+      "operation": "add_value",
+      "seconds": 360
+    },
+    {
+      "attribute": "minecraft:generic.max_health",
+      "amount": 2,
+      "operation": "add_value",
+      "seconds": 360
+    }
+  ],
+  "rank": "feast",
+  "no": 105
+}

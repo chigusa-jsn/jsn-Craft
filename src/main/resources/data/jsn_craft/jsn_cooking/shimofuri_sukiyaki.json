@@ -1,0 +1,30 @@
+{
+  "result": "jsn_craft:dish/shimofuri_sukiyaki",
+  "ingredients": [
+    "jsn_craft:premium_beef",
+    "jsn_craft:green_onion",
+    "jsn_craft:shiitake",
+    "minecraft:egg"
+  ],
+  "level": 36,
+  "time": 228,
+  "xp": 34,
+  "nutrition": 18,
+  "saturation": 1.5,
+  "buffs": [
+    {
+      "attribute": "minecraft:generic.max_health",
+      "amount": 8,
+      "operation": "add_value",
+      "seconds": 480
+    },
+    {
+      "attribute": "minecraft:generic.attack_damage",
+      "amount": 2,
+      "operation": "add_value",
+      "seconds": 480
+    }
+  ],
+  "rank": "fine",
+  "no": 110
+}

@@ -1,0 +1,29 @@
+{
+  "result": "jsn_craft:dish/mabo_nasu",
+  "ingredients": [
+    "jsn_craft:eggplant",
+    "minecraft:porkchop",
+    "jsn_craft:chili",
+    "jsn_craft:miso"
+  ],
+  "level": 16,
+  "time": 168,
+  "xp": 15,
+  "nutrition": 12,
+  "saturation": 1.0,
+  "buffs": [
+    {
+      "attribute": "jsn_craft:skill_damage",
+      "amount": 0.06,
+      "operation": "add_value",
+      "seconds": 300
+    },
+    {
+      "effect": "minecraft:fire_resistance",
+      "amplifier": 0,
+      "seconds": 120
+    }
+  ],
+  "rank": "feast",
+  "no": 104
+}

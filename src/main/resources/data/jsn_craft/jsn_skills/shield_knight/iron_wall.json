@@ -3,7 +3,7 @@
     "text": "鉄壁の構え"
   },
   "description": {
-    "text": "4秒間、受けるダメージ -80%。ただしその間は動けない。"
+    "text": "4秒間、受けるダメージ -80%。ただしその間は動けない（ジャンプもできない）。"
   },
   "icon": "jsn_craft:skill_icon/shield_knight/iron_wall",
   "type": "active",

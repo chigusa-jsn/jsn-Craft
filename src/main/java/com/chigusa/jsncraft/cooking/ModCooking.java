@@ -66,7 +66,11 @@ public final class ModCooking {
             // 牧場の料理
             "marbled_steak", "herb_roast_lamb", "jidori_karaage", "golden_omelette", "milk_pudding", "cheesecake",
             // 農家の黄金の食材・巨大作物の料理
-            "golden_onigiri", "golden_fried_rice", "golden_bread", "golden_potato_gratin", "golden_tomato_soup", "harvest_stew", "golden_gozen"};
+            "golden_onigiri", "golden_fried_rice", "golden_bread", "golden_potato_gratin", "golden_tomato_soup", "harvest_stew", "golden_gozen",
+            // 2026/12：お肉料理
+            "shogayaki", "kakuni", "yakitori", "gyoza", "sukiyaki", "tonkatsu", "roast_chicken", "beef_stew", "jingisukan", "mabo_nasu",
+            "katsudon", "oyakodon", "butadon", "negishio_butadon",
+            "tokujo_rosukatsu", "shimofuri_sukiyaki", "jidori_sumibiyaki", "lamb_chop_garlic", "gokujo_oyakodon"};
 
     public static final List<DeferredItem<Item>> DISH_ITEMS = new ArrayList<>();
 

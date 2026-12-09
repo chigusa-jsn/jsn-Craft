@@ -1,0 +1,30 @@
+{
+  "result": "jsn_craft:dish/kakuni",
+  "ingredients": [
+    "minecraft:porkchop",
+    "jsn_craft:ginger",
+    "jsn_craft:soy_sauce",
+    "minecraft:sugar"
+  ],
+  "level": 20,
+  "time": 180,
+  "xp": 18,
+  "nutrition": 13,
+  "saturation": 1.2,
+  "buffs": [
+    {
+      "attribute": "minecraft:generic.max_health",
+      "amount": 4,
+      "operation": "add_value",
+      "seconds": 360
+    },
+    {
+      "attribute": "jsn_craft:hp_regen",
+      "amount": 0.3,
+      "operation": "add_value",
+      "seconds": 360
+    }
+  ],
+  "rank": "feast",
+  "no": 96
+}

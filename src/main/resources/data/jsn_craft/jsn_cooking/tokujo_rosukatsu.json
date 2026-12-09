@@ -1,0 +1,30 @@
+{
+  "result": "jsn_craft:dish/tokujo_rosukatsu",
+  "ingredients": [
+    "jsn_craft:premium_pork",
+    "jsn_craft:panko",
+    "minecraft:egg",
+    "jsn_craft:salt"
+  ],
+  "level": 32,
+  "time": 216,
+  "xp": 30,
+  "nutrition": 16,
+  "saturation": 1.4,
+  "buffs": [
+    {
+      "attribute": "minecraft:generic.attack_damage",
+      "amount": 3,
+      "operation": "add_value",
+      "seconds": 480
+    },
+    {
+      "attribute": "jsn_craft:crit_chance",
+      "amount": 0.08,
+      "operation": "add_value",
+      "seconds": 480
+    }
+  ],
+  "rank": "fine",
+  "no": 109
+}

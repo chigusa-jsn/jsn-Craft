@@ -1,0 +1,30 @@
+{
+  "result": "jsn_craft:dish/sukiyaki",
+  "ingredients": [
+    "minecraft:beef",
+    "jsn_craft:green_onion",
+    "jsn_craft:shiitake",
+    "minecraft:egg"
+  ],
+  "level": 24,
+  "time": 192,
+  "xp": 22,
+  "nutrition": 15,
+  "saturation": 1.2,
+  "buffs": [
+    {
+      "attribute": "minecraft:generic.max_health",
+      "amount": 6,
+      "operation": "add_value",
+      "seconds": 360
+    },
+    {
+      "attribute": "minecraft:generic.attack_damage",
+      "amount": 1.5,
+      "operation": "add_value",
+      "seconds": 360
+    }
+  ],
+  "rank": "feast",
+  "no": 99
+}

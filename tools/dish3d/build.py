@@ -981,6 +981,204 @@ def golden_gozen(d):
         d.box([x, 1.4, z], [x + 1.4, 2.6, z + 1.4], mat="golden_potato_m")
     d.box([11.0, 1.4, 9.8], [12.4, 2.6, 11.2], mat="golden_tomato_m")
 
+# ======================== 2026/12 お肉料理 ========================
+
+def _cabbage(d, x1, z1, x2, z2, y=1.0):
+    d.box([x1, y, z1], [x2, y + 1.2, z2], mat="cabbage_shred")
+    d.box([x1 + 0.6, y + 1.2, z1 + 0.6], [x2 - 0.6, y + 2.0, z2 - 0.6], mat="cabbage_shred")
+
+def _katsu(d, x0, z0, n, y=1.0, w=1.5, h=1.6, depth=4.6, cut="katsu_cut"):
+    """切ったカツを斜めに並べる（断面が上）"""
+    for i in range(n):
+        x = x0 + i * w
+        d.box([x, y, z0 + i * 0.2], [x + w - 0.15, y + h, z0 + depth + i * 0.2], top=cut, side="katsu", bottom="katsu", fit=("up",))
+        d.box([x, y + h - 0.01, z0 + i * 0.2], [x + w - 0.15, y + h + 0.3, z0 + 0.5 + i * 0.2], mat="katsu")
+
+def _don(d, outer="lacquer_black", inner="lacquer_red", rim="lacquer_red"):
+    d.bowl(soup="rice", soup_y=3.9, outer=outer, inner=inner, rim=rim)
+
+@dish
+def shogayaki(d):
+    d.plate()
+    for i, (x, z) in enumerate(((3.0, 4.0), (5.0, 5.0), (3.4, 7.2), (5.6, 8.0), (3.2, 10.0))):
+        d.box([x, 1 + i * 0.25, z], [x + 4.6, 1.5 + i * 0.25, z + 2.6], mat="ginger_pork")
+    _cabbage(d, 9.4, 4.0, 13.4, 9.6)
+    d.box([10.2, 1, 10.4], [12.0, 2.4, 12.2], mat="tomato")
+    d.box([4.6, 2.5, 6.0], [5.4, 2.8, 6.8], mat="negi")
+
+@dish
+def kakuni(d):
+    d.small_bowl(8, 8, 6.8, 3.4, "sukiyaki_broth", "lacquer_black", "lacquer_black", "lacquer_red")
+    for (x, z) in ((4.4, 5.0), (8.4, 4.6), (6.2, 8.6), (10.0, 8.4)):
+        d.box([x, 2.9, z], [x + 2.8, 4.0, z + 2.8], mat="kakuni_m")
+        d.box([x, 4.0, z], [x + 2.8, 4.6, z + 2.8], mat="kakuni_fat")
+        d.box([x, 4.6, z], [x + 2.8, 5.0, z + 2.8], mat="kakuni_m")
+    d.box([5.0, 3.0, 11.2], [6.2, 3.8, 12.4], mat="mustard")
+    d.box([9.4, 5.0, 6.2], [10.2, 5.2, 7.0], mat="negi")
+
+@dish
+def yakitori(d):
+    d.box([1.5, 0, 3.0], [14.5, 1.0, 13.0], top="lacquer_black", side="lacquer_black", bottom="lacquer_black")
+    for k, z in enumerate((4.2, 7.4, 10.6)):
+        d.box([1.8, 1.5, z + 0.6], [14.2, 1.9, z + 1.0], mat="stick")
+        for i, x in enumerate((3.6, 6.0, 8.4, 10.8)):
+            m = "negi" if (i == 1 and k != 1) else "teriyaki"
+            d.box([x, 1.0, z], [x + 2.0, 2.6, z + 1.6], mat=m)
+
+@dish
+def gyoza(d):
+    d.plate(r=7.2)
+    for i in range(6):
+        x = 2.6 + i * 1.9
+        d.box([x, 1.0, 5.4], [x + 1.7, 1.6, 10.2], mat="gyoza_brown")
+        d.box([x + 0.1, 1.6, 5.6], [x + 1.6, 2.8, 10.0], top="gyoza_skin", side="gyoza_skin", bottom="gyoza_skin")
+        d.box([x + 0.3, 2.8, 6.0], [x + 1.4, 3.3, 9.6], mat="gyoza_skin")
+    d.small_bowl(11.6, 12.2, 2.0, 1.8, "dipping_sauce", "porcelain_side")
+
+@dish
+def sukiyaki(d):
+    d.pot(8, 8, 6.6, 3.6, "sukiyaki_broth", "iron", "iron", soup_y=2.8)
+    for (x, z) in ((3.4, 4.2), (5.6, 4.0), (3.6, 7.4)):
+        d.box([x, 2.8, z], [x + 3.4, 3.2, z + 2.6], mat="beef")
+    for (x, z) in ((9.0, 4.0), (10.6, 5.2)):
+        d.box([x, 2.8, z], [x + 1.2, 3.6, z + 3.4], mat="negi")
+    for (x, z) in ((9.2, 9.0), (6.4, 10.2)):
+        d.disc(x, z, 1.3, 2.8, 3.8, mat="shiitake_cap")
+    d.box([3.6, 2.8, 10.0], [5.8, 4.0, 12.2], mat="tofu")
+    d.box([11.4, 2.8, 8.4], [12.8, 3.4, 11.0], mat="lettuce")
+
+@dish
+def tonkatsu(d):
+    d.plate()
+    _katsu(d, 2.4, 3.6, 5)
+    _cabbage(d, 10.2, 3.6, 13.6, 9.0)
+    d.box([3.0, 1, 10.6], [5.2, 2.0, 12.6], mat="lemon_slice")
+    d.box([10.6, 1, 10.4], [12.4, 1.6, 12.2], mat="mustard")
+
+@dish
+def roast_chicken(d):
+    d.plate(r=7.4)
+    for (rx, rz, y1, y2) in ((4.6, 3.4, 1, 2.6), (4.2, 3.0, 2.6, 4.2), (3.4, 2.4, 4.2, 5.2), (2.2, 1.6, 5.2, 5.8)):
+        d.disc(7.4, 8, rx, y1, y2, rz=rz, mat="roast_skin")
+    for z in (5.2, 10.2):
+        d.box([10.4, 1.6, z - 0.7], [12.6, 3.4, z + 0.7], mat="roast_skin")
+        d.box([12.6, 2.2, z - 0.3], [13.6, 2.8, z + 0.3], mat="bone")
+    for (x, z) in ((3.0, 11.6), (5.0, 12.6), (2.6, 4.0)):
+        d.box([x, 1, z], [x + 1.4, 2.0, z + 1.4], mat="potato")
+    d.box([7.0, 5.8, 7.6], [7.8, 6.2, 8.4], mat="parsley")
+
+@dish
+def beef_stew(d):
+    d.small_bowl(8, 8, 7.0, 3.6, "beef_stew_m", "porcelain_side", "porcelain_side", "porcelain_side")
+    for (x, z, m) in ((4.6, 5.0, "beef"), (8.6, 4.6, "beef"), (6.0, 8.8, "beef"), (10.0, 8.6, "carrot"), (4.4, 9.4, "potato"), (8.4, 11.0, "carrot")):
+        d.box([x, 2.9, z], [x + 2.0, 4.0, z + 2.0], mat=m)
+    d.box([7.4, 3.1, 7.0], [10.0, 3.3, 7.8], mat="cream")
+    d.box([8.6, 4.0, 5.0], [9.2, 4.3, 5.6], mat="parsley")
+
+@dish
+def jingisukan(d):
+    for (r, y1, y2) in ((7.2, 0, 0.8), (5.6, 0.8, 2.0), (3.6, 2.0, 3.0)):
+        d.disc(8, 8, r, y1, y2, mat="jingisukan_pan")
+    for (x, z) in ((5.4, 5.0), (8.6, 4.8), (6.2, 8.4), (9.0, 8.0)):
+        d.box([x, 2.6, z], [x + 2.6, 3.2, z + 2.2], mat="lamb_chop")
+    for (x, z) in ((2.0, 6.0), (12.0, 7.0), (6.6, 12.4)):
+        d.box([x, 0.8, z], [x + 2.2, 1.6, z + 2.2], mat="cabbage_shred")
+    for (x, z) in ((3.0, 10.2), (11.4, 10.8)):
+        d.box([x, 0.8, z], [x + 1.8, 1.4, z + 1.8], mat="onion_ring")
+
+@dish
+def mabo_nasu(d):
+    d.plate(top="navy_plate_top", side="navy_side")
+    d.disc(8, 8, 5.4, 1, 1.8, rz=4.8, mat="mapo")
+    for (x, z) in ((4.4, 5.0), (8.0, 4.4), (10.2, 7.4), (5.4, 8.6), (8.4, 9.6), (4.2, 11.0)):
+        d.box([x, 1.6, z], [x + 2.2, 2.8, z + 1.6], top="eggplant_flesh", side="eggplant_m", bottom="eggplant_m")
+    for (x, z) in ((7.0, 7.0), (10.6, 10.4)):
+        d.box([x, 2.8, z], [x + 0.8, 3.0, z + 0.8], mat="negi")
+
+@dish
+def katsudon(d):
+    _don(d)
+    d.disc(8, 8, 5.2, 3.9, 4.3, rz=4.8, mat="egg_cook")
+    _katsu(d, 4.2, 5.4, 5, y=4.3, w=1.5, h=1.2, depth=4.4)
+    d.box([9.2, 5.6, 7.2], [10.2, 5.8, 8.2], mat="parsley")
+
+@dish
+def oyakodon(d):
+    _don(d, inner="lacquer_red")
+    d.disc(8, 8, 5.2, 3.9, 4.6, rz=4.8, mat="egg_cook")
+    for (x, z) in ((5.0, 5.6), (8.6, 5.0), (6.0, 9.0), (9.6, 8.8)):
+        d.box([x, 4.4, z], [x + 1.8, 5.2, z + 1.6], mat="chicken")
+    d.box([7.4, 4.6, 7.4], [8.6, 4.9, 8.2], mat="egg_yolk")
+    d.box([10.6, 4.6, 6.4], [11.4, 4.9, 7.2], mat="parsley")
+
+@dish
+def butadon(d):
+    _don(d, outer="lacquer_black", inner="lacquer_black", rim="lacquer_gold")
+    for i, (x, z) in enumerate(((3.6, 4.4), (6.6, 4.2), (4.2, 7.2), (7.6, 7.4), (5.4, 10.0), (8.8, 10.2))):
+        d.box([x, 3.9 + (i % 2) * 0.2, z], [x + 3.4, 4.4 + (i % 2) * 0.2, z + 2.6], mat="tare_pork")
+    d.box([10.8, 4.4, 5.0], [12.0, 4.8, 6.2], mat="red_ginger")
+
+@dish
+def negishio_butadon(d):
+    _don(d, outer="porcelain_side", inner="porcelain_side", rim="porcelain_side")
+    for i, (x, z) in enumerate(((3.6, 4.4), (6.6, 4.2), (4.2, 7.2), (7.6, 7.4), (5.4, 10.0), (8.8, 10.2))):
+        d.box([x, 3.9 + (i % 2) * 0.2, z], [x + 3.4, 4.4 + (i % 2) * 0.2, z + 2.6], mat="shio_pork")
+    for (x, z) in ((5.0, 6.0), (6.4, 7.0), (7.8, 6.2), (6.8, 8.6), (8.4, 9.0), (5.6, 9.4), (9.4, 7.6)):
+        d.box([x, 4.6, z], [x + 0.8, 4.9, z + 0.8], mat="negi")
+    d.box([10.8, 4.4, 9.8], [12.4, 5.2, 11.4], mat="lemon_slice")
+
+# ---- 特上 ----
+@dish
+def tokujo_rosukatsu(d):
+    d.plate(top="black_plate_top", side="black_side")
+    _katsu(d, 2.2, 3.4, 5, h=2.2, w=1.7, depth=5.2)
+    _cabbage(d, 11.0, 3.6, 14.0, 9.0)
+    d.box([3.2, 1, 11.0], [5.0, 1.6, 12.6], mat="mustard")
+    d.box([9.6, 1, 10.6], [11.8, 2.0, 12.6], mat="lemon_slice")
+    d.box([12.0, 1, 10.6], [13.4, 1.4, 12.2], mat="lacquer_gold")
+
+@dish
+def shimofuri_sukiyaki(d):
+    d.pot(8, 8, 6.6, 3.6, "sukiyaki_broth", "iron", "lacquer_gold", soup_y=2.8)
+    for (x, z) in ((3.0, 4.0), (6.4, 3.8), (3.4, 7.2), (6.8, 7.0)):
+        d.box([x, 2.8, z], [x + 3.2, 3.2, z + 2.8], top="marbled_top", side="steak_side", bottom="steak_side", fit=("up",))
+    for (x, z) in ((10.6, 4.0), (11.6, 6.6)):
+        d.box([x, 2.8, z], [x + 1.2, 3.6, z + 2.6], mat="negi")
+    d.disc(9.6, 10.4, 1.3, 2.8, 3.8, mat="shiitake_cap")
+    d.box([4.0, 2.8, 10.2], [6.2, 4.0, 12.2], mat="tofu")
+    d.disc(7.4, 11.4, 1.2, 2.8, 3.4, mat="egg_yolk")
+
+@dish
+def jidori_sumibiyaki(d):
+    d.box([1.5, 0, 3.0], [14.5, 1.6, 13.0], top="grill_net", side="iron", bottom="iron")
+    for (x, z) in ((2.6, 4.0), (5.6, 3.6), (8.8, 4.2), (3.4, 7.4), (6.8, 7.8), (10.0, 7.6), (5.0, 10.6), (8.4, 10.8)):
+        d.box([x, 1.6, z], [x + 2.4, 2.8, z + 2.0], mat="charred_chicken")
+        d.box([x + 0.6, 2.8, z + 0.4], [x + 1.2, 2.9, z + 1.0], mat="coal_bit")
+    d.box([11.8, 1.6, 10.6], [13.4, 2.4, 12.2], mat="negi")
+
+@dish
+def lamb_chop_garlic(d):
+    d.plate()
+    for (x, z) in ((3.0, 4.0), (3.6, 7.2), (3.0, 10.4)):
+        d.box([x, 1, z], [x + 4.4, 2.6, z + 2.4], mat="lamb_chop")
+        d.box([x + 4.4, 1.6, z + 0.8], [x + 7.4, 2.2, z + 1.6], mat="bone")
+    for (x, z) in ((5.0, 5.8), (4.4, 9.0), (6.0, 7.0)):
+        d.box([x, 2.6, z], [x + 0.9, 2.9, z + 0.9], mat="garlic_chip")
+    d.box([11.2, 1, 4.0], [13.0, 2.6, 6.0], mat="potato")
+    d.box([11.0, 1, 10.0], [13.2, 2.0, 12.2], mat="parsley")
+    d.box([4.0, 2.6, 4.6], [4.8, 3.6, 5.4], mat="herb_bundle")
+
+@dish
+def gokujo_oyakodon(d):
+    _don(d, outer="lacquer_gold", inner="lacquer_black", rim="lacquer_gold")
+    d.disc(8, 8, 5.2, 3.9, 4.8, rz=4.8, mat="gold_egg_cook")
+    for (x, z) in ((5.0, 5.4), (8.8, 5.0), (5.8, 9.2), (9.6, 9.0)):
+        d.box([x, 4.6, z], [x + 1.9, 5.5, z + 1.7], mat="charred_chicken")
+    d.disc(8, 8, 1.2, 4.8, 5.4, mat="gold_egg_cook")
+    d.box([7.6, 5.4, 7.6], [8.4, 5.7, 8.4], mat="egg_yolk")
+    d.box([10.8, 5.0, 6.8], [11.6, 5.3, 7.6], mat="parsley")
+    d.box([6.4, 5.0, 11.4], [7.2, 5.3, 12.2], mat="parsley")
+
 # ======================== 出力 ========================
 
 def build(preview_dir=None):

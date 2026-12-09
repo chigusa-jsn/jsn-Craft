@@ -21,6 +21,25 @@ public final class GuardEvents {
 
     private static final ThreadLocal<Boolean> COVERING = ThreadLocal.withInitial(() -> false);
 
+    /** 鉄壁の構えが終わったら、ジャンプ禁止を外す */
+    @SubscribeEvent
+    public static void onTick(net.neoforged.neoforge.event.tick.PlayerTickEvent.Post event) {
+        if (!(event.getEntity() instanceof ServerPlayer p) || p.tickCount % 5 != 0) return;
+        var jump = p.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.JUMP_STRENGTH);
+        if (jump != null && jump.hasModifier(GuardSkills.IRON_WALL_JUMP) && TimedFlags.get(p, "guard_iron_wall") <= 0)
+            jump.removeModifier(GuardSkills.IRON_WALL_JUMP);
+    }
+
+    /** 念のため：鉄壁の構えの間にジャンプしても上に動かない */
+    @SubscribeEvent
+    public static void onJump(net.neoforged.neoforge.event.entity.living.LivingEvent.LivingJumpEvent event) {
+        if (event.getEntity() instanceof ServerPlayer p && TimedFlags.get(p, "guard_iron_wall") > 0) {
+            var v = p.getDeltaMovement();
+            p.setDeltaMovement(v.x, Math.min(0, v.y), v.z);
+            p.hurtMarked = true;
+        }
+    }
+
     @SubscribeEvent
     public static void onIncoming(LivingIncomingDamageEvent event) {
         if (!(event.getEntity() instanceof ServerPlayer p)) return;

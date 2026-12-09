@@ -126,6 +126,7 @@ ITEMS = {
                                  [c.set(x, y, hx("#f8f4e8")) for x, y in ((5, 9), (8, 8), (10, 10), (6, 11))]),
     "muskmelon_slice": lambda c: ([c.rect(3 + k, 13 - k, 13 - k, 13 - k, hx("#f0a050") if k > 1 else hx("#d8e8a0")) for k in range(6)], c.rect(2, 14, 14, 14, hx("#a8c080")), [c.set(x, 11, hx("#f8f0d0")) for x in (6, 8, 10)]),
     "muskmelon_seeds": seeds_of("#f8f0d0"),
+    "panko": lambda c: (c.rect(3, 8, 12, 13, hx("#c8a070")), c.ellipse(7.5, 8, 4.5, 2, hx("#f0d090")), grains(c, hx("#e0b060"), n=10, seed=9, cy=8, r=4)),
 }
 
 CROPS = ["ginger", "garlic", "green_onion", "eggplant", "corn", "sweet_potato", "daikon", "strawberry", "inferno_cap", "star_fruit", "matsutake"]

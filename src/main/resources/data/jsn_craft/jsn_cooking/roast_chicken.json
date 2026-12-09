@@ -1,0 +1,29 @@
+{
+  "result": "jsn_craft:dish/roast_chicken",
+  "ingredients": [
+    "minecraft:chicken",
+    "jsn_craft:garlic",
+    "jsn_craft:herb",
+    "jsn_craft:butter"
+  ],
+  "level": 20,
+  "time": 180,
+  "xp": 18,
+  "nutrition": 14,
+  "saturation": 1.2,
+  "buffs": [
+    {
+      "attribute": "minecraft:generic.max_health",
+      "amount": 4,
+      "operation": "add_value",
+      "seconds": 360
+    },
+    {
+      "effect": "minecraft:regeneration",
+      "amplifier": 0,
+      "seconds": 15
+    }
+  ],
+  "rank": "feast",
+  "no": 101
+}

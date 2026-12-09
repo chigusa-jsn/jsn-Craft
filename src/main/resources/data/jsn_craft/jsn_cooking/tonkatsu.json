@@ -1,0 +1,29 @@
+{
+  "result": "jsn_craft:dish/tonkatsu",
+  "ingredients": [
+    "minecraft:porkchop",
+    "jsn_craft:panko",
+    "minecraft:egg",
+    "jsn_craft:cabbage"
+  ],
+  "level": 18,
+  "time": 174,
+  "xp": 16,
+  "nutrition": 13,
+  "saturation": 1.1,
+  "buffs": [
+    {
+      "attribute": "minecraft:generic.attack_damage",
+      "amount": 2,
+      "operation": "add_value",
+      "seconds": 300
+    },
+    {
+      "effect": "minecraft:absorption",
+      "amplifier": 0,
+      "seconds": 120
+    }
+  ],
+  "rank": "feast",
+  "no": 100
+}

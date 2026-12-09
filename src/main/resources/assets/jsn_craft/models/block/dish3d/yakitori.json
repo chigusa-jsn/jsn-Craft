@@ -1,0 +1,629 @@
+{
+ "parent": "minecraft:block/block",
+ "ambientocclusion": false,
+ "textures": {
+  "lacquer_black": "jsn_craft:block/dish3d/lacquer_black",
+  "negi": "jsn_craft:block/dish3d/negi",
+  "stick": "jsn_craft:block/dish3d/stick",
+  "teriyaki": "jsn_craft:block/dish3d/teriyaki",
+  "particle": "jsn_craft:block/dish3d/lacquer_black"
+ },
+ "elements": [
+  {
+   "from": [
+    1.5,
+    0,
+    3.0
+   ],
+   "to": [
+    14.5,
+    1.0,
+    13.0
+   ],
+   "faces": {
+    "up": {
+     "texture": "#lacquer_black"
+    },
+    "down": {
+     "texture": "#lacquer_black"
+    },
+    "north": {
+     "texture": "#lacquer_black"
+    },
+    "south": {
+     "texture": "#lacquer_black"
+    },
+    "east": {
+     "texture": "#lacquer_black"
+    },
+    "west": {
+     "texture": "#lacquer_black"
+    }
+   }
+  },
+  {
+   "from": [
+    1.8,
+    1.5,
+    4.8
+   ],
+   "to": [
+    14.2,
+    1.9,
+    5.2
+   ],
+   "faces": {
+    "up": {
+     "texture": "#stick"
+    },
+    "down": {
+     "texture": "#stick"
+    },
+    "north": {
+     "texture": "#stick"
+    },
+    "south": {
+     "texture": "#stick"
+    },
+    "east": {
+     "texture": "#stick"
+    },
+    "west": {
+     "texture": "#stick"
+    }
+   }
+  },
+  {
+   "from": [
+    3.6,
+    1.0,
+    4.2
+   ],
+   "to": [
+    5.6,
+    2.6,
+    5.8
+   ],
+   "faces": {
+    "up": {
+     "texture": "#teriyaki"
+    },
+    "down": {
+     "texture": "#teriyaki"
+    },
+    "north": {
+     "texture": "#teriyaki"
+    },
+    "south": {
+     "texture": "#teriyaki"
+    },
+    "east": {
+     "texture": "#teriyaki"
+    },
+    "west": {
+     "texture": "#teriyaki"
+    }
+   }
+  },
+  {
+   "from": [
+    6.0,
+    1.0,
+    4.2
+   ],
+   "to": [
+    8.0,
+    2.6,
+    5.8
+   ],
+   "faces": {
+    "up": {
+     "texture": "#negi"
+    },
+    "down": {
+     "texture": "#negi"
+    },
+    "north": {
+     "texture": "#negi"
+    },
+    "south": {
+     "texture": "#negi"
+    },
+    "east": {
+     "texture": "#negi"
+    },
+    "west": {
+     "texture": "#negi"
+    }
+   }
+  },
+  {
+   "from": [
+    8.4,
+    1.0,
+    4.2
+   ],
+   "to": [
+    10.4,
+    2.6,
+    5.8
+   ],
+   "faces": {
+    "up": {
+     "texture": "#teriyaki"
+    },
+    "down": {
+     "texture": "#teriyaki"
+    },
+    "north": {
+     "texture": "#teriyaki"
+    },
+    "south": {
+     "texture": "#teriyaki"
+    },
+    "east": {
+     "texture": "#teriyaki"
+    },
+    "west": {
+     "texture": "#teriyaki"
+    }
+   }
+  },
+  {
+   "from": [
+    10.8,
+    1.0,
+    4.2
+   ],
+   "to": [
+    12.8,
+    2.6,
+    5.8
+   ],
+   "faces": {
+    "up": {
+     "texture": "#teriyaki"
+    },
+    "down": {
+     "texture": "#teriyaki"
+    },
+    "north": {
+     "texture": "#teriyaki"
+    },
+    "south": {
+     "texture": "#teriyaki"
+    },
+    "east": {
+     "texture": "#teriyaki"
+    },
+    "west": {
+     "texture": "#teriyaki"
+    }
+   }
+  },
+  {
+   "from": [
+    1.8,
+    1.5,
+    8.0
+   ],
+   "to": [
+    14.2,
+    1.9,
+    8.4
+   ],
+   "faces": {
+    "up": {
+     "texture": "#stick"
+    },
+    "down": {
+     "texture": "#stick"
+    },
+    "north": {
+     "texture": "#stick"
+    },
+    "south": {
+     "texture": "#stick"
+    },
+    "east": {
+     "texture": "#stick"
+    },
+    "west": {
+     "texture": "#stick"
+    }
+   }
+  },
+  {
+   "from": [
+    3.6,
+    1.0,
+    7.4
+   ],
+   "to": [
+    5.6,
+    2.6,
+    9.0
+   ],
+   "faces": {
+    "up": {
+     "texture": "#teriyaki"
+    },
+    "down": {
+     "texture": "#teriyaki"
+    },
+    "north": {
+     "texture": "#teriyaki"
+    },
+    "south": {
+     "texture": "#teriyaki"
+    },
+    "east": {
+     "texture": "#teriyaki"
+    },
+    "west": {
+     "texture": "#teriyaki"
+    }
+   }
+  },
+  {
+   "from": [
+    6.0,
+    1.0,
+    7.4
+   ],
+   "to": [
+    8.0,
+    2.6,
+    9.0
+   ],
+   "faces": {
+    "up": {
+     "texture": "#teriyaki"
+    },
+    "down": {
+     "texture": "#teriyaki"
+    },
+    "north": {
+     "texture": "#teriyaki"
+    },
+    "south": {
+     "texture": "#teriyaki"
+    },
+    "east": {
+     "texture": "#teriyaki"
+    },
+    "west": {
+     "texture": "#teriyaki"
+    }
+   }
+  },
+  {
+   "from": [
+    8.4,
+    1.0,
+    7.4
+   ],
+   "to": [
+    10.4,
+    2.6,
+    9.0
+   ],
+   "faces": {
+    "up": {
+     "texture": "#teriyaki"
+    },
+    "down": {
+     "texture": "#teriyaki"
+    },
+    "north": {
+     "texture": "#teriyaki"
+    },
+    "south": {
+     "texture": "#teriyaki"
+    },
+    "east": {
+     "texture": "#teriyaki"
+    },
+    "west": {
+     "texture": "#teriyaki"
+    }
+   }
+  },
+  {
+   "from": [
+    10.8,
+    1.0,
+    7.4
+   ],
+   "to": [
+    12.8,
+    2.6,
+    9.0
+   ],
+   "faces": {
+    "up": {
+     "texture": "#teriyaki"
+    },
+    "down": {
+     "texture": "#teriyaki"
+    },
+    "north": {
+     "texture": "#teriyaki"
+    },
+    "south": {
+     "texture": "#teriyaki"
+    },
+    "east": {
+     "texture": "#teriyaki"
+    },
+    "west": {
+     "texture": "#teriyaki"
+    }
+   }
+  },
+  {
+   "from": [
+    1.8,
+    1.5,
+    11.2
+   ],
+   "to": [
+    14.2,
+    1.9,
+    11.6
+   ],
+   "faces": {
+    "up": {
+     "texture": "#stick"
+    },
+    "down": {
+     "texture": "#stick"
+    },
+    "north": {
+     "texture": "#stick"
+    },
+    "south": {
+     "texture": "#stick"
+    },
+    "east": {
+     "texture": "#stick"
+    },
+    "west": {
+     "texture": "#stick"
+    }
+   }
+  },
+  {
+   "from": [
+    3.6,
+    1.0,
+    10.6
+   ],
+   "to": [
+    5.6,
+    2.6,
+    12.2
+   ],
+   "faces": {
+    "up": {
+     "texture": "#teriyaki"
+    },
+    "down": {
+     "texture": "#teriyaki"
+    },
+    "north": {
+     "texture": "#teriyaki"
+    },
+    "south": {
+     "texture": "#teriyaki"
+    },
+    "east": {
+     "texture": "#teriyaki"
+    },
+    "west": {
+     "texture": "#teriyaki"
+    }
+   }
+  },
+  {
+   "from": [
+    6.0,
+    1.0,
+    10.6
+   ],
+   "to": [
+    8.0,
+    2.6,
+    12.2
+   ],
+   "faces": {
+    "up": {
+     "texture": "#negi"
+    },
+    "down": {
+     "texture": "#negi"
+    },
+    "north": {
+     "texture": "#negi"
+    },
+    "south": {
+     "texture": "#negi"
+    },
+    "east": {
+     "texture": "#negi"
+    },
+    "west": {
+     "texture": "#negi"
+    }
+   }
+  },
+  {
+   "from": [
+    8.4,
+    1.0,
+    10.6
+   ],
+   "to": [
+    10.4,
+    2.6,
+    12.2
+   ],
+   "faces": {
+    "up": {
+     "texture": "#teriyaki"
+    },
+    "down": {
+     "texture": "#teriyaki"
+    },
+    "north": {
+     "texture": "#teriyaki"
+    },
+    "south": {
+     "texture": "#teriyaki"
+    },
+    "east": {
+     "texture": "#teriyaki"
+    },
+    "west": {
+     "texture": "#teriyaki"
+    }
+   }
+  },
+  {
+   "from": [
+    10.8,
+    1.0,
+    10.6
+   ],
+   "to": [
+    12.8,
+    2.6,
+    12.2
+   ],
+   "faces": {
+    "up": {
+     "texture": "#teriyaki"
+    },
+    "down": {
+     "texture": "#teriyaki"
+    },
+    "north": {
+     "texture": "#teriyaki"
+    },
+    "south": {
+     "texture": "#teriyaki"
+    },
+    "east": {
+     "texture": "#teriyaki"
+    },
+    "west": {
+     "texture": "#teriyaki"
+    }
+   }
+  }
+ ],
+ "display": {
+  "gui": {
+   "rotation": [
+    30,
+    225,
+    0
+   ],
+   "translation": [
+    0,
+    2.5,
+    0
+   ],
+   "scale": [
+    0.8,
+    0.8,
+    0.8
+   ]
+  },
+  "ground": {
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "translation": [
+    0,
+    3,
+    0
+   ],
+   "scale": [
+    0.5,
+    0.5,
+    0.5
+   ]
+  },
+  "fixed": {
+   "rotation": [
+    -90,
+    0,
+    0
+   ],
+   "translation": [
+    0,
+    0,
+    -6
+   ],
+   "scale": [
+    0.8,
+    0.8,
+    0.8
+   ]
+  },
+  "thirdperson_righthand": {
+   "rotation": [
+    75,
+    45,
+    0
+   ],
+   "translation": [
+    0,
+    2.5,
+    0
+   ],
+   "scale": [
+    0.4,
+    0.4,
+    0.4
+   ]
+  },
+  "firstperson_righthand": {
+   "rotation": [
+    0,
+    45,
+    0
+   ],
+   "translation": [
+    0,
+    3,
+    0
+   ],
+   "scale": [
+    0.45,
+    0.45,
+    0.45
+   ]
+  },
+  "firstperson_lefthand": {
+   "rotation": [
+    0,
+    225,
+    0
+   ],
+   "translation": [
+    0,
+    3,
+    0
+   ],
+   "scale": [
+    0.45,
+    0.45,
+    0.45
+   ]
+  }
+ }
+}

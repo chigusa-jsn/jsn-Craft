@@ -1,0 +1,28 @@
+{
+  "result": "jsn_craft:dish/yakitori",
+  "ingredients": [
+    "minecraft:chicken",
+    "jsn_craft:green_onion",
+    "jsn_craft:soy_sauce"
+  ],
+  "level": 8,
+  "time": 144,
+  "xp": 8,
+  "nutrition": 9,
+  "saturation": 0.9,
+  "buffs": [
+    {
+      "attribute": "jsn_craft:stamina_regen",
+      "amount": 0.4,
+      "operation": "add_value",
+      "seconds": 240
+    },
+    {
+      "effect": "minecraft:speed",
+      "amplifier": 0,
+      "seconds": 120
+    }
+  ],
+  "rank": "normal",
+  "no": 97
+}

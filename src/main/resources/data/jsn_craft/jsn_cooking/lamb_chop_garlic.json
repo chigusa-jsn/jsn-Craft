@@ -1,0 +1,30 @@
+{
+  "result": "jsn_craft:dish/lamb_chop_garlic",
+  "ingredients": [
+    "jsn_craft:premium_mutton",
+    "jsn_craft:garlic",
+    "jsn_craft:herb",
+    "jsn_craft:butter"
+  ],
+  "level": 32,
+  "time": 216,
+  "xp": 30,
+  "nutrition": 16,
+  "saturation": 1.4,
+  "buffs": [
+    {
+      "attribute": "jsn_craft:lifesteal",
+      "amount": 0.05,
+      "operation": "add_value",
+      "seconds": 480
+    },
+    {
+      "attribute": "minecraft:generic.attack_damage",
+      "amount": 2,
+      "operation": "add_value",
+      "seconds": 480
+    }
+  ],
+  "rank": "fine",
+  "no": 112
+}
