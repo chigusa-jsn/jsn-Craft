@@ -1053,5 +1053,11 @@
   "item.jsn_craft.dish.shimofuri_sukiyaki": "Marbled Sukiyaki",
   "item.jsn_craft.dish.jidori_sumibiyaki": "Charcoal-Grilled Jidori",
   "item.jsn_craft.dish.lamb_chop_garlic": "Garlic Lamb Chops",
-  "item.jsn_craft.dish.gokujo_oyakodon": "Supreme Oyakodon"
+  "item.jsn_craft.dish.gokujo_oyakodon": "Supreme Oyakodon",
+  "item.jsn_craft.dish.kuri_gohan": "Chestnut Rice",
+  "item.jsn_craft.dish.takenoko_gohan": "Bamboo Shoot Rice",
+  "item.jsn_craft.dish.matsutake_gohan": "Matsutake Rice",
+  "item.jsn_craft.dish.fukagawa_meshi": "Fukagawa Clam Rice",
+  "item.jsn_craft.dish.corn_gohan": "Corn Rice",
+  "item.jsn_craft.dish.kombu_onigiri": "Kombu Onigiri"
 }

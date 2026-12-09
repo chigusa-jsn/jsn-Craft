@@ -1,0 +1,29 @@
+{
+  "result": "jsn_craft:dish/fukagawa_meshi",
+  "ingredients": [
+    "jsn_craft:cooked_rice",
+    "jsn_craft:clam",
+    "jsn_craft:miso",
+    "jsn_craft:green_onion"
+  ],
+  "level": 16,
+  "time": 168,
+  "xp": 16,
+  "nutrition": 12,
+  "saturation": 1.1,
+  "buffs": [
+    {
+      "attribute": "jsn_craft:fishing_zone",
+      "amount": 0.1,
+      "operation": "add_value",
+      "seconds": 300
+    },
+    {
+      "effect": "minecraft:water_breathing",
+      "amplifier": 0,
+      "seconds": 180
+    }
+  ],
+  "rank": "feast",
+  "no": 117
+}

@@ -1,0 +1,29 @@
+{
+  "result": "jsn_craft:dish/takenoko_gohan",
+  "ingredients": [
+    "jsn_craft:cooked_rice",
+    "jsn_craft:bamboo_shoot",
+    "jsn_craft:soy_sauce",
+    "jsn_craft:dashi"
+  ],
+  "level": 12,
+  "time": 156,
+  "xp": 12,
+  "nutrition": 10,
+  "saturation": 1.0,
+  "buffs": [
+    {
+      "attribute": "jsn_craft:stamina_regen",
+      "amount": 0.4,
+      "operation": "add_value",
+      "seconds": 300
+    },
+    {
+      "effect": "minecraft:speed",
+      "amplifier": 0,
+      "seconds": 120
+    }
+  ],
+  "rank": "normal",
+  "no": 115
+}

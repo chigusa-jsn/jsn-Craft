@@ -1,0 +1,30 @@
+{
+  "result": "jsn_craft:dish/matsutake_gohan",
+  "ingredients": [
+    "jsn_craft:cooked_rice",
+    "jsn_craft:matsutake",
+    "jsn_craft:soy_sauce",
+    "jsn_craft:dashi"
+  ],
+  "level": 30,
+  "time": 210,
+  "xp": 30,
+  "nutrition": 12,
+  "saturation": 1.3,
+  "buffs": [
+    {
+      "attribute": "minecraft:generic.luck",
+      "amount": 2,
+      "operation": "add_value",
+      "seconds": 480
+    },
+    {
+      "attribute": "jsn_craft:job_xp_bonus",
+      "amount": 0.1,
+      "operation": "add_value",
+      "seconds": 480
+    }
+  ],
+  "rank": "fine",
+  "no": 116
+}

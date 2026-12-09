@@ -757,3 +757,15 @@ simple("egg_cook", "#ffe080", n=10, g=6, cell=2, pts=[(10, 10)], strength=0.3)
 simple("gold_egg_cook", "#ffd040", n=10, g=6, cell=2, pts=[(10, 10)], shine_col="#fff0a0", strength=0.6)
 simple("charred_chicken", "#c88a50", n=14, g=12, cell=2, pts=[(10, 10)], strength=0.4)
 simple("beef_stew_m", "#5a2a14", n=8, g=4, pts=[(10, 10)], shine_col="#a05a30", strength=0.6)
+
+# ======================== 2026/12 ご飯もの ========================
+simple("rice_brown", "#e8d0a0", n=8, g=8, cell=2)                                     # 炊き込みご飯
+simple("chestnut_m", "#f0c040", n=8, g=4, pts=[(10, 10)], strength=0.5)
+simple("takenoko_m", "#f0e0b0", n=6, g=4, pts=[(10, 10)], strength=0.3)
+simple("matsutake_m", "#e8d8c0", n=6, g=4)
+simple("matsutake_cap", "#6a4020", n=8, g=5, pts=[(10, 9)], strength=0.3)
+simple("clam_shell", "#b8a890", n=10, g=8, cell=2)
+simple("clam_meat", "#f0c090", n=6, g=4, pts=[(10, 10)], strength=0.5)
+simple("miso_rice", "#c8a070", n=8, g=6, cell=2)
+simple("corn_kernel", "#ffd840", n=10, g=10, cell=2, pts=[(10, 10)], strength=0.4)
+simple("kombu_m", "#2a3a20", n=8, g=4, pts=[(10, 10)], shine_col="#6a8a50", strength=0.5)

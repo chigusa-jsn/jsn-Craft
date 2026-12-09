@@ -45,6 +45,13 @@ DISHES = [
     ("jidori_sumibiyaki", "地鶏の炭火焼き", "Charcoal-Grilled Jidori", "fine", 30, [J("premium_chicken"), J("salt"), J("green_onion"), MC("charcoal")], 15, 1.3, 28, [A("max_stamina", 40, 480), A("stamina_regen", 0.6, 480)]),
     ("lamb_chop_garlic", "ラムチョップのにんにく焼き", "Garlic Lamb Chops", "fine", 32, [J("premium_mutton"), J("garlic"), J("herb"), J("butter")], 16, 1.4, 30, [A("lifesteal", 0.05, 480), A(ATK, 2, 480)]),
     ("gokujo_oyakodon", "極上親子丼", "Supreme Oyakodon", "legend", 40, [RICE, J("premium_chicken"), J("golden_egg"), J("green_onion")], 18, 1.6, 50, [A(HP, 8, 600), A("damage_reduction", 0.08, 600), E("regeneration", 30)]),
+    # ---- ご飯もの ----
+    ("kuri_gohan", "栗ご飯", "Chestnut Rice", "normal", 10, [RICE, J("chestnut"), J("salt")], 9, 0.9, 10, [A("hp_regen", 0.3, 300), A(LUCK, 0.5, 300)]),
+    ("takenoko_gohan", "たけのこご飯", "Bamboo Shoot Rice", "normal", 12, [RICE, J("bamboo_shoot"), J("soy_sauce"), J("dashi")], 10, 1.0, 12, [A("stamina_regen", 0.4, 300), E("speed", 120)]),
+    ("matsutake_gohan", "松茸ご飯", "Matsutake Rice", "fine", 30, [RICE, J("matsutake"), J("soy_sauce"), J("dashi")], 12, 1.3, 30, [A(LUCK, 2, 480), A("job_xp_bonus", 0.1, 480)]),
+    ("fukagawa_meshi", "深川めし", "Fukagawa Clam Rice", "feast", 16, [RICE, J("clam"), J("miso"), J("green_onion")], 12, 1.1, 16, [A("fishing_zone", 0.1, 300), E("water_breathing", 180)]),
+    ("corn_gohan", "とうもろこしご飯", "Corn Rice", "normal", 8, [RICE, J("corn"), J("butter"), J("salt")], 9, 0.9, 8, [A("max_stamina", 20, 300)]),
+    ("kombu_onigiri", "昆布おにぎり", "Kombu Onigiri", "normal", 3, [RICE, J("kombu"), J("salt")], 7, 0.8, 5, [A("stamina_regen", 0.4, 240), A(HP, 2, 240)]),
 ]
 
 

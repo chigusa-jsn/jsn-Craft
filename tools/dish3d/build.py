@@ -1179,6 +1179,60 @@ def gokujo_oyakodon(d):
     d.box([10.8, 5.0, 6.8], [11.6, 5.3, 7.6], mat="parsley")
     d.box([6.4, 5.0, 11.4], [7.2, 5.3, 12.2], mat="parsley")
 
+# ======================== 2026/12 ご飯もの ========================
+
+def _chawan(d, top, outer="lacquer_black", inner="lacquer_red"):
+    d.small_bowl(8, 8, 6.4, 4.6, top, outer, inner, inner)
+    for (r, y1, y2) in ((4.2, 3.9, 4.7), (2.8, 4.7, 5.3)):
+        d.disc(8, 8, r, y1, y2, mat=top)
+
+@dish
+def kuri_gohan(d):
+    _chawan(d, "rice_brown")
+    for (x, z) in ((6.0, 6.0), (9.0, 6.6), (7.0, 9.0), (9.6, 9.2)):
+        d.box([x, 4.9, z], [x + 1.6, 5.9, z + 1.4], mat="chestnut_m")
+    d.box([7.8, 5.6, 7.6], [8.6, 5.8, 8.4], mat="sesame_bun")
+
+@dish
+def takenoko_gohan(d):
+    _chawan(d, "rice_brown", outer="clay_side", inner="clay_side")
+    for (x, z) in ((5.8, 6.2), (8.8, 5.8), (6.6, 9.0), (9.4, 8.8)):
+        d.box([x, 4.9, z], [x + 1.6, 5.6, z + 2.0], mat="takenoko_m")
+    d.box([7.6, 5.6, 7.4], [8.8, 5.8, 8.4], mat="shiso")
+
+@dish
+def matsutake_gohan(d):
+    d.pot(8, 8, 6.4, 4.2, "rice_brown", "donabe", "donabe_glaze", soup_y=3.6)
+    for (x, z) in ((4.4, 5.0), (8.2, 4.6), (5.4, 9.0), (9.6, 9.0)):
+        d.box([x, 3.6, z], [x + 0.9, 4.3, z + 2.6], mat="matsutake_m")
+        d.box([x - 0.3, 4.3, z - 0.2], [x + 1.2, 4.9, z + 1.2], mat="matsutake_cap")
+    d.box([7.0, 3.6, 7.4], [8.2, 3.9, 8.4], mat="shiso")
+
+@dish
+def fukagawa_meshi(d):
+    _chawan(d, "miso_rice")
+    for (x, z) in ((5.4, 5.6), (8.6, 5.2), (6.0, 8.8), (9.4, 8.4), (7.6, 10.4)):
+        d.box([x, 4.9, z], [x + 1.8, 5.3, z + 1.4], mat="clam_shell")
+        d.box([x + 0.3, 5.3, z + 0.2], [x + 1.5, 5.6, z + 1.2], mat="clam_meat")
+    for (x, z) in ((7.4, 7.0), (10.2, 7.0), (5.0, 7.6)):
+        d.box([x, 5.3, z], [x + 0.8, 5.5, z + 0.8], mat="negi")
+
+@dish
+def corn_gohan(d):
+    _chawan(d, "rice", outer="porcelain_side", inner="porcelain_side")
+    for (x, z) in ((5.4, 6.0), (6.8, 5.4), (8.6, 5.8), (9.8, 7.2), (5.8, 8.6), (7.6, 9.2), (9.2, 9.6), (7.4, 7.2)):
+        d.box([x, 5.0, z], [x + 0.9, 5.5, z + 0.9], mat="corn_kernel")
+    d.box([7.0, 5.4, 6.8], [8.6, 5.8, 8.0], mat="butter")
+
+@dish
+def kombu_onigiri(d):
+    d.plate(r=6.5, top="bamboo_leaf", side="bamboo_leaf", h=0.5)
+    for cx in (5.4, 10.6):
+        d.triangle(cx, 8, 4.6, 5.0, 3.0, 0.5, "rice")
+        d.box([cx - 1.0, 4.0, 6.4], [cx + 1.0, 4.6, 9.6], mat="kombu_m")
+        d.box([cx - 2.4, 0.4, 6.4], [cx + 2.4, 1.9, 9.6], mat="nori")
+    d.box([6.4, 0.5, 11.4], [9.6, 1.0, 12.8], mat="kombu_m")
+
 # ======================== 出力 ========================
 
 def build(preview_dir=None):

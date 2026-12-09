@@ -70,7 +70,9 @@ public final class ModCooking {
             // 2026/12：お肉料理
             "shogayaki", "kakuni", "yakitori", "gyoza", "sukiyaki", "tonkatsu", "roast_chicken", "beef_stew", "jingisukan", "mabo_nasu",
             "katsudon", "oyakodon", "butadon", "negishio_butadon",
-            "tokujo_rosukatsu", "shimofuri_sukiyaki", "jidori_sumibiyaki", "lamb_chop_garlic", "gokujo_oyakodon"};
+            "tokujo_rosukatsu", "shimofuri_sukiyaki", "jidori_sumibiyaki", "lamb_chop_garlic", "gokujo_oyakodon",
+            // 2026/12：ご飯もの
+            "kuri_gohan", "takenoko_gohan", "matsutake_gohan", "fukagawa_meshi", "corn_gohan", "kombu_onigiri"};
 
     public static final List<DeferredItem<Item>> DISH_ITEMS = new ArrayList<>();
 
