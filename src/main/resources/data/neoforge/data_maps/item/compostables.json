@@ -98,6 +98,69 @@
     },
     "jsn_craft:mandrake": {
       "chance": 0.3
+    },
+    "jsn_craft:green_onion_seeds": {
+      "chance": 0.3
+    },
+    "jsn_craft:eggplant_seeds": {
+      "chance": 0.3
+    },
+    "jsn_craft:daikon_seeds": {
+      "chance": 0.3
+    },
+    "jsn_craft:strawberry_seeds": {
+      "chance": 0.3
+    },
+    "jsn_craft:muskmelon_seeds": {
+      "chance": 0.3
+    },
+    "jsn_craft:ginger": {
+      "chance": 0.65
+    },
+    "jsn_craft:garlic": {
+      "chance": 0.65
+    },
+    "jsn_craft:green_onion": {
+      "chance": 0.65
+    },
+    "jsn_craft:eggplant": {
+      "chance": 0.65
+    },
+    "jsn_craft:corn": {
+      "chance": 0.65
+    },
+    "jsn_craft:sweet_potato": {
+      "chance": 0.65
+    },
+    "jsn_craft:daikon": {
+      "chance": 0.65
+    },
+    "jsn_craft:strawberry": {
+      "chance": 0.65
+    },
+    "jsn_craft:muskmelon_slice": {
+      "chance": 0.5
+    },
+    "jsn_craft:muskmelon": {
+      "chance": 0.65
+    },
+    "jsn_craft:chestnut": {
+      "chance": 0.5
+    },
+    "jsn_craft:walnut": {
+      "chance": 0.5
+    },
+    "jsn_craft:bamboo_shoot": {
+      "chance": 0.65
+    },
+    "jsn_craft:kombu": {
+      "chance": 0.3
+    },
+    "jsn_craft:shiitake": {
+      "chance": 0.65
+    },
+    "jsn_craft:matsutake": {
+      "chance": 0.65
     }
   }
 }

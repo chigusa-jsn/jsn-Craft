@@ -84,6 +84,9 @@ public final class ModTabs {
             () -> new ItemStack(ModCrops.PRODUCE.get("tomato").get()), out -> {
                 for (var e : ModCrops.SEEDS.entrySet()) if (!HERBS.contains(e.getKey()) && e.getValue() != ModCrops.PRODUCE.get(e.getKey())) out.accept(e.getValue().get());
                 for (var e : ModCrops.PRODUCE.entrySet()) if (!HERBS.contains(e.getKey())) out.accept(e.getValue().get());
+                out.accept(ModCrops.MUSKMELON_SEEDS.get());
+                out.accept(ModCrops.MUSKMELON_ITEM.get());
+                out.accept(ModCrops.SHIITAKE_SPAWN.get());
             });
 
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> COOKING = tab("cooking", "jsn-Craft：料理",

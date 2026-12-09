@@ -13,6 +13,18 @@
     "jsn_craft:lemon_crop",
     "jsn_craft:ume_crop",
     "jsn_craft:tea_crop",
-    "jsn_craft:coffee_crop"
+    "jsn_craft:coffee_crop",
+    "jsn_craft:ginger_crop",
+    "jsn_craft:garlic_crop",
+    "jsn_craft:green_onion_crop",
+    "jsn_craft:eggplant_crop",
+    "jsn_craft:corn_crop",
+    "jsn_craft:sweet_potato_crop",
+    "jsn_craft:daikon_crop",
+    "jsn_craft:strawberry_crop",
+    "jsn_craft:inferno_cap_crop",
+    "jsn_craft:star_fruit_crop",
+    "jsn_craft:matsutake_crop",
+    "jsn_craft:muskmelon_stem"
   ]
 }
