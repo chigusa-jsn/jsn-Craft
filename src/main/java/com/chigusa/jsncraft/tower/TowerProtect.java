@@ -19,14 +19,20 @@ import net.neoforged.neoforge.event.level.ExplosionEvent;
 public final class TowerProtect {
     public static final TagKey<Structure> TOWERS = TagKey.create(Registries.STRUCTURE, JsnCraft.id("trial_towers"));
 
+    /** 塔そのもののブロックか（まわりの地面・入口の前は含まない） */
     public static boolean inTower(ServerLevel level, BlockPos pos) {
-        return level.structureManager().getStructureWithPieceAt(pos, TOWERS).isValid();
+        var start = level.structureManager().getStructureWithPieceAt(pos, TOWERS);
+        if (!start.isValid()) return false;
+        for (var piece : start.getPieces())
+            if (piece instanceof TowerPiece tp && tp.isTowerBlock(pos)) return true;
+        return false;
     }
 
     @SubscribeEvent
     public static void onBreak(BlockEvent.BreakEvent e) {
         Player p = e.getPlayer();
         if (p == null || p.isCreative() || !(e.getLevel() instanceof ServerLevel sl)) return;
+        if (e.getState().getBlock() instanceof net.minecraft.world.level.block.BaseFireBlock) return;   // 火は消せる
         if (!inTower(sl, e.getPos())) return;
         e.setCanceled(true);
         p.displayClientMessage(Component.literal("試練の塔のブロックは壊せない").withStyle(ChatFormatting.GRAY), true);
@@ -36,6 +42,13 @@ public final class TowerProtect {
     public static void onPlace(BlockEvent.EntityPlaceEvent e) {
         if (!(e.getEntity() instanceof Player p) || p.isCreative() || !(e.getLevel() instanceof ServerLevel sl)) return;
         if (inTower(sl, e.getPos())) e.setCanceled(true);
+    }
+
+    /** 溶岩などから塔の中に火がつかないように */
+    @SubscribeEvent
+    public static void onFluidFire(BlockEvent.FluidPlaceBlockEvent e) {
+        if (!(e.getLevel() instanceof ServerLevel sl)) return;
+        if (e.getNewState().getBlock() instanceof net.minecraft.world.level.block.BaseFireBlock && inTower(sl, e.getPos())) e.setNewState(e.getOriginalState());
     }
 
     @SubscribeEvent

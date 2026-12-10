@@ -60,7 +60,19 @@ public class TowerPiece extends StructurePiece {
     private static BoundingBox box(BlockPos o, int size) {
         int r = RADIUS[size] + 1;
         int h = FLOORS[size] * FLOOR_H[size] + 4;
-        return new BoundingBox(o.getX() - r, o.getY() - FOUNDATION, o.getZ() - r, o.getX() + r, o.getY() + h, o.getZ() + r);
+        // 南は入口の通り道（ENTRY ブロック先まで掘る）のぶん広め
+        return new BoundingBox(o.getX() - r, o.getY() - FOUNDATION, o.getZ() - r, o.getX() + r, o.getY() + h, o.getZ() + r + ENTRY);
+    }
+
+    /** 入口の前を掘る長さ */
+    private static final int ENTRY = 6;
+
+    /** 塔そのもの（丸い壁の内側と土台）か。外側の地面などは壊せるようにするため */
+    public boolean isTowerBlock(BlockPos p) {
+        int dx = p.getX() - origin.getX(), dz = p.getZ() - origin.getZ();
+        if (dist(dx, dz) > RADIUS[size] + 0.5) return false;
+        int top = origin.getY() + FLOORS[size] * FLOOR_H[size];
+        return p.getY() >= origin.getY() - FOUNDATION && p.getY() <= top + 2;
     }
 
     @Override
@@ -99,7 +111,7 @@ public class TowerPiece extends StructurePiece {
         return switch (theme) {
             case "nether" -> Blocks.CRIMSON_PLANKS.defaultBlockState();
             case "end" -> Blocks.END_STONE_BRICKS.defaultBlockState();
-            default -> Blocks.SPRUCE_PLANKS.defaultBlockState();
+            default -> Blocks.MUD_BRICKS.defaultBlockState();   // 木の床は燃えて消せなくなるので、燃えないレンガに
         };
     }
 
@@ -206,6 +218,22 @@ public class TowerPiece extends StructurePiece {
         }
         // 入口（南）
         for (int y = y0 + 1; y <= y0 + 2; y++) put(level, chunk, cx, y, cz + rad, Blocks.AIR.defaultBlockState());
+        // 入口の前が埋まっていたら掘る（幅3・高さ3）。足もとが空いていたら道を敷く
+        RandomSource er = RandomSource.create(seed ^ 0xE47L);
+        for (int dz = rad + 1; dz <= rad + ENTRY; dz++) {
+            for (int dx = -1; dx <= 1; dx++) {
+                int x = cx + dx, z = cz + dz;
+                for (int y = y0 + 1; y <= y0 + 3; y++) {
+                    BlockPos p = new BlockPos(x, y, z);
+                    if (chunk.isInside(p) && !level.getBlockState(p).isAir()) level.setBlock(p, Blocks.AIR.defaultBlockState(), 2);
+                }
+                BlockPos fp = new BlockPos(x, y0, z);
+                if (chunk.isInside(fp)) {
+                    BlockState under = level.getBlockState(fp);
+                    if (under.isAir() || under.canBeReplaced() || !under.getFluidState().isEmpty()) level.setBlock(fp, wall(er), 2);
+                }
+            }
+        }
         // 屋上
         for (int dx = -rad; dx <= rad; dx++) {
             for (int dz = -rad; dz <= rad; dz++) {
