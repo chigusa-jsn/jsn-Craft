@@ -55,6 +55,8 @@ public class Airship extends Entity implements net.minecraft.world.entity.HasCus
     private static final EntityDataAccessor<Integer> HULL = SynchedEntityData.defineId(Airship.class, EntityDataSerializers.INT);
     /** 船体のキラキラ塗装（金ブロック・ダイヤブロック） */
     private static final EntityDataAccessor<Boolean> GLINT = SynchedEntityData.defineId(Airship.class, EntityDataSerializers.BOOLEAN);
+    /** 純金（金ブロック）：キラキラに加えて、ときどき光の粒が舞う */
+    private static final EntityDataAccessor<Boolean> SPARKLE = SynchedEntityData.defineId(Airship.class, EntityDataSerializers.BOOLEAN);
     /** 付いているアタッチメント（VehicleAttachment.bit の合計） */
     private static final EntityDataAccessor<Integer> ATTACH = SynchedEntityData.defineId(Airship.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Boolean> BOOSTING = SynchedEntityData.defineId(Airship.class, EntityDataSerializers.BOOLEAN);
@@ -143,6 +145,7 @@ public class Airship extends Entity implements net.minecraft.world.entity.HasCus
         b.define(BALLOON, sub ? 0xFFF0C030 : 0xFFF0F0F0);   // 潜水艦は黄色、飛空艇の気球と船の帆は白
         b.define(HULL, sub ? DEFAULT_SUB_HULL : DEFAULT_HULL);
         b.define(GLINT, false);
+        b.define(SPARKLE, false);
         b.define(ATTACH, 0);
         b.define(BOOSTING, false);
         b.define(AUTO, false);
@@ -210,6 +213,7 @@ public class Airship extends Entity implements net.minecraft.world.entity.HasCus
         if (t.contains("balloon")) entityData.set(BALLOON, t.getInt("balloon"));
         if (t.contains("hull")) entityData.set(HULL, t.getInt("hull"));
         entityData.set(GLINT, t.getBoolean("glint"));
+        entityData.set(SPARKLE, t.getBoolean("sparkle"));
         entityData.set(FUEL, t.getInt("fuel"));
         items.clearContent();
         ContainerHelper.loadAllItems(t, items.getItems(), registryAccess());
@@ -227,6 +231,7 @@ public class Airship extends Entity implements net.minecraft.world.entity.HasCus
         t.putInt("balloon", balloonColor());
         t.putInt("hull", hullColor());
         if (hullGlint()) t.putBoolean("glint", true);
+        if (entityData.get(SPARKLE)) t.putBoolean("sparkle", true);
         t.putInt("fuel", fuel());
         if (owner != null) t.putUUID("owner", owner);
         ContainerHelper.saveAllItems(t, items.getItems(), registryAccess());
@@ -307,6 +312,7 @@ public class Airship extends Entity implements net.minecraft.world.entity.HasCus
             if (!level().isClientSide) {
                 if (!isOwner(player)) return InteractionResult.FAIL;
                 paintHull(special[0], special[1] != 0);
+                entityData.set(SPARKLE, special.length > 2);
                 if (!player.getAbilities().instabuild) held.shrink(1);
                 level().playSound(null, blockPosition(), special[1] != 0 ? SoundEvents.AMETHYST_BLOCK_CHIME : SoundEvents.ANVIL_USE,
                         SoundSource.PLAYERS, special[1] != 0 ? 1.2F : 0.5F, special[1] != 0 ? 1.0F : 1.4F);
@@ -344,13 +350,15 @@ public class Airship extends Entity implements net.minecraft.world.entity.HasCus
     private void paintHull(int rgb, boolean glint) {
         entityData.set(HULL, rgb & 0xFFFFFF);
         entityData.set(GLINT, glint);
+        entityData.set(SPARKLE, false);
     }
 
     /** 特別な塗装：{色, キラキラ(1/0)}。当てはまらなければ null */
     @Nullable
     private int[] specialPaint(ItemStack held) {
-        if (held.is(net.minecraft.world.item.Items.GOLD_INGOT)) return new int[]{0xF2C94C, 0};
-        if (held.is(net.minecraft.world.item.Items.GOLD_BLOCK)) return new int[]{0xFFD75A, 1};
+        // 金インゴット：金色（黄色の染料と見分けがつくように、深い金色＋キラキラ）。金ブロック：明るい純金＋キラキラ＋光の粒
+        if (held.is(net.minecraft.world.item.Items.GOLD_INGOT)) return new int[]{0xE6B422, 1};
+        if (held.is(net.minecraft.world.item.Items.GOLD_BLOCK)) return new int[]{0xFFE27A, 1, 1};
         if (held.is(net.minecraft.world.item.Items.DIAMOND_BLOCK)) return new int[]{0x7FE8E0, 1};
         if (held.is(net.minecraft.world.item.Items.NETHERITE_INGOT)) return new int[]{0x4A4448, 0};
         if (held.is(net.minecraft.world.item.Items.IRON_INGOT)) return new int[]{DEFAULT_SUB_HULL, 0};   // 鉄の色に戻す
@@ -538,6 +546,10 @@ public class Airship extends Entity implements net.minecraft.world.entity.HasCus
     public void tick() {
         super.tick();
         balloonPart.follow();
+        if (level().isClientSide && entityData.get(SPARKLE) && random.nextInt(4) == 0) {
+            double w = getBbWidth() / 2 + 0.3;
+            level().addParticle(ParticleTypes.WAX_ON, getX() + (random.nextDouble() * 2 - 1) * w, getY() + random.nextDouble() * 0.8, getZ() + (random.nextDouble() * 2 - 1) * w, 0, 0.02, 0);
+        }
         float before = getYRot();
         tickLerp();
         if (isControlledByLocalInstance()) {
@@ -1142,6 +1154,7 @@ public class Airship extends Entity implements net.minecraft.world.entity.HasCus
         tag.putInt("balloon", balloonColor());
         tag.putInt("hull", hullColor());
         tag.putBoolean("glint", hullGlint());
+        tag.putBoolean("sparkle", entityData.get(SPARKLE));
         if (owner != null) tag.putUUID("owner", owner);
         ContainerHelper.saveAllItems(tag, items.getItems(), registryAccess());
         tag.putInt("auto_index", autoIndex);
@@ -1160,6 +1173,7 @@ public class Airship extends Entity implements net.minecraft.world.entity.HasCus
         if (tag.contains("balloon")) entityData.set(BALLOON, tag.getInt("balloon"));
         if (tag.contains("hull")) entityData.set(HULL, tag.getInt("hull"));
         entityData.set(GLINT, tag.getBoolean("glint"));
+        entityData.set(SPARKLE, tag.getBoolean("sparkle"));
         owner = tag.hasUUID("owner") ? tag.getUUID("owner") : null;
         items.clearContent();
         ContainerHelper.loadAllItems(tag, items.getItems(), registryAccess());
