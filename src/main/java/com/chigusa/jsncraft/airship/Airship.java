@@ -109,9 +109,28 @@ public class Airship extends Entity implements net.minecraft.world.entity.HasCus
     /** プロペラの回り具合（見た目だけ） */
     public float propAngle, propAnglePrev;
 
+    /** 気球・帆をクリックできるようにする部品 */
+    private final BalloonPart balloonPart;
+    private final net.neoforged.neoforge.entity.PartEntity<?>[] parts;
+
     public Airship(EntityType<? extends Airship> type, Level level) {
         super(type, level);
         this.blocksBuilding = true;
+        this.balloonPart = new BalloonPart(this);
+        this.parts = new net.neoforged.neoforge.entity.PartEntity<?>[]{balloonPart};
+        setId(getId());   // 部品の番号を本体の次にそろえる
+    }
+
+    @Override
+    public boolean isMultipartEntity() { return true; }
+
+    @Override
+    public net.neoforged.neoforge.entity.PartEntity<?>[] getParts() { return parts; }
+
+    @Override
+    public void setId(int id) {
+        super.setId(id);
+        for (int i = 0; i < parts.length; i++) parts[i].setId(id + i + 1);
     }
 
     // ================= データ =================
@@ -248,15 +267,30 @@ public class Airship extends Entity implements net.minecraft.world.entity.HasCus
         });
     }
 
+    /** 気球・帆をクリックしたとき：染料ならその色に。ほかは本体をクリックしたのと同じ */
+    public InteractionResult interactBalloon(Player player, InteractionHand hand) {
+        ItemStack held = player.getItemInHand(hand);
+        if (held.getItem() instanceof DyeItem dye) {
+            if (!level().isClientSide) {
+                if (!isOwner(player)) return InteractionResult.FAIL;
+                entityData.set(BALLOON, 0xFF000000 | dye.getDyeColor().getTextureDiffuseColor());
+                if (!player.getAbilities().instabuild) held.shrink(1);
+                level().playSound(null, blockPosition(), SoundEvents.DYE_USE, SoundSource.PLAYERS, 1.0F, 1.0F);
+            }
+            return InteractionResult.sidedSuccess(level().isClientSide);
+        }
+        return interact(player, hand);
+    }
+
     @Override
     public InteractionResult interact(Player player, InteractionHand hand) {
         ItemStack held = player.getItemInHand(hand);
-        // 染料：そのまま右クリックで気球・帆、しゃがみ＋右クリックで船体
+        // 染料：気球・帆をクリック→気球・帆、船体をクリック→船体（潜水艦は しゃがみ＋染料 で船体）
         if (held.getItem() instanceof DyeItem dye) {
             if (!level().isClientSide) {
                 if (!isOwner(player)) return InteractionResult.FAIL;
                 int c = 0xFF000000 | dye.getDyeColor().getTextureDiffuseColor();
-                if (player.isSecondaryUseActive()) paintHull(c & 0xFFFFFF, false);
+                if (!submarine() || player.isSecondaryUseActive()) paintHull(c & 0xFFFFFF, false);
                 else entityData.set(BALLOON, c);
                 if (!player.getAbilities().instabuild) held.shrink(1);
                 level().playSound(null, blockPosition(), SoundEvents.DYE_USE, SoundSource.PLAYERS, 1.0F, 1.0F);
@@ -503,6 +537,7 @@ public class Airship extends Entity implements net.minecraft.world.entity.HasCus
     @Override
     public void tick() {
         super.tick();
+        balloonPart.follow();
         float before = getYRot();
         tickLerp();
         if (isControlledByLocalInstance()) {
