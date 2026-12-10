@@ -97,10 +97,20 @@ public final class MiningService {
     }
 
     /** 手に持った道具で壊したことにする（幸運・シルクタッチ・採掘の幸運が効く）。経験値と依頼も数える */
+    /** breakBlock が出した BreakEvent か（まとめ掘りが連鎖しないように） */
+    private static final ThreadLocal<Boolean> FIRING = ThreadLocal.withInitial(() -> false);
+
     public static boolean breakBlock(ServerPlayer player, BlockPos pos, boolean silk) {
         ServerLevel level = player.serverLevel();
         BlockState st = level.getBlockState(pos);
         if (st.isAir() || st.getDestroySpeed(level, pos) < 0 || !player.mayInteract(level, pos)) return false;
+        // ほかの仕組みの保護（ダンジョン・試練の塔・土地の保護など）に聞く。自分のイベントには反応しないように印をつける
+        FIRING.set(true);
+        try {
+            if (net.neoforged.neoforge.common.CommonHooks.fireBlockBreak(level, player.gameMode.getGameModeForPlayer(), player, pos, st).isCanceled()) return false;
+        } finally {
+            FIRING.set(false);
+        }
         BlockEntity be = level.getBlockEntity(pos);
         ItemStack tool = player.getMainHandItem();
         boolean drops = !player.isCreative() && player.hasCorrectToolForDrops(st);
@@ -117,7 +127,7 @@ public final class MiningService {
 
     @SubscribeEvent(priority = EventPriority.LOW)
     public static void onBreak(BlockEvent.BreakEvent event) {
-        if (event.isCanceled() || !(event.getPlayer() instanceof ServerPlayer player) || player.isCreative()) return;
+        if (event.isCanceled() || FIRING.get() || !(event.getPlayer() instanceof ServerPlayer player) || player.isCreative()) return;
         ServerLevel level = (ServerLevel) event.getLevel();
         BlockState state = event.getState();
         BlockPos origin = event.getPos();

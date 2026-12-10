@@ -142,6 +142,10 @@ public final class Durability {
         List<ItemStack> back = PENDING.remove(p.getUUID());
         if (back != null) for (ItemStack st : back) if (!p.getInventory().add(st)) p.drop(st, false);
         if (p.tickCount % 40 == 0) stripMending(p);
+        if (p.tickCount % 20 == 7) {
+            var inv = p.getInventory();
+            for (int i = 0; i < inv.getContainerSize(); i++) SmithData.fixName(inv.getItem(i));
+        }
     }
 
     @SubscribeEvent

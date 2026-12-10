@@ -100,5 +100,18 @@ public final class SmithData {
         if (p >= 7) stack.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true);
     }
 
+    /** 鍛冶台で進化すると「+4 ネザライトの刀」の名前が前のまま残るので、中身と合っていなければ付け直す */
+    public static void fixName(ItemStack stack) {
+        if (plus(stack) <= 0) return;
+        Component name = stack.get(DataComponents.ITEM_NAME);
+        if (name == null) return;
+        String want = stack.getItem().getDescriptionId();
+        for (Component c : name.getSiblings())
+            if (c.getContents() instanceof net.minecraft.network.chat.contents.TranslatableContents tc) {
+                if (!tc.getKey().equals(want)) refreshName(stack);
+                return;
+            }
+    }
+
     private SmithData() {}
 }
