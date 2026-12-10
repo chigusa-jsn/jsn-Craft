@@ -558,21 +558,35 @@ public class Airship extends Entity implements net.minecraft.world.entity.HasCus
         boolean down = client && AirshipInputBridge.down();
         boolean boost = client && hasFuel && boosterLevel() > 0 && AirshipInputBridge.boost();
         Double autoVy = null;
+        Vec3 autoSlide = null;   // 着陸のとき：向きを変えずに横すべりで近づく
         if (!sub && autoOn() && hasFuel && turn == 0 && fwd == 0 && !up && !down) {
-            // 自動操縦：ワープ地点へ向きを変えながら進む。遠いうちは高く飛び、近づいたら降りる
+            // 自動操縦：まず安全な高さまで上がってから、行き先へまっすぐ飛ぶ。着いたら回らずにまっすぐ降りる
             net.minecraft.core.BlockPos goal = entityData.get(AUTO_POS);
             double dx = goal.getX() + 0.5 - getX(), dz = goal.getZ() + 0.5 - getZ();
             double dist = Math.sqrt(dx * dx + dz * dz);
-            float want = (float) (Mth.atan2(-dx, dz) * Mth.RAD_TO_DEG);
-            float diff = Mth.wrapDegrees(want - getYRot());
-            setYRot(getYRot() + Mth.clamp(diff, -3F, 3F));
-            fwd = Math.abs(diff) < 30 ? (dist > 10 ? 1F : 0.35F) : 0.15F;
-            if (entityData.get(AUTO_GROUND)) {
-                // 座標だけ：遠いうちは今の高さのまま、近づいたら地面まで降りる
-                autoVy = horizontalCollision ? 0.2 : dist > 12 ? 0.0 : onGround() ? 0.0 : -0.15;
+            boolean ground = entityData.get(AUTO_GROUND);
+            if (dist > 12) {
+                // 巡航の高さ：この先の地形（読み込み済みの所だけ）より上。ワープ地点行きなら地点より上も
+                double cruise = terrainAhead(dx / dist, dz / dist, Math.min(64, dist)) + 10;
+                if (!ground) cruise = Math.max(cruise, goal.getY() + 12);
+                float want = (float) (Mth.atan2(-dx, dz) * Mth.RAD_TO_DEG);
+                float diff = Mth.wrapDegrees(want - getYRot());
+                setYRot(getYRot() + Mth.clamp(diff, -3F, 3F));
+                if (getY() < cruise - 3 || horizontalCollision) {
+                    // 低すぎる／ぶつかった：止まって上がる
+                    fwd = 0;
+                    autoVy = 0.25;
+                } else {
+                    fwd = Math.abs(diff) < 30 ? (dist > 40 ? 1F : 0.6F) : 0.15F;
+                    autoVy = getY() < cruise ? 0.12 : getY() > cruise + 12 && dist > 40 ? -0.08 : 0.0;
+                }
             } else {
-                double wantY = dist > 20 ? Math.max(goal.getY() + 12, getY()) : goal.getY() + 1;
-                autoVy = horizontalCollision ? 0.2 : Mth.clamp((wantY - getY()) * 0.1, -0.2, 0.2);
+                // 到着：向きはそのまま、横すべりで真上へ → まっすぐ降りる
+                fwd = 0;
+                autoSlide = dist < 0.4 ? Vec3.ZERO : new Vec3(dx, 0, dz).scale(Math.min(0.25, dist * 0.05) / dist);
+                if (dist > 2.5) autoVy = 0.0;
+                else if (ground) autoVy = onGround() ? 0.0 : -0.15;
+                else autoVy = Mth.clamp((goal.getY() + 1 - getY()) * 0.1, -0.15, 0.15);
             }
             turn = 0;
         }
@@ -591,7 +605,21 @@ public class Airship extends Entity implements net.minecraft.world.entity.HasCus
         }
         if (hasFuel) vy = autoVy != null ? autoVy : up ? 0.2 : down ? -0.2 : 0;
         else vy = onGround() ? 0 : -0.07;
+        if (autoSlide != null) dir = autoSlide;
         setDeltaMovement(Mth.lerp(boost ? 0.15 : 0.08, v.x, dir.x), Mth.lerp(0.25, v.y, vy), Mth.lerp(boost ? 0.15 : 0.08, v.z, dir.z));
+    }
+
+    /** 進む方向の地形のいちばん高い所（読み込み済みのチャンクだけ見る。読み込みを起こさない） */
+    private double terrainAhead(double ux, double uz, double len) {
+        int best = level().getMinBuildHeight();
+        for (double d = 0; d <= len; d += 6) {
+            for (int side = -1; side <= 1; side++) {
+                int x = Mth.floor(getX() + ux * d - uz * side * 3), z = Mth.floor(getZ() + uz * d + ux * side * 3);
+                if (!level().hasChunk(x >> 4, z >> 4)) continue;
+                best = Math.max(best, level().getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, x, z));
+            }
+        }
+        return best;
     }
 
     // ================= 船 =================
