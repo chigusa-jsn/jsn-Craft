@@ -369,8 +369,70 @@ public class JobScreen extends Screen {
         return !v.isUnlocked(n.id()) && v.isReachable(n) && v.points() >= n.cost() && v.level() >= n.minLevel();
     }
 
+    // ---- 計測（スキルボードで F8）：重さの原因を調べるための表示 ----
+    private static boolean diag;
+    private static int[] gpuQuery;
+    private static int gpuFrame;
+    private static double gpuMs, cpuMs;
+    private static int dLines, dNodes, dIcons, dTotal;
+
+    private static void gpuBegin() {
+        if (gpuQuery == null) gpuQuery = new int[]{org.lwjgl.opengl.GL15.glGenQueries(), org.lwjgl.opengl.GL15.glGenQueries()};
+        org.lwjgl.opengl.GL15.glBeginQuery(org.lwjgl.opengl.GL33.GL_TIME_ELAPSED, gpuQuery[gpuFrame & 1]);
+    }
+
+    private static void gpuEnd() {
+        org.lwjgl.opengl.GL15.glEndQuery(org.lwjgl.opengl.GL33.GL_TIME_ELAPSED);
+        int prev = gpuQuery[(gpuFrame + 1) & 1];
+        if (gpuFrame > 0 && org.lwjgl.opengl.GL15.glGetQueryObjecti(prev, org.lwjgl.opengl.GL15.GL_QUERY_RESULT_AVAILABLE) != 0) {
+            long ns = org.lwjgl.opengl.GL33.glGetQueryObjecti64(prev, org.lwjgl.opengl.GL15.GL_QUERY_RESULT);
+            gpuMs = gpuMs * 0.9 + ns / 1e6 * 0.1;
+        }
+        gpuFrame++;
+    }
+
+    private void renderDiag(GuiGraphics g) {
+        var mc = Minecraft.getInstance();
+        var w = mc.getWindow();
+        int limit = mc.options.framerateLimit().get();
+        String[] lines = {
+                "§e[計測] F8で閉じる",
+                "FPS " + mc.getFps() + "　上限 " + (limit >= 260 ? "無制限" : limit) + (mc.options.enableVsync().get() ? "（垂直同期オン）" : ""),
+                "画面 " + w.getWidth() + "×" + w.getHeight() + "　GUIの大きさ " + (int) w.getGuiScale(),
+                String.format("ボードを描く時間　CPU %.2fms　GPU %.2fms", cpuMs, gpuMs),
+                "パネル " + dNodes + "/" + dTotal + "　線 " + dLines + "　アイコン " + dIcons,
+                String.format("1秒あたりのGPU時間（ボード分）≒ %.0fms", gpuMs * mc.getFps()),
+                "GPU: " + com.mojang.blaze3d.platform.GlUtil.getRenderer()};
+        int x = 4, y = 4, wd = 0;
+        for (String l : lines) wd = Math.max(wd, font.width(l));
+        g.pose().pushPose();
+        g.pose().translate(0, 0, 400);
+        g.fill(x - 2, y - 2, x + wd + 2, y + lines.length * 10, 0xC0000000);
+        for (String l : lines) {
+            g.drawString(font, l, x, y, 0xFFFFFF, false);
+            y += 10;
+        }
+        g.pose().popPose();
+    }
+
+    @Override
+    public boolean keyPressed(int key, int scan, int mods) {
+        if (key == org.lwjgl.glfw.GLFW.GLFW_KEY_F8) {
+            diag = !diag;
+            return true;
+        }
+        return super.keyPressed(key, scan, mods);
+    }
+
     private void renderBoard(GuiGraphics g, BoardView v, int mouseX, int mouseY) {
         renderBoardHeader(g, v);
+        long cpu0 = System.nanoTime();
+        if (diag) {
+            g.flush();
+            gpuBegin();
+        }
+        dLines = dNodes = dIcons = 0;
+        dTotal = v.nodes().size();
 
         int areaL = left + 2, areaT = top + 44, areaR = left + panelW - 2, areaB = top + panelH - 20;
         int originX = (areaL + areaR) / 2 + (int) panX;
@@ -403,6 +465,7 @@ public class JobScreen extends Screen {
                 int bx = nodeX(v, originX, n), by = nodeY(v, originY, n);
                 if (Math.max(ax, bx) < visL - 2 || Math.min(ax, bx) > visR + 2
                         || Math.max(ay, by) < visT - 2 || Math.min(ay, by) > visB + 2) continue;
+                dLines++;
                 boolean lit = v.isUnlocked(n.id()) && v.isUnlocked(other.id());
                 int color = lit ? 0xFFFFC14D : 0xFF3A3A4A;
                 if (hex) straight(g, ax, ay, bx, by, color);
@@ -419,6 +482,7 @@ public class JobScreen extends Screen {
             int r = nodeRadius(v, n) + 2;
             if (cx + r < visL || cx - r > visR || cy + r < visT || cy - r > visB) continue;
             shown.add(n);
+            dNodes++;
             if (inArea && overNode(v, n, cx, cy, mx, my)) hovered = n;
         }
 
@@ -450,6 +514,7 @@ public class JobScreen extends Screen {
             if (n.masked() || n.icon().isEmpty()) continue;
             int cx = nodeX(v, originX, n), cy = nodeY(v, originY, n);
             ResourceLocation icon = n.icon().get();
+            dIcons++;
             if (SkillIcons.isCustom(icon)) SkillIcons.draw(g, icon, cx - 8, cy - 8);
             else {
                 ItemStack st = iconStack(icon);
@@ -489,8 +554,14 @@ public class JobScreen extends Screen {
 
         g.pose().popPose();
         g.disableScissor();
+        if (diag) {
+            g.flush();
+            gpuEnd();
+        }
+        cpuMs = cpuMs * 0.9 + (System.nanoTime() - cpu0) / 1e6 * 0.1;
 
-        g.drawString(font, "ドラッグで移動 / ホイールで拡大縮小 / クリックで解放", areaL + 6, top + panelH - 14, 0x666677);
+        g.drawString(font, "ドラッグで移動 / ホイールで拡大縮小 / クリックで解放" + (diag ? "" : "　§8F8：重さの計測"), areaL + 6, top + panelH - 14, 0x666677);
+        if (diag) renderDiag(g);
 
         if (hovered != null) {
             List<Component> tip = new ArrayList<>();
