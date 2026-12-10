@@ -381,11 +381,28 @@ public class RuneAltarScreen extends AbstractContainerScreen<RuneAltarMenu> {
             Map<String, Integer> runes = RuneData.runes(stack);
             if (!runes.isEmpty()) {
                 int at = Math.min(1, tip.size());
-                for (var e : runes.entrySet()) {
-                    Runes.Rune r = Runes.get(e.getKey());
-                    tip.add(at++, Component.literal("✦" + r.name() + " " + Runes.roman(e.getValue())).withStyle(ChatFormatting.LIGHT_PURPLE)
-                            .append(Component.literal("  " + r.effect().apply(e.getValue())).withStyle(ChatFormatting.DARK_PURPLE)));
+                if (net.minecraft.client.gui.screens.Screen.hasShiftDown()) {
+                    for (var e : runes.entrySet()) {
+                        Runes.Rune r = Runes.get(e.getKey());
+                        tip.add(at++, Component.literal("✦" + r.name() + " " + Runes.roman(e.getValue())).withStyle(ChatFormatting.LIGHT_PURPLE)
+                                .append(Component.literal("  " + r.effect().apply(e.getValue())).withStyle(ChatFormatting.DARK_PURPLE)));
+                    }
+                } else {
+                    // ふだんは名前だけ（3つずつ1行）。説明は Shift で
+                    StringBuilder sb = new StringBuilder();
+                    int n = 0;
+                    for (var e : runes.entrySet()) {
+                        Runes.Rune r = Runes.get(e.getKey());
+                        if (n > 0 && n % 3 == 0) {
+                            tip.add(at++, Component.literal(sb.toString()).withStyle(ChatFormatting.LIGHT_PURPLE));
+                            sb.setLength(0);
+                        }
+                        sb.append(sb.length() > 0 ? "　" : "").append("✦").append(r.name()).append(" ").append(Runes.roman(e.getValue()));
+                        n++;
+                    }
+                    if (sb.length() > 0) tip.add(at++, Component.literal(sb.toString()).withStyle(ChatFormatting.LIGHT_PURPLE));
                 }
+                ShiftHint.need = true;
             }
             List<Runes.Rune> by = Runes.byCatalyst(stack.getItem());
             if (!by.isEmpty()) {
