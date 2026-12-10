@@ -273,7 +273,23 @@ public class WorkshopScreen extends Screen {
             g.renderItem(s, left + 8, y + 3);
             if (mx >= left + 8 && mx < left + 24 && my >= y + 3 && my < y + 19) hover = s;
             g.drawString(font, s.getHoverName().getString(), left + 28, y + 1, 0xFFFFFF, false);
-            g.drawString(font, font.plainSubstrByWidth(needText(o), W - 84), left + 28, y + 12, 0xFFFFFF, false);
+            // お金は名前の行の右に（素材の行が長くても見切れないように）
+            if (o.has("chips")) {
+                String coin = "§e" + com.chigusa.jsncraft.casino.Money.text(o.get("chips").getAsInt());
+                g.drawString(font, coin, left + W - 52 - font.width(coin), y + 1, 0xFFFFFF, false);
+            }
+            // 素材の行：入りきらなければ少し小さくする
+            String need = needText(o);
+            int room = W - 84, wdt = font.width(need);
+            if (wdt <= room) g.drawString(font, need, left + 28, y + 12, 0xFFFFFF, false);
+            else {
+                float k = Math.max(0.6F, room / (float) wdt);
+                g.pose().pushPose();
+                g.pose().translate(left + 28, y + 12 + (1 - k) * 4, 0);
+                g.pose().scale(k, k, 1);
+                g.drawString(font, k > 0.6F ? need : font.plainSubstrByWidth(need, (int) (room / k)), 0, 0, 0xFFFFFF, false);
+                g.pose().popPose();
+            }
         }
         if (!hover.isEmpty()) g.renderTooltip(font, hover, mx, my);
     }
@@ -295,8 +311,7 @@ public class WorkshopScreen extends Screen {
             int n = x.get("n").getAsInt(), have = x.has("have") ? x.get("have").getAsInt() : n;
             sb.append(have >= n ? "§a" : "§c").append(name).append(Math.min(have, 999)).append("/").append(n).append(" ");
         }
-        if (o.has("chips")) sb.append("§e").append(com.chigusa.jsncraft.casino.Money.text(o.get("chips").getAsInt()));
-        return sb.toString();
+        return sb.toString().trim();
     }
 
     @Override
