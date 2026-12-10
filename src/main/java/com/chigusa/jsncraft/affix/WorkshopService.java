@@ -25,7 +25,7 @@ import java.util.List;
 import java.util.Set;
 
 /**
- * 工房の親方：手に持った職業装備を
+ * 工房の親方：持っている職業装備（一覧から選ぶ）を
  * ・鑑定（未鑑定 → レア度と能力が決まる。お金 10×段階）
  * ・かけらにする（レア度と段階でもらえる数が変わる）
  * ・振り直す（能力を1つ、同じレア度で引き直す。かけら8個）
@@ -45,7 +45,42 @@ public final class WorkshopService {
         send(p, true, null);
     }
 
+    /** 一覧で選んでいる持ち物の場所（人ごと） */
+    private static final java.util.Map<java.util.UUID, Integer> SELECTED = new java.util.concurrent.ConcurrentHashMap<>();
+
+    /** 工房で扱えるもの：職業装備か未鑑定品 */
+    public static boolean isTarget(ItemStack s) {
+        return !s.isEmpty() && (s.getItem() instanceof UnidentifiedItem || Affixes.gearOf(s.getItem()) != null);
+    }
+
+    /** 選んでいる場所。選んだ物がなくなっていたら、手に持った物か一番最初の装備 */
+    private static int slot(ServerPlayer p) {
+        Inventory inv = p.getInventory();
+        Integer sel = SELECTED.get(p.getUUID());
+        if (sel != null && sel >= 0 && sel < inv.getContainerSize() && isTarget(inv.getItem(sel))) return sel;
+        if (isTarget(inv.getItem(inv.selected))) return inv.selected;
+        for (int i = 0; i < inv.getContainerSize(); i++) if (isTarget(inv.getItem(i))) return i;
+        return -1;
+    }
+
+    private static ItemStack target(ServerPlayer p) {
+        int i = slot(p);
+        return i < 0 ? ItemStack.EMPTY : p.getInventory().getItem(i);
+    }
+
+    /** 手に入れた物を選び直す（鑑定で中身が出てきたとき） */
+    private static void selectSame(ServerPlayer p, ItemStack like) {
+        Inventory inv = p.getInventory();
+        for (int i = 0; i < inv.getContainerSize(); i++)
+            if (ItemStack.isSameItemSameComponents(inv.getItem(i), like)) { SELECTED.put(p.getUUID(), i); return; }
+    }
+
     public static void handle(ServerPlayer p, int action, int arg, String item) {
+        if (action == 5) {
+            if (arg >= 0 && arg < p.getInventory().getContainerSize() && isTarget(p.getInventory().getItem(arg))) SELECTED.put(p.getUUID(), arg);
+            send(p, false, null);
+            return;
+        }
         String msg = switch (action) {
             case 0 -> appraise(p);
             case 1 -> shard(p);
@@ -60,7 +95,7 @@ public final class WorkshopService {
     // ---------------- 操作 ----------------
 
     private static String appraise(ServerPlayer p) {
-        ItemStack s = p.getMainHandItem();
+        ItemStack s = target(p);
         if (s.getItem() instanceof UnidentifiedItem ui) {
             UnidentifiedItem.Info info = UnidentifiedItem.info(s);
             int cost = UnidentifiedItem.cost(info);
@@ -71,12 +106,14 @@ public final class WorkshopService {
             int r = Affixes.rollWithPity(p, w);
             Affixes.write(gear, Affixes.roll(p.getRandom(), ui.kind, r));
             s.shrink(1);
+            ItemStack like = gear.copy();
             give(p, gear);
+            selectSame(p, like);
             celebrate(p, gear, r, "鑑定");
             return "§a鑑定した！ → " + gear.getHoverName().getString() + "（" + Affixes.RARITY_NAME[r] + "）";
         }
         Affixes.Gear g = Affixes.gearOf(s.getItem());
-        if (g == null || !Affixes.isUnidentified(s)) return "§c未鑑定の職業装備を手に持ってね";
+        if (g == null || !Affixes.isUnidentified(s)) return "§c未鑑定の装備を選んでね";
         if (!Money.pay(p, appraiseCost(g.tier()))) return "§cお金が足りない（チップ" + appraiseCost(g.tier()) + "枚分）";
         int r = Affixes.rollWithPity(p, Affixes.weightsFor(s));
         Affixes.write(s, Affixes.roll(p.getRandom(), g.kind(), r));
@@ -85,9 +122,9 @@ public final class WorkshopService {
     }
 
     private static String shard(ServerPlayer p) {
-        ItemStack s = p.getMainHandItem();
+        ItemStack s = target(p);
         Affixes.Gear g = Affixes.gearOf(s.getItem());
-        if (g == null) return "§c職業装備を手に持ってね";
+        if (g == null) return "§c職業装備を選んでね";
         Affixes.Data d = Affixes.read(s);
         int rarity = d == null || d.unidentified() ? 0 : d.rarity();
         int n = SHARD_YIELD[rarity] * g.tier();
@@ -98,9 +135,9 @@ public final class WorkshopService {
     }
 
     private static String reroll(ServerPlayer p, int index) {
-        ItemStack s = p.getMainHandItem();
+        ItemStack s = target(p);
         Affixes.Data d = Affixes.read(s);
-        if (!Affixes.isGear(s) || d == null || d.unidentified()) return "§c鑑定ずみの職業装備を手に持ってね";
+        if (!Affixes.isGear(s) || d == null || d.unidentified()) return "§c鑑定ずみの職業装備を選んでね";
         if (index < 0 || index >= d.affixes().size()) return "§c振り直す能力を選んでね";
         if (count(p) < REROLL_SHARDS) return "§cかけらが足りない（" + REROLL_SHARDS + "個）";
         Affixes.Rolled old = d.affixes().get(index);
@@ -119,9 +156,9 @@ public final class WorkshopService {
     }
 
     private static String upgrade(ServerPlayer p) {
-        ItemStack s = p.getMainHandItem();
+        ItemStack s = target(p);
         Affixes.Data d = Affixes.read(s);
-        if (!Affixes.isGear(s) || d == null || d.unidentified()) return "§c鑑定ずみの職業装備を手に持ってね";
+        if (!Affixes.isGear(s) || d == null || d.unidentified()) return "§c鑑定ずみの職業装備を選んでね";
         if (d.rarity() >= Affixes.LEGEND) return "§eもうレジェンドだ！";
         int cost = UPGRADE_SHARDS[d.rarity()];
         if (count(p) < cost) return "§cかけらが足りない（" + cost + "個）";
@@ -249,9 +286,23 @@ public final class WorkshopService {
 
     private static void send(ServerPlayer p, boolean open, String msg) {
         JsonObject o = new JsonObject();
-        ItemStack s = p.getMainHandItem();
+        ItemStack s = target(p);
         Affixes.Gear g = Affixes.gearOf(s.getItem());
         o.addProperty("shards", count(p));
+        int sel = slot(p);
+        o.addProperty("slot", sel);
+        JsonArray list = new JsonArray();
+        Inventory inv = p.getInventory();
+        for (int i = 0; i < inv.getContainerSize(); i++) {
+            ItemStack it = inv.getItem(i);
+            if (!isTarget(it)) continue;
+            JsonObject e = new JsonObject();
+            e.addProperty("slot", i);
+            Affixes.Data dd = it.getItem() instanceof UnidentifiedItem ? null : Affixes.read(it);
+            e.addProperty("r", it.getItem() instanceof UnidentifiedItem || dd != null && dd.unidentified() ? -2 : dd == null ? -1 : dd.rarity());
+            list.add(e);
+        }
+        o.add("items", list);
         if (s.getItem() instanceof UnidentifiedItem) {
             UnidentifiedItem.Info info = UnidentifiedItem.info(s);
             JsonObject h = new JsonObject();
@@ -306,15 +357,22 @@ public final class WorkshopService {
             c.addProperty("item", BuiltInRegistries.ITEM.getKey(cg.item()).toString());
             c.addProperty("style", cg.style().jobName);
             c.addProperty("ok", hasAll(p, ings));
-            StringBuilder sb = new StringBuilder();
+            // 素材の名前はサーバーだと英語になるので、アイテムIDだけ送って画面側で名前にする
             java.util.Map<String, Integer> need = new java.util.LinkedHashMap<>();
             for (Ingredient i : ings) {
                 ItemStack[] items = i.getItems();
-                String name = items.length == 0 ? "?" : items[0].getHoverName().getString();
-                need.merge(name, 2, Integer::sum);
+                String id = items.length == 0 ? "minecraft:barrier" : BuiltInRegistries.ITEM.getKey(items[0].getItem()).toString();
+                need.merge(id, 2, Integer::sum);
             }
-            for (var e : need.entrySet()) sb.append(sb.length() > 0 ? "、" : "").append(e.getKey()).append("×").append(e.getValue());
-            c.addProperty("cost", sb + "、チップ" + CRAFT_CHIPS + "枚分");
+            JsonArray na = new JsonArray();
+            for (var e : need.entrySet()) {
+                JsonObject x = new JsonObject();
+                x.addProperty("item", e.getKey());
+                x.addProperty("n", e.getValue());
+                na.add(x);
+            }
+            c.add("need", na);
+            c.addProperty("chips", CRAFT_CHIPS);
             craft.add(c);
         }
         o.add("craft", craft);
