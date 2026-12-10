@@ -68,6 +68,7 @@ public final class GadaboutSkills {
     // ================= 拾い物上手：ブロックを壊すと、たまにお宝 =================
     @SubscribeEvent
     public static void onBreak(BlockEvent.BreakEvent event) {
+        if (com.chigusa.jsncraft.mining.MiningService.probing()) return;   // 保護の確認だけのイベント
         if (!(event.getPlayer() instanceof ServerPlayer p) || p.isCreative()) return;
         SkillDefinition s = SkillService.passive(p, "gad_finder");
         if (s == null) return;

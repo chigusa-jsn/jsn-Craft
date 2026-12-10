@@ -86,6 +86,7 @@ public final class MagicEvents {
     /** マンドラゴラを抜くと叫ぶ：近くの人はクラクラ（耕し手・調合師は慣れているので平気） */
     @SubscribeEvent
     public static void onBreak(net.neoforged.neoforge.event.level.BlockEvent.BreakEvent event) {
+        if (com.chigusa.jsncraft.mining.MiningService.probing()) return;   // 保護の確認だけのイベント
         var crop = com.chigusa.jsncraft.farming.ModCrops.CROP_BLOCKS.get("mandrake");
         if (crop == null || !event.getState().is(crop.get()) || !(event.getLevel() instanceof net.minecraft.server.level.ServerLevel level)) return;
         var pos = event.getPos();

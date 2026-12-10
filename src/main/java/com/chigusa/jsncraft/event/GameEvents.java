@@ -68,6 +68,7 @@ public final class GameEvents {
 
     @SubscribeEvent
     public static void onBlockBreak(BlockEvent.BreakEvent event) {
+        if (com.chigusa.jsncraft.mining.MiningService.probing()) return;   // 保護の確認だけのイベント
         if (event.getPlayer() instanceof ServerPlayer player && !player.isCreative()) {
             awardBreak(player, event.getState(), hasSilkTouch(player));
         }

@@ -49,6 +49,7 @@ public final class StatEvents {
     /** 道具の長持ち：ブロックを壊したとき、確率で減った耐久を1戻す */
     @SubscribeEvent
     public static void onToolUse(net.neoforged.neoforge.event.level.BlockEvent.BreakEvent event) {
+        if (com.chigusa.jsncraft.mining.MiningService.probing()) return;   // 保護の確認だけのイベント
         if (!(event.getPlayer() instanceof ServerPlayer player) || player.isCreative()) return;
         ItemStack tool = player.getMainHandItem();
         if (!tool.isDamageableItem()) return;

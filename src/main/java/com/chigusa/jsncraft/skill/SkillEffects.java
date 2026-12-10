@@ -489,6 +489,7 @@ public final class SkillEffects {
             var state = level.getBlockState(p);
             if (!state.is(net.minecraft.tags.BlockTags.LEAVES)) continue;
             if (p.distSqr(c) > (r + 3) * (r + 3)) continue;
+            if (!com.chigusa.jsncraft.mining.MiningService.mayBreak(player, p.immutable())) continue;
             level.destroyBlock(p.immutable(), true, player);
             count++;
         }
@@ -595,6 +596,7 @@ public final class SkillEffects {
                 }
                 var st = level.getBlockState(p);
                 if (!st.is(net.minecraft.tags.BlockTags.LOGS)) continue;
+                if (!com.chigusa.jsncraft.mining.MiningService.mayBreak(player, p)) continue;
                 level.destroyBlock(p, true, player);
                 com.chigusa.jsncraft.job.JobService.onAction(player, rule -> rule.action().equals("break_block") && rule.matchesBlock(st));
                 com.chigusa.jsncraft.quest.QuestService.onBreak(player, st);

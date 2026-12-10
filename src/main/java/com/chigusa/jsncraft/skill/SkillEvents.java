@@ -230,6 +230,7 @@ public final class SkillEvents {
     /** 一刀伐採：しゃがみながら原木を切ると、つながった原木を丸ごと倒す（1本ごとにスタミナを使う） */
     @SubscribeEvent
     public static void onBreak(BlockEvent.BreakEvent event) {
+        if (com.chigusa.jsncraft.mining.MiningService.probing()) return;   // 保護の確認だけのイベント
         if (!(event.getPlayer() instanceof ServerPlayer player) || player.isCreative()) return;
         BlockState state = event.getState();
         if (!state.is(BlockTags.LOGS)) return;
@@ -248,6 +249,7 @@ public final class SkillEvents {
                     break;
                 }
                 BlockState s = level.getBlockState(pos);
+                if (!com.chigusa.jsncraft.mining.MiningService.mayBreak(player, pos)) continue;
                 level.destroyBlock(pos, true, player);
                 // 経験値と依頼も、1本ずつ数える
                 JobService.onAction(player, rule -> rule.action().equals("break_block") && rule.matchesBlock(s));
@@ -295,6 +297,7 @@ public final class SkillEvents {
     /** 年輪：原木を続けて切るほど、職業経験値のおまけが増える（3秒あくとリセット） */
     @SubscribeEvent
     public static void onLogStreak(BlockEvent.BreakEvent event) {
+        if (com.chigusa.jsncraft.mining.MiningService.probing()) return;   // 保護の確認だけのイベント
         if (!(event.getPlayer() instanceof ServerPlayer player) || player.isCreative()) return;
         if (!event.getState().is(BlockTags.LOGS)) return;
         SkillDefinition rings = SkillService.passive(player, "streak_xp");

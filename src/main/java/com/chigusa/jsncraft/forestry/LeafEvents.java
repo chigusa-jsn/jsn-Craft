@@ -33,6 +33,7 @@ public final class LeafEvents {
 
     @SubscribeEvent
     public static void onBreak(BlockEvent.BreakEvent event) {
+        if (com.chigusa.jsncraft.mining.MiningService.probing()) return;   // 保護の確認だけのイベント
         if (busy || !(event.getPlayer() instanceof ServerPlayer p) || p.isCreative()) return;
         if (!event.getState().is(BlockTags.LEAVES)) return;
         int lv = JobLevels.lumberjack(p);
@@ -47,6 +48,7 @@ public final class LeafEvents {
         busy = true;
         try {
             for (BlockPos pos : leaves) {
+                if (p instanceof net.minecraft.server.level.ServerPlayer sp && !com.chigusa.jsncraft.mining.MiningService.mayBreak(sp, pos)) continue;
                 level.destroyBlock(pos, true, p);
                 dropLeaves(level, pos, lv, p);
             }

@@ -310,6 +310,7 @@ public final class UpperSkills {
 
     @SubscribeEvent
     public static void onBreak(BlockEvent.BreakEvent event) {
+        if (com.chigusa.jsncraft.mining.MiningService.probing()) return;   // 保護の確認だけのイベント
         if (!(event.getPlayer() instanceof ServerPlayer p) || p.isCreative() || !(event.getLevel() instanceof ServerLevel level)) return;
         BlockState st = event.getState();
         BlockPos pos = event.getPos();

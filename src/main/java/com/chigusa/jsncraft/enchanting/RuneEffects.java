@@ -411,6 +411,7 @@ public final class RuneEffects {
     /** 範囲掘り・鉱脈 */
     @SubscribeEvent(priority = EventPriority.LOW)
     public static void onBreak(BlockEvent.BreakEvent event) {
+        if (com.chigusa.jsncraft.mining.MiningService.probing()) return;   // 保護の確認だけのイベント
         if (event.isCanceled() || BREAKING.get() || !(event.getPlayer() instanceof ServerPlayer player) || player.isCreative()) return;
         ItemStack tool = player.getMainHandItem();
         Map<String, Integer> runes = RuneData.runes(tool);

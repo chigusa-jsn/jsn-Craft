@@ -162,6 +162,7 @@ public final class Durability {
 
     @SubscribeEvent
     public static void onBreakBlock(BlockEvent.BreakEvent event) {
+        if (com.chigusa.jsncraft.mining.MiningService.probing()) return;   // 保護の確認だけのイベント
         if (event.getPlayer() instanceof ServerPlayer p) guard(p, p.getMainHandItem(), 3);
     }
 

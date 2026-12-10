@@ -28,6 +28,7 @@ public final class ToolEvents {
 
     @SubscribeEvent
     public static void onBreak(BlockEvent.BreakEvent event) {
+        if (com.chigusa.jsncraft.mining.MiningService.probing()) return;   // 保護の確認だけのイベント
         if (busy || !(event.getPlayer() instanceof ServerPlayer p) || !p.isShiftKeyDown()) return;
         ItemStack tool = p.getMainHandItem();
         if (!area(tool)) return;
@@ -52,6 +53,7 @@ public final class ToolEvents {
                 float h = s.getDestroySpeed(level, t);
                 if (s.isAir() || h < 0 || h > hard + 1.5F || !tool.isCorrectToolForDrops(s)) continue;
                 if (!p.mayInteract(level, t)) continue;
+                if (p instanceof net.minecraft.server.level.ServerPlayer sp && !com.chigusa.jsncraft.mining.MiningService.mayBreak(sp, t)) continue;
                 level.destroyBlock(t, true, p);
                 broken++;
             }

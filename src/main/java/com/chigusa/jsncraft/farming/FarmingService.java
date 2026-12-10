@@ -180,6 +180,7 @@ public final class FarmingService {
     /** 実った作物を収穫する（右クリック収穫・大鎌の一閃）。植え直せる物は植え直す */
     public static boolean harvest(ServerPlayer player, BlockPos pos) {
         ServerLevel level = player.serverLevel();
+        if (!com.chigusa.jsncraft.mining.MiningService.mayBreak(player, pos)) return false;
         BlockState st = level.getBlockState(pos);
         if (!isMature(level, pos, st) || !player.mayInteract(level, pos)) return false;
         ItemStack tool = player.getMainHandItem();
@@ -233,6 +234,7 @@ public final class FarmingService {
     /** ふつうに壊して収穫したとき（経験値・おまけ） */
     @SubscribeEvent(priority = EventPriority.LOW)
     public static void onBreak(BlockEvent.BreakEvent event) {
+        if (com.chigusa.jsncraft.mining.MiningService.probing()) return;   // 保護の確認だけのイベント
         if (event.isCanceled() || !(event.getPlayer() instanceof ServerPlayer player)) return;
         ServerLevel level = (ServerLevel) event.getLevel();
         if (isMature(level, event.getPos(), event.getState())) {

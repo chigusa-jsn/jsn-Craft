@@ -100,17 +100,28 @@ public final class MiningService {
     /** breakBlock が出した BreakEvent か（まとめ掘りが連鎖しないように） */
     private static final ThreadLocal<Boolean> FIRING = ThreadLocal.withInitial(() -> false);
 
+    /** いま出しているのが「壊していいか聞くだけ」の BreakEvent か。経験値・連鎖などの処理はこれを見て何もしない */
+    public static boolean probing() {
+        return FIRING.get();
+    }
+
+    /** ほかの仕組みの保護（ダンジョン・試練の塔・土地の保護など）に、ここを壊していいか聞く */
+    public static boolean mayBreak(ServerPlayer player, BlockPos pos) {
+        ServerLevel level = player.serverLevel();
+        if (!player.mayInteract(level, pos)) return false;
+        FIRING.set(true);
+        try {
+            return !net.neoforged.neoforge.common.CommonHooks.fireBlockBreak(level, player.gameMode.getGameModeForPlayer(), player, pos, level.getBlockState(pos)).isCanceled();
+        } finally {
+            FIRING.set(false);
+        }
+    }
+
     public static boolean breakBlock(ServerPlayer player, BlockPos pos, boolean silk) {
         ServerLevel level = player.serverLevel();
         BlockState st = level.getBlockState(pos);
         if (st.isAir() || st.getDestroySpeed(level, pos) < 0 || !player.mayInteract(level, pos)) return false;
-        // ほかの仕組みの保護（ダンジョン・試練の塔・土地の保護など）に聞く。自分のイベントには反応しないように印をつける
-        FIRING.set(true);
-        try {
-            if (net.neoforged.neoforge.common.CommonHooks.fireBlockBreak(level, player.gameMode.getGameModeForPlayer(), player, pos, st).isCanceled()) return false;
-        } finally {
-            FIRING.set(false);
-        }
+        if (!mayBreak(player, pos)) return false;
         BlockEntity be = level.getBlockEntity(pos);
         ItemStack tool = player.getMainHandItem();
         boolean drops = !player.isCreative() && player.hasCorrectToolForDrops(st);
@@ -127,7 +138,7 @@ public final class MiningService {
 
     @SubscribeEvent(priority = EventPriority.LOW)
     public static void onBreak(BlockEvent.BreakEvent event) {
-        if (event.isCanceled() || FIRING.get() || !(event.getPlayer() instanceof ServerPlayer player) || player.isCreative()) return;
+        if (event.isCanceled() || probing() || !(event.getPlayer() instanceof ServerPlayer player) || player.isCreative()) return;
         ServerLevel level = (ServerLevel) event.getLevel();
         BlockState state = event.getState();
         BlockPos origin = event.getPos();
