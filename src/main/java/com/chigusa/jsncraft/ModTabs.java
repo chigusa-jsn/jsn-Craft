@@ -66,8 +66,15 @@ public final class ModTabs {
                 out.accept(com.chigusa.jsncraft.affix.ModAffix.WORKSHOP_MASTER_EGG.get());
                 out.accept(com.chigusa.jsncraft.fishing.FishShopReg.FISHMONGER_EGG.get());
                 out.accept(com.chigusa.jsncraft.affix.ModAffix.SHARD.get());
-                out.accept(com.chigusa.jsncraft.affix.ModAffix.UNID_ARMOR.get());
-                out.accept(com.chigusa.jsncraft.affix.ModAffix.UNID_WEAPON.get());
+                // 未鑑定品：拾える場所・段階ごと（防具・武器）
+                Object[][] unids = {
+                        {"overworld", 1, 2, 0}, {"nether", 2, 3, 0}, {"end", 3, 4, 0}, {"dungeon", 2, 4, 0},
+                        {"boss", 3, 4, 0}, {"boss", 4, 5, 0}, {"boss", 5, 6, 0},
+                        {"tower_overworld", 1, 2, 1}, {"tower_nether", 2, 3, 1}, {"tower_end", 3, 4, 1},
+                        {"ominous_overworld", 1, 2, 2}, {"ominous_nether", 2, 3, 2}, {"ominous_end", 3, 4, 2}};
+                for (boolean armor : new boolean[]{true, false})
+                    for (Object[] u : unids)
+                        out.accept(com.chigusa.jsncraft.affix.UnidentifiedItem.make(armor, (String) u[0], (Integer) u[1], (Integer) u[2], (Integer) u[3]));
                 for (var k : com.chigusa.jsncraft.rare.RareKind.values())
                     net.minecraft.core.registries.BuiltInRegistries.ITEM.getOptional(com.chigusa.jsncraft.JsnCraft.id(k.id + "_spawn_egg")).ifPresent(out::accept);
                 out.accept(ModEntities.OBLIVION_ORB.get());
