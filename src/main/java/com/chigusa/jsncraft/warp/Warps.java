@@ -124,7 +124,7 @@ public final class Warps {
         }
         if (pt.cost > 0 && !op && !p.getAbilities().instabuild) {
             if (!Money.pay(p, pt.cost)) {
-                p.displayClientMessage(Component.literal("お金が足りない（" + pt.cost + " 必要）").withStyle(ChatFormatting.RED), true);
+                p.displayClientMessage(Component.literal("お金が足りない（" + Money.text(pt.cost) + " 必要）").withStyle(ChatFormatting.RED), true);
                 return;
             }
         }

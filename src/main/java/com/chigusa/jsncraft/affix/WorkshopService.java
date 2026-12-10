@@ -99,7 +99,7 @@ public final class WorkshopService {
         if (s.getItem() instanceof UnidentifiedItem ui) {
             UnidentifiedItem.Info info = UnidentifiedItem.info(s);
             int cost = UnidentifiedItem.cost(info);
-            if (!Money.pay(p, cost)) return "§cお金が足りない（チップ" + cost + "枚分）";
+            if (!Money.pay(p, cost)) return "§cお金が足りない（" + Money.text(cost) + "）";
             ItemStack gear = Affixes.pickGear(p.getRandom(), ui.kind, info.lo(), info.hi(), AffixDrops.favor(p));
             if (gear.isEmpty()) return "§c中身が見つからなかった…";
             int[] w = info.src() == 2 ? Affixes.OMINOUS_WEIGHT : info.src() == 1 ? Affixes.TOWER_WEIGHT : Affixes.RARITY_WEIGHT;
@@ -114,7 +114,7 @@ public final class WorkshopService {
         }
         Affixes.Gear g = Affixes.gearOf(s.getItem());
         if (g == null || !Affixes.isUnidentified(s)) return "§c未鑑定の装備を選んでね";
-        if (!Money.pay(p, appraiseCost(g.tier()))) return "§cお金が足りない（チップ" + appraiseCost(g.tier()) + "枚分）";
+        if (!Money.pay(p, appraiseCost(g.tier()))) return "§cお金が足りない（" + Money.text(appraiseCost(g.tier())) + "）";
         int r = Affixes.rollWithPity(p, Affixes.weightsFor(s));
         Affixes.write(s, Affixes.roll(p.getRandom(), g.kind(), r));
         celebrate(p, s, r, "鑑定");
@@ -191,7 +191,7 @@ public final class WorkshopService {
         List<Ingredient> ings = ingredients(p, item);
         if (ings == null) return "§c作り方が見つからない";
         if (!hasAll(p, ings)) return "§c素材が足りない（ふつうの作り方の2倍）";
-        if (Money.walletInChips(p) < CRAFT_CHIPS) return "§cお金が足りない（チップ" + CRAFT_CHIPS + "枚分）";
+        if (Money.walletInChips(p) < CRAFT_CHIPS) return "§cお金が足りない（" + Money.text(CRAFT_CHIPS) + "）";
         if (!Money.pay(p, CRAFT_CHIPS)) return "§cお金が足りない";
         consumeAll(p, ings);
         ItemStack s = new ItemStack(item);

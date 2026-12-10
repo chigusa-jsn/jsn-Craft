@@ -100,6 +100,6 @@ public class UnidentifiedItem extends Item {
                 .append(Component.literal("（段階" + (i.lo() == i.hi() ? String.valueOf(i.lo()) : i.lo() + "〜" + i.hi()) + "）").withStyle(ChatFormatting.DARK_GRAY)));
         if (i.src() == 2) tip.add(Component.literal("レア度がとても出やすい").withStyle(ChatFormatting.RED));
         else if (i.src() == 1) tip.add(Component.literal("レア度が少し出やすい").withStyle(ChatFormatting.YELLOW));
-        tip.add(Component.literal("工房の親方で鑑定：チップ" + cost(i) + "枚分").withStyle(ChatFormatting.DARK_GRAY));
+        tip.add(Component.literal("工房の親方で鑑定：" + com.chigusa.jsncraft.casino.Money.text(cost(i))).withStyle(ChatFormatting.DARK_GRAY));
     }
 }

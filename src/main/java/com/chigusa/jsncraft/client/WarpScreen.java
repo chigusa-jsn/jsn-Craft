@@ -68,7 +68,7 @@ public class WarpScreen extends Screen {
             g.drawString(font, e.name(), x + 7, y + 2, 0xFFFFFFFF, false);
             String sub = e.label() + "  (" + e.x() + ", " + e.y() + ", " + e.z() + ")" + (e.dim().equals(data.here()) ? "" : "  ※別のディメンション");
             g.drawString(font, sub, x + 7, y + 11, 0xFF9AB8C8, false);
-            String cost = e.cost() > 0 ? "使用料 " + e.cost() : "無料";
+            String cost = e.cost() > 0 ? "使用料 " + com.chigusa.jsncraft.casino.Money.text(e.cost()) : "無料";
             g.drawString(font, cost, x + W - 16 - font.width(cost), y + 2, e.cost() > 0 ? 0xFFFFD060 : 0xFF80E080, false);
         }
         int max = Math.max(0, data.entries().size() - rows);

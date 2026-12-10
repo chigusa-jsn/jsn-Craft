@@ -44,7 +44,7 @@ public class FishShopScreen extends AbstractContainerScreen<FishShopMenu> {
     @Override
     protected void renderLabels(GuiGraphics g, int mx, int my) {
         g.drawString(font, title, 8, 5, 0xFFF0F0E0, false);
-        g.drawString(font, String.format("合計：鉄コイン %.1f 枚", menu.total()), 8, 16, 0xFFFFE080, false);
+        g.drawString(font, "合計：" + com.chigusa.jsncraft.casino.Money.text((long) menu.total()), 8, 16, 0xFFFFE080, false);
         ResourceLocation today = FishShop.todaysFish();
         if (today != null) g.drawString(font, "§b今日の目玉：", 56, 5, 0xFFFFFFFF, false);
         g.drawString(font, playerInventoryTitle, 8, inventoryLabelY, 0xFF2A2A2A, false);

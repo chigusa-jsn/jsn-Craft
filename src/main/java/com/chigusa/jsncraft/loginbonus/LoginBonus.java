@@ -173,7 +173,7 @@ public final class LoginBonus {
 
     public static String label(Reward r) {
         return switch (r.kind()) {
-            case "money" -> Money.hasLightman() ? "お金（鉄コイン " + r.count() + " 枚分）" : "エメラルド ×" + Math.max(1, r.count() / Money.CHIPS_PER_EMERALD);
+            case "money" -> Money.hasLightman() ? "お金（" + Money.text(r.count()) + "）" : "エメラルド ×" + Math.max(1, r.count() / Money.CHIPS_PER_EMERALD);
             case "title" -> "肩書チケット《" + r.id() + "》";
             default -> {
                 ItemStack st = icon(r);

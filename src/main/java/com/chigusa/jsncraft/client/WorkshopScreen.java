@@ -83,7 +83,7 @@ public class WorkshopScreen extends Screen {
         boolean rolled = h.get("rolled").getAsBoolean();
         if (unid || !rolled) {
             if (unid) {
-                addRenderableWidget(Button.builder(Component.literal("鑑定する（チップ" + h.get("appraise").getAsInt() + "枚分）"), b -> act(0, 0, null))
+                addRenderableWidget(Button.builder(Component.literal("鑑定する（" + com.chigusa.jsncraft.casino.Money.text(h.get("appraise").getAsInt()) + "）"), b -> act(0, 0, null))
                         .bounds(bx, y, 140, 18).build());
             }
         } else {
@@ -200,7 +200,7 @@ public class WorkshopScreen extends Screen {
     public void render(GuiGraphics g, int mx, int my, float pt) {
         super.render(g, mx, my, pt);
         g.drawString(font, "§l工房の親方", left + 8, top + 6, 0xFFE8C88A, false);
-        String foot = "装備のかけら §f" + num("shards") + "§7 個　天井 §f" + num("pity") + "/" + num("pityMax") + "§7　お金 §fチップ" + num("money") + "枚分";
+        String foot = "装備のかけら §f" + num("shards") + "§7 個　天井 §f" + num("pity") + "/" + num("pityMax") + "§7　お金 §f" + com.chigusa.jsncraft.casino.Money.text(state.has("money") ? state.get("money").getAsLong() : 0);
         g.drawString(font, "§7" + foot, left + 8, top + H - 14, 0xFFFFFF, false);
         if (state.has("msg")) g.drawString(font, state.get("msg").getAsString(), left + 8, top + H - 28, 0xFFFFFF, false);
         if (tab == 0) {
@@ -269,7 +269,7 @@ public class WorkshopScreen extends Screen {
             String name = id == null ? "?" : new ItemStack(BuiltInRegistries.ITEM.get(id)).getHoverName().getString();
             sb.append(sb.length() > 0 ? "、" : "").append(name).append("×").append(x.get("n").getAsInt());
         }
-        if (o.has("chips")) sb.append(sb.length() > 0 ? "、" : "").append("チップ").append(o.get("chips").getAsInt()).append("枚分");
+        if (o.has("chips")) sb.append(sb.length() > 0 ? "、" : "").append(com.chigusa.jsncraft.casino.Money.text(o.get("chips").getAsInt()));
         else if (o.has("cost")) return o.get("cost").getAsString();
         return sb.toString();
     }

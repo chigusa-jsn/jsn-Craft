@@ -25,6 +25,27 @@ public final class Money {
     /** ライトマンがないとき：エメラルド1個 ＝ チップ10枚 */
     public static final int CHIPS_PER_EMERALD = 10;
 
+    private static final String[] COIN_NAME = {"銅", "鉄", "金", "エメラルド", "ダイヤ", "ネザライト"};
+
+    /** チップ chips 枚分の金額をコインで書く（例：30 → 「金コイン3枚」、25 → 「金コイン2枚・鉄コイン5枚」）。大きいほうから2種類まで */
+    public static String text(long chips) {
+        if (!hasLightman()) return "エメラルド" + Math.max(1, (chips + CHIPS_PER_EMERALD - 1) / CHIPS_PER_EMERALD) + "個";
+        long c = Math.max(0, chips) * COPPER_PER_CHIP;
+        if (c == 0) return "0";
+        StringBuilder sb = new StringBuilder();
+        int parts = 0;
+        for (int i = COIN_VALUE.length - 1; i >= 0 && parts < 2; i--) {
+            long n = c / COIN_VALUE[i];
+            if (n == 0) { if (parts > 0) break; continue; }
+            if (parts > 0) sb.append("・");
+            sb.append(COIN_NAME[i]).append("コイン").append(n).append("枚");
+            c -= n * COIN_VALUE[i];
+            parts++;
+            if (c == 0) break;
+        }
+        return sb.toString();
+    }
+
     public static boolean hasLightman() {
         return BuiltInRegistries.ITEM.containsKey(ResourceLocation.fromNamespaceAndPath(LC, COINS[0]));
     }
