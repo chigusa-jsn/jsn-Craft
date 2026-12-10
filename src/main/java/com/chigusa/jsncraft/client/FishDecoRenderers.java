@@ -36,6 +36,11 @@ public final class FishDecoRenderers {
             float time = (be.getLevel().getGameTime() + pt) * 0.03F + (be.getBlockPos().asLong() % 100);
             var ir = Minecraft.getInstance().getItemRenderer();
             int i = 0;
+            // 水槽の正面に合わせて、泳ぐ向きを回す
+            ps.pushPose();
+            ps.translate(0.5, 0, 0.5);
+            ps.mulPose(Axis.YP.rotationDegrees(-be.getBlockState().getOptionalValue(com.chigusa.jsncraft.fishing.deco.AquariumBlock.FACING).orElse(net.minecraft.core.Direction.SOUTH).toYRot()));
+            ps.translate(-0.5, 0, -0.5);
             for (ItemStack fish : be.fish()) {
                 float t = time + i * 2.1F;
                 float x = 0.5F + Mth.sin(t) * 0.26F;
@@ -51,6 +56,7 @@ public final class FishDecoRenderers {
                 ps.popPose();
                 i++;
             }
+            ps.popPose();
         }
     }
 
