@@ -75,7 +75,29 @@ public final class WorkshopService {
             if (ItemStack.isSameItemSameComponents(inv.getItem(i), like)) { SELECTED.put(p.getUUID(), i); return; }
     }
 
+    /** 「作る」タブで見ている職業と段階（人ごと） */
+    private static final java.util.Map<java.util.UUID, Object[]> CRAFT_VIEW = new java.util.concurrent.ConcurrentHashMap<>();
+
+    private static com.chigusa.jsncraft.armor.ArmorStyle viewStyle(ServerPlayer p) {
+        Object[] v = CRAFT_VIEW.get(p.getUUID());
+        if (v != null) return (com.chigusa.jsncraft.armor.ArmorStyle) v[0];
+        var f = AffixDrops.favor(p);
+        return f == null ? com.chigusa.jsncraft.armor.ArmorStyle.values()[0] : f;
+    }
+
+    private static int viewTier(ServerPlayer p) {
+        Object[] v = CRAFT_VIEW.get(p.getUUID());
+        return v == null ? 1 : (Integer) v[1];
+    }
+
     public static void handle(ServerPlayer p, int action, int arg, String item) {
+        if (action == 6) {
+            var st = viewStyle(p);
+            for (var x : com.chigusa.jsncraft.armor.ArmorStyle.values()) if (x.id.equals(item)) st = x;
+            CRAFT_VIEW.put(p.getUUID(), new Object[]{st, Math.max(1, Math.min(4, arg))});
+            send(p, false, null);
+            return;
+        }
         if (action == 5) {
             if (arg >= 0 && arg < p.getInventory().getContainerSize() && isTarget(p.getInventory().getItem(arg))) SELECTED.put(p.getUUID(), arg);
             send(p, false, null);
@@ -187,19 +209,87 @@ public final class WorkshopService {
         ResourceLocation id = ResourceLocation.tryParse(itemId);
         Item item = id == null ? null : BuiltInRegistries.ITEM.get(id);
         Affixes.Gear g = item == null ? null : Affixes.gearOf(item);
-        if (g == null || g.tier() != 1) return "§cその装備は作れない";
-        List<Ingredient> ings = ingredients(p, item);
-        if (ings == null) return "§c作り方が見つからない";
-        if (!hasAll(p, ings)) return "§c素材が足りない（ふつうの作り方の2倍）";
-        if (Money.walletInChips(p) < CRAFT_CHIPS) return "§cお金が足りない（" + Money.text(CRAFT_CHIPS) + "）";
-        if (!Money.pay(p, CRAFT_CHIPS)) return "§cお金が足りない";
-        consumeAll(p, ings);
+        if (g == null) return "§cその装備は作れない";
+        List<GearProduction.Need> needs = needsFor(p, item);
+        if (needs == null) return "§cその装備は作れない";
+        int chips = chipsFor(item);
+        if (!hasNeeds(p, needs)) return "§c素材が足りない";
+        if (Money.walletInChips(p) < chips) return "§cお金が足りない（" + Money.text(chips) + "）";
+        if (!Money.pay(p, chips)) return "§cお金が足りない";
+        consumeNeeds(p, needs);
         ItemStack s = new ItemStack(item);
         int r = Affixes.rollWithPity(p, Affixes.RARITY_WEIGHT);
         Affixes.write(s, Affixes.roll(p.getRandom(), g.kind(), r));
         give(p, s);
         celebrate(p, s, r, "製作");
         return "§a作った！ → " + Affixes.RARITY_NAME[r];
+    }
+
+    /** 作るのに要る素材：段階1は作業台の作り方の2倍、段階2〜4は生産レシピ */
+    private static List<GearProduction.Need> needsFor(ServerPlayer p, Item item) {
+        int tier = GearProduction.tierOf(item);
+        if (tier >= 2) {
+            GearProduction.Recipe r = GearProduction.recipe(item);
+            return r == null ? null : r.needs();
+        }
+        if (tier != 1) return null;
+        List<Ingredient> ings = ingredients(p, item);
+        if (ings == null) return null;
+        java.util.Map<String, GearProduction.Need> m = new java.util.LinkedHashMap<>();
+        for (Ingredient i : ings) {
+            ItemStack[] items = i.getItems();
+            String key = items.length == 0 ? "minecraft:barrier" : BuiltInRegistries.ITEM.getKey(items[0].getItem()).toString();
+            GearProduction.Need old = m.get(key);
+            m.put(key, new GearProduction.Need(key, i, (old == null ? 0 : old.n()) + 2));
+        }
+        return new ArrayList<>(m.values());
+    }
+
+    private static int chipsFor(Item item) {
+        int tier = GearProduction.tierOf(item);
+        if (tier >= 2) {
+            GearProduction.Recipe r = GearProduction.recipe(item);
+            return r == null ? 0 : r.chips();
+        }
+        return CRAFT_CHIPS;
+    }
+
+    private static boolean hasNeeds(ServerPlayer p, List<GearProduction.Need> needs) {
+        Inventory inv = p.getInventory();
+        int[] left = new int[inv.getContainerSize()];
+        for (int i = 0; i < left.length; i++) left[i] = inv.getItem(i).getCount();
+        for (GearProduction.Need nd : needs) {
+            int need = nd.n();
+            for (int i = 0; i < left.length && need > 0; i++) {
+                if (left[i] <= 0 || !nd.ing().test(inv.getItem(i))) continue;
+                int t = Math.min(need, left[i]);
+                left[i] -= t;
+                need -= t;
+            }
+            if (need > 0) return false;
+        }
+        return true;
+    }
+
+    private static void consumeNeeds(ServerPlayer p, List<GearProduction.Need> needs) {
+        Inventory inv = p.getInventory();
+        for (GearProduction.Need nd : needs) {
+            int need = nd.n();
+            for (int i = 0; i < inv.getContainerSize() && need > 0; i++) {
+                ItemStack s = inv.getItem(i);
+                if (s.isEmpty() || !nd.ing().test(s)) continue;
+                int t = Math.min(need, s.getCount());
+                s.shrink(t);
+                need -= t;
+            }
+        }
+    }
+
+    private static int have(ServerPlayer p, Ingredient ing) {
+        int n = 0;
+        Inventory inv = p.getInventory();
+        for (int i = 0; i < inv.getContainerSize(); i++) if (ing.test(inv.getItem(i))) n += inv.getItem(i).getCount();
+        return n;
     }
 
     private static void celebrate(ServerPlayer p, ItemStack s, int r, String what) {
@@ -229,38 +319,6 @@ public final class WorkshopService {
             }
         }
         return null;
-    }
-
-    /** 材料1つにつき2個ずつ */
-    private static boolean hasAll(ServerPlayer p, List<Ingredient> ings) {
-        Inventory inv = p.getInventory();
-        int[] left = new int[inv.getContainerSize()];
-        for (int i = 0; i < left.length; i++) left[i] = inv.getItem(i).getCount();
-        for (Ingredient ing : ings) {
-            int need = 2;
-            for (int i = 0; i < left.length && need > 0; i++) {
-                if (left[i] <= 0 || !ing.test(inv.getItem(i))) continue;
-                int t = Math.min(need, left[i]);
-                left[i] -= t;
-                need -= t;
-            }
-            if (need > 0) return false;
-        }
-        return true;
-    }
-
-    private static void consumeAll(ServerPlayer p, List<Ingredient> ings) {
-        Inventory inv = p.getInventory();
-        for (Ingredient ing : ings) {
-            int need = 2;
-            for (int i = 0; i < inv.getContainerSize() && need > 0; i++) {
-                ItemStack s = inv.getItem(i);
-                if (s.isEmpty() || !ing.test(s)) continue;
-                int t = Math.min(need, s.getCount());
-                s.shrink(t);
-                need -= t;
-            }
-        }
     }
 
     private static int count(ServerPlayer p) {
@@ -349,30 +407,30 @@ public final class WorkshopService {
             o.add("held", h);
         }
         JsonArray craft = new JsonArray();
-        for (Affixes.Gear cg : Affixes.gear()) {
-            if (cg.tier() != 1) continue;
-            List<Ingredient> ings = ingredients(p, cg.item());
-            if (ings == null) continue;
+        var style = viewStyle(p);
+        int tier = viewTier(p);
+        o.addProperty("craftStyle", style.id);
+        o.addProperty("craftTier", tier);
+        List<Item> show = new ArrayList<>(GearProduction.weaponsOf(style, tier));
+        show.addAll(GearProduction.armorOf(style, tier));
+        for (Item it : show) {
+            List<GearProduction.Need> needs = needsFor(p, it);
+            if (needs == null) continue;
             JsonObject c = new JsonObject();
-            c.addProperty("item", BuiltInRegistries.ITEM.getKey(cg.item()).toString());
-            c.addProperty("style", cg.style().jobName);
-            c.addProperty("ok", hasAll(p, ings));
-            // 素材の名前はサーバーだと英語になるので、アイテムIDだけ送って画面側で名前にする
-            java.util.Map<String, Integer> need = new java.util.LinkedHashMap<>();
-            for (Ingredient i : ings) {
-                ItemStack[] items = i.getItems();
-                String id = items.length == 0 ? "minecraft:barrier" : BuiltInRegistries.ITEM.getKey(items[0].getItem()).toString();
-                need.merge(id, 2, Integer::sum);
-            }
+            c.addProperty("item", BuiltInRegistries.ITEM.getKey(it).toString());
+            int chips = chipsFor(it);
+            c.addProperty("ok", hasNeeds(p, needs) && Money.walletInChips(p) >= chips);
+            // 素材の名前はサーバーだと英語になるので、IDだけ送って画面側で名前にする
             JsonArray na = new JsonArray();
-            for (var e : need.entrySet()) {
+            for (GearProduction.Need nd : needs) {
                 JsonObject x = new JsonObject();
-                x.addProperty("item", e.getKey());
-                x.addProperty("n", e.getValue());
+                x.addProperty("item", nd.key());
+                x.addProperty("n", nd.n());
+                x.addProperty("have", have(p, nd.ing()));
                 na.add(x);
             }
             c.add("need", na);
-            c.addProperty("chips", CRAFT_CHIPS);
+            c.addProperty("chips", chips);
             craft.add(c);
         }
         o.add("craft", craft);
