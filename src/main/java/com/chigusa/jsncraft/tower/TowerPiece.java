@@ -31,16 +31,22 @@ public class TowerPiece extends StructurePiece {
     private final String theme;
     private final int size;
     private final long seed;
+    /** 半径と1階の高さ（塔ごとに保存。昔の塔は 7 / 6 のまま、新しい塔は広い） */
+    private final int rad, fh;
 
-    static final int[] RADIUS = {7, 7, 7}, FLOORS = {3, 5, 8}, FLOOR_H = {6, 6, 6};
+    static final int[] FLOORS = {3, 5, 8};
+    static final int NEW_RADIUS = 9, NEW_FLOOR_H = 8;
+    private static final int OLD_RADIUS = 7, OLD_FLOOR_H = 6;
     private static final int FOUNDATION = 14;
 
     public TowerPiece(BlockPos origin, String theme, int size, long seed) {
-        super(ModTowers.TOWER_PIECE.get(), 0, box(origin, size));
+        super(ModTowers.TOWER_PIECE.get(), 0, box(origin, size, NEW_RADIUS, NEW_FLOOR_H));
         this.origin = origin;
         this.theme = theme;
         this.size = size;
         this.seed = seed;
+        this.rad = NEW_RADIUS;
+        this.fh = NEW_FLOOR_H;
     }
 
     public TowerPiece(StructurePieceSerializationContext ctx, CompoundTag tag) {
@@ -49,17 +55,19 @@ public class TowerPiece extends StructurePiece {
         this.theme = tag.getString("theme");
         this.size = tag.getInt("size");
         this.seed = tag.getLong("seed");
+        this.rad = tag.contains("rad") ? tag.getInt("rad") : OLD_RADIUS;
+        this.fh = tag.contains("fh") ? tag.getInt("fh") : OLD_FLOOR_H;
     }
 
     public BlockPos origin() { return origin; }
     public String theme() { return theme; }
     public int floors() { return FLOORS[size]; }
-    public int floorHeight() { return FLOOR_H[size]; }
-    public int radius() { return RADIUS[size]; }
+    public int floorHeight() { return fh; }
+    public int radius() { return rad; }
 
-    private static BoundingBox box(BlockPos o, int size) {
-        int r = RADIUS[size] + 1;
-        int h = FLOORS[size] * FLOOR_H[size] + 4;
+    private static BoundingBox box(BlockPos o, int size, int radius, int floorH) {
+        int r = radius + 1;
+        int h = FLOORS[size] * floorH + 4;
         // 南は入口の通り道（ENTRY ブロック先まで掘る）のぶん広め
         return new BoundingBox(o.getX() - r, o.getY() - FOUNDATION, o.getZ() - r, o.getX() + r, o.getY() + h, o.getZ() + r + ENTRY);
     }
@@ -70,8 +78,8 @@ public class TowerPiece extends StructurePiece {
     /** 塔そのもの（丸い壁の内側と土台）か。外側の地面などは壊せるようにするため */
     public boolean isTowerBlock(BlockPos p) {
         int dx = p.getX() - origin.getX(), dz = p.getZ() - origin.getZ();
-        if (dist(dx, dz) > RADIUS[size] + 0.5) return false;
-        int top = origin.getY() + FLOORS[size] * FLOOR_H[size];
+        if (dist(dx, dz) > rad + 0.5) return false;
+        int top = origin.getY() + FLOORS[size] * fh;
         return p.getY() >= origin.getY() - FOUNDATION && p.getY() <= top + 2;
     }
 
@@ -83,6 +91,8 @@ public class TowerPiece extends StructurePiece {
         tag.putString("theme", theme);
         tag.putInt("size", size);
         tag.putLong("seed", seed);
+        tag.putInt("rad", rad);
+        tag.putInt("fh", fh);
     }
 
     // ---------------- 見た目（テーマ） ----------------
@@ -143,7 +153,7 @@ public class TowerPiece extends StructurePiece {
                             BoundingBox chunk, ChunkPos chunkPos, BlockPos pivot) {
         RandomSource r = RandomSource.create(seed);
         int cx = origin.getX(), y0 = origin.getY(), cz = origin.getZ();
-        int rad = RADIUS[size], floors = FLOORS[size], fh = FLOOR_H[size];
+        int rad = this.rad, floors = FLOORS[size], fh = this.fh;
         int top = y0 + floors * fh;
         int ladderX = cx + rad - 1;
 
@@ -191,7 +201,7 @@ public class TowerPiece extends StructurePiece {
                 double a = fr.nextDouble() * Math.PI * 2;
                 int wx = cx + (int) Math.round(Math.cos(a) * rad), wz = cz + (int) Math.round(Math.sin(a) * rad);
                 if (wx == ladderX + 1 && wz == cz) continue;
-                for (int y = yb + 2; y <= yb + 3; y++) put(level, chunk, wx, y, wz, window());
+                for (int y = yb + 2; y <= yb + Math.min(4, fh - 2); y++) put(level, chunk, wx, y, wz, window());
             }
             // はしご（東の壁ぞい）
             for (int y = yb + 1; y < yb + fh; y++) put(level, chunk, ladderX, y, cz, ladder());
