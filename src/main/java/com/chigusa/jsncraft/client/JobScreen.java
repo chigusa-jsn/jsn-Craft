@@ -173,6 +173,7 @@ public class JobScreen extends Screen {
 
     @Override
     public void render(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
+        capFps();
         lastMouseX = mouseX;
         lastMouseY = mouseY;
         titleBtn.visible = tab == TAB_STATUS;
@@ -400,7 +401,7 @@ public class JobScreen extends Screen {
                 "FPS " + mc.getFps() + "　上限 " + (limit >= 260 ? "無制限" : limit) + (mc.options.enableVsync().get() ? "（垂直同期オン）" : ""),
                 "画面 " + w.getWidth() + "×" + w.getHeight() + "　GUIの大きさ " + (int) w.getGuiScale(),
                 String.format("ボードを描く時間　CPU %.2fms　GPU %.2fms", cpuMs, gpuMs),
-                "パネル " + dNodes + "/" + dTotal + "　線 " + dLines + "　アイコン " + dIcons,
+                "パネル " + dNodes + "/" + dTotal + "　線 " + dLines + "　アイコン " + dIcons + "　描き直し " + redraws + "回",
                 String.format("1秒あたりのGPU時間（ボード分）≒ %.0fms", gpuMs * mc.getFps()),
                 "GPU: " + com.mojang.blaze3d.platform.GlUtil.getRenderer()};
         int x = 4, y = 4, wd = 0;
@@ -439,17 +440,114 @@ public class JobScreen extends Screen {
         int originY = boardOriginY(v, areaT, areaB);
         boolean hex = isHex(v);
 
+        double mx = originX + (mouseX - originX) / zoom, my = originY + (mouseY - originY) / zoom;
+        // 見えている範囲（拡大前の座標で）。外にあるものは描かない
+        double visL = originX + (areaL - originX) / zoom, visR = originX + (areaR - originX) / zoom;
+        double visT = originY + (areaT - originY) / zoom, visB = originY + (areaB - originY) / zoom;
+
+        // どのパネルが見えているか・マウスが乗っているか（軽いので毎回）
+        NodeView hovered = null;
+        boolean inArea = mouseX >= areaL && mouseX < areaR && mouseY >= areaT && mouseY < areaB;
+        List<NodeView> shown = new ArrayList<>();
+        for (NodeView n : v.nodes()) {
+            int cx = nodeX(v, originX, n), cy = nodeY(v, originY, n);
+            int r = nodeRadius(v, n) + 2;
+            if (cx + r < visL || cx - r > visR || cy + r < visT || cy - r > visB) continue;
+            shown.add(n);
+            if (inArea && overNode(v, n, cx, cy, mx, my)) hovered = n;
+        }
+
+        // ボードの絵は、動かした・開放したときだけ描き直して、ふだんは前の絵を貼るだけ（GPUがほぼ休める）
+        var mc = Minecraft.getInstance();
+        int fbW = mc.getWindow().getWidth(), fbH = mc.getWindow().getHeight();
+        String key = System.identityHashCode(v) + "|" + panX + "|" + panY + "|" + zoom + "|" + areaL + "," + areaT + "," + areaR + "," + areaB + "|" + fbW + "x" + fbH + "|" + mc.getWindow().getGuiScale();
+        boolean dirty = boardCache == null || boardCache.width != fbW || boardCache.height != fbH || !key.equals(boardKey);
+        if (dirty) {
+            g.flush();
+            if (boardCache == null) boardCache = new com.mojang.blaze3d.pipeline.TextureTarget(fbW, fbH, true, Minecraft.ON_OSX);
+            else if (boardCache.width != fbW || boardCache.height != fbH) boardCache.resize(fbW, fbH, Minecraft.ON_OSX);
+            boardCache.setClearColor(0, 0, 0, 0);
+            boardCache.clear(Minecraft.ON_OSX);
+            boardCache.bindWrite(true);
+            drawBoardBody(g, v, originX, originY, hex, areaL, areaT, areaR, areaB, visL, visR, visT, visB, shown);
+            g.flush();
+            mc.getMainRenderTarget().bindWrite(true);
+            boardKey = key;
+            redraws++;
+        }
+        blitBoard(g, areaL, areaT, areaR, areaB);
+        if (diag) {
+            g.flush();
+            gpuEnd();
+        }
+        cpuMs = cpuMs * 0.9 + (System.nanoTime() - cpu0) / 1e6 * 0.1;
+
+        g.drawString(font, "ドラッグで移動 / ホイールで拡大縮小 / クリックで解放" + (diag ? "" : "　§8F8：重さの計測"), areaL + 6, top + panelH - 14, 0x666677);
+        if (diag) renderDiag(g);
+        renderBoardTip(g, v, hovered, mouseX, mouseY);
+    }
+
+    /** ボードの絵を貼る（描き直した絵は上下が逆なので v を反対に） */
+    private void blitBoard(GuiGraphics g, int l, int t, int r, int b) {
+        g.flush();
+        double s = Minecraft.getInstance().getWindow().getGuiScale();
+        float u0 = (float) (l * s / boardCache.width), u1 = (float) (r * s / boardCache.width);
+        float v0 = 1F - (float) (t * s / boardCache.height), v1 = 1F - (float) (b * s / boardCache.height);
+        com.mojang.blaze3d.systems.RenderSystem.setShader(net.minecraft.client.renderer.GameRenderer::getPositionTexShader);
+        com.mojang.blaze3d.systems.RenderSystem.setShaderTexture(0, boardCache.getColorTextureId());
+        com.mojang.blaze3d.systems.RenderSystem.enableBlend();
+        com.mojang.blaze3d.systems.RenderSystem.defaultBlendFunc();
+        var m = g.pose().last().pose();
+        var bb = com.mojang.blaze3d.vertex.Tesselator.getInstance().begin(com.mojang.blaze3d.vertex.VertexFormat.Mode.QUADS, com.mojang.blaze3d.vertex.DefaultVertexFormat.POSITION_TEX);
+        bb.addVertex(m, l, t, 0).setUv(u0, v0);
+        bb.addVertex(m, l, b, 0).setUv(u0, v1);
+        bb.addVertex(m, r, b, 0).setUv(u1, v1);
+        bb.addVertex(m, r, t, 0).setUv(u1, v0);
+        com.mojang.blaze3d.vertex.BufferUploader.drawWithShader(bb.buildOrThrow());
+    }
+
+    @Override
+    public void removed() {
+        super.removed();
+        if (boardCache != null) {
+            boardCache.destroyBuffers();
+            boardCache = null;
+            boardKey = "";
+        }
+    }
+
+    /** この画面を開いている間は 60fps まで（画面を見ているだけならこれで十分。GPUを休ませる） */
+    private static long lastFrameNs;
+
+    private static void capFps() {
+        long frame = 1_000_000_000L / 60;
+        long now = System.nanoTime();
+        long wait = lastFrameNs + frame - now;
+        if (wait > 0 && wait < frame) {
+            try {
+                Thread.sleep(wait / 1_000_000L, (int) (wait % 1_000_000L));
+            } catch (InterruptedException ignored) {
+                Thread.currentThread().interrupt();
+            }
+            now = System.nanoTime();
+        }
+        lastFrameNs = now;
+    }
+
+    private com.mojang.blaze3d.pipeline.TextureTarget boardCache;
+    private String boardKey = "";
+    private static int redraws;
+
+    private void drawBoardBody(GuiGraphics g, BoardView v, int originX, int originY, boolean hex, int areaL, int areaT, int areaR, int areaB,
+                               double visL, double visR, double visT, double visB, List<NodeView> shown) {
         g.enableScissor(areaL, areaT, areaR, areaB);
-        // 拡大・縮小：真ん中を中心に描く大きさを変える。マウスの位置も同じだけ戻して考える
+        // 背景（不透明）：半透明のまま貼ると、暗くする重ね塗りの色がずれるので
+        g.fill(areaL, areaT, areaR, areaB, 0xFF16161E);
+        // 拡大・縮小：真ん中を中心に描く大きさを変える
         g.pose().pushPose();
         g.pose().translate(originX, originY, 0);
         g.pose().scale(zoom, zoom, 1F);
         g.pose().translate(-originX, -originY, 0);
-        double mx = originX + (mouseX - originX) / zoom, my = originY + (mouseY - originY) / zoom;
-
-        // 見えている範囲（拡大前の座標で）。外にあるものは描かない
-        double visL = originX + (areaL - originX) / zoom, visR = originX + (areaR - originX) / zoom;
-        double visT = originY + (areaT - originY) / zoom, visB = originY + (areaB - originY) / zoom;
 
         // 線（同じ線を2回描かない・探すのは表で）
         java.util.Map<String, NodeView> byId = new java.util.HashMap<>();
@@ -474,17 +572,7 @@ public class JobScreen extends Screen {
         }
 
         // パネル：①枠を全部 → ②アイコンを全部 → ③暗くする・文字を全部（まとめて描いてGPUに送る回数を減らす）
-        NodeView hovered = null;
-        boolean inArea = mouseX >= areaL && mouseX < areaR && mouseY >= areaT && mouseY < areaB;
-        List<NodeView> shown = new ArrayList<>();
-        for (NodeView n : v.nodes()) {
-            int cx = nodeX(v, originX, n), cy = nodeY(v, originY, n);
-            int r = nodeRadius(v, n) + 2;
-            if (cx + r < visL || cx - r > visR || cy + r < visT || cy - r > visB) continue;
-            shown.add(n);
-            dNodes++;
-            if (inArea && overNode(v, n, cx, cy, mx, my)) hovered = n;
-        }
+        dNodes = shown.size();
 
         for (NodeView n : shown) {
             int cx = nodeX(v, originX, n), cy = nodeY(v, originY, n);
@@ -554,15 +642,9 @@ public class JobScreen extends Screen {
 
         g.pose().popPose();
         g.disableScissor();
-        if (diag) {
-            g.flush();
-            gpuEnd();
-        }
-        cpuMs = cpuMs * 0.9 + (System.nanoTime() - cpu0) / 1e6 * 0.1;
+    }
 
-        g.drawString(font, "ドラッグで移動 / ホイールで拡大縮小 / クリックで解放" + (diag ? "" : "　§8F8：重さの計測"), areaL + 6, top + panelH - 14, 0x666677);
-        if (diag) renderDiag(g);
-
+    private void renderBoardTip(GuiGraphics g, BoardView v, NodeView hovered, int mouseX, int mouseY) {
         if (hovered != null) {
             List<Component> tip = new ArrayList<>();
             tip.add(hovered.name().copy().withStyle(ChatFormatting.BOLD));
