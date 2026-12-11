@@ -93,6 +93,11 @@ public final class MoonEvents {
                     p.teleportTo(moon, x + 0.5, y, z + 0.5, p.getYRot(), p.getXRot());
                     return 1;
                 })
+                .then(net.minecraft.commands.Commands.literal("geode").executes(c -> {
+                    ServerPlayer p = c.getSource().getPlayerOrException();
+                    c.getSource().sendSuccess(() -> Component.literal(Geodes.report(p.serverLevel(), p.blockPosition(), 96)), false);
+                    return 1;
+                }))
                 .then(net.minecraft.commands.Commands.literal("spawn").executes(c -> {
                     ServerPlayer p = c.getSource().getPlayerOrException();
                     c.getSource().sendSuccess(() -> Component.literal(MoonSpawner.diagnose(p.serverLevel(), p)), false);

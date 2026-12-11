@@ -216,13 +216,32 @@ public final class MoonJobItems {
 
     // ============================================================ 掘り師：月光の鉱脈灯
     public static class OreLantern extends Tip {
-        public OreLantern(Properties p) { super(p, "使うと30秒間、まわり12ブロックの鉱石が光って見える（自分だけ）"); }
+        public OreLantern(Properties p) { super(p, "使うと30秒間、まわり12ブロックの鉱石が光って見える（自分だけ）。月の上では、近くの晶洞の方角もわかる"); }
 
         @Override
         public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
             ItemStack me = player.getItemInHand(hand);
             if (!level.isClientSide) {
                 player.getPersistentData().putLong("jsn_ore_lantern", level.getGameTime() + 600);
+                if (ModMoon.isMoon(level) && level instanceof ServerLevel sl) {              // 近く（64ブロック）の晶洞の気配
+                    String[] names = {"霜の晶洞", "水晶の晶洞"};
+                    StringBuilder sb = new StringBuilder();
+                    for (int k = 0; k < 2; k++) {
+                        BlockPos g = Geodes.nearest(sl, player.blockPosition(), 64, k);
+                        if (g == null) continue;
+                        int dx = g.getX() - player.getBlockX(), dz = g.getZ() - player.getBlockZ(), dy = g.getY() - player.getBlockY();
+                        String dir = Math.abs(dx) > Math.abs(dz) ? (dx > 0 ? "東" : "西") : (dz > 0 ? "南" : "北");
+                        sb.append(sb.isEmpty() ? "" : "　").append(names[k]).append("：").append(dir).append("へ約")
+                                .append((int) Math.sqrt(dx * dx + dz * dz)).append("・").append(dy < 0 ? "下へ" + (-dy) : "上へ" + dy);
+                        // 方角に光の粒を並べる
+                        net.minecraft.world.phys.Vec3 dirV = new net.minecraft.world.phys.Vec3(dx, dy, dz).normalize();
+                        for (int i = 2; i < 14; i++) {
+                            var q = player.getEyePosition().add(dirV.scale(i * 0.8));
+                            sl.sendParticles((ServerPlayer) player, k == 0 ? ParticleTypes.SNOWFLAKE : ParticleTypes.END_ROD, true, q.x, q.y, q.z, 1, 0, 0, 0, 0);
+                        }
+                    }
+                    player.displayClientMessage(Component.literal(sb.isEmpty() ? "近くに晶洞の気配はない" : sb.toString()).withStyle(ChatFormatting.AQUA), false);
+                }
                 me.consume(1, player);
                 level.playSound(null, player.blockPosition(), SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.PLAYERS, 1.0F, 1.4F);
             }
