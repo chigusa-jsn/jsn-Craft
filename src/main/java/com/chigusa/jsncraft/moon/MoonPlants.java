@@ -125,7 +125,7 @@ public final class MoonPlants {
         }
     }
 
-    public static AmethystClusterBlock bud(int stage, Properties p) {
+    public static AmethystClusterBlock bud(int stage, net.minecraft.world.level.block.state.BlockBehaviour.Properties p) {
         float[][] dims = {{3, 4}, {4, 3}, {5, 3}, {7, 3}};
         return new AmethystClusterBlock(dims[stage][0], dims[stage][1], p);
     }
