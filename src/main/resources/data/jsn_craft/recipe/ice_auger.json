@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "C",
+    "G",
+    "S"
+  ],
+  "key": {
+    "C": {
+      "item": "jsn_craft:crescent_shard"
+    },
+    "G": {
+      "item": "jsn_craft:moon_silver_grain"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    }
+  },
+  "result": {
+    "id": "jsn_craft:ice_auger",
+    "count": 1
+  }
+}

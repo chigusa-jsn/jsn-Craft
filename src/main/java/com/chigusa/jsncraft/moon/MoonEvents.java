@@ -24,11 +24,13 @@ public final class MoonEvents {
     private static final ResourceLocation SAFE_FALL = JsnCraft.id("moon/safe_fall");
     /** ずっと残る月の端 */
     public static final int EDGE = 100_000;
+    /** 月光の秘薬：この時間（ゲーム時間）まで、地球でも低重力 */
+    public static final String LOW_GRAVITY = "jsn_low_gravity";
 
     @SubscribeEvent
     public static void onTick(EntityTickEvent.Post e) {
         if (!(e.getEntity() instanceof LivingEntity le) || le.level().isClientSide || le.tickCount % 20 != 3) return;
-        boolean moon = ModMoon.isMoon(le.level());
+        boolean moon = ModMoon.isMoon(le.level()) || le.getPersistentData().getLong(LOW_GRAVITY) > le.level().getGameTime();
         set(le, Attributes.GRAVITY, GRAVITY, moon, -0.6, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
         set(le, Attributes.FALL_DAMAGE_MULTIPLIER, FALL, moon, -0.5, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
         set(le, Attributes.SAFE_FALL_DISTANCE, SAFE_FALL, moon, 3.0, AttributeModifier.Operation.ADD_VALUE);

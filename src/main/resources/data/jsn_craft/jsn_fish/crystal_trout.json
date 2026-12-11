@@ -1,0 +1,16 @@
+{
+  "no": 78,
+  "item": "jsn_craft:fish/crystal_trout",
+  "rank": "rare",
+  "dimension": "jsn_craft:moon",
+  "fluid": "water",
+  "biomes": [
+    "@moon_ice"
+  ],
+  "size": [
+    30,
+    60
+  ],
+  "behavior": "dart",
+  "hint": "月の氷の穴（どこでも）"
+}

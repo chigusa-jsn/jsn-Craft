@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "jsn_craft:moonlight_stone"
+    },
+    {
+      "item": "jsn_craft:geppaku_stone"
+    },
+    {
+      "item": "jsn_craft:geppaku_stone"
+    },
+    {
+      "item": "minecraft:iron_ingot"
+    }
+  ],
+  "result": {
+    "id": "jsn_craft:moon_ore_lantern",
+    "count": 2
+  }
+}

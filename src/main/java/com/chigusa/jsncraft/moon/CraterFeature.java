@@ -37,6 +37,9 @@ public class CraterFeature extends Feature<NoneFeatureConfiguration> {
         boolean crescent = rad >= 5 && r.nextInt(2) == 0;
         double cAng = r.nextDouble() * Math.PI * 2;
         BlockState cres = ModMoon.CRESCENT_ROCK.get().defaultBlockState();
+        // 大きめのクレーターの3割は、日の当たらない底に氷の湖（月の湖氷）。ふちには霜
+        boolean icy = rad >= 5 && r.nextInt(10) < 3;
+        BlockState ice = ModMoon.LAKE_ICE.get().defaultBlockState();
         for (int dx = -rim; dx <= rim; dx++) {
             for (int dz = -rim; dz <= rim; dz++) {
                 double d = Math.sqrt(dx * dx + dz * dz);
@@ -47,6 +50,11 @@ public class CraterFeature extends Feature<NoneFeatureConfiguration> {
                     int bowl = cy - (int) Math.round((1 - (d * d) / (rad * rad)) * rad * depthK) - 1;
                     for (int y = top; y > bowl; y--) level.setBlock(p.set(x, y, z), Blocks.AIR.defaultBlockState(), 2);
                     level.setBlock(p.set(x, bowl, z), floor, 2);
+                    if (icy && d <= rad * 0.85) {
+                        for (int k = 0; k < 3; k++) level.setBlock(p.set(x, bowl - k, z), ice, 2);
+                    } else if (icy) {
+                        level.setBlock(p.set(x, bowl + 1, z), net.minecraft.world.level.block.Blocks.SNOW.defaultBlockState(), 2);
+                    }
                 } else {
                     // 縁の盛り上がり（外へ行くほど低く）
                     int h = (int) Math.round((1 - (d - rad) / (rim - rad + 0.001)) * Math.max(1, rad * 0.2));
@@ -60,7 +68,7 @@ public class CraterFeature extends Feature<NoneFeatureConfiguration> {
             }
         }
         // 底に星の茸がぽつぽつ
-        if (rad >= 6 && r.nextInt(2) == 0) {
+        if (!icy && rad >= 6 && r.nextInt(2) == 0) {
             int n = 1 + r.nextInt(3);
             for (int i = 0; i < n; i++) {
                 int x = o.getX() + r.nextInt(rad) - rad / 2, z = o.getZ() + r.nextInt(rad) - rad / 2;
@@ -71,7 +79,7 @@ public class CraterFeature extends Feature<NoneFeatureConfiguration> {
             }
         }
         // 大きめのクレーターは真ん中にメテオライト
-        if (rad >= 6 && r.nextInt(3) > 0) {
+        if (!icy && rad >= 6 && r.nextInt(3) > 0) {
             int bottom = cy - (int) Math.round(rad * depthK) - 1;
             BlockState met = ModMoon.METEORITE.get().defaultBlockState();
             int n = 2 + r.nextInt(3);

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "jsn_craft:moon_fish"
+    }
+  ],
+  "result": {
+    "id": "jsn_craft:moon_fish_meal",
+    "count": 3
+  }
+}

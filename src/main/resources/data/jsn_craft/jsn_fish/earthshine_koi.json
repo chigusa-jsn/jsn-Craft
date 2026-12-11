@@ -1,0 +1,16 @@
+{
+  "no": 79,
+  "item": "jsn_craft:fish/earthshine_koi",
+  "rank": "epic",
+  "dimension": "jsn_craft:moon",
+  "fluid": "water",
+  "biomes": [
+    "@moon_ice"
+  ],
+  "size": [
+    50,
+    90
+  ],
+  "behavior": "sinker",
+  "hint": "月の氷の穴（どこでも）"
+}

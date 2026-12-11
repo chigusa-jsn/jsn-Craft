@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " G",
+    "G "
+  ],
+  "key": {
+    "G": {
+      "item": "jsn_craft:moon_silver_grain"
+    }
+  },
+  "result": {
+    "id": "jsn_craft:katsura_pruning_shears",
+    "count": 1
+  }
+}

@@ -74,7 +74,14 @@ public record FishSpecies(int no, ResourceLocation item, String rank, double wei
     /** この場所・時間・天気で釣れるか */
     public boolean matches(ServerLevel level, BlockPos pos, String fluidHere) {
         if (!fluid.equals(fluidHere)) return false;
-        if (!level.dimension().location().equals(dimension)) return false;
+        // jsn_craft:moon は「月の種類のディメンション」ならどれでも（資源の月も）
+        if (dimension.toString().equals("jsn_craft:moon")) {
+            if (!com.chigusa.jsncraft.moon.ModMoon.isMoon(level)) return false;
+        } else if (!level.dimension().location().equals(dimension)) return false;
+        // "@moon_ice"：月の氷に開けた穴（まわりが月の氷）でだけ
+        if (biomes.contains("@moon_ice") && !com.chigusa.jsncraft.moon.IceHoles.isHole(level, pos, false)) return false;
+        // "@moon_geode"：霜の晶洞の月の氷に開けた穴でだけ
+        if (biomes.contains("@moon_geode") && !com.chigusa.jsncraft.moon.IceHoles.isHole(level, pos, true)) return false;
         if (pos.getY() < y.get(0) || (y.size() > 1 && pos.getY() > y.get(1))) return false;
         long t = level.getDayTime() % 24000;
         boolean day = t < 12300 || t > 23850;
@@ -111,7 +118,7 @@ public record FishSpecies(int no, ResourceLocation item, String rank, double wei
     /** 乗り物の条件（"@submarine" / "@ship"） */
     public boolean vehicleOk(net.minecraft.world.entity.player.Player player) {
         boolean sub = biomes.contains("@submarine"), ship = biomes.contains("@ship");
-        if (!sub && !ship) return true;
+        if (!sub && !ship) return true;   // "@moon_ice" は場所の条件なので、乗り物は関係なし
         if (!(player.getVehicle() instanceof com.chigusa.jsncraft.airship.Airship a)) return false;
         return (sub && a.submarine()) || (ship && a.ship());
     }

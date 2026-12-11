@@ -217,6 +217,10 @@ public final class ModMoon {
 
     public static final DeferredHolder<Feature<?>, CraterFeature> CRATER = FEATURES.register("crater", () -> new CraterFeature(NoneFeatureConfiguration.CODEC));
 
+    // ---- 氷の湖（クレーターの底。霜の芽は生えない） ----
+    public static final DeferredBlock<Block> LAKE_ICE = block("moon_lake_ice", () -> new Block(BlockBehaviour.Properties.of()
+            .mapColor(MapColor.ICE).strength(0.6F).friction(0.98F).sound(SoundType.GLASS)));
+
     // ---- ボスのごほうびの飾り（5-C） ----
     private static BlockBehaviour.Properties decor(SoundType snd, int light) {
         return BlockBehaviour.Properties.of().mapColor(MapColor.QUARTZ).strength(1.0F).sound(snd).noOcclusion().lightLevel(st -> light);
@@ -248,7 +252,8 @@ public final class ModMoon {
     }
 
     public static void register(IEventBus bus) {
-        com.chigusa.jsncraft.moon.city.ModMoonCity.register(bus);   // 月の都（ブロックもここで BLOCKS に足す）
+        com.chigusa.jsncraft.moon.city.ModMoonCity.register(bus);
+        MoonJobItems.init();                                          // 職業の月の道具（ブロックもここで BLOCKS に足す）   // 月の都（ブロックもここで BLOCKS に足す）
         BLOCKS.register(bus);
         FEATURES.register(bus);
     }

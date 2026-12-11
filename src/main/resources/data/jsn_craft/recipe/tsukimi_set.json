@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "jsn_craft:shiratama_flour"
+    },
+    {
+      "item": "jsn_craft:full_moon_grass"
+    },
+    {
+      "item": "jsn_craft:moon_katsura_slab"
+    },
+    {
+      "item": "jsn_craft:moonlight_drop"
+    }
+  ],
+  "result": {
+    "id": "jsn_craft:tsukimi_set",
+    "count": 1
+  }
+}

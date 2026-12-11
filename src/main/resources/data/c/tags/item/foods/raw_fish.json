@@ -74,6 +74,12 @@
     "jsn_craft:fish_fillet",
     "jsn_craft:deep_fish_fillet",
     "jsn_craft:nether_fish_fillet",
-    "jsn_craft:end_fish_fillet"
+    "jsn_craft:end_fish_fillet",
+    "jsn_craft:fish/moon_smelt",
+    "jsn_craft:fish/regolith_goby",
+    "jsn_craft:fish/frost_char",
+    "jsn_craft:fish/crystal_trout",
+    "jsn_craft:fish/earthshine_koi",
+    "jsn_craft:fish/katsura_lord"
   ]
 }

@@ -21,15 +21,15 @@ public final class FishItems {
 
     /** ランクごとの魚の一覧（ここに足すと登録される。絵は tools/gen_fish_art.py） */
     private static final String[][] FISH = {
-            {"common", "crucian_carp", "carp", "sardine", "goby", "bluegill", "lava_goby", "hollow_goby", "saury", "clownfish"},
+            {"common", "crucian_carp", "carp", "sardine", "goby", "bluegill", "lava_goby", "hollow_goby", "saury", "clownfish", "moon_smelt", "regolith_goby"},
             {"uncommon", "yamame", "iwana", "ayu", "horse_mackerel", "mackerel", "red_sea_bream", "flounder", "catfish",
                     "eel", "piranha", "squid", "goldfish", "flame_shrimp", "ash_eel", "warped_catfish", "chorus_fish", "purpur_pleco", "ender_medaka",
-                    "skipjack", "yellowtail", "mahi_mahi", "moray", "octopus"},
+                    "skipjack", "yellowtail", "mahi_mahi", "moray", "octopus", "frost_char"},
             {"rare", "moonlight_crucian", "rainbow_trout", "anglerfish", "tuna", "swordfish", "arapaima", "jewel_crab", "crimson_piranha", "basalt_catfish", "ghast_fish", "stardust_sardine", "crystal_shrimp",
-                    "dumbo_octopus", "giant_isopod", "frilled_shark", "sunfish", "spiny_lobster", "giant_clam"},
+                    "dumbo_octopus", "giant_isopod", "frilled_shark", "sunfish", "spiny_lobster", "giant_clam", "crystal_trout"},
             {"epic", "thunder_eel", "glacier_salmon", "coelacanth", "golden_carp", "arowana", "ghost_fish", "inferno_shachihoko", "soul_eater", "debris_turtle", "shulker_fish", "void_jelly", "elytra_ray",
-                    "giant_squid", "oarfish"},
-            {"legend", "moon_lord", "storm_king", "ice_queen", "inferno_dragonfish", "soulflame_catfish", "ender_dragonfish"},
+                    "giant_squid", "oarfish", "earthshine_koi"},
+            {"legend", "moon_lord", "storm_king", "ice_queen", "inferno_dragonfish", "soulflame_catfish", "ender_dragonfish", "katsura_lord"},
     };
 
     public static final List<DeferredItem<Item>> ALL = new ArrayList<>();

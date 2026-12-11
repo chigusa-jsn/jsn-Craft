@@ -1,0 +1,16 @@
+{
+  "no": 76,
+  "item": "jsn_craft:fish/regolith_goby",
+  "rank": "common",
+  "dimension": "jsn_craft:moon",
+  "fluid": "water",
+  "biomes": [
+    "@moon_ice"
+  ],
+  "size": [
+    6,
+    14
+  ],
+  "behavior": "normal",
+  "hint": "月の氷の穴（どこでも）"
+}

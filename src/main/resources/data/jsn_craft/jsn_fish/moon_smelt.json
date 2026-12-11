@@ -1,0 +1,16 @@
+{
+  "no": 75,
+  "item": "jsn_craft:fish/moon_smelt",
+  "rank": "common",
+  "dimension": "jsn_craft:moon",
+  "fluid": "water",
+  "biomes": [
+    "@moon_ice"
+  ],
+  "size": [
+    8,
+    15
+  ],
+  "behavior": "normal",
+  "hint": "月の氷の穴（どこでも）"
+}

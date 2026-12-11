@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " C ",
+    "GGG"
+  ],
+  "key": {
+    "C": {
+      "item": "jsn_craft:moon_crystal"
+    },
+    "G": {
+      "item": "jsn_craft:moon_silver_grain"
+    }
+  },
+  "result": {
+    "id": "jsn_craft:moonstone_hairpin",
+    "count": 1
+  }
+}

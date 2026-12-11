@@ -64,6 +64,8 @@ public final class ModTabs {
                 all(out, com.chigusa.jsncraft.moon.ModMoon.ITEMS);
                 all(out, com.chigusa.jsncraft.moon.ModMoon.MATERIALS);
                 out.accept(com.chigusa.jsncraft.moon.city.ModMoonCity.COMPASS.get());
+                for (var i : com.chigusa.jsncraft.moon.MoonJobItems.ALL) out.accept(i.get());
+                out.accept(com.chigusa.jsncraft.moon.MoonJobItems.SHIRATAMA_MOCHI.get());
             });
 
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> COMMON = tab("common", "jsn-Craft：共通",

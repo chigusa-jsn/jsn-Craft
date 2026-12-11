@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "jsn_craft:moon_rock"
+    },
+    {
+      "item": "jsn_craft:moon_rock"
+    },
+    {
+      "item": "jsn_craft:moon_silver_grain"
+    },
+    {
+      "item": "jsn_craft:silver_sand"
+    }
+  ],
+  "result": {
+    "id": "jsn_craft:moon_whetstone",
+    "count": 2
+  }
+}

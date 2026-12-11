@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "jsn_craft:moon_crystal"
+    },
+    {
+      "item": "jsn_craft:silence_crystal"
+    },
+    {
+      "item": "minecraft:lapis_lazuli"
+    }
+  ],
+  "result": {
+    "id": "jsn_craft:moon_rune",
+    "count": 1
+  }
+}

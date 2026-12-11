@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:glass_bottle"
+    },
+    {
+      "item": "jsn_craft:moonlight_drop"
+    },
+    {
+      "item": "jsn_craft:helium_crystal"
+    }
+  ],
+  "result": {
+    "id": "jsn_craft:moonlight_elixir",
+    "count": 1
+  }
+}

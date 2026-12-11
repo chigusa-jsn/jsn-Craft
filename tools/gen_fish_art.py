@@ -323,6 +323,13 @@ FISH = [
     dict(id="spiny_lobster", shape="shrimp", body="#a03a2a", accent="#f0c060"),
     dict(id="giant_clam", shape="clam", body="#c8c0b0", accent="#30b0c0"),
     dict(id="ice_queen", body="#e0f6ff", fin="#80d0ff", h=6.5, dorsal=0, crown="#ffd040", pattern="spots", accent="#a0e8ff", n=4, outline="#3a7aa0"),
+    # ---- 2026/12：月の氷釣り ----
+    dict(id="moon_smelt", body="#c8d8f0", belly="#eef4ff", h=3.5, rx=5.5, pattern="line", accent="#8ab0e0"),
+    dict(id="regolith_goby", body="#a8a8a2", belly="#d8d8d0", h=5, rx=4.8, pattern="spots", accent="#7a7a74", n=5),
+    dict(id="frost_char", body="#7a8aa8", belly="#e8eef8", h=5, pattern="spots", accent="#e8f4ff", n=6),
+    dict(id="crystal_trout", body="#c89aff", belly="#f0e0ff", h=5.5, pattern="line", accent="#80ffff"),
+    dict(id="earthshine_koi", body="#3a7ad8", fin="#40b060", h=6.5, whiskers=True, pattern="spots", accent="#ffffff", n=4, eye_glow="#a0e8ff"),
+    dict(id="katsura_lord", body="#f0e8c8", fin="#ffe27a", h=7, rx=6.0, dorsal=2, tail=1.3, crown="#ffe27a", pattern="waves", accent="#fff4c0", eye_glow="#ffe27a", outline="#5a4a20"),
 ]
 
 if __name__ == "__main__":

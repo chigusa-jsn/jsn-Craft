@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "S  ",
+    "L L",
+    "LLL"
+  ],
+  "key": {
+    "S": {
+      "item": "minecraft:stick"
+    },
+    "L": {
+      "item": "jsn_craft:moon_katsura_log"
+    }
+  },
+  "result": {
+    "id": "jsn_craft:moon_mortar_station",
+    "count": 1
+  }
+}

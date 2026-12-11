@@ -1,0 +1,16 @@
+{
+  "no": 80,
+  "item": "jsn_craft:fish/katsura_lord",
+  "rank": "legend",
+  "dimension": "jsn_craft:moon",
+  "fluid": "water",
+  "biomes": [
+    "@moon_geode"
+  ],
+  "size": [
+    90,
+    160
+  ],
+  "behavior": "sinker",
+  "hint": "霜の晶洞の、月の氷に開けた穴だけ"
+}

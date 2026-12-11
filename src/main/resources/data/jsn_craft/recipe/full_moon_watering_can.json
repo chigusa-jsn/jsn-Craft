@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "G  ",
+    "GDG",
+    " G "
+  ],
+  "key": {
+    "G": {
+      "item": "jsn_craft:moon_silver_grain"
+    },
+    "D": {
+      "item": "jsn_craft:moonlight_drop"
+    }
+  },
+  "result": {
+    "id": "jsn_craft:full_moon_watering_can",
+    "count": 1
+  }
+}

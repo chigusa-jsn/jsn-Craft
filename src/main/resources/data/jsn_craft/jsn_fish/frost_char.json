@@ -1,0 +1,16 @@
+{
+  "no": 77,
+  "item": "jsn_craft:fish/frost_char",
+  "rank": "uncommon",
+  "dimension": "jsn_craft:moon",
+  "fluid": "water",
+  "biomes": [
+    "@moon_ice"
+  ],
+  "size": [
+    20,
+    45
+  ],
+  "behavior": "dart",
+  "hint": "月の氷の穴（どこでも）"
+}
