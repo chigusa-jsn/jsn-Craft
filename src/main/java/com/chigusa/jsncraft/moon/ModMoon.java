@@ -94,6 +94,127 @@ public final class ModMoon {
         return i;
     }
 
+    // ---- 洞窟と植物（第4段階） ----
+    private static BlockBehaviour.Properties plant() {
+        return BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).noCollission().instabreak().sound(SoundType.GRASS).offsetType(BlockBehaviour.OffsetType.XZ).pushReaction(net.minecraft.world.level.material.PushReaction.DESTROY);
+    }
+
+    private static BlockBehaviour.Properties budProps(MapColor c, int light, SoundType snd) {
+        return BlockBehaviour.Properties.of().mapColor(c).noOcclusion().strength(1.5F).sound(snd).lightLevel(s -> light).pushReaction(net.minecraft.world.level.material.PushReaction.DESTROY);
+    }
+
+    public static final DeferredBlock<MoonPlants.WildGrass> WILD_GRASS = block("wild_moonlight_grass",
+            () -> new MoonPlants.WildGrass(plant().lightLevel(s -> s.getValue(MoonPlants.WildGrass.DEW) ? 7 : 2)));
+
+    // 永夜の霜（月の氷に育つ。月の暗い所だけ）
+    public static final DeferredBlock<net.minecraft.world.level.block.AmethystClusterBlock> FROST_S = block("small_eternal_frost_bud", () -> MoonPlants.bud(0, budProps(MapColor.ICE, 1, SoundType.SMALL_AMETHYST_BUD)));
+    public static final DeferredBlock<net.minecraft.world.level.block.AmethystClusterBlock> FROST_M = block("medium_eternal_frost_bud", () -> MoonPlants.bud(1, budProps(MapColor.ICE, 2, SoundType.MEDIUM_AMETHYST_BUD)));
+    public static final DeferredBlock<net.minecraft.world.level.block.AmethystClusterBlock> FROST_L = block("large_eternal_frost_bud", () -> MoonPlants.bud(2, budProps(MapColor.ICE, 4, SoundType.LARGE_AMETHYST_BUD)));
+    public static final DeferredBlock<net.minecraft.world.level.block.AmethystClusterBlock> FROST_C = block("eternal_frost_cluster", () -> MoonPlants.bud(3, budProps(MapColor.ICE, 5, SoundType.AMETHYST_CLUSTER)));
+    public static final DeferredBlock<MoonPlants.Budding> MOON_ICE = block("moon_ice", () -> new MoonPlants.Budding(
+            BlockBehaviour.Properties.of().mapColor(MapColor.ICE).strength(0.8F).friction(0.98F).sound(SoundType.GLASS).randomTicks(), true,
+            FROST_S, FROST_M, FROST_L, FROST_C));
+
+    // 月のクリスタル（月の晶洞）
+    public static final DeferredBlock<net.minecraft.world.level.block.AmethystClusterBlock> CRYSTAL_S = block("small_moon_crystal_bud", () -> MoonPlants.bud(0, budProps(MapColor.QUARTZ, 1, SoundType.SMALL_AMETHYST_BUD)));
+    public static final DeferredBlock<net.minecraft.world.level.block.AmethystClusterBlock> CRYSTAL_M = block("medium_moon_crystal_bud", () -> MoonPlants.bud(1, budProps(MapColor.QUARTZ, 2, SoundType.MEDIUM_AMETHYST_BUD)));
+    public static final DeferredBlock<net.minecraft.world.level.block.AmethystClusterBlock> CRYSTAL_L = block("large_moon_crystal_bud", () -> MoonPlants.bud(2, budProps(MapColor.QUARTZ, 4, SoundType.LARGE_AMETHYST_BUD)));
+    public static final DeferredBlock<net.minecraft.world.level.block.AmethystClusterBlock> CRYSTAL_C = block("moon_crystal_cluster", () -> MoonPlants.bud(3, budProps(MapColor.QUARTZ, 5, SoundType.AMETHYST_CLUSTER)));
+    public static final DeferredBlock<Block> CRYSTAL_BLOCK = block("moon_crystal_block", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.QUARTZ).strength(1.5F).sound(SoundType.AMETHYST).requiresCorrectToolForDrops()));
+    public static final DeferredBlock<MoonPlants.Budding> BUDDING_CRYSTAL = block("budding_moon_crystal", () -> new MoonPlants.Budding(
+            BlockBehaviour.Properties.of().mapColor(MapColor.QUARTZ).strength(1.5F).sound(SoundType.AMETHYST).randomTicks().requiresCorrectToolForDrops()
+                    .pushReaction(net.minecraft.world.level.material.PushReaction.DESTROY), false,
+            CRYSTAL_S, CRYSTAL_M, CRYSTAL_L, CRYSTAL_C));
+
+    // 月の桂（木材一式）
+    public static final net.minecraft.world.level.block.grower.TreeGrower KATSURA_GROWER = new net.minecraft.world.level.block.grower.TreeGrower("jsn_craft_moon_katsura",
+            java.util.Optional.empty(), java.util.Optional.of(ResourceKey.create(Registries.CONFIGURED_FEATURE, JsnCraft.id("moon_katsura"))), java.util.Optional.empty());
+    private static BlockBehaviour.Properties wood() {
+        return BlockBehaviour.Properties.of().mapColor(MapColor.SNOW).strength(2F, 3F).sound(SoundType.WOOD).ignitedByLava();
+    }
+    public static final DeferredBlock<net.minecraft.world.level.block.RotatedPillarBlock> KATSURA_LOG = block("moon_katsura_log", () -> new net.minecraft.world.level.block.RotatedPillarBlock(wood()));
+    public static final DeferredBlock<Block> KATSURA_PLANKS = block("moon_katsura_planks", () -> new Block(wood()));
+    public static final DeferredBlock<StairBlock> KATSURA_STAIRS = block("moon_katsura_stairs", () -> new StairBlock(ModMoon.KATSURA_PLANKS.get().defaultBlockState(), wood()));
+    public static final DeferredBlock<SlabBlock> KATSURA_SLAB = block("moon_katsura_slab", () -> new SlabBlock(wood()));
+    public static final DeferredBlock<net.minecraft.world.level.block.FenceBlock> KATSURA_FENCE = block("moon_katsura_fence", () -> new net.minecraft.world.level.block.FenceBlock(wood()));
+    public static final DeferredBlock<net.minecraft.world.level.block.FenceGateBlock> KATSURA_GATE = block("moon_katsura_fence_gate",
+            () -> new net.minecraft.world.level.block.FenceGateBlock(net.minecraft.world.level.block.state.properties.WoodType.OAK, wood()));
+    public static final DeferredBlock<net.minecraft.world.level.block.LeavesBlock> KATSURA_LEAVES = block("moon_katsura_leaves", () -> new net.minecraft.world.level.block.LeavesBlock(
+            BlockBehaviour.Properties.of().mapColor(MapColor.SNOW).strength(0.2F).randomTicks().sound(SoundType.GRASS).noOcclusion().lightLevel(s -> 4)
+                    .isValidSpawn((s, l, p, e) -> false).isSuffocating((s, l, p) -> false).isViewBlocking((s, l, p) -> false).ignitedByLava()
+                    .pushReaction(net.minecraft.world.level.material.PushReaction.DESTROY).isRedstoneConductor((s, l, p) -> false)));
+    public static final DeferredBlock<MoonPlants.Sapling> KATSURA_SAPLING = block("moon_katsura_sapling",
+            () -> new MoonPlants.Sapling(KATSURA_GROWER, plant().randomTicks().offsetType(BlockBehaviour.OffsetType.NONE)));
+
+    // 月光の竹・光る竹・筍
+    private static BlockBehaviour.Properties bambooProps(int light) {
+        return BlockBehaviour.Properties.of().mapColor(MapColor.SNOW).strength(1F).sound(SoundType.BAMBOO).noOcclusion().randomTicks().lightLevel(s -> light)
+                .pushReaction(net.minecraft.world.level.material.PushReaction.DESTROY);
+    }
+    public static final DeferredBlock<MoonPlants.Bamboo> MOON_BAMBOO = block("moon_bamboo", () -> new MoonPlants.Bamboo(bambooProps(0)));
+    public static final DeferredBlock<MoonPlants.Bamboo> SHINING_BAMBOO = block("shining_moon_bamboo", () -> new MoonPlants.Bamboo(bambooProps(12)));
+    public static final DeferredBlock<MoonPlants.Shoot> BAMBOO_SHOOT = BLOCKS.register("moon_bamboo_shoot", () -> new MoonPlants.Shoot(plant().randomTicks().offsetType(BlockBehaviour.OffsetType.NONE)));
+    public static final DeferredItem<Item> BAMBOO_SHOOT_ITEM = food("moon_bamboo_shoot", BAMBOO_SHOOT, 3, 0.3F);
+
+    // きのこ
+    public static final DeferredBlock<MoonPlants.Mushroom> MOON_MUSHROOM = block("moon_mushroom", () -> new MoonPlants.Mushroom(plant().lightLevel(s -> 3).offsetType(BlockBehaviour.OffsetType.NONE)));
+    public static final DeferredBlock<MoonPlants.Mushroom> STAR_MUSHROOM = block("star_mushroom", () -> new MoonPlants.Mushroom(plant().lightLevel(s -> 6).offsetType(BlockBehaviour.OffsetType.NONE)));
+
+    // 作物（種はブロック、実はアイテム）
+    private static BlockBehaviour.Properties crop() {
+        return BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).noCollission().randomTicks().instabreak().sound(SoundType.CROP).pushReaction(net.minecraft.world.level.material.PushReaction.DESTROY);
+    }
+    public static final DeferredBlock<MoonPlants.Crop> RICE_CROP = BLOCKS.register("shiratama_rice_crop", () -> new MoonPlants.Crop(crop(), ModMoon.RICE_SEEDS));
+    public static final DeferredBlock<MoonPlants.Crop> POTATO_CROP = BLOCKS.register("star_potato_crop", () -> new MoonPlants.Crop(crop(), ModMoon.STAR_POTATO));
+    public static final DeferredBlock<MoonPlants.Crop> MELON_CROP = BLOCKS.register("moon_melon_crop", () -> new MoonPlants.Crop(crop(), ModMoon.MELON_SEEDS));
+    public static final DeferredBlock<MoonPlants.Crop> FULLMOON_CROP = BLOCKS.register("full_moon_grass_crop", () -> new MoonPlants.Crop(crop(), ModMoon.FULLMOON_SEEDS));
+    public static final DeferredItem<Item> RICE_SEEDS = seeds("shiratama_rice_seeds", RICE_CROP, null);
+    public static final DeferredItem<Item> STAR_POTATO = seeds("star_potato", POTATO_CROP, new net.minecraft.world.food.FoodProperties.Builder().nutrition(2).saturationModifier(0.3F).build());
+    public static final DeferredItem<Item> MELON_SEEDS = seeds("moon_melon_seeds", MELON_CROP, null);
+    public static final DeferredItem<Item> FULLMOON_SEEDS = seeds("full_moon_grass_seeds", FULLMOON_CROP, null);
+
+    private static DeferredItem<Item> seeds(String name, DeferredBlock<? extends Block> crop, net.minecraft.world.food.FoodProperties food) {
+        Item.Properties p = new Item.Properties();
+        if (food != null) p.food(food);
+        DeferredItem<Item> i = ModEntities.ITEMS.register(name, () -> new net.minecraft.world.item.ItemNameBlockItem(crop.get(), p));
+        MATERIALS.add(i);
+        return i;
+    }
+
+    private static DeferredItem<Item> food(String name, DeferredBlock<? extends Block> block, int n, float sat) {
+        DeferredItem<Item> i = ModEntities.ITEMS.register(name, () -> new net.minecraft.world.item.ItemNameBlockItem(block.get(),
+                new Item.Properties().food(new net.minecraft.world.food.FoodProperties.Builder().nutrition(n).saturationModifier(sat).build())));
+        MATERIALS.add(i);
+        return i;
+    }
+
+    private static DeferredItem<Item> foodItem(String name, int n, float sat, Rarity r) {
+        DeferredItem<Item> i = ModEntities.ITEMS.registerSimpleItem(name, new Item.Properties().rarity(r)
+                .food(new net.minecraft.world.food.FoodProperties.Builder().nutrition(n).saturationModifier(sat).build()));
+        MATERIALS.add(i);
+        return i;
+    }
+
+    public static final DeferredItem<Item> SHIRATAMA_RICE = item("shiratama_rice", Rarity.COMMON);
+    public static final DeferredItem<Item> SHIRATAMA_FLOUR = item("shiratama_flour", Rarity.COMMON);
+    public static final DeferredItem<Item> MOON_MELON = foodItem("moon_melon", 4, 0.5F, Rarity.COMMON);
+    public static final DeferredItem<Item> FULL_MOON_GRASS = item("full_moon_grass", Rarity.UNCOMMON);
+    public static final DeferredItem<Item> MOON_APPLE = foodItem("moon_apple", 5, 0.6F, Rarity.UNCOMMON);
+    public static final DeferredItem<Item> MOON_LIGHT_ORB = item("moon_light_orb", Rarity.EPIC);
+    public static final DeferredItem<Item> MOON_BONE_MEAL = special("moon_bone_meal", () -> new MoonItems.MoonMeal(new Item.Properties()));
+    public static final DeferredItem<Item> MOON_FISH_MEAL = special("moon_fish_meal", () -> new MoonItems.MoonMeal(new Item.Properties()));
+    public static final DeferredItem<Item> HELIUM_CRYSTAL = special("helium_crystal", () -> new MoonItems.Helium(new Item.Properties().rarity(Rarity.UNCOMMON)));
+
+    private static DeferredItem<Item> special(String name, Supplier<Item> sup) {
+        DeferredItem<Item> i = ModEntities.ITEMS.register(name, sup);
+        MATERIALS.add(i);
+        return i;
+    }
+
+    public static final DeferredHolder<Feature<?>, MoonDecorFeature> MOONLIGHT_CEILING = FEATURES.register("moonlight_ceiling", () -> new MoonDecorFeature(NoneFeatureConfiguration.CODEC, 0));
+    public static final DeferredHolder<Feature<?>, MoonDecorFeature> MUSHROOM_FLOOR = FEATURES.register("moon_mushroom_floor", () -> new MoonDecorFeature(NoneFeatureConfiguration.CODEC, 1));
+    public static final DeferredHolder<Feature<?>, MoonDecorFeature> BAMBOO_GROVE = FEATURES.register("moon_bamboo_grove", () -> new MoonDecorFeature(NoneFeatureConfiguration.CODEC, 2));
+
     public static final DeferredHolder<Feature<?>, CraterFeature> CRATER = FEATURES.register("crater", () -> new CraterFeature(NoneFeatureConfiguration.CODEC));
 
     private static <B extends Block> DeferredBlock<B> block(String name, Supplier<B> sup) {

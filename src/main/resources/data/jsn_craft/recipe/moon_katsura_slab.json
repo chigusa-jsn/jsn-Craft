@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "PPP"
+  ],
+  "key": {
+    "P": {
+      "item": "jsn_craft:moon_katsura_planks"
+    }
+  },
+  "result": {
+    "id": "jsn_craft:moon_katsura_slab",
+    "count": 6
+  }
+}

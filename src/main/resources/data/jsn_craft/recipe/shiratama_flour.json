@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "jsn_craft:shiratama_rice"
+    },
+    {
+      "item": "jsn_craft:shiratama_rice"
+    }
+  ],
+  "result": {
+    "id": "jsn_craft:shiratama_flour",
+    "count": 1
+  }
+}

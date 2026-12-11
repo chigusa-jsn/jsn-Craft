@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/leaves",
+  "textures": {
+    "all": "jsn_craft:block/moon/moon_katsura_leaves"
+  },
+  "render_type": "minecraft:cutout_mipped"
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "CC",
+    "CC"
+  ],
+  "key": {
+    "C": {
+      "item": "jsn_craft:moon_crystal"
+    }
+  },
+  "result": {
+    "id": "jsn_craft:moon_crystal_block",
+    "count": 1
+  }
+}

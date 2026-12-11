@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/fence_inventory",
+  "textures": {
+    "texture": "jsn_craft:block/moon/moon_katsura_planks"
+  }
+}

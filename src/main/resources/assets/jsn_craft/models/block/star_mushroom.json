@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cross",
+  "textures": {
+    "cross": "jsn_craft:block/moon/star_mushroom"
+  },
+  "render_type": "minecraft:cutout"
+}

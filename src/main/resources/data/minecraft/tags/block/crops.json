@@ -25,6 +25,10 @@
     "jsn_craft:inferno_cap_crop",
     "jsn_craft:star_fruit_crop",
     "jsn_craft:matsutake_crop",
-    "jsn_craft:muskmelon_stem"
+    "jsn_craft:muskmelon_stem",
+    "jsn_craft:shiratama_rice_crop",
+    "jsn_craft:star_potato_crop",
+    "jsn_craft:moon_melon_crop",
+    "jsn_craft:full_moon_grass_crop"
   ]
 }

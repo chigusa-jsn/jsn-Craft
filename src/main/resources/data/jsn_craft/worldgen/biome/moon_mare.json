@@ -10,23 +10,36 @@
   },
   "spawners": {},
   "spawn_costs": {},
-  "carvers": {},
+  "carvers": {
+    "air": [
+      "jsn_craft:moon_cave"
+    ]
+  },
   "features": [
     [],
     [],
     [
       "jsn_craft:crater_mare"
     ],
-    [],
+    [
+      "jsn_craft:moon_crystal_geode",
+      "jsn_craft:eternal_frost_geode"
+    ],
     [],
     [],
     [
       "jsn_craft:ore_geppaku",
       "jsn_craft:ore_silence"
     ],
+    [
+      "jsn_craft:moonlight_ceiling",
+      "jsn_craft:moon_mushroom_floor"
+    ],
     [],
-    [],
-    [],
+    [
+      "jsn_craft:wild_moonlight_grass_patch",
+      "jsn_craft:wild_full_moon_grass"
+    ],
     []
   ]
 }

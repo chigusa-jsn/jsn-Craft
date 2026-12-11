@@ -1,0 +1,30 @@
+{
+  "variants": {
+    "facing=up": {
+      "model": "jsn_craft:block/small_eternal_frost_bud"
+    },
+    "facing=down": {
+      "model": "jsn_craft:block/small_eternal_frost_bud",
+      "x": 180
+    },
+    "facing=north": {
+      "model": "jsn_craft:block/small_eternal_frost_bud",
+      "x": 90
+    },
+    "facing=south": {
+      "model": "jsn_craft:block/small_eternal_frost_bud",
+      "x": 90,
+      "y": 180
+    },
+    "facing=east": {
+      "model": "jsn_craft:block/small_eternal_frost_bud",
+      "x": 90,
+      "y": 90
+    },
+    "facing=west": {
+      "model": "jsn_craft:block/small_eternal_frost_bud",
+      "x": 90,
+      "y": 270
+    }
+  }
+}

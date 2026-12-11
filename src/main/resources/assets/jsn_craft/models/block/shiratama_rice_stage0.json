@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/crop",
+  "textures": {
+    "crop": "jsn_craft:block/moon/shiratama_rice_stage0"
+  },
+  "render_type": "minecraft:cutout"
+}

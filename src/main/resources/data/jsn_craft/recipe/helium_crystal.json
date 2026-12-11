@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "ingredient": {
+    "item": "jsn_craft:moon_ice"
+  },
+  "result": {
+    "id": "jsn_craft:helium_crystal"
+  },
+  "experience": 0.5,
+  "cookingtime": 200
+}

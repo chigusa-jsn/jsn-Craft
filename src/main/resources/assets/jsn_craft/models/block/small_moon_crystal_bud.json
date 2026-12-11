@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cross",
+  "textures": {
+    "cross": "jsn_craft:block/moon/small_moon_crystal_bud"
+  },
+  "render_type": "minecraft:cutout"
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cross",
+  "textures": {
+    "cross": "jsn_craft:block/moon/moon_bamboo_shoot"
+  },
+  "render_type": "minecraft:cutout"
+}

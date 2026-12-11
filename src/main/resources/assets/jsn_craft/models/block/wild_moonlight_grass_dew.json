@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cross",
+  "textures": {
+    "cross": "jsn_craft:block/moon/wild_moonlight_grass_dew"
+  },
+  "render_type": "minecraft:cutout"
+}

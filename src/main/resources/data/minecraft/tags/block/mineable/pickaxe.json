@@ -32,6 +32,17 @@
     "jsn_craft:geppaku_ore",
     "jsn_craft:full_moon_vein",
     "jsn_craft:silence_crystal_ore",
-    "jsn_craft:crescent_rock"
+    "jsn_craft:crescent_rock",
+    "jsn_craft:moon_ice",
+    "jsn_craft:moon_crystal_block",
+    "jsn_craft:budding_moon_crystal",
+    "jsn_craft:small_eternal_frost_bud",
+    "jsn_craft:medium_eternal_frost_bud",
+    "jsn_craft:large_eternal_frost_bud",
+    "jsn_craft:eternal_frost_cluster",
+    "jsn_craft:small_moon_crystal_bud",
+    "jsn_craft:medium_moon_crystal_bud",
+    "jsn_craft:large_moon_crystal_bud",
+    "jsn_craft:moon_crystal_cluster"
   ]
 }

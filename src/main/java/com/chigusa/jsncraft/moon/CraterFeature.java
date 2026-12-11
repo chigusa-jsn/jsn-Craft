@@ -59,6 +59,17 @@ public class CraterFeature extends Feature<NoneFeatureConfiguration> {
                 }
             }
         }
+        // 底に星の茸がぽつぽつ
+        if (rad >= 6 && r.nextInt(2) == 0) {
+            int n = 1 + r.nextInt(3);
+            for (int i = 0; i < n; i++) {
+                int x = o.getX() + r.nextInt(rad) - rad / 2, z = o.getZ() + r.nextInt(rad) - rad / 2;
+                int y = level.getHeight(Heightmap.Types.WORLD_SURFACE_WG, x, z);
+                BlockPos q = new BlockPos(x, y, z);
+                if (level.isEmptyBlock(q) && level.getBlockState(q.below()).isSolidRender(level, q.below()))
+                    level.setBlock(q, ModMoon.STAR_MUSHROOM.get().defaultBlockState(), 2);
+            }
+        }
         // 大きめのクレーターは真ん中にメテオライト
         if (rad >= 6 && r.nextInt(3) > 0) {
             int bottom = cy - (int) Math.round(rad * depthK) - 1;

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:bone_meal"
+    },
+    {
+      "item": "jsn_craft:silver_sand"
+    }
+  ],
+  "result": {
+    "id": "jsn_craft:moon_bone_meal",
+    "count": 2
+  }
+}

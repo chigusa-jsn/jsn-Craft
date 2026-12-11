@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "jsn_craft:block/moon_katsura_log"
+    },
+    "axis=z": {
+      "model": "jsn_craft:block/moon_katsura_log_horizontal",
+      "x": 90
+    },
+    "axis=x": {
+      "model": "jsn_craft:block/moon_katsura_log_horizontal",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

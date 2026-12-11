@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "dew=false": {
+      "model": "jsn_craft:block/wild_moonlight_grass"
+    },
+    "dew=true": {
+      "model": "jsn_craft:block/wild_moonlight_grass_dew"
+    }
+  }
+}

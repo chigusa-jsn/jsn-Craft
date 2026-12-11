@@ -15,6 +15,14 @@
     "jsn_craft:sawmill",
     "jsn_craft:crossbreed_table",
     "jsn_craft:rod_table",
-    "jsn_craft:bulletin_board"
+    "jsn_craft:bulletin_board",
+    "jsn_craft:moon_katsura_log",
+    "jsn_craft:moon_katsura_planks",
+    "jsn_craft:moon_katsura_stairs",
+    "jsn_craft:moon_katsura_slab",
+    "jsn_craft:moon_katsura_fence",
+    "jsn_craft:moon_katsura_fence_gate",
+    "jsn_craft:moon_bamboo",
+    "jsn_craft:shining_moon_bamboo"
   ]
 }

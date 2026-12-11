@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/crop",
+  "textures": {
+    "crop": "jsn_craft:block/moon/full_moon_grass_stage3"
+  },
+  "render_type": "minecraft:cutout"
+}

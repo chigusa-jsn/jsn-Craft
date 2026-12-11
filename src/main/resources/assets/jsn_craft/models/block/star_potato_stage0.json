@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/crop",
+  "textures": {
+    "crop": "jsn_craft:block/moon/star_potato_stage0"
+  },
+  "render_type": "minecraft:cutout"
+}

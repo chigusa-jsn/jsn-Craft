@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cross",
+  "textures": {
+    "cross": "jsn_craft:block/moon/eternal_frost_cluster"
+  },
+  "render_type": "minecraft:cutout"
+}

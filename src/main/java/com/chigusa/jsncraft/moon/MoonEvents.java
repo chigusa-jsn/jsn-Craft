@@ -56,7 +56,15 @@ public final class MoonEvents {
     /** 満月の鉱脈は、満地球のとき（地球が丸く見える日）に掘ると1個おまけ */
     @SubscribeEvent
     public static void onDrops(net.neoforged.neoforge.event.level.BlockDropsEvent e) {
-        if (!e.getState().is(ModMoon.FULL_MOON_VEIN.get()) || ModMoon.earthPhase(e.getLevel()) != 0) return;
+        if (ModMoon.earthPhase(e.getLevel()) != 0) return;
+        // 満月草は、満地球の日に収穫すると種が多い
+        if (e.getState().is(ModMoon.FULLMOON_CROP.get()) && ModMoon.FULLMOON_CROP.get().isMaxAge(e.getState())) {
+            var pos = e.getPos();
+            e.getDrops().add(new net.minecraft.world.entity.item.ItemEntity(e.getLevel(), pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5,
+                    new net.minecraft.world.item.ItemStack(ModMoon.FULLMOON_SEEDS.get(), 1 + e.getLevel().random.nextInt(2))));
+            return;
+        }
+        if (!e.getState().is(ModMoon.FULL_MOON_VEIN.get())) return;
         boolean gave = false;
         for (var ie : e.getDrops()) if (ie.getItem().is(ModMoon.FULL_MOON_ORE.get())) gave = true;
         if (!gave) return;

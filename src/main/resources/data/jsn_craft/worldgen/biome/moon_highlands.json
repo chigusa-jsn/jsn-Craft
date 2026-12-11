@@ -10,23 +10,41 @@
   },
   "spawners": {},
   "spawn_costs": {},
-  "carvers": {},
+  "carvers": {
+    "air": [
+      "jsn_craft:moon_cave"
+    ]
+  },
   "features": [
     [],
     [],
     [
       "jsn_craft:crater"
     ],
-    [],
+    [
+      "jsn_craft:moon_crystal_geode",
+      "jsn_craft:eternal_frost_geode"
+    ],
     [],
     [],
     [
       "jsn_craft:ore_geppaku",
       "jsn_craft:ore_full_moon"
     ],
+    [
+      "jsn_craft:moonlight_ceiling",
+      "jsn_craft:moon_mushroom_floor"
+    ],
     [],
-    [],
-    [],
+    [
+      "jsn_craft:wild_moonlight_grass_patch",
+      "jsn_craft:wild_shiratama_rice",
+      "jsn_craft:wild_star_potato",
+      "jsn_craft:wild_moon_melon",
+      "jsn_craft:wild_full_moon_grass",
+      "jsn_craft:moon_katsura",
+      "jsn_craft:moon_bamboo_grove"
+    ],
     []
   ]
 }
