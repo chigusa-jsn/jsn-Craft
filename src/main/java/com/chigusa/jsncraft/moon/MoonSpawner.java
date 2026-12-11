@@ -20,7 +20,9 @@ import net.neoforged.neoforge.event.tick.LevelTickEvent;
 
 /**
  * 月の敵を湧かせる（明るさは関係なし）。プレイヤーのまわり 18〜40 ブロックに、場所に合った敵を出す。
- *   高地：レゴリスワーム／月狼　　静かの海：星海月／影鱏　　クレーターの底：隕石虫／（まれに）隕石ゴーレム
+ *   高地：レゴリスワーム／月狼（と、おとなしい月うさぎ）　　静かの海：星海月／影鱏
+ *   クレーターの底：隕石虫／（まれに）隕石ゴーレム
+ *   洞窟：光蝙蝠／月影　　霜の晶洞：霜の子／霜の蜘蛛　　水晶の晶洞：晶蜥蜴／（まれに）水晶の番人
  * 敵は jsnboss の「ダンジョンモブ」。jsnboss が入っていなければ何も湧かない。
  * 湧いた敵には jsn_natural の印をつける（プレイヤーが離れると消える）。
  */
@@ -40,7 +42,8 @@ public final class MoonSpawner {
         RandomSource r = level.random;
         for (ServerPlayer p : level.players()) {
             if (p.isSpectator() || r.nextInt(3) != 0) continue;
-            int near = level.getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(48, 32, 48), m -> m.getTags().contains(TAG)).size();
+            int near = level.getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(48, 32, 48),
+                    m -> m.getTags().contains(TAG) && m instanceof net.minecraft.world.entity.monster.Enemy).size();
             if (near >= CAP) continue;
             for (int tries = 0; tries < 4; tries++) {
                 if (trySpawn(level, p, r)) break;
@@ -52,15 +55,30 @@ public final class MoonSpawner {
         double a = r.nextDouble() * Math.PI * 2, d = 18 + r.nextDouble() * 22;
         int x = (int) Math.floor(p.getX() + Math.cos(a) * d), z = (int) Math.floor(p.getZ() + Math.sin(a) * d);
         if (!level.hasChunkAt(new BlockPos(x, p.getBlockY(), z))) return false;
-        BlockPos pos = stand(level, x, p.getBlockY() + 12, z, 32);
-        if (pos == null || !level.canSeeSky(pos)) return false;            // 洞窟の敵は次の段階で
+        BlockPos pos = pick(level, x, p.getBlockY() + 12, z, 34, r);
+        if (pos == null) return false;
 
         String id;
         int count = 1;
         boolean flying = false;
-        if (crater(level, pos)) {
-            boolean golem = r.nextInt(14) == 0 && level.getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(80),
-                    m -> BuiltInRegistries.ENTITY_TYPE.getKey(m.getType()).getPath().equals("meteor_golem")).isEmpty();
+        if (!level.canSeeSky(pos)) {                                     // 地下
+            int geode = geode(level, pos);
+            if (geode == 1) {
+                boolean strong = r.nextInt(4) == 0;
+                id = strong ? "frost_spider" : "frost_child";
+                count = strong ? 1 : 1 + r.nextInt(2);
+            } else if (geode == 2) {
+                boolean golem = r.nextInt(12) == 0 && none(level, p, "crystal_guardian");
+                id = golem ? "crystal_guardian" : "crystal_lizard";
+                count = golem ? 1 : 1 + r.nextInt(2);
+            } else {
+                boolean strong = r.nextInt(10) < 3;
+                id = strong ? "moon_shade" : "glow_bat";
+                count = strong ? 1 : 1 + r.nextInt(3);
+                flying = !strong;
+            }
+        } else if (crater(level, pos)) {
+            boolean golem = r.nextInt(14) == 0 && none(level, p, "meteor_golem");
             id = golem ? "meteor_golem" : "meteor_beetle";
             if (!golem) count = 1 + r.nextInt(2);
         } else if (level.getBiome(pos).is(MARE)) {
@@ -69,16 +87,57 @@ public final class MoonSpawner {
             count = strong ? 1 : 1 + r.nextInt(3);
             flying = true;
         } else {
+            if (r.nextInt(5) == 0) {                                     // おとなしい月うさぎ（敵の数には数えない）
+                int rabbits = level.getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(48, 32, 48),
+                        m -> m.getTags().contains(TAG) && !(m instanceof net.minecraft.world.entity.monster.Enemy)).size();
+                if (rabbits < 4) {
+                    boolean any = false;
+                    for (int i = 0, n = 1 + r.nextInt(2); i < n; i++) {
+                        BlockPos at = i == 0 ? pos : stand(level, pos.getX() + r.nextInt(5) - 2, pos.getY() + 3, pos.getZ() + r.nextInt(5) - 2, 6);
+                        if (at != null && spawn(level, "moon_rabbit", at.getX() + 0.5, at.getY(), at.getZ() + 0.5, r)) any = true;
+                    }
+                    return any;
+                }
+            }
             boolean strong = r.nextInt(4) == 0;
             id = strong ? "moon_wolf" : "regolith_worm";
-            count = strong ? 1 + r.nextInt(2) : 1 + r.nextInt(2);
+            count = 1 + r.nextInt(2);
         }
         boolean any = false;
         for (int i = 0; i < count; i++) {
             BlockPos at = i == 0 ? pos : stand(level, pos.getX() + r.nextInt(5) - 2, pos.getY() + 3, pos.getZ() + r.nextInt(5) - 2, 6);
-            if (at != null && spawn(level, id, at.getX() + 0.5, at.getY() + (flying ? 2.5 : 0), at.getZ() + 0.5, r)) any = true;
+            if (at != null && spawn(level, id, at.getX() + 0.5, at.getY() + (flying ? 1.5 : 0), at.getZ() + 0.5, r)) any = true;
         }
         return any;
+    }
+
+    /** 近く（80ブロック）にその中ボスがいないか */
+    private static boolean none(ServerLevel level, ServerPlayer p, String id) {
+        return level.getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(80),
+                m -> BuiltInRegistries.ENTITY_TYPE.getKey(m.getType()).getPath().equals(id)).isEmpty();
+    }
+
+    /** (x, z) の縦の列で立てる場所を全部さがして、1つ選ぶ（地上も洞窟も） */
+    private static BlockPos pick(ServerLevel level, int x, int fromY, int z, int range, RandomSource r) {
+        java.util.List<BlockPos> found = new java.util.ArrayList<>();
+        BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos(x, fromY, z);
+        for (int i = 0; i < range && m.getY() > level.getMinBuildHeight(); i++, m.move(0, -1, 0)) {
+            if (standable(level, m)) found.add(m.immutable());
+        }
+        return found.isEmpty() ? null : found.get(r.nextInt(found.size()));
+    }
+
+    /** 晶洞の中か：1＝霜の晶洞（月の氷・霜の芽）、2＝水晶の晶洞、0＝ふつうの洞窟 */
+    static int geode(ServerLevel level, BlockPos pos) {
+        BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos();
+        for (int dx = -4; dx <= 4; dx++) for (int dy = -3; dy <= 4; dy++) for (int dz = -4; dz <= 4; dz++) {
+            var s = level.getBlockState(m.set(pos.getX() + dx, pos.getY() + dy, pos.getZ() + dz));
+            if (s.is(ModMoon.MOON_ICE.get()) || s.is(ModMoon.FROST_S.get()) || s.is(ModMoon.FROST_M.get())
+                    || s.is(ModMoon.FROST_L.get()) || s.is(ModMoon.FROST_C.get())) return 1;
+            if (s.is(ModMoon.CRYSTAL_BLOCK.get()) || s.is(ModMoon.BUDDING_CRYSTAL.get()) || s.is(ModMoon.CRYSTAL_L.get())
+                    || s.is(ModMoon.CRYSTAL_C.get())) return 2;
+        }
+        return 0;
     }
 
     /** jsnboss:&lt;id&gt; のモブを出す（月の印つき）。出せたら true */
@@ -96,14 +155,17 @@ public final class MoonSpawner {
     /** (x, z) で、上から下へ探して立てる場所（足元が固く、2マス空いている） */
     static BlockPos stand(ServerLevel level, int x, int fromY, int z, int range) {
         BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos(x, fromY, z);
-        for (int i = 0; i < range; i++, m.move(0, -1, 0)) {
-            if (m.getY() <= level.getMinBuildHeight()) return null;
-            if (level.getBlockState(m).getCollisionShape(level, m).isEmpty()
-                    && level.getBlockState(m.above()).getCollisionShape(level, m.above()).isEmpty()
-                    && level.getFluidState(m).isEmpty()
-                    && level.getBlockState(m.below()).isFaceSturdy(level, m.below(), Direction.UP)) return m.immutable();
+        for (int i = 0; i < range && m.getY() > level.getMinBuildHeight(); i++, m.move(0, -1, 0)) {
+            if (standable(level, m)) return m.immutable();
         }
         return null;
+    }
+
+    private static boolean standable(ServerLevel level, BlockPos m) {
+        return level.getBlockState(m).getCollisionShape(level, m).isEmpty()
+                && level.getBlockState(m.above()).getCollisionShape(level, m.above()).isEmpty()
+                && level.getFluidState(m).isEmpty()
+                && level.getBlockState(m.below()).isFaceSturdy(level, m.below(), Direction.UP);
     }
 
     /** クレーターの底か（まわり6ブロックの地面が、3方向以上で2ブロック以上高い） */
