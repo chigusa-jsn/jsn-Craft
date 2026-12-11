@@ -56,6 +56,29 @@ public final class MoonSpawner {
         }
     }
 
+    /** /moon spawn：湧かない原因を調べる（数や確率を無視して20回ためす） */
+    public static String diagnose(ServerLevel level, ServerPlayer p) {
+        StringBuilder sb = new StringBuilder();
+        boolean boss = BuiltInRegistries.ENTITY_TYPE.containsKey(ResourceLocation.fromNamespaceAndPath("jsnboss", "regolith_worm"));
+        sb.append("月か: ").append(ModMoon.isMoon(level)).append(" / jsnbossの月の敵: ").append(boss ? "あり" : "なし（jsnbossが古い）")
+          .append(" / doMobSpawning: ").append(level.getGameRules().getBoolean(net.minecraft.world.level.GameRules.RULE_DOMOBSPAWNING))
+          .append(" / 難易度: ").append(level.getDifficulty().getKey());
+        int near = level.getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(48, 32, 48),
+                m -> m.getTags().contains(TAG) && m instanceof net.minecraft.world.entity.monster.Enemy).size();
+        sb.append(" / 近くの月の敵: ").append(near).append("/").append(CAP);
+        int ok = 0, noChunk = 0, noGround = 0;
+        RandomSource r = level.random;
+        for (int i = 0; i < 20; i++) {
+            double a = r.nextDouble() * Math.PI * 2, d = 18 + r.nextDouble() * 22;
+            int x = (int) Math.floor(p.getX() + Math.cos(a) * d), z = (int) Math.floor(p.getZ() + Math.sin(a) * d);
+            if (!level.hasChunkAt(new BlockPos(x, p.getBlockY(), z))) { noChunk++; continue; }
+            if (pick(level, x, p.getBlockY() + 12, z, 34, r) == null) { noGround++; continue; }
+            if (trySpawn(level, p, r)) ok++;
+        }
+        sb.append(" / 20回ためして 湧いた: ").append(ok).append("・読み込まれていない: ").append(noChunk).append("・足場なし: ").append(noGround);
+        return sb.toString();
+    }
+
     /** 都の中にいるプレイヤーのまわりにいてよい都の敵の数 */
     private static final int CITY_CAP = 5;
 
