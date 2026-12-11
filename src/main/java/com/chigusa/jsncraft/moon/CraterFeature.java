@@ -37,8 +37,8 @@ public class CraterFeature extends Feature<NoneFeatureConfiguration> {
         boolean crescent = rad >= 5 && r.nextInt(2) == 0;
         double cAng = r.nextDouble() * Math.PI * 2;
         BlockState cres = ModMoon.CRESCENT_ROCK.get().defaultBlockState();
-        // 大きめのクレーターの3割は、日の当たらない底に氷の湖（月の湖氷）。ふちには霜
-        boolean icy = rad >= 5 && r.nextInt(10) < 3;
+        // 中くらい以上のクレーターの半分は、日の当たらない底に氷の湖（月の湖氷）。ふちには霜
+        boolean icy = rad >= 4 && r.nextInt(10) < 5;
         BlockState ice = ModMoon.LAKE_ICE.get().defaultBlockState();
         for (int dx = -rim; dx <= rim; dx++) {
             for (int dz = -rim; dz <= rim; dz++) {

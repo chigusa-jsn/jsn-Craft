@@ -98,10 +98,12 @@ public final class MoonSpawner {
     }
 
     private static boolean trySpawn(ServerLevel level, ServerPlayer p, RandomSource r) {
-        double a = r.nextDouble() * Math.PI * 2, d = 18 + r.nextDouble() * 22;
+        // 晶洞の中・近くにいるときは、晶洞の中（近め 5〜14ブロック）に湧かせる。晶洞は小さいので、遠くの列ではまず当たらない
+        boolean inGeode = !level.canSeeSky(p.blockPosition()) && geode(level, p.blockPosition(), 10) != 0;
+        double a = r.nextDouble() * Math.PI * 2, d = inGeode ? 5 + r.nextDouble() * 9 : 18 + r.nextDouble() * 22;
         int x = (int) Math.floor(p.getX() + Math.cos(a) * d), z = (int) Math.floor(p.getZ() + Math.sin(a) * d);
         if (!level.hasChunkAt(new BlockPos(x, p.getBlockY(), z))) return false;
-        BlockPos pos = pick(level, x, p.getBlockY() + 12, z, 34, r);
+        BlockPos pos = inGeode ? pick(level, x, p.getBlockY() + 6, z, 14, r) : pick(level, x, p.getBlockY() + 12, z, 34, r);
         if (pos == null) return false;
         if (com.chigusa.jsncraft.moon.city.MoonCityProtect.inCity(level, pos)) return false;   // 都の中は都の敵だけ（あとで）
 
@@ -109,7 +111,7 @@ public final class MoonSpawner {
         int count = 1;
         boolean flying = false;
         if (!level.canSeeSky(pos)) {                                     // 地下
-            int geode = geode(level, pos);
+            int geode = geode(level, pos, 5);
             if (geode == 1) {
                 boolean strong = r.nextInt(4) == 0;
                 id = strong ? "frost_spider" : "frost_child";
@@ -175,9 +177,9 @@ public final class MoonSpawner {
     }
 
     /** 晶洞の中か：1＝霜の晶洞（月の氷・霜の芽）、2＝水晶の晶洞、0＝ふつうの洞窟 */
-    static int geode(ServerLevel level, BlockPos pos) {
+    static int geode(ServerLevel level, BlockPos pos, int rad) {
         BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos();
-        for (int dx = -4; dx <= 4; dx++) for (int dy = -3; dy <= 4; dy++) for (int dz = -4; dz <= 4; dz++) {
+        for (int dx = -rad; dx <= rad; dx++) for (int dy = -rad; dy <= rad; dy++) for (int dz = -rad; dz <= rad; dz++) {
             var s = level.getBlockState(m.set(pos.getX() + dx, pos.getY() + dy, pos.getZ() + dz));
             if (s.is(ModMoon.MOON_ICE.get()) || s.is(ModMoon.FROST_S.get()) || s.is(ModMoon.FROST_M.get())
                     || s.is(ModMoon.FROST_L.get()) || s.is(ModMoon.FROST_C.get())) return 1;
