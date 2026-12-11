@@ -106,7 +106,7 @@ public final class UpperSkills {
             }
             case "upper_fortress" -> { // 不落の城塞
                 SkillEffects.attributeBuff(p, ModAttributes.DAMAGE_REDUCTION, "upper_fortress", s.power(), AttributeModifier.Operation.ADD_VALUE, dur);
-                for (Mob m : level.getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(s.radius()), m -> m instanceof Enemy && m.isAlive())) m.setTarget(p);
+                Taunt.around(p, p.position(), s.radius(), (int) Math.round(dur * 20));
                 Vfx.magicCircle(level, p.position(), (float) s.radius(), 30, Vfx.GOLD);
                 Vfx.ring(level, p.position().add(0, 1, 0), 2.2F, 20, Vfx.WHITE);
                 level.playSound(null, p.blockPosition(), SoundEvents.ANVIL_LAND, SoundSource.PLAYERS, 0.6F, 0.8F);

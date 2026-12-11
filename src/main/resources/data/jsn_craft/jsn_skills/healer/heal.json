@@ -3,7 +3,7 @@
     "text": "ヒール"
   },
   "description": {
-    "text": "目線の先の仲間（いなければ自分）のHPを回復（聖杖の聖光弾の1.5倍）。回復量は聖杖の強さと回復力で増える。"
+    "text": "目線の先（36ブロック）の仲間（いなければ自分）のHPを回復（聖杖の聖光弾の1.5倍）。回復量は聖杖の強さと回復力で増える。"
   },
   "icon": "jsn_craft:skill_icon/healer/heal",
   "type": "active",
@@ -11,6 +11,6 @@
   "mana": 6,
   "cooldown": 3,
   "power": 1.5,
-  "radius": 20,
+  "radius": 36,
   "item_icon": "minecraft:glistering_melon_slice"
 }

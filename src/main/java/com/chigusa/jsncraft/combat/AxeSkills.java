@@ -176,9 +176,10 @@ public final class AxeSkills {
         ServerLevel level = p.serverLevel();
         SkillEffects.attributeBuff(p, Attributes.ATTACK_DAMAGE, "axe_war_cry", s.power(), AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL, s.duration());
         int n = 0;
+        Taunt.around(p, p.position(), s.radius(), 100);                 // 浮いている敵も引きつける
         for (LivingEntity e : around(p, p.position(), s.radius())) {
             e.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 160, 0));
-            if (e instanceof Mob mob) mob.setTarget(p);
+            if (e instanceof Mob mob) Taunt.force(mob, p, 100);
             n++;
         }
         Vfx.ring(level, p.position(), (float) s.radius(), 14, Vfx.RED);

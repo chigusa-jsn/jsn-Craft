@@ -58,14 +58,7 @@ public final class GuardSkills {
 
     /** 周りの敵を自分に引きつける */
     static int provoke(ServerPlayer p, Vec3 c, double r) {
-        int n = 0;
-        for (LivingEntity e : AxeSkills.around(p, c, r)) {
-            if (e instanceof Mob mob) {
-                mob.setTarget(p);
-                n++;
-            }
-        }
-        return n;
+        return Taunt.around(p, c, r, 30);   // 1秒ごとにかけ直すので、少し長めに固定
     }
 
     // ================= 不落の盾騎士 =================

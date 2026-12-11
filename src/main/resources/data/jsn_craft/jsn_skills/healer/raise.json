@@ -3,7 +3,7 @@
     "text": "レイズ"
   },
   "description": {
-    "text": "目線の先（20ブロック）のダウンした仲間を、すぐに起こす。HP40%で起き上がる。"
+    "text": "目線の先（36ブロック）のダウンした仲間を、すぐに起こす。HP40%で起き上がる。"
   },
   "icon": "jsn_craft:skill_icon/healer/raise",
   "type": "active",
@@ -11,6 +11,6 @@
   "mana": 20,
   "cooldown": 30,
   "power": 0.4,
-  "radius": 20,
+  "radius": 36,
   "item_icon": "minecraft:golden_apple"
 }

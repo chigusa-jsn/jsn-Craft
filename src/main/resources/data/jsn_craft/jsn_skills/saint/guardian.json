@@ -3,7 +3,7 @@
     "text": "ガーディアン"
   },
   "description": {
-    "text": "0.8秒詠唱。目線の先の仲間（いなければ自分）に30秒の守り。倒れそうになったら一度だけHP30%で持ちこたえる。"
+    "text": "0.8秒詠唱。目線の先（40ブロック）の仲間（いなければ自分）に30秒の守り。倒れそうになったら一度だけHP30%で持ちこたえる。"
   },
   "icon": "jsn_craft:skill_icon/saint/guardian",
   "type": "active",
@@ -11,7 +11,7 @@
   "mana": 20,
   "cooldown": 45,
   "power": 0.3,
-  "radius": 24,
+  "radius": 40,
   "duration": 30,
   "cast_time": 0.8,
   "item_icon": "minecraft:totem_of_undying"

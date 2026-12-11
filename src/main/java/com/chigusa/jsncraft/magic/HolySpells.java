@@ -177,7 +177,7 @@ public final class HolySpells {
 
     private static boolean healCircle(ServerPlayer p, SkillDefinition s) {
         ServerLevel level = p.serverLevel();
-        Vec3 at = groundTarget(p, 12);
+        Vec3 at = groundTarget(p, 32);
         double r = s.radius();
         int pulses = (int) Math.round(s.duration());
         float h = healAmount(p, s.power());
@@ -253,7 +253,7 @@ public final class HolySpells {
 
     private static boolean lightPillar(ServerPlayer p, SkillDefinition s) {
         ServerLevel level = p.serverLevel();
-        Vec3 at = groundTarget(p, 20);
+        Vec3 at = groundTarget(p, 32);
         double r = s.radius();
         float dmg = base(p) * (float) s.power();
         int pulses = (int) Math.round(s.duration() * 2);
@@ -417,7 +417,7 @@ public final class HolySpells {
     // ================= 浄化 =================
 
     private static boolean purify(ServerPlayer p, SkillDefinition s) {
-        ServerPlayer t = lookAlly(p, 16);
+        ServerPlayer t = lookAlly(p, 36);
         ServerLevel level = p.serverLevel();
         float h = healAmount(p, s.power());
         for (ServerPlayer o : allies(p, t.position(), s.radius())) {
@@ -465,7 +465,7 @@ public final class HolySpells {
     }
 
     private static boolean exorcism(ServerPlayer p, SkillDefinition s) {
-        LivingEntity t = lookTarget(p, 24);
+        LivingEntity t = lookTarget(p, 36);
         if (t == null) {
             p.displayClientMessage(Component.literal("ねらう敵がいない").withStyle(ChatFormatting.GRAY), true);
             return false;
