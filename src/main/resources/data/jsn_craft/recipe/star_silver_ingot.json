@@ -1,24 +1,37 @@
 {
-  "type": "minecraft:crafting_shaped",
+  "type": "minecraft:crafting_shapeless",
   "category": "misc",
-  "pattern": [
-    "MEM",
-    "MSM",
-    "MEM"
-  ],
-  "key": {
-    "M": {
+  "ingredients": [
+    {
       "item": "jsn_craft:moon_silver_ingot"
     },
-    "E": {
-      "item": "minecraft:echo_shard"
+    {
+      "item": "jsn_craft:moon_silver_ingot"
     },
-    "S": {
-      "item": "minecraft:nether_star"
+    {
+      "item": "jsn_craft:star_core"
+    },
+    {
+      "item": "jsn_craft:eternal_dew"
+    },
+    {
+      "item": "jsn_craft:meteoric_iron"
+    },
+    {
+      "item": "jsn_craft:moonlight_stone"
+    },
+    {
+      "item": "jsn_craft:moonlight_stone"
+    },
+    {
+      "item": "jsn_craft:moon_crystal"
+    },
+    {
+      "item": "jsn_craft:star_crystal"
     }
-  },
+  ],
   "result": {
     "id": "jsn_craft:star_silver_ingot",
-    "count": 6
+    "count": 1
   }
 }

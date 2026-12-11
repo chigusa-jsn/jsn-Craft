@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "jsn_craft:star_fragment"
+    },
+    {
+      "item": "jsn_craft:star_fragment"
+    },
+    {
+      "item": "jsn_craft:star_fragment"
+    },
+    {
+      "item": "jsn_craft:stardust_crystal"
+    }
+  ],
+  "result": {
+    "id": "jsn_craft:star_core",
+    "count": 1
+  }
+}

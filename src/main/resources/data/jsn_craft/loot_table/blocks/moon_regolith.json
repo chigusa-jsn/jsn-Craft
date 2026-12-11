@@ -14,6 +14,27 @@
           "condition": "minecraft:survives_explosion"
         }
       ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "jsn_craft:silver_sand"
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:table_bonus",
+          "enchantment": "minecraft:fortune",
+          "chances": [
+            0.08,
+            0.12,
+            0.17,
+            0.25
+          ]
+        }
+      ]
     }
   ]
 }

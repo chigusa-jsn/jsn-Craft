@@ -20,7 +20,10 @@
     [],
     [],
     [],
-    [],
+    [
+      "jsn_craft:ore_geppaku",
+      "jsn_craft:ore_silence"
+    ],
     [],
     [],
     [],

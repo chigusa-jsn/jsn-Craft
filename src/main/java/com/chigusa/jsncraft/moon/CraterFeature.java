@@ -33,6 +33,10 @@ public class CraterFeature extends Feature<NoneFeatureConfiguration> {
         BlockState floor = (mare ? ModMoon.DARK_REGOLITH : ModMoon.REGOLITH).get().defaultBlockState();
         double depthK = 0.45;
         BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
+        // 大きめのクレーターは、縁の一部（120°くらい）に三日月の形の岩
+        boolean crescent = rad >= 5 && r.nextInt(2) == 0;
+        double cAng = r.nextDouble() * Math.PI * 2;
+        BlockState cres = ModMoon.CRESCENT_ROCK.get().defaultBlockState();
         for (int dx = -rim; dx <= rim; dx++) {
             for (int dz = -rim; dz <= rim; dz++) {
                 double d = Math.sqrt(dx * dx + dz * dz);
@@ -47,6 +51,11 @@ public class CraterFeature extends Feature<NoneFeatureConfiguration> {
                     // 縁の盛り上がり（外へ行くほど低く）
                     int h = (int) Math.round((1 - (d - rad) / (rim - rad + 0.001)) * Math.max(1, rad * 0.2));
                     for (int k = 1; k <= h; k++) level.setBlock(p.set(x, top + k, z), floor, 2);
+                    if (crescent && d <= rad + 1.6) {
+                        double diff = Math.abs(Math.atan2(dz, dx) - cAng);
+                        if (diff > Math.PI) diff = Math.PI * 2 - diff;
+                        if (diff < Math.PI / 3) level.setBlock(p.set(x, top + h + 1, z), cres, 2);
+                    }
                 }
             }
         }

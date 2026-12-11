@@ -53,6 +53,19 @@ public final class MoonEvents {
         p.displayClientMessage(Component.literal("§bここが月の果て。これより先へは進めない…"), true);
     }
 
+    /** 満月の鉱脈は、満地球のとき（地球が丸く見える日）に掘ると1個おまけ */
+    @SubscribeEvent
+    public static void onDrops(net.neoforged.neoforge.event.level.BlockDropsEvent e) {
+        if (!e.getState().is(ModMoon.FULL_MOON_VEIN.get()) || ModMoon.earthPhase(e.getLevel()) != 0) return;
+        boolean gave = false;
+        for (var ie : e.getDrops()) if (ie.getItem().is(ModMoon.FULL_MOON_ORE.get())) gave = true;
+        if (!gave) return;
+        var pos = e.getPos();
+        e.getDrops().add(new net.minecraft.world.entity.item.ItemEntity(e.getLevel(), pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5,
+                new net.minecraft.world.item.ItemStack(ModMoon.FULL_MOON_ORE.get())));
+        if (e.getBreaker() instanceof ServerPlayer p) p.displayClientMessage(Component.literal("§e🌍 満地球の光で、鉱石がひとつ多く取れた！"), true);
+    }
+
     /** 確かめる用：/moon で今のX・Zのまま月の地面へ、/moon back で地上のスポーンへ（OPだけ） */
     @SubscribeEvent
     public static void onCommands(net.neoforged.neoforge.event.RegisterCommandsEvent e) {

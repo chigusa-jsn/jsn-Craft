@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "jsn_craft:full_moon_ore"
+    },
+    {
+      "item": "jsn_craft:full_moon_ore"
+    },
+    {
+      "item": "jsn_craft:full_moon_ore"
+    },
+    {
+      "item": "jsn_craft:full_moon_ore"
+    },
+    {
+      "item": "jsn_craft:crescent_shard"
+    },
+    {
+      "item": "jsn_craft:crescent_shard"
+    }
+  ],
+  "result": {
+    "id": "jsn_craft:moon_core",
+    "count": 1
+  }
+}

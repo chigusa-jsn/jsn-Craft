@@ -5,6 +5,8 @@ import com.chigusa.jsncraft.npc.ModEntities;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Rarity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SlabBlock;
@@ -60,6 +62,37 @@ public final class ModMoon {
     public static final DeferredBlock<Block> MOONLIGHT_STONE = block("moonlight_stone",
             () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_BLUE).strength(0.5F).sound(SoundType.GLASS).lightLevel(s -> 15)));
     public static final DeferredBlock<Block> METEORITE = block("meteorite", () -> new Block(rock(MapColor.TERRACOTTA_BLACK).strength(3F, 9F).sound(SoundType.ANCIENT_DEBRIS)));
+
+    // ---- 鉱石（第3段階） ----
+    public static final DeferredBlock<Block> GEPPAKU_ORE = block("geppaku_ore", () -> new Block(rock(MapColor.QUARTZ).strength(3F, 6F)));
+    public static final DeferredBlock<Block> FULL_MOON_VEIN = block("full_moon_vein", () -> new Block(rock(MapColor.QUARTZ).strength(3F, 6F).lightLevel(s -> 3)));
+    public static final DeferredBlock<Block> SILENCE_ORE = block("silence_crystal_ore", () -> new Block(rock(MapColor.COLOR_BLACK).strength(3.5F, 6F)));
+    public static final DeferredBlock<Block> CRESCENT_ROCK = block("crescent_rock", () -> new Block(rock(MapColor.QUARTZ).strength(2F, 6F)));
+
+    // ---- 素材 ----
+    /** クリエイティブタブ用：素材の並び */
+    public static final List<DeferredItem<Item>> MATERIALS = new ArrayList<>();
+    public static final DeferredItem<Item> SILVER_SAND = item("silver_sand", Rarity.COMMON);
+    public static final DeferredItem<Item> MOON_SILVER_GRAIN = item("moon_silver_grain", Rarity.COMMON);
+    public static final DeferredItem<Item> GEPPAKU_STONE = item("geppaku_stone", Rarity.COMMON);
+    public static final DeferredItem<Item> FULL_MOON_ORE = item("full_moon_ore", Rarity.COMMON);
+    public static final DeferredItem<Item> CRESCENT_SHARD = item("crescent_shard", Rarity.UNCOMMON);
+    public static final DeferredItem<Item> SILENCE_CRYSTAL = item("silence_crystal", Rarity.UNCOMMON);
+    public static final DeferredItem<Item> STAR_FRAGMENT = item("star_fragment", Rarity.UNCOMMON);
+    public static final DeferredItem<Item> METEORIC_IRON = item("meteoric_iron", Rarity.UNCOMMON);
+    public static final DeferredItem<Item> MOONLIGHT_DROP = item("moonlight_drop", Rarity.UNCOMMON);
+    public static final DeferredItem<Item> ETERNAL_DEW = item("eternal_dew", Rarity.RARE);
+    public static final DeferredItem<Item> MOON_CRYSTAL = item("moon_crystal", Rarity.RARE);
+    public static final DeferredItem<Item> STAR_CRYSTAL = item("star_crystal", Rarity.RARE);
+    public static final DeferredItem<Item> STARDUST_CRYSTAL = item("stardust_crystal", Rarity.RARE);
+    public static final DeferredItem<Item> MOON_CORE = item("moon_core", Rarity.RARE);
+    public static final DeferredItem<Item> STAR_CORE = item("star_core", Rarity.EPIC);
+
+    private static DeferredItem<Item> item(String name, Rarity r) {
+        DeferredItem<Item> i = ModEntities.ITEMS.registerSimpleItem(name, new Item.Properties().rarity(r));
+        MATERIALS.add(i);
+        return i;
+    }
 
     public static final DeferredHolder<Feature<?>, CraterFeature> CRATER = FEATURES.register("crater", () -> new CraterFeature(NoneFeatureConfiguration.CODEC));
 

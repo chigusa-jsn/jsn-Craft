@@ -3,22 +3,31 @@
   "category": "misc",
   "ingredients": [
     {
-      "item": "minecraft:netherite_scrap"
+      "item": "jsn_craft:moon_silver_grain"
     },
     {
-      "item": "minecraft:netherite_scrap"
+      "item": "jsn_craft:moon_silver_grain"
     },
     {
-      "item": "minecraft:gold_ingot"
+      "item": "jsn_craft:moon_silver_grain"
     },
     {
-      "item": "minecraft:gold_ingot"
+      "item": "jsn_craft:geppaku_stone"
     },
     {
-      "item": "jsn_craft:moonstone"
+      "item": "jsn_craft:geppaku_stone"
     },
     {
-      "item": "jsn_craft:moon_herb"
+      "item": "jsn_craft:geppaku_stone"
+    },
+    {
+      "item": "jsn_craft:silence_crystal"
+    },
+    {
+      "item": "jsn_craft:moonlight_drop"
+    },
+    {
+      "item": "jsn_craft:moon_core"
     }
   ],
   "result": {
