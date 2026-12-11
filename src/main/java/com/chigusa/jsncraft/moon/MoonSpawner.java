@@ -45,10 +45,33 @@ public final class MoonSpawner {
             int near = level.getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(48, 32, 48),
                     m -> m.getTags().contains(TAG) && m instanceof net.minecraft.world.entity.monster.Enemy).size();
             if (near >= CAP) continue;
+            var city = com.chigusa.jsncraft.moon.city.MoonCityProtect.cityAt(level, p.blockPosition());
+            if (city != null) {                                              // 都の中：うさぎ兵と月の亡霊
+                if (near < CITY_CAP) for (int tries = 0; tries < 4; tries++) if (citySpawn(level, p, city, r)) break;
+                continue;
+            }
             for (int tries = 0; tries < 4; tries++) {
                 if (trySpawn(level, p, r)) break;
             }
         }
+    }
+
+    /** 都の中にいるプレイヤーのまわりにいてよい都の敵の数 */
+    private static final int CITY_CAP = 5;
+
+    private static boolean citySpawn(ServerLevel level, ServerPlayer p, com.chigusa.jsncraft.moon.city.MoonCityPiece city, RandomSource r) {
+        double a = r.nextDouble() * Math.PI * 2, d = 8 + r.nextDouble() * 12;
+        int x = (int) Math.floor(p.getX() + Math.cos(a) * d), z = (int) Math.floor(p.getZ() + Math.sin(a) * d);
+        BlockPos pos = stand(level, x, city.origin().getY() + 3, z, 6);
+        if (pos == null || !city.isCityBlock(pos) || pos.closerThan(p.blockPosition(), 6)) return false;
+        boolean ghost = r.nextInt(10) < 3;
+        if (ghost) return spawn(level, "moon_ghost", pos.getX() + 0.5, pos.getY() + 0.8, pos.getZ() + 0.5, r);
+        boolean any = false;
+        for (int i = 0, n = 1 + r.nextInt(2); i < n; i++) {
+            BlockPos at = i == 0 ? pos : stand(level, pos.getX() + r.nextInt(3) - 1, pos.getY() + 2, pos.getZ() + r.nextInt(3) - 1, 4);
+            if (at != null && spawn(level, "rabbit_soldier", at.getX() + 0.5, at.getY(), at.getZ() + 0.5, r)) any = true;
+        }
+        return any;
     }
 
     private static boolean trySpawn(ServerLevel level, ServerPlayer p, RandomSource r) {
