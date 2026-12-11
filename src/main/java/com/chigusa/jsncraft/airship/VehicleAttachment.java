@@ -17,7 +17,9 @@ public enum VehicleAttachment {
     FISH_FINDER("fish_finder", "魚群探知機", "fish_finder", false, true, true, "近くの魚の数を表示。乗ったまま釣ると、かかりやすく良い魚が出やすい"),
     FISH_NET("fish_net", "漁網", "fish_net", false, false, true, "船が進んでいる間、ときどき魚が荷物入れに入る"),
     ICEBREAKER("icebreaker", "砕氷装置", "icebreaker", false, false, true, "前にある氷を割りながら進む"),
-    SHIP_LAMP("ship_lamp", "船灯", "ship_lamp", false, false, true, "船のまわりを明るく照らす");
+    SHIP_LAMP("ship_lamp", "船灯", "ship_lamp", false, false, true, "船のまわりを明るく照らす"),
+    SPACE_ENGINE("space_engine", "宇宙エンジン", "space_engine", true, false, false,
+            "大型の飛行船（段階3）だけ。高さ320より上へ上がると大気圏を抜けて月へ行ける（燃料を満タンの半分使う）。月で高く上がると地上へ戻る");
 
     public final String id, label, group, desc;
     public final boolean airship, submarine, ship;
@@ -35,6 +37,12 @@ public enum VehicleAttachment {
     /** kind：0 飛空艇 / 1 潜水艦 / 2 船 */
     public boolean fits(int kind) {
         return kind == 1 ? submarine : kind == 2 ? ship : airship;
+    }
+
+    /** 段階まで見る（宇宙エンジンは大型の飛行船だけ） */
+    public boolean fits(int kind, int tier) {
+        if (this == SPACE_ENGINE) return kind == 0 && tier >= 3;
+        return fits(kind);
     }
 
     public int bit() {

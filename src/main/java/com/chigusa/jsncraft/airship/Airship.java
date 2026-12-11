@@ -56,6 +56,8 @@ public class Airship extends Entity implements net.minecraft.world.entity.HasCus
     /** 船体のキラキラ塗装（金ブロック・ダイヤブロック） */
     private static final EntityDataAccessor<Boolean> GLINT = SynchedEntityData.defineId(Airship.class, EntityDataSerializers.BOOLEAN);
     /** 純金（金ブロック）：キラキラに加えて、ときどき光の粒が舞う */
+    /** 進む先の土地がまだ用意できていない（サーバーが判定）：減速する */
+    private static final EntityDataAccessor<Boolean> BRAKE = SynchedEntityData.defineId(Airship.class, EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<Boolean> SPARKLE = SynchedEntityData.defineId(Airship.class, EntityDataSerializers.BOOLEAN);
     /** 付いているアタッチメント（VehicleAttachment.bit の合計） */
     private static final EntityDataAccessor<Integer> ATTACH = SynchedEntityData.defineId(Airship.class, EntityDataSerializers.INT);
@@ -146,6 +148,7 @@ public class Airship extends Entity implements net.minecraft.world.entity.HasCus
         b.define(HULL, sub ? DEFAULT_SUB_HULL : DEFAULT_HULL);
         b.define(GLINT, false);
         b.define(SPARKLE, false);
+        b.define(BRAKE, false);
         b.define(ATTACH, 0);
         b.define(BOOSTING, false);
         b.define(AUTO, false);
@@ -639,6 +642,7 @@ public class Airship extends Entity implements net.minecraft.world.entity.HasCus
         }
         setYRot(getYRot() - turn * (3.2F - t * 0.5F));
         double max = (sub ? SUB_SPEED : SPEED)[t] * (hasFuel ? 1 : 0.25) * (boost ? BOOST[boosterLevel()] : 1);
+        if (entityData.get(BRAKE)) max *= 0.4;   // この先の土地をまだ作っている
         if (sub && !wet) max *= onGround() ? 0.1 : 0.3;   // 陸や空ではほとんど進めない
         double speed = fwd > 0 ? fwd * max : fwd * max * 0.4;
         float yaw = getYRot() * Mth.DEG_TO_RAD;
@@ -919,6 +923,105 @@ public class Airship extends Entity implements net.minecraft.world.entity.HasCus
     }
 
     private int hudTick;
+
+    // ---- 先の土地のチェック（生成が追いつかないと重くなるので、まだなら減速） ----
+    private void checkAhead() {
+        Vec3 v = getDeltaMovement();
+        double h = Math.sqrt(v.x * v.x + v.z * v.z);
+        boolean brake = false;
+        if (h > 0.2 && level() instanceof ServerLevel sl) {
+            for (int d = 32; d <= 64 && !brake; d += 16) {
+                int x = Mth.floor(getX() + v.x / h * d), z = Mth.floor(getZ() + v.z / h * d);
+                if (!sl.hasChunk(x >> 4, z >> 4)) brake = true;
+            }
+        }
+        if (brake != entityData.get(BRAKE)) {
+            entityData.set(BRAKE, brake);
+            if (brake && getControllingPassenger() instanceof ServerPlayer p)
+                p.displayClientMessage(Component.literal("§7🌫 この先の土地を作っています…（少しゆっくり進みます）"), true);
+        }
+    }
+
+    // ---- 宇宙エンジン：上の果てを越えると大気圏を抜けて、月と地上を行き来する ----
+    private int spaceCooldown;
+    private boolean spaceAsked;
+
+    private int spaceLine() {
+        return level().getMaxBuildHeight() + 8;
+    }
+
+    private void spaceTick(ServerPlayer pilot) {
+        if (spaceCooldown > 0) spaceCooldown--;
+        if (kind() != 0 || !has(VehicleAttachment.SPACE_ENGINE)) return;
+        boolean fromMoon = com.chigusa.jsncraft.moon.ModMoon.isMoon(level());
+        if (!fromMoon && !level().dimension().equals(Level.OVERWORLD)) return;
+        if (getY() < spaceLine()) {
+            spaceAsked = false;
+            return;
+        }
+        if (spaceAsked || spaceCooldown > 0) return;
+        spaceAsked = true;
+        int need = maxFuel() / 2;
+        if (fuel() < need) {
+            pilot.displayClientMessage(Component.literal("§c燃料が足りない！大気圏を抜けるには、満タンの半分（" + need + "）必要"), false);
+            setDeltaMovement(getDeltaMovement().x, -0.6, getDeltaMovement().z);
+            spaceCooldown = 100;
+            return;
+        }
+        if (fromMoon) {
+            spaceGo(pilot.server.overworld());
+            return;
+        }
+        List<String> dims = new java.util.ArrayList<>(), names = new java.util.ArrayList<>();
+        for (ServerLevel l : pilot.server.getAllLevels()) {
+            if (!com.chigusa.jsncraft.moon.ModMoon.isMoon(l)) continue;
+            boolean main = l.dimension().equals(com.chigusa.jsncraft.moon.ModMoon.MOON);
+            dims.add(main ? 0 : dims.size(), l.dimension().location().toString());
+            names.add(main ? 0 : names.size(), main ? "🌕 月（ずっと残る月）" : "🌑 資源の月（" + l.dimension().location().getPath() + "）");
+        }
+        if (dims.isEmpty()) {
+            pilot.displayClientMessage(Component.literal("§7月が見つからない…（月のディメンションがまだ無いみたい）"), true);
+            return;
+        }
+        if (dims.size() == 1) {
+            spaceChosen(pilot, dims.get(0));
+            return;
+        }
+        net.neoforged.neoforge.network.PacketDistributor.sendToPlayer(pilot, new SpacePayloads.Choose(getId(), dims, names));
+    }
+
+    /** 行き先が決まった（画面で選んだ／1つしかない） */
+    public void spaceChosen(ServerPlayer pilot, String dim) {
+        if (!has(VehicleAttachment.SPACE_ENGINE) || getY() < spaceLine() - 16) return;
+        net.minecraft.resources.ResourceLocation id = net.minecraft.resources.ResourceLocation.tryParse(dim);
+        if (id == null) return;
+        ServerLevel dest = pilot.server.getLevel(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.DIMENSION, id));
+        if (dest == null || !com.chigusa.jsncraft.moon.ModMoon.isMoon(dest)) return;
+        spaceGo(dest);
+    }
+
+    private void spaceGo(ServerLevel dest) {
+        int need = maxFuel() / 2;
+        if (fuel() < need) return;
+        entityData.set(FUEL, fuel() - need);
+        boolean toMoon = com.chigusa.jsncraft.moon.ModMoon.isMoon(dest);
+        List<ServerPlayer> riders = new java.util.ArrayList<>();
+        for (Entity e : getPassengers()) if (e instanceof ServerPlayer sp) riders.add(sp);
+        double y = dest.getMaxBuildHeight() - 24;
+        net.minecraft.world.level.portal.DimensionTransition t = new net.minecraft.world.level.portal.DimensionTransition(dest,
+                new Vec3(getX(), y, getZ()), Vec3.ZERO, getYRot(), getXRot(), net.minecraft.world.level.portal.DimensionTransition.DO_NOTHING);
+        Entity moved = changeDimension(t);
+        if (moved instanceof Airship a) {
+            a.spaceCooldown = 200;
+            a.spaceAsked = true;
+        }
+        for (ServerPlayer p : riders) {
+            p.connection.send(new net.minecraft.network.protocol.game.ClientboundSetTitlesAnimationPacket(10, 50, 20));
+            p.connection.send(new net.minecraft.network.protocol.game.ClientboundSetTitleTextPacket(Component.literal(toMoon ? "§b大気圏を抜けた！" : "§a地球に帰ってきた！")));
+            p.connection.send(new net.minecraft.network.protocol.game.ClientboundSetSubtitleTextPacket(Component.literal(toMoon ? "§7月の上空に着いた。ゆっくり降りよう" : "§7地上の上空に着いた")));
+            p.playNotifySound(SoundEvents.BEACON_POWER_SELECT, SoundSource.PLAYERS, 1F, toMoon ? 0.7F : 1.2F);
+        }
+    }
     private Vec3 lastPos = Vec3.ZERO;
 
     private void serverTick() {
@@ -964,11 +1067,13 @@ public class Airship extends Entity implements net.minecraft.world.entity.HasCus
             boolean floating = ship() ? false : sub ? isInWater() : !onGround();   // 船は浮いているだけなら燃料を使わない
             if (fuel > 0) {
                 int use = 0;
-                if (moving) use = 1 + (boosting() ? boosterLevel() + 1 : 0);
+                if (moving) use = entityData.get(BRAKE) && tickCount % 2 == 0 ? 0 : 1 + (boosting() ? boosterLevel() + 1 : 0);   // 減速中は燃料もゆっくり
                 else if (floating && !has(VehicleAttachment.ANCHOR) && tickCount % 2 == 0) use = 1;   // ホバリングは半分（錨があれば使わない）
                 if (use > 0) entityData.set(FUEL, fuel = Math.max(0, fuel - use));
             }
             if (fuel <= 0 && boosting()) entityData.set(BOOSTING, false);
+            if (tickCount % 10 == 0) checkAhead();
+            spaceTick(pilot);
             // 自動操縦：着いたら止める
             if (autoOn()) {
                 net.minecraft.core.BlockPos g = entityData.get(AUTO_POS);
@@ -1080,7 +1185,7 @@ public class Airship extends Entity implements net.minecraft.world.entity.HasCus
         int mask = 0;
         for (int i = 0; i < tier(); i++) {
             ItemStack st = items.getItem(ATTACH_START + i);
-            if (st.getItem() instanceof AttachmentItem ai && ai.kind().fits(kind())) mask |= ai.kind().bit();
+            if (st.getItem() instanceof AttachmentItem ai && ai.kind().fits(kind(), tier())) mask |= ai.kind().bit();
         }
         // 枠より後ろ（段階が下がった等）に入っている物は荷物へ
         for (int i = tier(); i < 3; i++) {

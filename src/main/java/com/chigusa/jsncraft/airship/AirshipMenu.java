@@ -77,7 +77,7 @@ public class AirshipMenu extends AbstractContainerMenu {
             addSlot(new Slot(container, me, 8 + i * 18, ATT_Y) {
                 @Override
                 public boolean mayPlace(ItemStack stack) {
-                    if (!(stack.getItem() instanceof AttachmentItem ai) || !ai.kind().fits(AirshipMenu.this.kind)) return false;
+                    if (!(stack.getItem() instanceof AttachmentItem ai) || !ai.kind().fits(AirshipMenu.this.kind, AirshipMenu.this.tier)) return false;
                     for (int j = 0; j < 3; j++) {
                         int idx = Airship.ATTACH_START + j;
                         if (idx == me) continue;

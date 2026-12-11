@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": ["DSD", "BIB", "BIB"],
+  "key": {
+    "D": {"item": "minecraft:diamond"},
+    "S": {"item": "minecraft:nether_star"},
+    "B": {"item": "minecraft:blaze_rod"},
+    "I": {"item": "minecraft:iron_block"}
+  },
+  "result": {"id": "jsn_craft:vehicle_space_engine", "count": 1}
+}

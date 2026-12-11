@@ -159,11 +159,25 @@ def ship_lamp():
     return im
 
 
+def space_engine():
+    im, d = new()
+    # 銀色の胴体＋金の縁、下から青白い炎、上に星
+    d.rectangle([5, 3, 10, 10], fill=(205, 210, 225, 255), outline=IRD)
+    d.polygon([(5, 3), (7, 0), (8, 0), (10, 3)], fill=BR, outline=BRD)
+    d.polygon([(4, 10), (11, 10), (12, 12), (3, 12)], fill=IRD)
+    d.rectangle([6, 5, 9, 7], fill=(90, 140, 230, 255))
+    d.line([7, 13, 7, 15], fill=(160, 220, 255, 255)); d.line([8, 13, 8, 15], fill=(230, 245, 255, 255))
+    d.point((6, 13), fill=(120, 190, 255, 255)); d.point((9, 13), fill=(120, 190, 255, 255))
+    for x, y in ((1, 2), (13, 1), (14, 6), (2, 7)):
+        d.point((x, y), fill=(255, 245, 170, 255))
+    return im
+
+
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
     arts = {"booster_1": booster(1), "booster_2": booster(2), "booster_3": booster(3), "searchlight": searchlight(),
             "anchor": anchor(), "tank": tank(), "cargo": cargo(), "net": net(), "solar": solar(), "parachute": parachute(),
-            "autopilot": autopilot(), "cannon": cannon(), "fish_finder": fish_finder(), "torpedo": torpedo(), "fish_net": fish_net(), "icebreaker": icebreaker(), "ship_lamp": ship_lamp()}
+            "autopilot": autopilot(), "cannon": cannon(), "fish_finder": fish_finder(), "torpedo": torpedo(), "fish_net": fish_net(), "icebreaker": icebreaker(), "ship_lamp": ship_lamp(), "space_engine": space_engine()}
     for k, im in arts.items():
         im.save(os.path.join(OUT, k + ".png"))
     print("ok")

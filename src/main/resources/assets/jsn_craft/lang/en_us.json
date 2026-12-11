@@ -1188,5 +1188,6 @@
   "itemGroup.jsn_craft.moon": "jsn-Craft: Moon",
   "dimension.jsn_craft.moon": "The Moon",
   "biome.jsn_craft.moon_highlands": "Lunar Highlands",
-  "biome.jsn_craft.moon_mare": "Lunar Mare"
+  "biome.jsn_craft.moon_mare": "Lunar Mare",
+  "item.jsn_craft.vehicle_space_engine": "Space Engine"
 }

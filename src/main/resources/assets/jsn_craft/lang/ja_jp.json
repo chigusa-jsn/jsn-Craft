@@ -1188,5 +1188,6 @@
   "itemGroup.jsn_craft.moon": "jsn-Craft：月",
   "dimension.jsn_craft.moon": "月",
   "biome.jsn_craft.moon_highlands": "月の高地",
-  "biome.jsn_craft.moon_mare": "月の海"
+  "biome.jsn_craft.moon_mare": "月の海",
+  "item.jsn_craft.vehicle_space_engine": "宇宙エンジン"
 }

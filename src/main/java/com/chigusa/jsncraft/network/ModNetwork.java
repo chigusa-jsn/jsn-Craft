@@ -13,7 +13,7 @@ import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 
 public final class ModNetwork {
     public static void register(RegisterPayloadHandlersEvent event) {
-        PayloadRegistrar registrar = event.registrar("29");
+        PayloadRegistrar registrar = event.registrar("30");
         com.chigusa.jsncraft.casino.CasinoNetwork.register(registrar);
         // サーバー → クライアント
         registrar.playToClient(JobSyncPayload.TYPE, JobSyncPayload.STREAM_CODEC, ModNetwork::handleJobSync);
@@ -30,6 +30,12 @@ public final class ModNetwork {
         registrar.playToServer(com.chigusa.jsncraft.affix.WorkshopPayloads.Action.TYPE, com.chigusa.jsncraft.affix.WorkshopPayloads.Action.STREAM_CODEC,
                 (p, c) -> c.enqueueWork(() -> {
                     if (c.player() instanceof ServerPlayer sp) com.chigusa.jsncraft.affix.WorkshopService.handle(sp, p.action(), p.arg(), p.item());
+                }));
+        registrar.playToClient(com.chigusa.jsncraft.airship.SpacePayloads.Choose.TYPE, com.chigusa.jsncraft.airship.SpacePayloads.Choose.STREAM_CODEC,
+                (p, c) -> c.enqueueWork(() -> com.chigusa.jsncraft.client.SpaceChoiceScreen.open(p)));
+        registrar.playToServer(com.chigusa.jsncraft.airship.SpacePayloads.Go.TYPE, com.chigusa.jsncraft.airship.SpacePayloads.Go.STREAM_CODEC,
+                (p, c) -> c.enqueueWork(() -> {
+                    if (c.player() instanceof ServerPlayer sp) com.chigusa.jsncraft.airship.SpacePayloads.Go.handle(sp, p);
                 }));
         registrar.playToServer(com.chigusa.jsncraft.airship.AutopilotPayload.TYPE, com.chigusa.jsncraft.airship.AutopilotPayload.STREAM_CODEC,
                 (p, c) -> c.enqueueWork(() -> {
