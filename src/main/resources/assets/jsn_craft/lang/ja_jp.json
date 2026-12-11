@@ -1253,5 +1253,10 @@
   "item.jsn_craft.moon_fish_meal": "月魚粉",
   "item.jsn_craft.helium_crystal": "ヘリウム結晶",
   "block.jsn_craft.moon_return": "月の帰還の魔法陣",
-  "block.jsn_craft.moon_altar": "かぐや姫の祭壇"
+  "block.jsn_craft.moon_altar": "かぐや姫の祭壇",
+  "block.jsn_craft.moon_mortar_decor": "臼と杵の飾り",
+  "block.jsn_craft.moon_rabbit_statue": "うさぎの置物",
+  "block.jsn_craft.moon_folding_screen": "月の屏風",
+  "block.jsn_craft.moon_bamboo_lantern": "竹灯籠",
+  "item.jsn_craft.moon_city_compass": "都の羅針盤"
 }

@@ -1253,5 +1253,10 @@
   "item.jsn_craft.moon_fish_meal": "Moon Fish Meal",
   "item.jsn_craft.helium_crystal": "Helium Crystal",
   "block.jsn_craft.moon_return": "Moon Return Circle",
-  "block.jsn_craft.moon_altar": "Kaguya's Altar"
+  "block.jsn_craft.moon_altar": "Kaguya's Altar",
+  "block.jsn_craft.moon_mortar_decor": "Mortar & Pestle Decoration",
+  "block.jsn_craft.moon_rabbit_statue": "Rabbit Figurine",
+  "block.jsn_craft.moon_folding_screen": "Moon Folding Screen",
+  "block.jsn_craft.moon_bamboo_lantern": "Bamboo Lantern",
+  "item.jsn_craft.moon_city_compass": "Moon City Compass"
 }

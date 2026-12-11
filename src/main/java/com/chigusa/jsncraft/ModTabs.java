@@ -63,6 +63,7 @@ public final class ModTabs {
             () -> new ItemStack(com.chigusa.jsncraft.moon.ModMoon.MOONLIGHT_STONE.get()), out -> {
                 all(out, com.chigusa.jsncraft.moon.ModMoon.ITEMS);
                 all(out, com.chigusa.jsncraft.moon.ModMoon.MATERIALS);
+                out.accept(com.chigusa.jsncraft.moon.city.ModMoonCity.COMPASS.get());
             });
 
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> COMMON = tab("common", "jsn-Craft：共通",

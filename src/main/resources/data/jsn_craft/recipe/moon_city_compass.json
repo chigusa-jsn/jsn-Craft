@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " D ",
+    "SCS",
+    " D "
+  ],
+  "key": {
+    "D": {
+      "item": "jsn_craft:moonlight_drop"
+    },
+    "S": {
+      "item": "jsn_craft:moon_silver_grain"
+    },
+    "C": {
+      "item": "minecraft:compass"
+    }
+  },
+  "result": {
+    "id": "jsn_craft:moon_city_compass",
+    "count": 1
+  }
+}

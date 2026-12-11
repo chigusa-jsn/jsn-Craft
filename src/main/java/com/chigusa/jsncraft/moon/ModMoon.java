@@ -217,6 +217,20 @@ public final class ModMoon {
 
     public static final DeferredHolder<Feature<?>, CraterFeature> CRATER = FEATURES.register("crater", () -> new CraterFeature(NoneFeatureConfiguration.CODEC));
 
+    // ---- ボスのごほうびの飾り（5-C） ----
+    private static BlockBehaviour.Properties decor(SoundType snd, int light) {
+        return BlockBehaviour.Properties.of().mapColor(MapColor.QUARTZ).strength(1.0F).sound(snd).noOcclusion().lightLevel(st -> light);
+    }
+
+    public static final DeferredBlock<MoonDecorBlock> MORTAR_DECOR = block("moon_mortar_decor",
+            () -> new MoonDecorBlock(decor(SoundType.WOOD, 0), Block.box(2, 0, 2, 14, 14, 14), false));
+    public static final DeferredBlock<MoonDecorBlock> RABBIT_STATUE = block("moon_rabbit_statue",
+            () -> new MoonDecorBlock(decor(SoundType.CALCITE, 0), Block.box(4, 0, 3, 12, 14, 13), false));
+    public static final DeferredBlock<MoonDecorBlock> FOLDING_SCREEN = block("moon_folding_screen",
+            () -> new MoonDecorBlock(decor(SoundType.WOOD, 0), Block.box(0, 0, 0, 16, 16, 16), true));
+    public static final DeferredBlock<MoonDecorBlock> BAMBOO_LANTERN = block("moon_bamboo_lantern",
+            () -> new MoonDecorBlock(decor(SoundType.BAMBOO, 14), Block.box(3.5, 0, 3.5, 12.5, 15, 12.5), false));
+
     private static <B extends Block> DeferredBlock<B> block(String name, Supplier<B> sup) {
         DeferredBlock<B> b = BLOCKS.register(name, sup);
         ITEMS.add(ModEntities.ITEMS.registerSimpleBlockItem(b));

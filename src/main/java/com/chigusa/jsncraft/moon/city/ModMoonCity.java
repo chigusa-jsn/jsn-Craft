@@ -39,6 +39,11 @@ public final class ModMoonCity {
             BlockBehaviour.Properties.of().mapColor(MapColor.QUARTZ).strength(-1F, 3600000F).sound(SoundType.AMETHYST)
                     .noOcclusion().pushReaction(PushReaction.BLOCK).noLootTable().lightLevel(s -> 10)));
 
+    /** 都の羅針盤 */
+    public static final net.neoforged.neoforge.registries.DeferredItem<MoonCityCompassItem> COMPASS =
+            com.chigusa.jsncraft.npc.ModEntities.ITEMS.register("moon_city_compass",
+                    () -> new MoonCityCompassItem(new net.minecraft.world.item.Item.Properties().stacksTo(1)));
+
     public static void register(IEventBus bus) {
         STRUCTURE_TYPES.register(bus);
         PIECES.register(bus);

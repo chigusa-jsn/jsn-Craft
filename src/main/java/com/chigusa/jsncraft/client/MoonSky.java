@@ -84,18 +84,46 @@ public final class MoonSky extends DimensionSpecialEffects {
         RenderSystem.defaultBlendFunc();
 
         // 地球：南の空の、地平線から35°くらい。満ち欠けは8日でひと回り
-        int phase = ModMoon.earthPhase(level);
+        // かぐや姫が弱ると（HP3割より下）、地球が満地球になって金色に光る
+        boolean glow = kaguyaWeak(level);
+        int phase = glow ? 0 : ModMoon.earthPhase(level);
         float u0 = (phase % 4) / 4F, v0 = (phase / 4) / 2F;
         ps.pushPose();
         ps.mulPose(Axis.YP.rotationDegrees(180F));
         ps.mulPose(Axis.XP.rotationDegrees(-55F));
-        quad(ps.last().pose(), EARTH, 22F, u0, v0, u0 + 0.25F, v0 + 0.5F);
+        if (glow) {
+            float pulse = 0.85F + 0.15F * (float) Math.sin((level.getGameTime() + partialTick) * 0.15F);
+            RenderSystem.setShaderColor(1F, 0.85F * pulse + 0.1F, 0.45F * pulse, 1F);
+            quad(ps.last().pose(), EARTH, 26F + 2F * pulse, u0, v0, u0 + 0.25F, v0 + 0.5F);
+            RenderSystem.setShaderColor(1F, 1F, 1F, 1F);
+        } else {
+            quad(ps.last().pose(), EARTH, 22F, u0, v0, u0 + 0.25F, v0 + 0.5F);
+        }
         ps.popPose();
 
         RenderSystem.disableBlend();
         RenderSystem.depthMask(true);
         setupFog.run();
         return true;
+    }
+
+    private static boolean weak;
+    private static long checked = -1;
+
+    /** 近く（96ブロック）に、HPが3割を切ったかぐや姫がいるか（1秒ごとに調べる） */
+    private static boolean kaguyaWeak(net.minecraft.client.multiplayer.ClientLevel level) {
+        long t = level.getGameTime();
+        if (t / 20 == checked) return weak;
+        checked = t / 20;
+        weak = false;
+        var me = net.minecraft.client.Minecraft.getInstance().player;
+        if (me == null) return false;
+        for (net.minecraft.world.entity.Entity e : level.entitiesForRendering()) {
+            if (!(e instanceof net.minecraft.world.entity.LivingEntity le) || !le.isAlive()) continue;
+            if (!net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(e.getType()).toString().equals("jsnboss:kaguya")) continue;
+            if (le.distanceToSqr(me) < 96 * 96 && le.getHealth() < le.getMaxHealth() * 0.3F) { weak = true; break; }
+        }
+        return weak;
     }
 
     private static void quad(Matrix4f m, ResourceLocation tex, float s, float u0, float v0, float u1, float v1) {
