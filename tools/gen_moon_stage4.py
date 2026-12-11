@@ -339,11 +339,11 @@ w(f"{RC}/helium_crystal.json", {"type": "minecraft:smelting", "category": "misc"
 WG = D + "/worldgen"
 w(f"{WG}/configured_carver/moon_cave.json", {"type": "minecraft:cave", "config": {"probability": 0.1,
     "y": {"type": "minecraft:uniform", "min_inclusive": {"above_bottom": 8}, "max_inclusive": {"absolute": 60}},
-    "yScale": {"type": "minecraft:uniform", "min_inclusive": 0.1, "max_inclusive": 0.9}, "lava_level": {"above_bottom": 0},
+    "yScale": {"type": "minecraft:uniform", "min_inclusive": 0.1, "max_exclusive": 0.9}, "lava_level": {"above_bottom": 0},
     "replaceable": "#jsn_craft:moon_carver_replaceables",
-    "horizontal_radius_multiplier": {"type": "minecraft:uniform", "min_inclusive": 0.8, "max_inclusive": 1.5},
-    "vertical_radius_multiplier": {"type": "minecraft:uniform", "min_inclusive": 0.8, "max_inclusive": 1.4},
-    "floor_level": {"type": "minecraft:uniform", "min_inclusive": -1.0, "max_inclusive": -0.4}}})
+    "horizontal_radius_multiplier": {"type": "minecraft:uniform", "min_inclusive": 0.8, "max_exclusive": 1.5},
+    "vertical_radius_multiplier": {"type": "minecraft:uniform", "min_inclusive": 0.8, "max_exclusive": 1.4},
+    "floor_level": {"type": "minecraft:uniform", "min_inclusive": -1.0, "max_exclusive": -0.4}}})
 def simple(n, feat_type, count, lo, hi, rarity=None):
     w(f"{WG}/configured_feature/{n}.json", {"type": feat_type, "config": {}})
     pl = [{"type": "minecraft:count", "count": count}] if count else [{"type": "minecraft:rarity_filter", "chance": rarity}]
