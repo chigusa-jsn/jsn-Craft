@@ -1251,5 +1251,7 @@
   "item.jsn_craft.moon_light_orb": "月の光珠",
   "item.jsn_craft.moon_bone_meal": "月骨粉",
   "item.jsn_craft.moon_fish_meal": "月魚粉",
-  "item.jsn_craft.helium_crystal": "ヘリウム結晶"
+  "item.jsn_craft.helium_crystal": "ヘリウム結晶",
+  "block.jsn_craft.moon_return": "月の帰還の魔法陣",
+  "block.jsn_craft.moon_altar": "かぐや姫の祭壇"
 }

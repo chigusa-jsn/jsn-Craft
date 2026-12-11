@@ -160,6 +160,7 @@ public final class MeteorShower {
     // ------------------------------------------------------------ 落ちた所
     private static void impact(ServerLevel level, BlockPos at, boolean big, RandomSource r) {
         if (!level.hasChunkAt(at)) return;
+        if (com.chigusa.jsncraft.moon.city.MoonCityProtect.inCity(level, at)) return;   // 都には落ちない（光って消える）
         Vec3 c = Vec3.atCenterOf(at);
         level.explode(null, c.x, c.y, c.z, big ? 3.5F : 2.0F, Level.ExplosionInteraction.NONE);   // ブロックは壊さない爆発
         send(level, ParticleTypes.FLASH, c, 1, 0, 0);
@@ -217,6 +218,7 @@ public final class MeteorShower {
     static boolean natural(ServerLevel level, BlockPos pos) {
         BlockState s = level.getBlockState(pos);
         if (s.isAir() || s.hasBlockEntity()) return false;
+        if (com.chigusa.jsncraft.moon.city.MoonCityProtect.inCity(level, pos)) return false;   // 月の都は壊さない
         if (s.getDestroySpeed(level, pos) < 0) return false;                 // 岩盤など
         if (NATURAL.isEmpty()) {
             for (var b : List.of(ModMoon.REGOLITH, ModMoon.DARK_REGOLITH, ModMoon.ROCK, ModMoon.BASALT, ModMoon.METEORITE,

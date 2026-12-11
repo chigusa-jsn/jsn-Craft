@@ -1251,5 +1251,7 @@
   "item.jsn_craft.moon_light_orb": "Moon Light Orb",
   "item.jsn_craft.moon_bone_meal": "Moon Bone Meal",
   "item.jsn_craft.moon_fish_meal": "Moon Fish Meal",
-  "item.jsn_craft.helium_crystal": "Helium Crystal"
+  "item.jsn_craft.helium_crystal": "Helium Crystal",
+  "block.jsn_craft.moon_return": "Moon Return Circle",
+  "block.jsn_craft.moon_altar": "Kaguya's Altar"
 }

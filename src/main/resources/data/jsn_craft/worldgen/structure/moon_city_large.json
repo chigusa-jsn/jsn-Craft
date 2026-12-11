@@ -1,0 +1,8 @@
+{
+  "type": "jsn_craft:moon_city",
+  "biomes": "#jsn_craft:has_moon_city",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none",
+  "large": true
+}

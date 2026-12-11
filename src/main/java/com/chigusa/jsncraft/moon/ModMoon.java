@@ -234,6 +234,7 @@ public final class ModMoon {
     }
 
     public static void register(IEventBus bus) {
+        com.chigusa.jsncraft.moon.city.ModMoonCity.register(bus);   // 月の都（ブロックもここで BLOCKS に足す）
         BLOCKS.register(bus);
         FEATURES.register(bus);
     }

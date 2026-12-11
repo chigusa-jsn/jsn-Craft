@@ -57,6 +57,7 @@ public final class MoonSpawner {
         if (!level.hasChunkAt(new BlockPos(x, p.getBlockY(), z))) return false;
         BlockPos pos = pick(level, x, p.getBlockY() + 12, z, 34, r);
         if (pos == null) return false;
+        if (com.chigusa.jsncraft.moon.city.MoonCityProtect.inCity(level, pos)) return false;   // 都の中は都の敵だけ（あとで）
 
         String id;
         int count = 1;

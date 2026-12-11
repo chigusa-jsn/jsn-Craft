@@ -1,0 +1,43 @@
+{
+  "render_type": "minecraft:translucent",
+  "ambientocclusion": false,
+  "textures": {
+    "particle": "jsn_craft:block/moon_return",
+    "circle": "jsn_craft:block/moon_return"
+  },
+  "elements": [
+    {
+      "from": [
+        -16,
+        0.1,
+        -16
+      ],
+      "to": [
+        32,
+        0.1,
+        32
+      ],
+      "shade": false,
+      "faces": {
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#circle"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#circle"
+        }
+      }
+    }
+  ]
+}
