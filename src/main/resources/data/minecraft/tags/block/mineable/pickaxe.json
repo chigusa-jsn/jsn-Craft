@@ -21,6 +21,13 @@
     "jsn_craft:big_furnace",
     "jsn_craft:coke_oven",
     "jsn_craft:coke_block",
-    "jsn_craft:select_enchant_table"
+    "jsn_craft:select_enchant_table",
+    "jsn_craft:moon_rock",
+    "jsn_craft:polished_moon_rock",
+    "jsn_craft:moon_rock_bricks",
+    "jsn_craft:moon_rock_brick_stairs",
+    "jsn_craft:moon_rock_brick_slab",
+    "jsn_craft:moon_basalt",
+    "jsn_craft:meteorite"
   ]
 }

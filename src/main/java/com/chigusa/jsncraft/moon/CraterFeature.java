@@ -1,0 +1,65 @@
+package com.chigusa.jsncraft.moon;
+
+import com.mojang.serialization.Codec;
+import net.minecraft.core.BlockPos;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.WorldGenLevel;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.level.levelgen.feature.Feature;
+import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
+import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
+
+/**
+ * クレーター：おわん形にくぼませて、まわりを少し盛り上げる。大きめのクレーターは真ん中にメテオライト。
+ * 地形生成は近くのチャンクまでしか書けないので、縁まで含めて半径16未満に収める。
+ */
+public class CraterFeature extends Feature<NoneFeatureConfiguration> {
+    public CraterFeature(Codec<NoneFeatureConfiguration> codec) {
+        super(codec);
+    }
+
+    @Override
+    public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> ctx) {
+        WorldGenLevel level = ctx.level();
+        RandomSource r = ctx.random();
+        BlockPos o = ctx.origin();
+        int rad = r.nextInt(10) < 7 ? 3 + r.nextInt(4) : 7 + r.nextInt(5);   // 3〜11
+        int rim = (int) Math.floor(rad * 1.35);
+        int cy = level.getHeight(Heightmap.Types.WORLD_SURFACE_WG, o.getX(), o.getZ()) - 1;
+        if (cy <= level.getMinBuildHeight() + 8) return false;
+        boolean mare = level.getBlockState(new BlockPos(o.getX(), cy, o.getZ())).is(ModMoon.DARK_REGOLITH.get());
+        BlockState floor = (mare ? ModMoon.DARK_REGOLITH : ModMoon.REGOLITH).get().defaultBlockState();
+        double depthK = 0.45;
+        BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
+        for (int dx = -rim; dx <= rim; dx++) {
+            for (int dz = -rim; dz <= rim; dz++) {
+                double d = Math.sqrt(dx * dx + dz * dz);
+                if (d > rim) continue;
+                int x = o.getX() + dx, z = o.getZ() + dz;
+                int top = level.getHeight(Heightmap.Types.WORLD_SURFACE_WG, x, z) - 1;
+                if (d <= rad) {
+                    int bowl = cy - (int) Math.round((1 - (d * d) / (rad * rad)) * rad * depthK) - 1;
+                    for (int y = top; y > bowl; y--) level.setBlock(p.set(x, y, z), Blocks.AIR.defaultBlockState(), 2);
+                    level.setBlock(p.set(x, bowl, z), floor, 2);
+                } else {
+                    // 縁の盛り上がり（外へ行くほど低く）
+                    int h = (int) Math.round((1 - (d - rad) / (rim - rad + 0.001)) * Math.max(1, rad * 0.2));
+                    for (int k = 1; k <= h; k++) level.setBlock(p.set(x, top + k, z), floor, 2);
+                }
+            }
+        }
+        // 大きめのクレーターは真ん中にメテオライト
+        if (rad >= 6 && r.nextInt(3) > 0) {
+            int bottom = cy - (int) Math.round(rad * depthK) - 1;
+            BlockState met = ModMoon.METEORITE.get().defaultBlockState();
+            int n = 2 + r.nextInt(3);
+            for (int i = 0; i < n; i++) {
+                level.setBlock(p.set(o.getX() + r.nextInt(3) - 1, bottom - r.nextInt(2), o.getZ() + r.nextInt(3) - 1), met, 2);
+            }
+            level.setBlock(p.set(o.getX(), bottom, o.getZ()), met, 2);
+        }
+        return true;
+    }
+}

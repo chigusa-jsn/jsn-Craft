@@ -1174,5 +1174,19 @@
   "block.jsn_craft.aquarium": "水槽",
   "block.jsn_craft.gyotaku": "魚拓",
   "item.jsn_craft.gyotaku": "魚拓",
-  "item.jsn_craft.gyotaku_paper": "魚拓の和紙"
+  "item.jsn_craft.gyotaku_paper": "魚拓の和紙",
+  "block.jsn_craft.moon_regolith": "月の砂",
+  "block.jsn_craft.moon_dark_regolith": "月の暗い砂",
+  "block.jsn_craft.moon_rock": "月の岩",
+  "block.jsn_craft.polished_moon_rock": "磨いた月の岩",
+  "block.jsn_craft.moon_rock_bricks": "月の岩レンガ",
+  "block.jsn_craft.moon_rock_brick_stairs": "月の岩レンガの階段",
+  "block.jsn_craft.moon_rock_brick_slab": "月の岩レンガのハーフブロック",
+  "block.jsn_craft.moon_basalt": "月の玄武岩",
+  "block.jsn_craft.moonlight_stone": "月光石",
+  "block.jsn_craft.meteorite": "メテオライト",
+  "itemGroup.jsn_craft.moon": "jsn-Craft：月",
+  "dimension.jsn_craft.moon": "月",
+  "biome.jsn_craft.moon_highlands": "月の高地",
+  "biome.jsn_craft.moon_mare": "月の海"
 }

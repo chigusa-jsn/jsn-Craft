@@ -1174,5 +1174,19 @@
   "block.jsn_craft.aquarium": "Aquarium",
   "block.jsn_craft.gyotaku": "Gyotaku",
   "item.jsn_craft.gyotaku": "Gyotaku",
-  "item.jsn_craft.gyotaku_paper": "Gyotaku Paper"
+  "item.jsn_craft.gyotaku_paper": "Gyotaku Paper",
+  "block.jsn_craft.moon_regolith": "Moon Regolith",
+  "block.jsn_craft.moon_dark_regolith": "Dark Moon Regolith",
+  "block.jsn_craft.moon_rock": "Moon Rock",
+  "block.jsn_craft.polished_moon_rock": "Polished Moon Rock",
+  "block.jsn_craft.moon_rock_bricks": "Moon Rock Bricks",
+  "block.jsn_craft.moon_rock_brick_stairs": "Moon Rock Brick Stairs",
+  "block.jsn_craft.moon_rock_brick_slab": "Moon Rock Brick Slab",
+  "block.jsn_craft.moon_basalt": "Moon Basalt",
+  "block.jsn_craft.moonlight_stone": "Moonlight Stone",
+  "block.jsn_craft.meteorite": "Meteorite",
+  "itemGroup.jsn_craft.moon": "jsn-Craft: Moon",
+  "dimension.jsn_craft.moon": "The Moon",
+  "biome.jsn_craft.moon_highlands": "Lunar Highlands",
+  "biome.jsn_craft.moon_mare": "Lunar Mare"
 }

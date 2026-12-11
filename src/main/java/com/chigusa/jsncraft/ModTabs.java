@@ -59,6 +59,9 @@ public final class ModTabs {
         for (var i : items) out.accept(i.get());
     }
 
+    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> MOON = tab("moon", "jsn-Craft：月",
+            () -> new ItemStack(com.chigusa.jsncraft.moon.ModMoon.MOONLIGHT_STONE.get()), out -> all(out, com.chigusa.jsncraft.moon.ModMoon.ITEMS));
+
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> COMMON = tab("common", "jsn-Craft：共通",
             () -> new ItemStack(ModEntities.JOB_MASTER_EGG.get()), out -> {
                 out.accept(ModEntities.RECEPTIONIST_EGG.get());

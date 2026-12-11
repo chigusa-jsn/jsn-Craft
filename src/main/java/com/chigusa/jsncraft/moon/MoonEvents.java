@@ -1,0 +1,83 @@
+package com.chigusa.jsncraft.moon;
+
+import com.chigusa.jsncraft.JsnCraft;
+import net.minecraft.core.Holder;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.attributes.Attribute;
+import net.minecraft.world.entity.ai.attributes.AttributeInstance;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.tick.EntityTickEvent;
+import net.neoforged.neoforge.event.tick.PlayerTickEvent;
+
+/** 月の決まりごと：低重力（ジャンプが高く、ふわっと落ちる）と、ずっと残る月の「端」（半径10万） */
+@EventBusSubscriber(modid = JsnCraft.MODID)
+public final class MoonEvents {
+    private static final ResourceLocation GRAVITY = JsnCraft.id("moon/gravity");
+    private static final ResourceLocation FALL = JsnCraft.id("moon/fall_damage");
+    private static final ResourceLocation SAFE_FALL = JsnCraft.id("moon/safe_fall");
+    /** ずっと残る月の端 */
+    public static final int EDGE = 100_000;
+
+    @SubscribeEvent
+    public static void onTick(EntityTickEvent.Post e) {
+        if (!(e.getEntity() instanceof LivingEntity le) || le.level().isClientSide || le.tickCount % 20 != 3) return;
+        boolean moon = ModMoon.isMoon(le.level());
+        set(le, Attributes.GRAVITY, GRAVITY, moon, -0.6, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
+        set(le, Attributes.FALL_DAMAGE_MULTIPLIER, FALL, moon, -0.5, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
+        set(le, Attributes.SAFE_FALL_DISTANCE, SAFE_FALL, moon, 3.0, AttributeModifier.Operation.ADD_VALUE);
+    }
+
+    private static void set(LivingEntity le, Holder<Attribute> attr, ResourceLocation id, boolean on, double amount, AttributeModifier.Operation op) {
+        AttributeInstance inst = le.getAttribute(attr);
+        if (inst == null) return;
+        boolean has = inst.hasModifier(id);
+        if (on && !has) inst.addTransientModifier(new AttributeModifier(id, amount, op));
+        else if (!on && has) inst.removeModifier(id);
+    }
+
+    @SubscribeEvent
+    public static void onPlayer(PlayerTickEvent.Post e) {
+        if (!(e.getEntity() instanceof ServerPlayer p) || p.tickCount % 10 != 0 || !p.level().dimension().equals(ModMoon.MOON)) return;
+        double x = p.getX(), z = p.getZ();
+        if (Math.abs(x) <= EDGE && Math.abs(z) <= EDGE) return;
+        double nx = Math.max(-EDGE + 8, Math.min(EDGE - 8, x)), nz = Math.max(-EDGE + 8, Math.min(EDGE - 8, z));
+        Entity root = p.getRootVehicle();
+        root.teleportTo(nx, root.getY(), nz);   // 乗り物ごと（乗っている人も一緒に動く）
+        p.displayClientMessage(Component.literal("§bここが月の果て。これより先へは進めない…"), true);
+    }
+
+    /** 確かめる用：/moon で今のX・Zのまま月の地面へ、/moon back で地上のスポーンへ（OPだけ） */
+    @SubscribeEvent
+    public static void onCommands(net.neoforged.neoforge.event.RegisterCommandsEvent e) {
+        e.getDispatcher().register(net.minecraft.commands.Commands.literal("moon").requires(s -> s.hasPermission(2))
+                .executes(c -> {
+                    ServerPlayer p = c.getSource().getPlayerOrException();
+                    var moon = p.server.getLevel(ModMoon.MOON);
+                    if (moon == null) {
+                        c.getSource().sendFailure(Component.literal("月のディメンションが見つからない"));
+                        return 0;
+                    }
+                    int x = p.getBlockX(), z = p.getBlockZ();
+                    moon.getChunk(x >> 4, z >> 4);
+                    int y = moon.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, x, z) + 1;
+                    p.teleportTo(moon, x + 0.5, y, z + 0.5, p.getYRot(), p.getXRot());
+                    return 1;
+                })
+                .then(net.minecraft.commands.Commands.literal("back").executes(c -> {
+                    ServerPlayer p = c.getSource().getPlayerOrException();
+                    var ow = p.server.overworld();
+                    var sp = ow.getSharedSpawnPos();
+                    p.teleportTo(ow, sp.getX() + 0.5, ow.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, sp.getX(), sp.getZ()) + 1, sp.getZ() + 0.5, p.getYRot(), p.getXRot());
+                    return 1;
+                })));
+    }
+
+    private MoonEvents() {}
+}

@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "jsn_craft:block/moon_rock_brick_slab"
+    },
+    "type=top": {
+      "model": "jsn_craft:block/moon_rock_brick_slab_top"
+    },
+    "type=double": {
+      "model": "jsn_craft:block/moon_rock_bricks"
+    }
+  }
+}

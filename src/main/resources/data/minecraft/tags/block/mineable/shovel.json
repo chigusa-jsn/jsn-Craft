@@ -2,6 +2,8 @@
   "replace": false,
   "values": [
     "jsn_craft:leaf_mold",
-    "jsn_craft:rich_soil"
+    "jsn_craft:rich_soil",
+    "jsn_craft:moon_regolith",
+    "jsn_craft:moon_dark_regolith"
   ]
 }

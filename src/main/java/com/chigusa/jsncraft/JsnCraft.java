@@ -50,6 +50,7 @@ public class JsnCraft {
         com.chigusa.jsncraft.buff.BuffEffects.register(modEventBus); // スキルの強化を見せるエフェクト
         com.chigusa.jsncraft.cooking.ModCooking.register(modEventBus); // 調理台と料理
         com.chigusa.jsncraft.farming.ModCrops.register(modEventBus); // 新しい作物と食材
+        com.chigusa.jsncraft.moon.ModMoon.register(modEventBus); // 月（新ディメンション）
         ModTabs.init(); // クリエイティブのタブ（突然変異のスポーンエッグもここ）
         ModEntities.ITEMS.register(modEventBus);
         ModTabs.TABS.register(modEventBus);
