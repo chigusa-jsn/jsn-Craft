@@ -1,0 +1,30 @@
+{
+  "result": "jsn_craft:dish/tsukimi_soba",
+  "ingredients": [
+    "jsn_craft:dough",
+    "jsn_craft:dashi",
+    "minecraft:egg",
+    "jsn_craft:green_onion"
+  ],
+  "level": 18,
+  "time": 174,
+  "xp": 16,
+  "nutrition": 13,
+  "saturation": 1.1,
+  "buffs": [
+    {
+      "attribute": "jsn_craft:max_stamina",
+      "amount": 30,
+      "operation": "add_value",
+      "seconds": 360
+    },
+    {
+      "attribute": "jsn_craft:stamina_regen",
+      "amount": 0.4,
+      "operation": "add_value",
+      "seconds": 360
+    }
+  ],
+  "rank": "feast",
+  "no": 178
+}

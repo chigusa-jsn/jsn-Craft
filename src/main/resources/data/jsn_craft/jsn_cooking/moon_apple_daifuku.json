@@ -1,0 +1,29 @@
+{
+  "result": "jsn_craft:dish/moon_apple_daifuku",
+  "ingredients": [
+    "jsn_craft:moon_apple",
+    "jsn_craft:shiratama_mochi",
+    "minecraft:sugar"
+  ],
+  "level": 20,
+  "time": 180,
+  "xp": 16,
+  "nutrition": 9,
+  "saturation": 1.0,
+  "buffs": [
+    {
+      "attribute": "jsn_craft:stamina_regen",
+      "amount": 0.5,
+      "operation": "add_value",
+      "seconds": 360
+    },
+    {
+      "attribute": "minecraft:generic.jump_strength",
+      "amount": 0.1,
+      "operation": "add_multiplied_base",
+      "seconds": 360
+    }
+  ],
+  "rank": "feast",
+  "no": 185
+}

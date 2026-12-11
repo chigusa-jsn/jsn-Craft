@@ -1760,6 +1760,92 @@ def deep_fish_jar(d):
 
 # ======================== 出力 ========================
 
+# ====================================================================== 2026/12：月の料理
+@dish
+def shiratama_dango(d):
+    d.plate(r=6.6, top="clay_plate_top", side="clay_side")
+    for z in (5.0, 8.0, 11.0):
+        d.box([3.0, 1.6, z - 0.2], [13.0, 1.9, z + 0.2], mat="stick")
+        for x in (4.6, 7.4, 10.2):
+            d.disc(x + 1.0, z, 1.3, 1.0, 3.0, mat="mochi")
+            d.disc(x + 1.0, z, 1.0, 3.0, 3.2, mat="mitarashi")
+
+@dish
+def tsukimi_dango(d):
+    d.box([3.0, 0, 3.0], [13.0, 2.6, 13.0], top="tray_wood", side="tray_wood", bottom="tray_wood")
+    for (x, z) in ((5.0, 5.0), (8.0, 5.0), (11.0, 5.0), (5.0, 8.0), (8.0, 8.0), (11.0, 8.0), (5.0, 11.0), (8.0, 11.0), (11.0, 11.0)):
+        d.disc(x, z, 1.4, 2.6, 4.8, mat="mochi")
+    for (x, z) in ((6.5, 6.5), (9.5, 6.5), (6.5, 9.5), (9.5, 9.5)):
+        d.disc(x, z, 1.4, 4.8, 7.0, mat="mochi")
+    d.disc(8, 8, 1.4, 7.0, 9.2, mat="mochi")
+
+def _tsukimi_noodles(d, noodle):
+    y = 3.9
+    d.bowl(soup="soba_broth", soup_y=y, outer="lacquer_black", inner="lacquer_red", rim="lacquer_black")
+    d.disc(8, 8.6, 3.8, y, y + 0.3, rz=3.2, mat=noodle)
+    d.disc(8.4, 7.6, 1.9, y + 0.2, y + 0.5, mat="egg_cook")
+    d.disc(8.4, 7.6, 1.0, y + 0.5, y + 0.9, mat="egg_yolk")
+    for (x, z) in ((5.0, 10.4), (6.2, 11.4), (10.6, 10.8), (11.4, 9.6)):
+        d.box([x, y + 0.25, z], [x + 0.8, y + 0.55, z + 0.8], top="negi", side="parsley", bottom="parsley", fit=("up",))
+
+@dish
+def tsukimi_soba(d):
+    _tsukimi_noodles(d, "soba_m")
+    d.box([2.4, 3.9, 4.6], [5.0, 4.3, 6.6], mat="kombu_m")
+
+@dish
+def tsukimi_udon(d):
+    _tsukimi_noodles(d, "udon_m")
+    d.box([2.4, 3.9, 4.6], [5.0, 4.4, 6.6], mat="kombu_m")
+
+@dish
+def moon_fish_shioyaki(d):
+    d.box([1.5, 0, 3.0], [14.5, 1.0, 13.0], top="bamboo_leaf", side="tray_wood", bottom="tray_wood")
+    for z in (5.4, 9.8):
+        d.fish(3.0, 11.6, z, 1.0, 1.6, 2.4, "moon_fish_m", tail="steak_side", head="coal_bit")
+        d.box([1.2, 1.8, z - 0.2], [14.6, 2.2, z + 0.2], mat="stick")
+    d.box([12.0, 1.0, 11.6], [13.4, 1.4, 12.8], mat="salt_rim")
+
+@dish
+def moon_smelt_tempura(d):
+    d.plate(r=7.0, top="black_plate_top", side="black_side")
+    d.box([3.0, 1.0, 3.0], [13.0, 1.2, 13.0], mat="paper")
+    for (x, z) in ((3.6, 4.0), (3.6, 7.0), (3.6, 10.0), (8.0, 5.0), (8.0, 8.4)):
+        d.box([x, 1.2, z], [x + 4.6, 2.4, z + 1.6], mat="batter")
+    d.box([9.8, 1.2, 11.0], [12.0, 1.8, 12.6], mat="salt_rim")
+
+@dish
+def katsura_lord_sashimi(d):
+    d.plate(r=7.2, top="gold_plate_top", side="black_side")
+    d.box([2.6, 1, 9.6], [6.6, 1.8, 13.0], mat="daikon")
+    d.box([2.8, 1.8, 4.0], [6.0, 2.0, 8.6], mat="shiso")
+    for i, x in enumerate((6.6, 8.0, 9.4, 10.8, 12.2)):
+        d.box([x, 1.8, 4.2 + (i % 2) * 0.4], [x + 1.4, 2.9, 10.2 + (i % 2) * 0.4], mat="golden_fish")
+    d.box([7.4, 3.0, 11.2], [8.0, 3.6, 11.8], mat="moon_glow")
+
+@dish
+def katsura_tea(d):
+    d.glass(6.4, 8.4, 2.6, 5.2, "katsura_tea_liquid", 4.4, mat="yunomi")
+    d.box([10.0, 0, 5.0], [14.0, 0.4, 9.0], mat="tray_wood")
+    d.box([10.6, 0.4, 5.6], [13.4, 0.6, 8.4], mat="shiso")
+
+@dish
+def moon_apple_tart(d):
+    d.plate(top="navy_plate_top", side="navy_side")
+    d.disc(8, 8, 5.4, 1, 2.8, top="custard", side="tart_side", bottom="tart_side")
+    for (x, z) in ((5.4, 5.8), (10.0, 6.0), (6.0, 10.0), (10.0, 10.2), (8.0, 8.0)):
+        d.box([x - 1.2, 2.8, z - 0.6], [x + 1.2, 3.4, z + 0.6], mat="moon_apple_m")
+    for (x, z) in ((4.2, 8.4), (11.4, 8.0)):
+        d.box([x, 3.4, z], [x + 0.5, 3.9, z + 0.5], mat="moon_glow")
+
+@dish
+def moon_apple_daifuku(d):
+    d.plate(r=6.6, top="clay_plate_top", side="clay_side")
+    for (cx, cz) in ((5.2, 6.0), (10.6, 6.6), (7.6, 10.6)):
+        d.disc(cx, cz, 2.6, 1.0, 3.4, mat="mochi")
+        d.disc(cx, cz, 1.8, 3.4, 4.2, mat="mochi")
+    d.box([5.6, 1.4, 9.4], [7.6, 3.0, 10.4], mat="moon_apple_m")
+
 def build(preview_dir=None):
     os.makedirs(MODEL, exist_ok=True); os.makedirs(ITEM, exist_ok=True)
     DRINK_ITEM = os.path.join(os.path.dirname(ITEM), "drink"); os.makedirs(DRINK_ITEM, exist_ok=True)

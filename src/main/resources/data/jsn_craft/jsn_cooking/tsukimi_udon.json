@@ -1,0 +1,30 @@
+{
+  "result": "jsn_craft:dish/tsukimi_udon",
+  "ingredients": [
+    "jsn_craft:dough",
+    "jsn_craft:dashi",
+    "minecraft:egg",
+    "jsn_craft:kombu"
+  ],
+  "level": 18,
+  "time": 174,
+  "xp": 16,
+  "nutrition": 13,
+  "saturation": 1.1,
+  "buffs": [
+    {
+      "attribute": "minecraft:generic.max_health",
+      "amount": 4,
+      "operation": "add_value",
+      "seconds": 360
+    },
+    {
+      "attribute": "jsn_craft:hp_regen",
+      "amount": 0.3,
+      "operation": "add_value",
+      "seconds": 360
+    }
+  ],
+  "rank": "feast",
+  "no": 179
+}

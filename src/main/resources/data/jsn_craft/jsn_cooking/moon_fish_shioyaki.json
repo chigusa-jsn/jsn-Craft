@@ -1,0 +1,27 @@
+{
+  "result": "jsn_craft:dish/moon_fish_shioyaki",
+  "ingredients": [
+    "#jsn_craft:moon_fish",
+    "jsn_craft:salt"
+  ],
+  "level": 22,
+  "time": 186,
+  "xp": 18,
+  "nutrition": 11,
+  "saturation": 1.0,
+  "buffs": [
+    {
+      "attribute": "jsn_craft:fishing_zone",
+      "amount": 0.1,
+      "operation": "add_value",
+      "seconds": 360
+    },
+    {
+      "effect": "minecraft:night_vision",
+      "amplifier": 0,
+      "seconds": 360
+    }
+  ],
+  "rank": "feast",
+  "no": 180
+}

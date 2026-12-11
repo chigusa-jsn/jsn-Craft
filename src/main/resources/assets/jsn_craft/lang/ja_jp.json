@@ -1277,5 +1277,15 @@
   "item.jsn_craft.moon_rune": "月の魔紋",
   "item.jsn_craft.moonstone_hairpin": "月長の髪飾り",
   "block.jsn_craft.tsukimi_set": "お月見セット",
-  "item.jsn_craft.shiratama_mochi": "白玉"
+  "item.jsn_craft.shiratama_mochi": "白玉",
+  "item.jsn_craft.dish.shiratama_dango": "白玉だんご",
+  "item.jsn_craft.dish.tsukimi_dango": "月見だんご",
+  "item.jsn_craft.dish.tsukimi_soba": "月見そば",
+  "item.jsn_craft.dish.tsukimi_udon": "月見うどん",
+  "item.jsn_craft.dish.moon_fish_shioyaki": "月魚の塩焼き",
+  "item.jsn_craft.dish.moon_smelt_tempura": "月ワカサギの天ぷら",
+  "item.jsn_craft.dish.katsura_lord_sashimi": "桂の主の造り",
+  "item.jsn_craft.dish.katsura_tea": "桂のお茶",
+  "item.jsn_craft.dish.moon_apple_tart": "月りんごのタルト",
+  "item.jsn_craft.dish.moon_apple_daifuku": "月りんご大福"
 }

@@ -1,0 +1,35 @@
+{
+  "result": "jsn_craft:dish/katsura_lord_sashimi",
+  "ingredients": [
+    "jsn_craft:fish/katsura_lord",
+    "jsn_craft:soy_sauce",
+    "jsn_craft:green_onion"
+  ],
+  "level": 45,
+  "time": 255,
+  "xp": 60,
+  "nutrition": 18,
+  "saturation": 1.6,
+  "buffs": [
+    {
+      "attribute": "minecraft:generic.max_health",
+      "amount": 10,
+      "operation": "add_value",
+      "seconds": 900
+    },
+    {
+      "attribute": "jsn_craft:damage_reduction",
+      "amount": 0.1,
+      "operation": "add_value",
+      "seconds": 900
+    },
+    {
+      "attribute": "minecraft:generic.jump_strength",
+      "amount": 0.2,
+      "operation": "add_multiplied_base",
+      "seconds": 900
+    }
+  ],
+  "rank": "legend",
+  "no": 182
+}

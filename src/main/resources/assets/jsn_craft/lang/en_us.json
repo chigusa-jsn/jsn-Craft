@@ -1277,5 +1277,15 @@
   "item.jsn_craft.moon_rune": "Moon Rune",
   "item.jsn_craft.moonstone_hairpin": "Moonstone Hairpin",
   "block.jsn_craft.tsukimi_set": "Moon-Viewing Set",
-  "item.jsn_craft.shiratama_mochi": "Shiratama Mochi"
+  "item.jsn_craft.shiratama_mochi": "Shiratama Mochi",
+  "item.jsn_craft.dish.shiratama_dango": "Shiratama Dango",
+  "item.jsn_craft.dish.tsukimi_dango": "Moon-Viewing Dango",
+  "item.jsn_craft.dish.tsukimi_soba": "Tsukimi Soba",
+  "item.jsn_craft.dish.tsukimi_udon": "Tsukimi Udon",
+  "item.jsn_craft.dish.moon_fish_shioyaki": "Salt-Grilled Moon Fish",
+  "item.jsn_craft.dish.moon_smelt_tempura": "Moon Smelt Tempura",
+  "item.jsn_craft.dish.katsura_lord_sashimi": "Lord of the Katsura Sashimi",
+  "item.jsn_craft.dish.katsura_tea": "Katsura Tea",
+  "item.jsn_craft.dish.moon_apple_tart": "Moon Apple Tart",
+  "item.jsn_craft.dish.moon_apple_daifuku": "Moon Apple Daifuku"
 }
