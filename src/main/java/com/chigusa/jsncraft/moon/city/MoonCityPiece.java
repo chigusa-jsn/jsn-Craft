@@ -138,7 +138,8 @@ public class MoonCityPiece extends StructurePiece {
         for (int dx = -h; dx <= h; dx++) {
             for (int dz = -h; dz <= h; dz++) {
                 if (Math.abs(dx) != h && Math.abs(dz) != h) continue;
-                boolean gate = (Math.abs(dz) == h && Math.abs(dx) <= 1) || (Math.abs(dx) == h && Math.abs(dz) <= 1);
+                int gz = large ? 9 : 0;                                            // 東西の門は町の横の大通りに合わせる
+                boolean gate = (Math.abs(dz) == h && Math.abs(dx) <= 1) || (Math.abs(dx) == h && Math.abs(dz - gz) <= 1);
                 int x = cx + dx, z = cz + dz;
                 if (gate) {
                     put(x, y0 + 4, z, b(ModMoon.ROCK_BRICKS));                     // 門の上
