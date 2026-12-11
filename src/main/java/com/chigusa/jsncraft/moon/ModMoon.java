@@ -215,6 +215,8 @@ public final class ModMoon {
     public static final DeferredHolder<Feature<?>, MoonDecorFeature> MUSHROOM_FLOOR = FEATURES.register("moon_mushroom_floor", () -> new MoonDecorFeature(NoneFeatureConfiguration.CODEC, 1));
     public static final DeferredHolder<Feature<?>, MoonDecorFeature> BAMBOO_GROVE = FEATURES.register("moon_bamboo_grove", () -> new MoonDecorFeature(NoneFeatureConfiguration.CODEC, 2));
 
+    public static final DeferredHolder<Feature<?>, CavernFeature> CRYSTAL_CAVERN = FEATURES.register("moon_crystal_cavern", () -> new CavernFeature(NoneFeatureConfiguration.CODEC, 0));
+    public static final DeferredHolder<Feature<?>, CavernFeature> FROST_CAVERN = FEATURES.register("moon_frost_cavern", () -> new CavernFeature(NoneFeatureConfiguration.CODEC, 1));
     public static final DeferredHolder<Feature<?>, CraterFeature> CRATER = FEATURES.register("crater", () -> new CraterFeature(NoneFeatureConfiguration.CODEC));
 
     // ---- 氷の湖（クレーターの底。霜の芽は生えない） ----

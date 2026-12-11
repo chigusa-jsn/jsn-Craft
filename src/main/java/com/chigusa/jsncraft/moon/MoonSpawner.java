@@ -99,7 +99,7 @@ public final class MoonSpawner {
 
     private static boolean trySpawn(ServerLevel level, ServerPlayer p, RandomSource r) {
         // 晶洞の中・近くにいるときは、晶洞の中（近め 5〜14ブロック）に湧かせる。晶洞は小さいので、遠くの列ではまず当たらない
-        boolean inGeode = !level.canSeeSky(p.blockPosition()) && geode(level, p.blockPosition(), 10) != 0;
+        boolean inGeode = !level.canSeeSky(p.blockPosition()) && geode(level, p.blockPosition(), 14) != 0;
         double a = r.nextDouble() * Math.PI * 2, d = inGeode ? 5 + r.nextDouble() * 9 : 18 + r.nextDouble() * 22;
         int x = (int) Math.floor(p.getX() + Math.cos(a) * d), z = (int) Math.floor(p.getZ() + Math.sin(a) * d);
         if (!level.hasChunkAt(new BlockPos(x, p.getBlockY(), z))) return false;
@@ -181,7 +181,7 @@ public final class MoonSpawner {
         BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos();
         for (int dx = -rad; dx <= rad; dx++) for (int dy = -rad; dy <= rad; dy++) for (int dz = -rad; dz <= rad; dz++) {
             var s = level.getBlockState(m.set(pos.getX() + dx, pos.getY() + dy, pos.getZ() + dz));
-            if (s.is(ModMoon.MOON_ICE.get()) || s.is(ModMoon.FROST_S.get()) || s.is(ModMoon.FROST_M.get())
+            if (s.is(ModMoon.MOON_ICE.get()) || s.is(ModMoon.LAKE_ICE.get()) || s.is(ModMoon.FROST_S.get()) || s.is(ModMoon.FROST_M.get())
                     || s.is(ModMoon.FROST_L.get()) || s.is(ModMoon.FROST_C.get())) return 1;
             if (s.is(ModMoon.CRYSTAL_BLOCK.get()) || s.is(ModMoon.BUDDING_CRYSTAL.get()) || s.is(ModMoon.CRYSTAL_L.get())
                     || s.is(ModMoon.CRYSTAL_C.get())) return 2;

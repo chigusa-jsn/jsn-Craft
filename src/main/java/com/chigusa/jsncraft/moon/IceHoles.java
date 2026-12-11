@@ -36,15 +36,14 @@ public final class IceHoles {
         HOLES.computeIfAbsent(level.dimension(), k -> new HashMap<>()).put(pos.asLong(), (level.getGameTime() + LIFE) * 2 + (geode ? 1 : 0));
     }
 
-    /** 釣り針のある水が、月の氷に囲まれた穴か（横4方向と下のうち、4つ以上が氷）。geode＝晶洞の月の氷だけで数える */
-    public static boolean isHole(ServerLevel level, BlockPos pos, boolean geode) {
+    /** 釣り針のある水が、氷に囲まれた穴か（横4方向と下のうち、4つ以上が氷）。deep＝地下（空が見えない）の穴だけ */
+    public static boolean isHole(ServerLevel level, BlockPos pos, boolean deep) {
         BlockPos water = level.getFluidState(pos).isEmpty() ? pos.below() : pos;
         if (level.getFluidState(water).isEmpty()) return false;
+        if (deep && level.canSeeSky(water.above())) return false;
         int ice = 0;
-        for (Direction d : new Direction[]{Direction.NORTH, Direction.SOUTH, Direction.EAST, Direction.WEST, Direction.DOWN}) {
-            var s = level.getBlockState(water.relative(d));
-            if (geode ? s.is(ModMoon.MOON_ICE.get()) : isIce(s)) ice++;
-        }
+        for (Direction d : new Direction[]{Direction.NORTH, Direction.SOUTH, Direction.EAST, Direction.WEST, Direction.DOWN})
+            if (isIce(level.getBlockState(water.relative(d)))) ice++;
         return ice >= 4;
     }
 

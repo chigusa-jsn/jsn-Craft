@@ -80,7 +80,7 @@ public record FishSpecies(int no, ResourceLocation item, String rank, double wei
         } else if (!level.dimension().location().equals(dimension)) return false;
         // "@moon_ice"：月の氷に開けた穴（まわりが月の氷）でだけ
         if (biomes.contains("@moon_ice") && !com.chigusa.jsncraft.moon.IceHoles.isHole(level, pos, false)) return false;
-        // "@moon_geode"：霜の晶洞の月の氷に開けた穴でだけ
+        // "@moon_geode"：地下（霜の大空洞の湖・霜の晶洞）に開けた穴でだけ
         if (biomes.contains("@moon_geode") && !com.chigusa.jsncraft.moon.IceHoles.isHole(level, pos, true)) return false;
         if (pos.getY() < y.get(0) || (y.size() > 1 && pos.getY() > y.get(1))) return false;
         long t = level.getDayTime() % 24000;
