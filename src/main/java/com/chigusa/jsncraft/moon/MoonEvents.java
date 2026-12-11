@@ -91,6 +91,14 @@ public final class MoonEvents {
                     p.teleportTo(moon, x + 0.5, y, z + 0.5, p.getYRot(), p.getXRot());
                     return 1;
                 })
+                .then(net.minecraft.commands.Commands.literal("shower").executes(c -> {
+                    if (!(c.getSource().getLevel() instanceof net.minecraft.server.level.ServerLevel sl) || !ModMoon.isMoon(sl)) {
+                        c.getSource().sendFailure(Component.literal("月の上で使ってね"));
+                        return 0;
+                    }
+                    MeteorShower.start(sl);
+                    return 1;
+                }))
                 .then(net.minecraft.commands.Commands.literal("back").executes(c -> {
                     ServerPlayer p = c.getSource().getPlayerOrException();
                     var ow = p.server.overworld();
