@@ -186,8 +186,9 @@ public class Airship extends Entity implements net.minecraft.world.entity.HasCus
     public SimpleContainer items() { return items; }
     @Nullable public UUID owner() { return owner; }
 
+    /** 仕舞う・塗るのは、だれでもできる（持ち主は記録として残すだけ） */
     public boolean isOwner(Player p) {
-        return owner == null || owner.equals(p.getUUID()) || p.hasPermissions(2);
+        return true;
     }
 
     @Override
@@ -220,8 +221,8 @@ public class Airship extends Entity implements net.minecraft.world.entity.HasCus
         entityData.set(FUEL, t.getInt("fuel"));
         items.clearContent();
         ContainerHelper.loadAllItems(t, items.getItems(), registryAccess());
-        if (t.hasUUID("owner")) owner = t.getUUID("owner");
-        else if (placer != null) owner = placer.getUUID();
+        if (placer != null) owner = placer.getUUID();             // 置いた人が今の持ち主
+        else if (t.hasUUID("owner")) owner = t.getUUID("owner");
         loadSaved(t);
         if (stack.has(DataComponents.CUSTOM_NAME)) setCustomName(stack.getHoverName());
         refreshDimensions();
