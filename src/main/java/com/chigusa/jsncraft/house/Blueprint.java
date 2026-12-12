@@ -21,6 +21,10 @@ public final class Blueprint {
     public final int sx, sy, sz;
     public final BlockState[] states;   // [y][z][x] の順に並べたもの
     public final boolean builtin;
+    /** ブロックについているデータ（チェストの中身・看板の文字・旗の模様など）。states と同じ番号 */
+    public final Map<Integer, net.minecraft.nbt.CompoundTag> tiles = new HashMap<>();
+    /** 大きさの上限（たて・よこ・高さ） */
+    public static final int MAX = 128;
 
     Blueprint(String id, String name, String description, int sx, int sy, int sz, BlockState[] states, boolean builtin) {
         this.id = id;
@@ -34,7 +38,11 @@ public final class Blueprint {
     }
 
     public BlockState at(int x, int y, int z) {
-        return states[(y * sz + z) * sx + x];
+        return states[index(x, y, z)];
+    }
+
+    public int index(int x, int y, int z) {
+        return (y * sz + z) * sx + x;
     }
 
     public int blocks() {
@@ -61,7 +69,7 @@ public final class Blueprint {
     public static Blueprint parse(String id, JsonObject o, boolean builtin) {
         JsonArray size = o.getAsJsonArray("size");
         int sx = size.get(0).getAsInt(), sy = size.get(1).getAsInt(), sz = size.get(2).getAsInt();
-        if (sx < 1 || sy < 1 || sz < 1 || sx > 64 || sy > 64 || sz > 64) throw new IllegalArgumentException("大きさがおかしい: " + sx + "x" + sy + "x" + sz);
+        if (sx < 1 || sy < 1 || sz < 1 || sx > MAX || sy > MAX || sz > MAX) throw new IllegalArgumentException("大きさがおかしい: " + sx + "x" + sy + "x" + sz);
         Map<Integer, BlockState> pal = new HashMap<>();
         JsonObject p = o.getAsJsonObject("palette");
         for (String k : p.keySet()) {
@@ -128,5 +136,56 @@ public final class Blueprint {
         o.add("palette", pal);
         o.add("layers", layers);
         return o;
+    }
+
+    // ---------------- 大きい設計図用：圧縮した NBT ファイル（/house save で登録した家） ----------------
+    public net.minecraft.nbt.CompoundTag toNbt() {
+        var t = new net.minecraft.nbt.CompoundTag();
+        t.putString("name", name);
+        t.putString("description", description);
+        t.putIntArray("size", new int[]{sx, sy, sz});
+        Map<BlockState, Integer> keys = new HashMap<>();
+        var pal = new net.minecraft.nbt.ListTag();
+        int[] data = new int[states.length];
+        for (int i = 0; i < states.length; i++) {
+            BlockState st = states[i];
+            Integer k = keys.get(st);
+            if (k == null) {
+                k = keys.size();
+                keys.put(st, k);
+                pal.add(net.minecraft.nbt.NbtUtils.writeBlockState(st));
+            }
+            data[i] = k;
+        }
+        t.put("palette", pal);
+        t.putIntArray("blocks", data);
+        var tl = new net.minecraft.nbt.ListTag();
+        for (var e : tiles.entrySet()) {
+            var o = new net.minecraft.nbt.CompoundTag();
+            o.putInt("i", e.getKey());
+            o.put("nbt", e.getValue());
+            tl.add(o);
+        }
+        t.put("tiles", tl);
+        return t;
+    }
+
+    public static Blueprint fromNbt(String id, net.minecraft.nbt.CompoundTag t) {
+        int[] size = t.getIntArray("size");
+        int sx = size[0], sy = size[1], sz = size[2];
+        if (sx < 1 || sy < 1 || sz < 1 || sx > MAX || sy > MAX || sz > MAX) throw new IllegalArgumentException("大きさがおかしい: " + sx + "x" + sy + "x" + sz);
+        var pal = t.getList("palette", net.minecraft.nbt.Tag.TAG_COMPOUND);
+        BlockState[] ps = new BlockState[pal.size()];
+        for (int i = 0; i < ps.length; i++) ps[i] = net.minecraft.nbt.NbtUtils.readBlockState(BuiltInRegistries.BLOCK.asLookup(), pal.getCompound(i));
+        int[] data = t.getIntArray("blocks");
+        BlockState[] states = new BlockState[sx * sy * sz];
+        for (int i = 0; i < states.length; i++) {
+            int k = i < data.length ? data[i] : -1;
+            states[i] = k >= 0 && k < ps.length ? ps[k] : Blocks.AIR.defaultBlockState();
+        }
+        Blueprint b = new Blueprint(id, t.getString("name"), t.getString("description"), sx, sy, sz, states, false);
+        var tl = t.getList("tiles", net.minecraft.nbt.Tag.TAG_COMPOUND);
+        for (int i = 0; i < tl.size(); i++) b.tiles.put(tl.getCompound(i).getInt("i"), tl.getCompound(i).getCompound("nbt"));
+        return b;
     }
 }

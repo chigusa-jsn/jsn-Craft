@@ -1,5 +1,7 @@
 package com.chigusa.jsncraft.house;
 
+import java.util.HashMap;
+import java.util.Map;
 import com.chigusa.jsncraft.JsnCraft;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.context.CommandContext;
@@ -94,8 +96,8 @@ public final class HouseCommands {
         }
         BlockPos a = BlockPosArgument.getLoadedBlockPos(c, "from"), b = BlockPosArgument.getLoadedBlockPos(c, "to");
         int sx = Math.abs(a.getX() - b.getX()) + 1, sy = Math.abs(a.getY() - b.getY()) + 1, sz = Math.abs(a.getZ() - b.getZ()) + 1;
-        if (sx > 64 || sy > 64 || sz > 64) {
-            c.getSource().sendFailure(Component.literal("大きすぎるよ（たて・よこ・高さ 64 まで）"));
+        if (sx > Blueprint.MAX || sy > Blueprint.MAX || sz > Blueprint.MAX) {
+            c.getSource().sendFailure(Component.literal("大きすぎるよ（たて・よこ・高さ " + Blueprint.MAX + " まで）"));
             return 0;
         }
         ServerPlayer p = c.getSource().getPlayerOrException();
@@ -118,14 +120,23 @@ public final class HouseCommands {
         boolean swap = r == Rotation.CLOCKWISE_90 || r == Rotation.COUNTERCLOCKWISE_90;
         int lx = swap ? sz : sx, lz = swap ? sx : sz;
         BlockState[] states = new BlockState[lx * sy * lz];
+        Map<Integer, net.minecraft.nbt.CompoundTag> tiles = new HashMap<>();
         for (int x = 0; x < sx; x++) for (int y = 0; y < sy; y++) for (int z = 0; z < sz; z++) {
             BlockPos w = lo.offset(x, y, z);
             BlockPos q = new BlockPos(x, 0, z).rotate(back);
             int bx = q.getX() - minX, bz = q.getZ() - minZ;
             states[(y * lz + bz) * lx + bx] = lv.getBlockState(w).rotate(lv, w, back);
+            var be = lv.getBlockEntity(w);       // チェストの中身・看板の文字・旗の模様なども写す
+            if (be != null) {
+                try {
+                    tiles.put((y * lz + bz) * lx + bx, be.saveWithoutMetadata(lv.registryAccess()));
+                } catch (Exception ignored) {
+                }
+            }
         }
         String name = StringArgumentType.getString(c, "name");
         Blueprint bp = new Blueprint(id, name, "", lx, sy, lz, states, false);
+        bp.tiles.putAll(tiles);
         try {
             Houses.save(c.getSource().getServer(), bp);
         } catch (Exception ex) {

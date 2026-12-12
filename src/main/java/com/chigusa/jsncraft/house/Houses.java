@@ -46,13 +46,14 @@ import java.util.UUID;
 
 /**
  * 家キット：地面を右クリックすると完成予想（枠）が出て、同じ場所をもう一度右クリックすると、下から少しずつ家が建つ。
- * 設計図は data/jsn_craft/houses/*.json（MODに入っている家）と、ワールドの jsn_houses/*.json（/house save で登録した家）。
+ * 設計図は data/jsn_craft/houses/*.json（MODに入っている家）と、ワールドの jsn_houses/*.nbt（/house save で登録した家。古い *.json も読める）。
+ * 運営（OP）がキットを使うと、じゃまなブロックも上書きして、ずっと速く建てる（大きい建物用）。
  */
 @EventBusSubscriber(modid = JsnCraft.MODID)
 public final class Houses {
     public static final DeferredItem<HouseKitItem> KIT = ModEntities.ITEMS.register("house_kit", () -> new HouseKitItem(new Item.Properties().stacksTo(16)));
     /** 1チックに置くブロックの数（少しずつ建っていくように） */
-    private static final int PER_TICK = 6;
+    private static final int PER_TICK = 6, PER_TICK_OP = 1500;
     private static final long CONFIRM_MS = 20_000;
 
     private static final Map<String, Blueprint> ALL = new LinkedHashMap<>();
@@ -61,18 +62,34 @@ public final class Houses {
 
     record Pending(String id, BlockPos origin, Rotation rot, long until) {}
 
+    /** 建てている途中の家。置く順番はその場で数える（大きい家でも重くならないように） */
     static final class Task {
         final ServerLevel level;
-        final List<BlockPos> pos = new ArrayList<>();
-        final List<BlockState> st = new ArrayList<>();
+        final Blueprint b;
+        final BlockPos origin;
+        final Rotation rot;
         final UUID owner;
-        final String name;
-        int i;
+        final boolean fast;
+        final java.util.Set<Long> forced = new java.util.HashSet<>();
+        // 下の段から。同じ段では、空気（片付け）→ ふつうのブロック → ドア・ベッド の順
+        int y, pass, k, placed;
 
-        Task(ServerLevel level, UUID owner, String name) {
+        Task(ServerLevel level, Blueprint b, BlockPos origin, Rotation rot, UUID owner, boolean fast) {
             this.level = level;
+            this.b = b;
+            this.origin = origin;
+            this.rot = rot;
             this.owner = owner;
-            this.name = name;
+            this.fast = fast;
+        }
+
+        boolean done() { return y >= b.sy; }
+
+        void advance() {
+            if (++k >= b.sx * b.sz) {
+                k = 0;
+                if (++pass >= 3) { pass = 0; y++; }
+            }
         }
     }
 
@@ -98,10 +115,17 @@ public final class Houses {
             try (var files = Files.list(dir)) {
                 for (Path f : (Iterable<Path>) files::iterator) {
                     String fn = f.getFileName().toString();
-                    if (!fn.endsWith(".json")) continue;
-                    String id = fn.substring(0, fn.length() - 5);
-                    try (Reader r = Files.newBufferedReader(f, StandardCharsets.UTF_8)) {
-                        ALL.put(id, Blueprint.parse(id, JsonParser.parseReader(r).getAsJsonObject(), false));
+                    try {
+                        if (fn.endsWith(".nbt")) {
+                            String id = fn.substring(0, fn.length() - 4);
+                            ALL.put(id, Blueprint.fromNbt(id, net.minecraft.nbt.NbtIo.readCompressed(f, net.minecraft.nbt.NbtAccounter.unlimitedHeap())));
+                        } else if (fn.endsWith(".json")) {
+                            String id = fn.substring(0, fn.length() - 5);
+                            if (Files.exists(dir.resolve(id + ".nbt"))) continue;
+                            try (Reader r = Files.newBufferedReader(f, StandardCharsets.UTF_8)) {
+                                ALL.put(id, Blueprint.parse(id, JsonParser.parseReader(r).getAsJsonObject(), false));
+                            }
+                        }
                     } catch (Exception ex) {
                         LogUtils.getLogger().warn("[jsn_craft] 家の設計図を読めませんでした: {}", f, ex);
                     }
@@ -124,12 +148,14 @@ public final class Houses {
     public static void save(MinecraftServer server, Blueprint b) throws Exception {
         Path dir = savedDir(server);
         Files.createDirectories(dir);
-        Files.writeString(dir.resolve(b.id + ".json"), new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create().toJson(b.toJson()), StandardCharsets.UTF_8);
+        net.minecraft.nbt.NbtIo.writeCompressed(b.toNbt(), dir.resolve(b.id + ".nbt"));
+        Files.deleteIfExists(dir.resolve(b.id + ".json"));
         ALL.put(b.id, b);
     }
 
     public static boolean delete(MinecraftServer server, String id) throws Exception {
-        boolean ok = Files.deleteIfExists(savedDir(server).resolve(id + ".json"));
+        boolean ok = Files.deleteIfExists(savedDir(server).resolve(id + ".nbt"));
+        ok |= Files.deleteIfExists(savedDir(server).resolve(id + ".json"));
         reload(server);
         return ok;
     }
@@ -158,6 +184,7 @@ public final class Houses {
             return;
         }
         ServerLevel lv = p.serverLevel();
+        boolean op = p.hasPermissions(2);       // 運営：じゃまなブロックも上書きして速く建てる
         Direction fwd = p.getDirection();
         Rotation rot = Blueprint.rotation(fwd);
         BlockPos origin = clicked;
@@ -169,16 +196,17 @@ public final class Houses {
             BlockPos w = b.world(origin, rot, x, y, z);
             min = min == null ? w : new BlockPos(Math.min(min.getX(), w.getX()), Math.min(min.getY(), w.getY()), Math.min(min.getZ(), w.getZ()));
             max = max == null ? w : new BlockPos(Math.max(max.getX(), w.getX()), Math.max(max.getY(), w.getY()), Math.max(max.getZ(), w.getZ()));
-            if (!lv.isInWorldBounds(w) || !lv.isLoaded(w)) {
+            if (!lv.isInWorldBounds(w) || (!op && !lv.isLoaded(w))) {
                 outside = true;
                 continue;
             }
-            if (!clearable(lv, w, lv.getBlockState(w)) && blocked.size() < 64) blocked.add(w);
+            if (!lv.isLoaded(w)) continue;
+            if (blocked.size() < 64 && !clearable(lv, w, lv.getBlockState(w))) blocked.add(w);
         }
         BlockPos door = b.world(origin, rot, b.sx / 2, 1, 0);
         boolean people = !lv.getEntitiesOfClass(net.minecraft.world.entity.player.Player.class,
                 new net.minecraft.world.phys.AABB(min.getX(), min.getY() + 1, min.getZ(), max.getX() + 1, max.getY() + 1, max.getZ() + 1)).isEmpty();
-        boolean ok = blocked.isEmpty() && !outside && !people;
+        boolean ok = (op || blocked.isEmpty()) && !outside && !people;
         PacketDistributor.sendToPlayer(p, new HousePreviewPayload(min, max, door, ok, blocked));
         Pending pd = PENDING.get(p.getUUID());
         long now = System.currentTimeMillis();
@@ -195,31 +223,66 @@ public final class Houses {
             return;
         }
         PENDING.put(p.getUUID(), new Pending(b.id, origin, rot, now + CONFIRM_MS));
-        p.displayClientMessage(Component.literal("§a「" + b.name + "」の完成予想を出したよ。§fここでいいなら、同じ場所をもう一度右クリック §7（向きは自分の向き）"), true);
+        p.displayClientMessage(Component.literal("§a「" + b.name + "」の完成予想を出したよ。§fここでいいなら、同じ場所をもう一度右クリック §7（向きは自分の向き）"
+                + (op && !blocked.isEmpty() ? " §e※運営なので、赤い枠のブロックも上書きして建てます" : "")), true);
         p.playNotifySound(SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 0.8F, 1.0F);
     }
 
     private static void start(ServerPlayer p, ItemStack kit, Blueprint b, ServerLevel lv, BlockPos origin, Rotation rot) {
-        Task t = new Task(lv, p.getUUID(), b.name);
-        // 下の段から。同じ段では、空気（片付け）→ ふつうのブロック → ドア・ベッド の順
-        for (int y = 0; y < b.sy; y++) {
-            for (int pass = 0; pass < 3; pass++) {
-                for (int z = 0; z < b.sz; z++) for (int x = 0; x < b.sx; x++) {
-                    BlockState s = b.at(x, y, z);
-                    boolean multi = s.getBlock() instanceof DoorBlock || s.getBlock() instanceof BedBlock;
-                    int want = s.isAir() ? 0 : multi ? 2 : 1;
-                    if (want != pass) continue;
-                    BlockPos w = b.world(origin, rot, x, y, z);
-                    if (s.isAir() && lv.getBlockState(w).isAir()) continue;
-                    t.pos.add(w);
-                    t.st.add(s.rotate(lv, w, rot));
+        boolean fast = p.hasPermissions(2);
+        Task t = new Task(lv, b, origin, rot, p.getUUID(), fast);
+        if (fast) {                                   // 大きい家：建て終わるまで、その場所を読み込んだままにする
+            BlockPos a = b.world(origin, rot, 0, 0, 0), c = b.world(origin, rot, b.sx - 1, 0, b.sz - 1);
+            for (int cx = Math.min(a.getX(), c.getX()) >> 4; cx <= Math.max(a.getX(), c.getX()) >> 4; cx++)
+                for (int cz = Math.min(a.getZ(), c.getZ()) >> 4; cz <= Math.max(a.getZ(), c.getZ()) >> 4; cz++) {
+                    long key = net.minecraft.world.level.ChunkPos.asLong(cx, cz);
+                    if (lv.getForcedChunks().contains(key)) continue;
+                    lv.setChunkForced(cx, cz, true);
+                    t.forced.add(key);
                 }
-            }
         }
         TASKS.add(t);
         if (!p.getAbilities().instabuild) kit.shrink(1);
-        p.displayClientMessage(Component.literal("§a§l「" + b.name + "」を建てはじめたよ！"), true);
+        p.displayClientMessage(Component.literal("§a§l「" + b.name + "」を建てはじめたよ！" + (fast ? " §7（運営モード：速く建てる）" : "")), true);
         lv.playSound(null, origin, SoundEvents.ANVIL_USE, SoundSource.BLOCKS, 0.5F, 1.4F);
+    }
+
+    /** 1ブロック置く。置いたら true（何もしなかったら false） */
+    private static boolean placeNext(Task t) {
+        Blueprint b = t.b;
+        int x = t.k % b.sx, z = t.k / b.sx;
+        int idx = b.index(x, t.y, z);
+        BlockState s0 = b.states[idx];
+        boolean multi = s0.getBlock() instanceof DoorBlock || s0.getBlock() instanceof BedBlock;
+        int want = s0.isAir() ? 0 : multi ? 2 : 1;
+        if (want != t.pass) return false;
+        BlockPos w = b.world(t.origin, t.rot, x, t.y, z);
+        ServerLevel lv = t.level;
+        if (!t.fast && !lv.isLoaded(w)) return false;
+        BlockState now = lv.getBlockState(w);
+        if (s0.isAir() && now.isAir()) return false;
+        BlockState s = s0.rotate(lv, w, t.rot);
+        if (t.fast && lv.getBlockEntity(w) != null) net.minecraft.world.Clearable.tryClear(lv.getBlockEntity(w));   // 上書きするとき中身をばらまかない
+        if (multi) lv.setBlock(w, s, Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
+        else lv.setBlock(w, t.fast ? s : Block.updateFromNeighbourShapes(s, lv, w), t.fast ? Block.UPDATE_CLIENTS : Block.UPDATE_ALL);
+        var tag = b.tiles.get(idx);
+        if (tag != null) {
+            var be = lv.getBlockEntity(w);
+            if (be != null) {
+                try {
+                    be.loadWithComponents(tag.copy(), lv.registryAccess());
+                    be.setChanged();
+                    lv.sendBlockUpdated(w, s, s, Block.UPDATE_CLIENTS);
+                } catch (Exception ex) {
+                    LogUtils.getLogger().warn("[jsn_craft] 家のブロックのデータを戻せませんでした: {}", w, ex);
+                }
+            }
+        }
+        if (!s.isAir() && t.placed % (t.fast ? 60 : 3) == 0) {
+            lv.sendParticles(ParticleTypes.CLOUD, w.getX() + 0.5, w.getY() + 0.5, w.getZ() + 0.5, 1, 0.2, 0.2, 0.2, 0.01);
+            if (t.placed % (t.fast ? 300 : 9) == 0) lv.playSound(null, w, s.getSoundType(lv, w, null).getPlaceSound(), SoundSource.BLOCKS, 0.6F, 1.0F);
+        }
+        return true;
     }
 
     @SubscribeEvent
@@ -227,29 +290,32 @@ public final class Houses {
         if (TASKS.isEmpty()) return;
         for (Iterator<Task> it = TASKS.iterator(); it.hasNext(); ) {
             Task t = it.next();
-            for (int n = 0; n < PER_TICK && t.i < t.pos.size(); n++, t.i++) {
-                BlockPos w = t.pos.get(t.i);
-                BlockState s = t.st.get(t.i);
-                if (!t.level.isLoaded(w)) continue;
-                if (s.getBlock() instanceof DoorBlock || s.getBlock() instanceof BedBlock) {
-                    t.level.setBlock(w, s, Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
-                } else {
-                    t.level.setBlock(w, Block.updateFromNeighbourShapes(s, t.level, w), Block.UPDATE_ALL);
-                }
-                if (!s.isAir() && t.i % 3 == 0) {
-                    t.level.sendParticles(ParticleTypes.CLOUD, w.getX() + 0.5, w.getY() + 0.5, w.getZ() + 0.5, 1, 0.2, 0.2, 0.2, 0.01);
-                    if (t.i % 9 == 0) t.level.playSound(null, w, s.getSoundType(t.level, w, null).getPlaceSound(), SoundSource.BLOCKS, 0.6F, 1.0F);
-                }
+            int budget = t.fast ? PER_TICK_OP : PER_TICK, steps = budget * 40;
+            for (int n = 0; n < budget && steps-- > 0 && !t.done(); t.advance()) {
+                if (placeNext(t)) { n++; t.placed++; }
             }
-            if (t.i >= t.pos.size()) {
+            if (t.fast && !t.done() && t.placed > 0 && e.getServer().getTickCount() % 40 == 0) {
+                ServerPlayer op = e.getServer().getPlayerList().getPlayer(t.owner);
+                if (op != null) op.displayClientMessage(Component.literal("§7🏗 「" + t.b.name + "」を建築中… " + (t.y * 100 / t.b.sy) + "%"), true);
+            }
+            if (t.done()) {
                 it.remove();
+                for (long key : t.forced) t.level.setChunkForced(net.minecraft.world.level.ChunkPos.getX(key), net.minecraft.world.level.ChunkPos.getZ(key), false);
                 ServerPlayer p = e.getServer().getPlayerList().getPlayer(t.owner);
                 if (p != null) {
-                    p.sendSystemMessage(Component.literal("🏠 「" + t.name + "」が完成したよ！").withStyle(ChatFormatting.GREEN));
+                    p.sendSystemMessage(Component.literal("🏠 「" + t.b.name + "」が完成したよ！").withStyle(ChatFormatting.GREEN));
                     p.playNotifySound(SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundSource.PLAYERS, 0.8F, 1.0F);
                 }
             }
         }
+    }
+
+    /** サーバーを止めるとき：建てかけの家の読み込みを外す */
+    @SubscribeEvent
+    static void stopping(net.neoforged.neoforge.event.server.ServerStoppingEvent e) {
+        for (Task t : TASKS)
+            for (long key : t.forced) t.level.setChunkForced(net.minecraft.world.level.ChunkPos.getX(key), net.minecraft.world.level.ChunkPos.getZ(key), false);
+        TASKS.clear();
     }
 
     /** キットを作る（/house give、クリエイティブのタブ） */
