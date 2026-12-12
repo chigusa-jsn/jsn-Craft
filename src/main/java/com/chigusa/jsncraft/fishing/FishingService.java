@@ -230,6 +230,8 @@ public final class FishingService {
             give(player, prize);
             player.displayClientMessage(Component.literal("海の宝！ ").withStyle(ChatFormatting.GOLD).append(prize.getHoverName()), false);
         }
+        // ビンゴ「釣りで宝物を釣る」：ミニゲームに勝って、お宝が手に入ったとき
+        if (s.kind() == Kind.TREASURE || s.kind() == Kind.LORD) com.chigusa.jsncraft.bingo.Bingo.event(player, "fish_treasure");
         int orbs = s.kind() == Kind.LORD ? 40 : s.kind() == Kind.TREASURE ? 8 : 1 + r.nextInt(6);
         level.addFreshEntity(new ExperienceOrb(level, player.getX(), player.getY() + 0.5, player.getZ(), orbs));
         if (main.is(ItemTags.FISHES) || main.is(RAW_FISH)) player.awardStat(Stats.FISH_CAUGHT, times);

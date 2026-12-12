@@ -72,7 +72,7 @@ public class RodTableScreen extends AbstractContainerScreen<RodTableMenu> {
         String[] short_ = {"竿", "巻", "餌", "浮", "糸"};
         for (int i = 0; i < 5; i++) g.drawString(font, short_[i], 70 + i * 18 + 8 - font.width(short_[i]) / 2, 24, 0xFFB8D0E8, false);
         int lv = menu.anglerLevel();
-        String s = lv < 0 ? "§c取り付けられるのは釣り師だけ" : "§7部品は " + RodTableBlockEntity.maxGrade(lv) + " 段目まで付けられる";
+        String s = lv < 0 ? "§c取り付けられるのは釣り師だけ" : "§7部品は " + RodTableBlockEntity.maxGrade(lv) + " 段目まで §8(3段目 Lv20・4段目 Lv40)";
         g.drawString(font, s, 8, 14, 0xFFFFFF, false);
         // 今付いている部品（小さく）
         ItemStack rod = menu.rod();

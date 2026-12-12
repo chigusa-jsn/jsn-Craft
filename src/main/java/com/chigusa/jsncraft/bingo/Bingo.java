@@ -400,13 +400,7 @@ public final class Bingo {
     public static void onFish(ItemFishedEvent e) {
         if (!(e.getEntity() instanceof ServerPlayer p)) return;
         event(p, "fish");
-        for (ItemStack s : e.getDrops()) {
-            if (s.is(Items.ENCHANTED_BOOK) || s.is(Items.NAME_TAG) || s.is(Items.SADDLE) || s.is(Items.NAUTILUS_SHELL)
-                    || ((s.is(Items.BOW) || s.is(Items.FISHING_ROD)) && s.isEnchanted())) {
-                event(p, "fish_treasure");
-                break;
-            }
-        }
+        // 「宝物を釣る」は、釣りのミニゲームに勝ってお宝が手に入ったときに FishingService から数える
     }
 
     @SubscribeEvent

@@ -655,10 +655,11 @@ public class Airship extends Entity implements net.minecraft.world.entity.HasCus
             setDeltaMovement(Mth.lerp(boost ? 0.15 : 0.08, v.x, dir.x), wet ? Mth.lerp(0.25, v.y, vy) : vy, Mth.lerp(boost ? 0.15 : 0.08, v.z, dir.z));
             return;
         }
-        if (hasFuel) vy = autoVy != null ? autoVy : up ? 0.2 : down ? -0.2 : 0;
+        double climb = has(VehicleAttachment.SPACE_ENGINE) ? 0.8 : 0.2;   // 宇宙エンジン：上昇・下降が4倍速い
+        if (hasFuel) vy = autoVy != null ? autoVy : up ? climb : down ? -climb : 0;
         else vy = onGround() ? 0 : -0.07;
         if (autoSlide != null) dir = autoSlide;
-        setDeltaMovement(Mth.lerp(boost ? 0.15 : 0.08, v.x, dir.x), Mth.lerp(0.25, v.y, vy), Mth.lerp(boost ? 0.15 : 0.08, v.z, dir.z));
+        setDeltaMovement(Mth.lerp(boost ? 0.15 : 0.08, v.x, dir.x), Mth.lerp(climb > 0.2 ? 0.12 : 0.25, v.y, vy), Mth.lerp(boost ? 0.15 : 0.08, v.z, dir.z));
     }
 
     /** 進む方向の地形のいちばん高い所（読み込み済みのチャンクだけ見る。読み込みを起こさない） */

@@ -173,13 +173,15 @@ public final class RecyclerService {
         double dur = 1.0;
         if (one.getMaxDamage() > 0) dur = Durability.broken(one) ? 0.3 : 0.3 + 0.7 * Durability.ratio(one);
         if (one.getItem() instanceof com.chigusa.jsncraft.jewelry.JewelryItem j) {
-            // 装飾品：材料の金属（特別製は2つの材料）と、はめた宝石
+            // 装飾品：材料の金属（特別製は2つの材料）と、はめた宝石。
+            // 金属は宝飾師の「金属の節約」（最大でおよそ半分が残る）より少なく戻す：作って分解をくり返すとインゴットが増える抜け道をふさぐ
+            double metalRate = rate * 0.5;
             if (j.unique() != null) {
-                int a = roll(j.unique().aCount() * rate, r), b = roll(j.unique().bCount() * rate, r);
+                int a = roll(j.unique().aCount() * metalRate, r), b = roll(j.unique().bCount() * metalRate, r);
                 if (a > 0) add(out, new ItemStack(j.unique().a().get(), a));
                 if (b > 0) add(out, new ItemStack(j.unique().b().get(), b));
             } else if (j.tier() != null) {
-                int m = roll(j.tier().count() * rate, r);
+                int m = roll(j.tier().count() * metalRate, r);
                 if (m > 0) add(out, new ItemStack(j.tier().metal().get(), m));
             }
             for (String g : j.data(one).gems()) {
