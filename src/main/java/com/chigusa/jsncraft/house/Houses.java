@@ -264,7 +264,7 @@ public final class Houses {
         BlockState s = s0.rotate(lv, w, t.rot);
         if (t.fast && lv.getBlockEntity(w) != null) net.minecraft.world.Clearable.tryClear(lv.getBlockEntity(w));   // 上書きするとき中身をばらまかない
         if (multi) lv.setBlock(w, s, Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
-        else lv.setBlock(w, t.fast ? s : Block.updateFromNeighbourShapes(s, lv, w), t.fast ? Block.UPDATE_CLIENTS : Block.UPDATE_ALL);
+        else lv.setBlock(w, Block.updateFromNeighbourShapes(s, lv, w), Block.UPDATE_ALL);   // 板ガラス・柵がとなりとつながるように
         var tag = b.tiles.get(idx);
         if (tag != null) {
             var be = lv.getBlockEntity(w);
