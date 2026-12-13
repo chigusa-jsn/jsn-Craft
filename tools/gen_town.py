@@ -133,39 +133,6 @@ b.set(7, 3, 11, F("kakejiku_koi", "north"))
 for x in (4, 10): b.chochin(x, 4, 7, "red")
 b.save("shop_tea", "茶屋", "縁台と番傘のある茶屋（15×14）。中は畳と囲炉裏")
 
-# =====================================================================  屋台
-def stall(id_, name, colors, goods, desc):
-    b = Build(7, 6, 6, len(id_) * 7); b.ground("polished_andesite")
-    for (x, z) in ((1, 1), (5, 1), (1, 4), (5, 4)): b.fill(x, 1, z, x, 3, z, fence("spruce"))
-    for x in range(0, 7):
-        for z in range(0, 6):
-            c = colors[(x // 1) % 2]
-            y = 4 if z <= 2 else 5
-            b.set(x, y, z, c + "_wool" if z not in (2, 3) else c + "_wool")
-    for x in range(0, 7): b.set(x, 4, 3, AIR)
-    b.fill(0, 4, 3, 6, 4, 3, AIR)
-    for x in range(0, 7): b.set(x, 5, 3, colors[x % 2] + "_wool")
-    for x in range(2, 5): b.set(x, 1, 1, slab("spruce", "top"))
-    goods(b)
-    b.set(3, 1, 3, F("spruce_stool"))
-    b.save(id_, name, desc)
-def g_fish(b):
-    b.set(2, 2, 1, "dried_kelp_block"); b.set(3, 2, 1, st("water_cauldron", level="3")); b.set(4, 2, 1, st("barrel", facing="up", open="true"))
-    b.set(1, 1, 3, st("barrel", facing="up", open="false")); b.set(5, 1, 3, "blue_ice" if False else st("barrel", facing="up", open="false"))
-def g_veg(b):
-    b.set(2, 2, 1, "melon"); b.set(3, 2, 1, "pumpkin"); b.set(4, 2, 1, "hay_block")
-    b.set(1, 1, 3, st("composter", level="7")); b.set(5, 1, 3, "carved_pumpkin" if False else "hay_block")
-def g_sweet(b):
-    b.set(2, 2, 1, "cake"); b.set(3, 2, 1, F("bonsai")); b.set(4, 2, 1, "cake")
-    b.set(1, 1, 3, "honey_block"); b.set(5, 1, 3, st("barrel", facing="up", open="false"))
-def g_lantern(b):
-    for x in (2, 3, 4): b.set(x, 2, 1, LANTERN if x != 3 else F("andon", lit="true"))
-    for x in (1, 3, 5): b.chochin(x, 3, 2, "red" if x != 3 else "white")
-stall("stall_fish", "屋台：魚屋", ["blue", "white"], g_fish, "青い屋根の魚屋の屋台（7×6）")
-stall("stall_veg", "屋台：八百屋", ["lime", "white"], g_veg, "緑の屋根の八百屋の屋台（7×6）")
-stall("stall_sweets", "屋台：甘味処", ["pink", "white"], g_sweet, "桃色の屋根の甘味の屋台（7×6）")
-stall("stall_lantern", "屋台：提灯屋", ["red", "white"], g_lantern, "赤い屋根の提灯屋の屋台（7×6）")
-
 # =====================================================================  民家
 # ---- 小 ----
 b = Build(11, 10, 11, 41); b.ground()

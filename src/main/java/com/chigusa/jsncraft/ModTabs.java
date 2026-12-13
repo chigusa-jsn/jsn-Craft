@@ -101,10 +101,13 @@ public final class ModTabs {
                 out.accept(com.chigusa.jsncraft.house.Houses.kit("shop_smith", "鍛冶屋"));
                 out.accept(com.chigusa.jsncraft.house.Houses.kit("shop_tools", "道具屋"));
                 out.accept(com.chigusa.jsncraft.house.Houses.kit("shop_tea", "茶屋"));
-                out.accept(com.chigusa.jsncraft.house.Houses.kit("stall_fish", "屋台：魚屋"));
-                out.accept(com.chigusa.jsncraft.house.Houses.kit("stall_veg", "屋台：八百屋"));
-                out.accept(com.chigusa.jsncraft.house.Houses.kit("stall_sweets", "屋台：甘味処"));
-                out.accept(com.chigusa.jsncraft.house.Houses.kit("stall_lantern", "屋台：提灯屋"));
+                out.accept(com.chigusa.jsncraft.house.Houses.kit("shop_medicine", "薬屋"));
+                out.accept(com.chigusa.jsncraft.house.Houses.kit("shop_books", "本屋"));
+                out.accept(com.chigusa.jsncraft.house.Houses.kit("shop_kimono", "呉服屋"));
+                out.accept(com.chigusa.jsncraft.house.Houses.kit("shop_rice", "米屋"));
+                out.accept(com.chigusa.jsncraft.house.Houses.kit("shop_soba", "そば屋"));
+                out.accept(com.chigusa.jsncraft.house.Houses.kit("shop_antique", "骨董屋"));
+                out.accept(com.chigusa.jsncraft.house.Houses.kit("shop_materials", "素材屋"));
                 out.accept(com.chigusa.jsncraft.house.Houses.kit("house_small", "民家（小）"));
                 out.accept(com.chigusa.jsncraft.house.Houses.kit("house_large", "民家（大）"));
                 out.accept(com.chigusa.jsncraft.house.Houses.kit("shrine", "神社"));
