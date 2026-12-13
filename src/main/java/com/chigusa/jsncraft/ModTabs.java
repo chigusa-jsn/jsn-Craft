@@ -93,6 +93,23 @@ public final class ModTabs {
                 out.accept(com.chigusa.jsncraft.house.Houses.kit("brick", "レンガの家"));
                 out.accept(com.chigusa.jsncraft.house.Houses.kit("wood", "木の家"));
                 out.accept(com.chigusa.jsncraft.house.Houses.kit("guild", "和風ギルド「月灯り亭」"));
+                out.accept(com.chigusa.jsncraft.house.Houses.kit("road_straight", "道：まっすぐ"));
+                out.accept(com.chigusa.jsncraft.house.Houses.kit("road_corner", "道：曲がり角"));
+                out.accept(com.chigusa.jsncraft.house.Houses.kit("road_t", "道：T字路"));
+                out.accept(com.chigusa.jsncraft.house.Houses.kit("road_cross", "道：十字路"));
+                out.accept(com.chigusa.jsncraft.house.Houses.kit("road_plaza", "道：広場"));
+                out.accept(com.chigusa.jsncraft.house.Houses.kit("shop_smith", "鍛冶屋"));
+                out.accept(com.chigusa.jsncraft.house.Houses.kit("shop_tools", "道具屋"));
+                out.accept(com.chigusa.jsncraft.house.Houses.kit("shop_tea", "茶屋"));
+                out.accept(com.chigusa.jsncraft.house.Houses.kit("stall_fish", "屋台：魚屋"));
+                out.accept(com.chigusa.jsncraft.house.Houses.kit("stall_veg", "屋台：八百屋"));
+                out.accept(com.chigusa.jsncraft.house.Houses.kit("stall_sweets", "屋台：甘味処"));
+                out.accept(com.chigusa.jsncraft.house.Houses.kit("stall_lantern", "屋台：提灯屋"));
+                out.accept(com.chigusa.jsncraft.house.Houses.kit("house_small", "民家（小）"));
+                out.accept(com.chigusa.jsncraft.house.Houses.kit("house_large", "民家（大）"));
+                out.accept(com.chigusa.jsncraft.house.Houses.kit("shrine", "神社"));
+                out.accept(com.chigusa.jsncraft.house.Houses.kit("watchtower", "見張り櫓"));
+                out.accept(com.chigusa.jsncraft.house.Houses.kit("bathhouse", "銭湯"));
             });
 
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> FISHING = tab("fishing", "jsn-Craft：釣り",

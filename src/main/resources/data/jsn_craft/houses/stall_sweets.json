@@ -1,0 +1,72 @@
+{
+"name": "屋台：甘味処",
+"description": "桃色の屋根の甘味の屋台（7×6）",
+"size": [
+7,
+6,
+6
+],
+"palette": {
+".": "minecraft:air",
+"a": "jsn_furniture:bonsai[facing=north]",
+"b": "jsn_furniture:spruce_stool[facing=north]",
+"c": "minecraft:barrel[facing=up,open=false]",
+"d": "minecraft:cake",
+"e": "minecraft:honey_block",
+"f": "minecraft:pink_wool",
+"g": "minecraft:polished_andesite",
+"h": "minecraft:spruce_fence[waterlogged=false]",
+"i": "minecraft:spruce_slab[type=top,waterlogged=false]",
+"j": "minecraft:white_wool"
+},
+"layers": [
+[
+"ggggggg",
+"ggggggg",
+"ggggggg",
+"ggggggg",
+"ggggggg",
+"ggggggg"
+],
+[
+".......",
+".hiiih.",
+".......",
+".e.b.c.",
+".h...h.",
+"......."
+],
+[
+".......",
+".hdadh.",
+".......",
+".......",
+".h...h.",
+"......."
+],
+[
+".......",
+".h...h.",
+".......",
+".......",
+".h...h.",
+"......."
+],
+[
+"fjfjfjf",
+"fjfjfjf",
+"fjfjfjf",
+".......",
+".......",
+"......."
+],
+[
+".......",
+".......",
+".......",
+"fjfjfjf",
+"fjfjfjf",
+"fjfjfjf"
+]
+]
+}

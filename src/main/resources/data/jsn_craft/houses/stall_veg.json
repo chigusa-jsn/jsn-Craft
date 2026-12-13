@@ -1,0 +1,72 @@
+{
+"name": "屋台：八百屋",
+"description": "緑の屋根の八百屋の屋台（7×6）",
+"size": [
+7,
+6,
+6
+],
+"palette": {
+".": "minecraft:air",
+"a": "jsn_furniture:spruce_stool[facing=north]",
+"b": "minecraft:composter[level=7]",
+"c": "minecraft:hay_block",
+"d": "minecraft:lime_wool",
+"e": "minecraft:melon",
+"f": "minecraft:polished_andesite",
+"g": "minecraft:pumpkin",
+"h": "minecraft:spruce_fence[waterlogged=false]",
+"i": "minecraft:spruce_slab[type=top,waterlogged=false]",
+"j": "minecraft:white_wool"
+},
+"layers": [
+[
+"fffffff",
+"fffffff",
+"fffffff",
+"fffffff",
+"fffffff",
+"fffffff"
+],
+[
+".......",
+".hiiih.",
+".......",
+".b.a.c.",
+".h...h.",
+"......."
+],
+[
+".......",
+".hegch.",
+".......",
+".......",
+".h...h.",
+"......."
+],
+[
+".......",
+".h...h.",
+".......",
+".......",
+".h...h.",
+"......."
+],
+[
+"djdjdjd",
+"djdjdjd",
+"djdjdjd",
+".......",
+".......",
+"......."
+],
+[
+".......",
+".......",
+".......",
+"djdjdjd",
+"djdjdjd",
+"djdjdjd"
+]
+]
+}

@@ -1,0 +1,100 @@
+{
+"name": "道：十字路",
+"description": "石畳の道（11×11）。置く向きで回せる",
+"size": [
+11,
+6,
+11
+],
+"palette": {
+".": "minecraft:air",
+"a": "minecraft:andesite_slab[type=bottom,waterlogged=false]",
+"b": "minecraft:andesite_wall[up=true,north=none,south=none,east=none,west=none,waterlogged=false]",
+"c": "minecraft:chiseled_stone_bricks",
+"d": "minecraft:cracked_stone_bricks",
+"e": "minecraft:lantern[hanging=false,waterlogged=false]",
+"f": "minecraft:mossy_stone_bricks",
+"g": "minecraft:polished_andesite",
+"h": "minecraft:stone_bricks"
+},
+"layers": [
+[
+"hhhggggghdh",
+"dhhggggghhf",
+"hhhggggghdh",
+"ggggggggggg",
+"ggggggggggg",
+"ggggggggggg",
+"ggggggggggg",
+"ggggggggggg",
+"fhhggggghhh",
+"hhhggggghhh",
+"hhhggggghgh"
+],
+[
+"g.........g",
+"...........",
+"...........",
+"...........",
+"...........",
+"...........",
+"...........",
+"...........",
+"...........",
+"...........",
+"g.........g"
+],
+[
+"b.........b",
+"...........",
+"...........",
+"...........",
+"...........",
+"...........",
+"...........",
+"...........",
+"...........",
+"...........",
+"b.........b"
+],
+[
+"c.........c",
+"...........",
+"...........",
+"...........",
+"...........",
+"...........",
+"...........",
+"...........",
+"...........",
+"...........",
+"c.........c"
+],
+[
+"e.........e",
+"...........",
+"...........",
+"...........",
+"...........",
+"...........",
+"...........",
+"...........",
+"...........",
+"...........",
+"e.........e"
+],
+[
+"a.........a",
+"...........",
+"...........",
+"...........",
+"...........",
+"...........",
+"...........",
+"...........",
+"...........",
+"...........",
+"a.........a"
+]
+]
+}
