@@ -113,6 +113,7 @@ public final class ModTabs {
                 out.accept(com.chigusa.jsncraft.house.Houses.kit("shrine", "神社"));
                 out.accept(com.chigusa.jsncraft.house.Houses.kit("watchtower", "見張り櫓"));
                 out.accept(com.chigusa.jsncraft.house.Houses.kit("bathhouse", "銭湯"));
+                out.accept(com.chigusa.jsncraft.house.Houses.kit("casino", "竜宮楼（カジノ）"));
             });
 
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> FISHING = tab("fishing", "jsn-Craft：釣り",
