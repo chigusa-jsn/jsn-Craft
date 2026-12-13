@@ -253,7 +253,10 @@ public final class Houses {
         int x = t.k % b.sx, z = t.k / b.sx;
         int idx = b.index(x, t.y, z);
         BlockState s0 = b.states[idx];
-        boolean multi = s0.getBlock() instanceof DoorBlock || s0.getBlock() instanceof BedBlock;
+        // 2マスのもの（扉・ベッド・ふすまや柱時計などの背の高い家具・布団）は、最後にまとめて、形を直さずに置く
+        boolean multi = s0.getBlock() instanceof DoorBlock || s0.getBlock() instanceof BedBlock
+                || s0.hasProperty(net.minecraft.world.level.block.state.properties.BlockStateProperties.DOUBLE_BLOCK_HALF)
+                || s0.hasProperty(net.minecraft.world.level.block.state.properties.BlockStateProperties.BED_PART);
         int want = s0.isAir() ? 0 : multi ? 2 : 1;
         if (want != t.pass) return false;
         BlockPos w = b.world(t.origin, t.rot, x, t.y, z);
