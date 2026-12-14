@@ -1,33 +1,63 @@
 {
   "variants": {
-    "facing=north,half=lower": {
-      "model": "jsn_craft:block/crane_game_lower"
+    "facing=north,part=0": {
+      "model": "jsn_craft:block/crane_game_0"
     },
-    "facing=east,half=lower": {
-      "model": "jsn_craft:block/crane_game_lower",
+    "facing=east,part=0": {
+      "model": "jsn_craft:block/crane_game_0",
       "y": 90
     },
-    "facing=south,half=lower": {
-      "model": "jsn_craft:block/crane_game_lower",
+    "facing=south,part=0": {
+      "model": "jsn_craft:block/crane_game_0",
       "y": 180
     },
-    "facing=west,half=lower": {
-      "model": "jsn_craft:block/crane_game_lower",
+    "facing=west,part=0": {
+      "model": "jsn_craft:block/crane_game_0",
       "y": 270
     },
-    "facing=north,half=upper": {
-      "model": "jsn_craft:block/crane_game_upper"
+    "facing=north,part=1": {
+      "model": "jsn_craft:block/crane_game_1"
     },
-    "facing=east,half=upper": {
-      "model": "jsn_craft:block/crane_game_upper",
+    "facing=east,part=1": {
+      "model": "jsn_craft:block/crane_game_1",
       "y": 90
     },
-    "facing=south,half=upper": {
-      "model": "jsn_craft:block/crane_game_upper",
+    "facing=south,part=1": {
+      "model": "jsn_craft:block/crane_game_1",
       "y": 180
     },
-    "facing=west,half=upper": {
-      "model": "jsn_craft:block/crane_game_upper",
+    "facing=west,part=1": {
+      "model": "jsn_craft:block/crane_game_1",
+      "y": 270
+    },
+    "facing=north,part=2": {
+      "model": "jsn_craft:block/crane_game_2"
+    },
+    "facing=east,part=2": {
+      "model": "jsn_craft:block/crane_game_2",
+      "y": 90
+    },
+    "facing=south,part=2": {
+      "model": "jsn_craft:block/crane_game_2",
+      "y": 180
+    },
+    "facing=west,part=2": {
+      "model": "jsn_craft:block/crane_game_2",
+      "y": 270
+    },
+    "facing=north,part=3": {
+      "model": "jsn_craft:block/crane_game_3"
+    },
+    "facing=east,part=3": {
+      "model": "jsn_craft:block/crane_game_3",
+      "y": 90
+    },
+    "facing=south,part=3": {
+      "model": "jsn_craft:block/crane_game_3",
+      "y": 180
+    },
+    "facing=west,part=3": {
+      "model": "jsn_craft:block/crane_game_3",
       "y": 270
     }
   }

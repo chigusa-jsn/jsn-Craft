@@ -12,7 +12,7 @@
               "condition": "minecraft:block_state_property",
               "block": "jsn_craft:crane_game",
               "properties": {
-                "half": "lower"
+                "part": "0"
               }
             }
           ]
