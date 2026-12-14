@@ -12,7 +12,7 @@ public class RaceMonitorBlockEntity extends BlockEntity {
     /** 画面側で使う：左下のモニターか、横と縦のマス数、数えた時間 */
     public boolean master;
     public int width = 1, height = 1;
-    public long measuredAt = Long.MIN_VALUE;
+    public long measuredAt = -1000;
 
     public RaceMonitorBlockEntity(BlockPos pos, BlockState state) {
         super(ModRace.MONITOR_BE.get(), pos, state);
@@ -33,7 +33,7 @@ public class RaceMonitorBlockEntity extends BlockEntity {
         Level level = getLevel();
         if (level == null) return;
         long now = level.getGameTime();
-        if (now - measuredAt < 10 && now >= measuredAt) return;
+        if (now >= measuredAt && now - measuredAt < 10) return;
         measuredAt = now;
         Direction f = getBlockState().getValue(RaceMonitorBlock.FACING), r = right(f);
         BlockPos p = getBlockPos();
