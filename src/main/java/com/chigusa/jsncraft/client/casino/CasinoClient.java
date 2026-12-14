@@ -27,6 +27,8 @@ public final class CasinoClient {
             case PACHINKO -> new PachinkoScreen(p.pos());
             case GACHA, GACHA_MATERIAL, GACHA_FIGURE, GACHA_TITLE -> new com.chigusa.jsncraft.client.gacha.GachaScreen(p.pos(), com.chigusa.jsncraft.gacha.GachaKind.of(g));
             case CARD -> new com.chigusa.jsncraft.client.card.CardMachineScreen(p.pos());
+            case LOTTERY -> new LotteryScreen(p.pos());
+            case HIGHLOW -> new HighLowScreen(p.pos());
         });
     }
 

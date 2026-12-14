@@ -279,3 +279,76 @@ wj(pk, dd)
 for lang, name in (("ja_jp", "競馬の大型モニター"), ("en_us", "Horse Race Monitor")):
     p = f"{A}/lang/{lang}.json"; dd = json.load(open(p, encoding="utf-8")); dd["block.jsn_craft.race_monitor"] = name; wj(p, dd)
 print("monitor ok")
+
+def simple_block(b, model_elems, textures, name_ja, name_en, recipe, tool="axe"):
+    wj(f"{A}/models/block/{b}.json", {"parent": "minecraft:block/block", "textures": textures, "elements": model_elems})
+    states_facing(b, f"jsn_craft:block/{b}")
+    wj(f"{A}/models/item/{b}.json", {"parent": f"jsn_craft:block/{b}"})
+    wj(f"{D}/loot_table/blocks/{b}.json", {"type": "minecraft:block", "pools": [{"rolls": 1, "entries": [{"type": "minecraft:item", "name": f"jsn_craft:{b}"}],
+                                                                              "conditions": [{"condition": "minecraft:survives_explosion"}]}]})
+    if recipe: wj(f"{D}/recipe/{b}.json", recipe | {"type": "minecraft:crafting_shaped", "category": "misc", "result": {"id": f"jsn_craft:{b}", "count": 1}})
+    pk = f"{R}/data/minecraft/tags/block/mineable/{tool}.json"
+    dd = json.load(open(pk, encoding="utf-8")) if os.path.exists(pk) else {"replace": False, "values": []}
+    if f"jsn_craft:{b}" not in dd["values"]: dd["values"].append(f"jsn_craft:{b}")
+    wj(pk, dd)
+    for lang, name in (("ja_jp", name_ja), ("en_us", name_en)):
+        p = f"{A}/lang/{lang}.json"; dd = json.load(open(p, encoding="utf-8")); dd[f"block.jsn_craft.{b}"] = name; wj(p, dd)
+
+# ======================= 福引き（ガラポン） =======================
+def gp_face(d, im):
+    big = Image.new("RGBA", (128, 128), (0, 0, 0, 0)); bd = ImageDraw.Draw(big)
+    bd.rectangle([0, 0, 127, 127], fill=hx("#b01c1c"))
+    bd.rectangle([0, 0, 127, 127], outline=GOLD, width=10)
+    bd.ellipse([44, 44, 84, 84], fill=GOLD); bd.ellipse([54, 54, 74, 74], fill=hx("#7a1010"))
+    for k in range(4):
+        a = k * math.pi / 2 + math.pi / 4
+        bd.line([64 + math.cos(a) * 24, 64 + math.sin(a) * 24, 64 + math.cos(a) * 56, 64 + math.sin(a) * 56], fill=hx("#e6b836"), width=5)
+    im.alpha_composite(big.resize((32, 32), Image.LANCZOS))
+tex("casino", "gp_face", gp_face)
+def gp_side(d, im):
+    d.rectangle([0, 0, 31, 31], fill=hx("#a01818")); d.rectangle([0, 0, 31, 2], fill=GOLD); d.rectangle([0, 29, 31, 31], fill=GOLD)
+    for x in range(4, 32, 8): d.line([x, 3, x, 28], fill=hx("#8a1010"))
+tex("casino", "gp_side", gp_side)
+def gp_tray(d, im):
+    d.rectangle([0, 0, 31, 31], fill=hx("#3a1a08")); d.rectangle([0, 0, 31, 31], outline=GOLD, width=2)
+    for (x, y, c) in ((8, 12, "#f4f4f4"), (16, 18, "#d83030"), (22, 10, "#f0c030")): d.ellipse([x, y, x + 5, y + 5], fill=hx(c))
+tex("casino", "gp_tray", gp_tray, flip=True)
+E = [box([1, 0, 1], [15, 3, 15], "wood", u="wood"),
+     box([2, 3, 7], [3, 11, 9], "gold"), box([13, 3, 7], [14, 11, 9], "gold"),
+     box([3.5, 5.5, 5], [12.5, 14.5, 11], "face", s="face", e="side", w="side", u="side", dn="side", uvs={"north": [0, 0, 16, 16], "south": [0, 0, 16, 16]}),
+     box([3.5, 5.5, 5.01], [12.5, 14.5, 10.99], "face", s="face", e="side", w="side", u="side", dn="side", uvs={"north": [0, 0, 16, 16], "south": [0, 0, 16, 16]},
+         rot={"angle": 45, "axis": "z", "origin": [8, 10, 8]}),
+     box([14, 9.5, 7.5], [15.5, 10.5, 8.5], "dark"), box([15, 10, 7], [16, 14, 9], "dark"),
+     box([4, 3, 1.5], [12, 4, 5], "tray", u="tray", uvs={"up": [0, 0, 16, 16]}), box([4, 3, 1], [12, 4.5, 1.5], "gold")]
+simple_block("garapon", E, {"wood": "jsn_craft:block/casino/pk_wood", "gold": "jsn_craft:block/casino/pk_gold", "face": "jsn_craft:block/casino/gp_face",
+                            "side": "jsn_craft:block/casino/gp_side", "tray": "jsn_craft:block/casino/gp_tray", "dark": "jsn_craft:block/casino/pk_rail",
+                            "particle": "jsn_craft:block/casino/gp_side"},
+             "福引き（ガラポン）", "Lottery Drum",
+             {"pattern": ["GRG", "RCR", "PPP"], "key": {"G": {"item": "minecraft:gold_ingot"}, "R": {"item": "minecraft:red_dye"},
+                                                       "C": {"item": "minecraft:chest"}, "P": {"tag": "minecraft:planks"}}})
+
+# ======================= ハイ＆ロー台 =======================
+def hl_felt(d, im):
+    d.rectangle([0, 0, 31, 31], fill=hx("#1a3a6a"))
+    for i in range(0, 32, 2):
+        for j in range(0, 32, 2):
+            if (i * 7 + j * 3) % 5 == 0: d.point((i, j), fill=hx("#163260"))
+    d.rectangle([7, 10, 13, 19], fill=hx("#f8f4ea")); d.text((8, 10), "7", fill=hx("#c01818"))
+    d.rectangle([18, 10, 24, 19], fill=hx("#8a1a1a"))
+    for x in range(19, 24, 2): d.point((x, 12), fill=hx("#b03030")); d.point((x, 16), fill=hx("#b03030"))
+    d.polygon([(15, 6), (17, 6), (16, 4)], fill=GOLD); d.polygon([(15, 23), (17, 23), (16, 25)], fill=GOLD)
+    d.ellipse([3, 4, 28, 27], outline=hx("#e6c050", 140))
+tex("casino", "hl_felt", hl_felt, flip=True)
+E = [box([0.5, 11, 1.5], [15.5, 13.5, 14.5], "wood", u="felt"),
+     box([0, 13.5, 1], [16, 14.8, 2.5], "rail"), box([0, 13.5, 13.5], [16, 14.8, 15], "rail"),
+     box([0, 13.5, 2.5], [1.5, 14.8, 13.5], "rail"), box([14.5, 13.5, 2.5], [16, 14.8, 13.5], "rail"),
+     box([2, 10, 3], [14, 11, 13], "wood"),
+     box([3, 1.5, 6], [6, 10, 10], "wood"), box([10, 1.5, 6], [13, 10, 10], "wood"),
+     box([2.5, 6, 5.5], [6.5, 7, 10.5], "gold"), box([9.5, 6, 5.5], [13.5, 7, 10.5], "gold"),
+     box([1.5, 0, 4], [14.5, 1.5, 12], "wood", u="wood")]
+simple_block("highlow_table", E, {"felt": "jsn_craft:block/casino/hl_felt", "rail": "jsn_craft:block/casino/pk_rail", "wood": "jsn_craft:block/casino/pk_wood",
+                                  "gold": "jsn_craft:block/casino/pk_gold", "particle": "jsn_craft:block/casino/pk_rail"},
+             "ハイ＆ロー台", "High-Low Table",
+             {"pattern": ["GWG", "PBP", " P "], "key": {"G": {"item": "minecraft:gold_ingot"}, "W": {"item": "minecraft:blue_carpet"},
+                                                       "P": {"tag": "minecraft:planks"}, "B": {"item": "minecraft:paper"}}})
+print("lottery/highlow ok")

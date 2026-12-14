@@ -1,0 +1,27 @@
+{
+  "pattern": [
+    "GRG",
+    "RCR",
+    "PPP"
+  ],
+  "key": {
+    "G": {
+      "item": "minecraft:gold_ingot"
+    },
+    "R": {
+      "item": "minecraft:red_dye"
+    },
+    "C": {
+      "item": "minecraft:chest"
+    },
+    "P": {
+      "tag": "minecraft:planks"
+    }
+  },
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "jsn_craft:garapon",
+    "count": 1
+  }
+}

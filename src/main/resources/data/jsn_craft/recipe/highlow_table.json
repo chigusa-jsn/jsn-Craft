@@ -1,0 +1,27 @@
+{
+  "pattern": [
+    "GWG",
+    "PBP",
+    " P "
+  ],
+  "key": {
+    "G": {
+      "item": "minecraft:gold_ingot"
+    },
+    "W": {
+      "item": "minecraft:blue_carpet"
+    },
+    "P": {
+      "tag": "minecraft:planks"
+    },
+    "B": {
+      "item": "minecraft:paper"
+    }
+  },
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "jsn_craft:highlow_table",
+    "count": 1
+  }
+}

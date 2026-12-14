@@ -44,6 +44,11 @@ public final class ModCasino {
     public static final DeferredItem<BlockItem> EXCHANGER_ITEM = ModEntities.ITEMS.registerSimpleBlockItem(EXCHANGER);
     public static final DeferredItem<BlockItem> SLOT_MACHINE_ITEM = ModEntities.ITEMS.registerSimpleBlockItem(SLOT_MACHINE);
 
+    public static final DeferredBlock<CasinoBlock> LOTTERY = block("garapon", CasinoGame.LOTTERY);
+    public static final DeferredItem<BlockItem> LOTTERY_ITEM = ModEntities.ITEMS.registerSimpleBlockItem(LOTTERY);
+    public static final DeferredBlock<CasinoBlock> HIGHLOW = block("highlow_table", CasinoGame.HIGHLOW);
+    public static final DeferredItem<BlockItem> HIGHLOW_ITEM = ModEntities.ITEMS.registerSimpleBlockItem(HIGHLOW);
+
     private static DeferredBlock<CasinoBlock> block(String id, CasinoGame game) {
         return ModCooking.BLOCKS.register(id, () -> new CasinoBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED)
                 .strength(2.5F).sound(SoundType.METAL).lightLevel(s -> 6).noOcclusion(), game));

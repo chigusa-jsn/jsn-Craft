@@ -232,6 +232,8 @@ public final class ModTabs {
                 out.accept(com.chigusa.jsncraft.wheel.ModWheel.TERMINAL_ITEM.get());
                 out.accept(com.chigusa.jsncraft.race.ModRace.TERMINAL_ITEM.get());
                 out.accept(com.chigusa.jsncraft.race.ModRace.MONITOR_ITEM.get());
+                out.accept(com.chigusa.jsncraft.casino.ModCasino.LOTTERY_ITEM.get());
+                out.accept(com.chigusa.jsncraft.casino.ModCasino.HIGHLOW_ITEM.get());
                 out.accept(com.chigusa.jsncraft.chinchiro.ModChinchiro.TABLE_ITEM.get());
                 for (String f : new String[]{"minecraft:creeper", "minecraft:zombie", "minecraft:enderman", "minecraft:warden", "minecraft:ender_dragon"})
                     out.accept(com.chigusa.jsncraft.gacha.FigureItem.of(f));

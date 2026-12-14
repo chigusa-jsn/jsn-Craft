@@ -1,0 +1,45 @@
+package com.chigusa.jsncraft.casino.game;
+
+import com.chigusa.jsncraft.casino.CasinoBlock;
+import com.chigusa.jsncraft.casino.CasinoGame;
+import com.chigusa.jsncraft.casino.Chips;
+import net.minecraft.core.BlockPos;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.level.ServerPlayer;
+import net.neoforged.neoforge.network.PacketDistributor;
+
+/** 新しいカジノのゲームの受け口：操作を各ゲームに振り分ける */
+public final class MiniGames {
+
+    public static void handle(ServerPlayer p, GamePayloads.Act act) {
+        if (act.game() < 0 || act.game() >= CasinoGame.values().length) return;
+        CasinoGame game = CasinoGame.values()[act.game()];
+        if (!near(p, act.pos(), game)) return;
+        CompoundTag d = act.data();
+        switch (game) {
+            case LOTTERY -> Lottery.act(p, act.pos(), d);
+            case HIGHLOW -> HighLow.act(p, d);
+            default -> {}
+        }
+    }
+
+    /** 台を開いたとき */
+    public static void open(ServerPlayer p, CasinoGame game, BlockPos pos) {
+        switch (game) {
+            case HIGHLOW -> HighLow.open(p);
+            default -> {}
+        }
+    }
+
+    static boolean near(ServerPlayer p, BlockPos pos, CasinoGame game) {
+        if (p.blockPosition().distSqr(pos) > 64) return false;
+        return p.level().getBlockState(pos).getBlock() instanceof CasinoBlock b && b.game == game;
+    }
+
+    static void send(ServerPlayer p, CasinoGame game, CompoundTag d) {
+        d.putLong("chips", Chips.count(p));
+        PacketDistributor.sendToPlayer(p, new GamePayloads.State(game.ordinal(), d));
+    }
+
+    private MiniGames() {}
+}

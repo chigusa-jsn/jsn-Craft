@@ -23,6 +23,7 @@ public final class CasinoService {
         if (game == CasinoGame.POKER) VideoPoker.open(p);
         if (game == CasinoGame.PACHINKO) com.chigusa.jsncraft.casino.pachinko.PachinkoService.open(p, pos);
         if (game == CasinoGame.CHINCHIRO) Chinchiro.open(p);
+        com.chigusa.jsncraft.casino.game.MiniGames.open(p, game, pos);
         if (com.chigusa.jsncraft.gacha.GachaKind.of(game) != null) com.chigusa.jsncraft.gacha.GachaService.open(p, pos);
         if (com.chigusa.jsncraft.casino.pachi.PachiService.isPachi(game)) com.chigusa.jsncraft.casino.pachi.PachiService.open(p, game);
     }

@@ -6,6 +6,12 @@ import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 /** カジノの通信の登録 */
 public final class CasinoNetwork {
     public static void register(PayloadRegistrar r) {
+        r.playToServer(com.chigusa.jsncraft.casino.game.GamePayloads.Act.TYPE, com.chigusa.jsncraft.casino.game.GamePayloads.Act.STREAM_CODEC,
+                (p, c) -> c.enqueueWork(() -> {
+                    if (c.player() instanceof ServerPlayer sp) com.chigusa.jsncraft.casino.game.MiniGames.handle(sp, p);
+                }));
+        r.playToClient(com.chigusa.jsncraft.casino.game.GamePayloads.State.TYPE, com.chigusa.jsncraft.casino.game.GamePayloads.State.STREAM_CODEC,
+                (p, c) -> c.enqueueWork(() -> com.chigusa.jsncraft.client.casino.MiniGameScreen.onState(p)));
         r.playToServer(com.chigusa.jsncraft.chinchiro.ChinchiroPayloads.Act.TYPE, com.chigusa.jsncraft.chinchiro.ChinchiroPayloads.Act.STREAM_CODEC,
                 (p, c) -> c.enqueueWork(() -> {
                     if (c.player() instanceof ServerPlayer sp) com.chigusa.jsncraft.chinchiro.ChinchiroTableService.handle(sp, p);

@@ -1288,5 +1288,7 @@
   "item.jsn_craft.dish.katsura_tea": "桂のお茶",
   "item.jsn_craft.dish.moon_apple_tart": "月りんごのタルト",
   "item.jsn_craft.dish.moon_apple_daifuku": "月りんご大福",
-  "block.jsn_craft.race_monitor": "競馬の大型モニター"
+  "block.jsn_craft.race_monitor": "競馬の大型モニター",
+  "block.jsn_craft.garapon": "福引き（ガラポン）",
+  "block.jsn_craft.highlow_table": "ハイ＆ロー台"
 }
