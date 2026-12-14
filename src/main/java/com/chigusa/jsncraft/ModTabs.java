@@ -89,31 +89,12 @@ public final class ModTabs {
                 out.accept(ModEntities.OBLIVION_ORB.get());
                 out.accept(com.chigusa.jsncraft.warp.Monuments.ITEM.get());
                 out.accept(com.chigusa.jsncraft.bulletin.Bulletin.ITEM.get());
-                out.accept(com.chigusa.jsncraft.house.Houses.kit("cabin", "小さな小屋"));
-                out.accept(com.chigusa.jsncraft.house.Houses.kit("brick", "レンガの家"));
-                out.accept(com.chigusa.jsncraft.house.Houses.kit("wood", "木の家"));
-                out.accept(com.chigusa.jsncraft.house.Houses.kit("guild", "和風ギルド「月灯り亭」"));
-                out.accept(com.chigusa.jsncraft.house.Houses.kit("road_straight", "道：まっすぐ"));
-                out.accept(com.chigusa.jsncraft.house.Houses.kit("road_corner", "道：曲がり角"));
-                out.accept(com.chigusa.jsncraft.house.Houses.kit("road_t", "道：T字路"));
-                out.accept(com.chigusa.jsncraft.house.Houses.kit("road_cross", "道：十字路"));
-                out.accept(com.chigusa.jsncraft.house.Houses.kit("road_plaza", "道：広場"));
-                out.accept(com.chigusa.jsncraft.house.Houses.kit("shop_smith", "鍛冶屋"));
-                out.accept(com.chigusa.jsncraft.house.Houses.kit("shop_tools", "道具屋"));
-                out.accept(com.chigusa.jsncraft.house.Houses.kit("shop_tea", "茶屋"));
-                out.accept(com.chigusa.jsncraft.house.Houses.kit("shop_medicine", "薬屋"));
-                out.accept(com.chigusa.jsncraft.house.Houses.kit("shop_books", "本屋"));
-                out.accept(com.chigusa.jsncraft.house.Houses.kit("shop_kimono", "呉服屋"));
-                out.accept(com.chigusa.jsncraft.house.Houses.kit("shop_rice", "米屋"));
-                out.accept(com.chigusa.jsncraft.house.Houses.kit("shop_soba", "そば屋"));
-                out.accept(com.chigusa.jsncraft.house.Houses.kit("shop_antique", "骨董屋"));
-                out.accept(com.chigusa.jsncraft.house.Houses.kit("shop_materials", "素材屋"));
-                out.accept(com.chigusa.jsncraft.house.Houses.kit("house_small", "民家（小）"));
-                out.accept(com.chigusa.jsncraft.house.Houses.kit("house_large", "民家（大）"));
-                out.accept(com.chigusa.jsncraft.house.Houses.kit("shrine", "神社"));
-                out.accept(com.chigusa.jsncraft.house.Houses.kit("watchtower", "見張り櫓"));
-                out.accept(com.chigusa.jsncraft.house.Houses.kit("bathhouse", "銭湯"));
-                out.accept(com.chigusa.jsncraft.house.Houses.kit("casino", "竜宮楼（カジノ）"));
+            });
+
+    /** 設計図（家キット）だけのタブ。並びと絵は house/HouseCatalog（tools/house_icons.py） */
+    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> BLUEPRINTS = tab("blueprints", "jsn-Craft：設計図",
+            () -> com.chigusa.jsncraft.house.Houses.kit("guild", "和風ギルド「月灯り亭」"), out -> {
+                for (String[] h : com.chigusa.jsncraft.house.HouseCatalog.LIST) out.accept(com.chigusa.jsncraft.house.Houses.kit(h[0], h[1]));
             });
 
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> FISHING = tab("fishing", "jsn-Craft：釣り",
