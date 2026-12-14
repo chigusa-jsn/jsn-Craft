@@ -203,27 +203,18 @@ def wh_desk(d, im):
     d.rectangle([4, 20, 27, 26], fill=hx("#101010")); num(d, 6, 21, "100", hx("#f0c040")); num(d, 19, 21, "x5", hx("#40e070"))
 tex("wheel", "t_desk", wh_desk, flip=True)
 def wh_upper(d, im):
-    d.rectangle([0, 0, 31, 31], fill=WR_D); d.rectangle([0, 0, 31, 31], outline=GOLD, width=2)
-    # 小さなホイール
-    seg = [20, 1, 3, 1, 5, 1, 3, 1, 10, 1, 3, 1, 5, 1, 3, 1, 5, 1, 10, 1, 3, 1, 5, 3, 1]
-    big = Image.new("RGBA", (256, 256), (0, 0, 0, 0)); bd = ImageDraw.Draw(big)
-    bd.ellipse([8, 8, 248, 248], fill=hx("#3a1a10"))
-    st = 360 / len(seg)
-    for i, v in enumerate(seg): bd.pieslice([18, 18, 238, 238], -90 + (i - .5) * st, -90 + (i + .5) * st, fill=hx(WCOL[v]))
-    bd.ellipse([100, 100, 156, 156], fill=hx("#f0c030"))
-    sm = big.resize((24, 24), Image.LANCZOS); im.alpha_composite(sm, (4, 5))
-    d.polygon([(14, 2), (18, 2), (16, 7)], fill=hx("#f8f8f8"))
-    for k in range(10):
-        a = k * 2 * math.pi / 10; x, y = 16 + 14 * math.cos(a), 17 + 14 * math.sin(a)
+    """倍率の表：色の札と ×倍率"""
+    d.rectangle([0, 0, 31, 31], fill=hx("#1a0606")); d.rectangle([0, 0, 31, 31], outline=GOLD, width=2)
+    for i, v in enumerate((20, 10, 5, 3, 1)):
+        y = 3 + i * 5 + (i > 0)
+        d.rectangle([4, y, 12, y + 4], fill=hx(WCOL[v])); d.rectangle([4, y, 12, y], fill=hx("#ffffff", 120))
+        num(d, 15, y, "x" + str(v), GOLD if v == 20 else hx("#f8f0e0"))
 tex("wheel", "t_upper", wh_upper)
 def wh_marquee(d, im):
     d.rectangle([0, 0, 31, 31], fill=hx("#2a0a0a")); d.rectangle([0, 0, 31, 31], outline=GOLD, width=2)
     for x in range(3, 30, 4): d.ellipse([x - 1, 3, x + 1, 5], fill=hx("#fff0a0" if x % 8 == 3 else "#ff8060"))
     for x in range(3, 30, 4): d.ellipse([x - 1, 26, x + 1, 28], fill=hx("#ff8060" if x % 8 == 3 else "#fff0a0"))
-    # 「WHEEL」っぽい大きな ×20
-    num(d, 9, 12, "x20", GOLD)
-    for dx in range(2):
-        num(d, 9 + dx, 12, "x20", GOLD)
+    d.polygon([(16, 8), (18, 13), (23, 13), (19, 16), (21, 22), (16, 18), (11, 22), (13, 16), (9, 13), (14, 13)], fill=GOLD)
 tex("wheel", "t_marquee", wh_marquee)
 def wh_top(d, im): d.rectangle([0, 0, 31, 31], fill=WR_D); d.rectangle([0, 0, 31, 31], outline=GOLD, width=2)
 tex("wheel", "t_top", wh_top)
@@ -237,7 +228,7 @@ wj(f"{A}/models/block/wheel_terminal_lower.json", {"parent": "minecraft:block/bl
         rot={"angle": -22.5, "axis": "x", "origin": [8, 11, 8]}, uvs={"up": [0, 0, 16, 16]}),
 ]})
 wj(f"{A}/models/block/wheel_terminal_upper.json", {"parent": "minecraft:block/block", "textures": wt, "elements": [
-    box([1, 0, 4], [15, 12, 15], "upper", s="side", u="top"),
+    box([1, 0, 4], [15, 12, 15], "upper", s="side", u="top", uvs={"north": [0, 0, 16, 16]}),
     box([0.5, 12, 3.5], [15.5, 13, 15.5], "gold"),
     box([1.5, 13, 6], [14.5, 20, 8], "marquee", s="marquee", e="top", u="top", uvs={"north": [0, 0, 16, 16], "south": [0, 0, 16, 16]}),
 ]})
