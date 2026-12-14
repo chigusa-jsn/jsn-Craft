@@ -163,11 +163,12 @@ rt = {"side": "jsn_craft:block/race/side", "lower": "jsn_craft:block/race/low1",
       "upper": "jsn_craft:block/race/upper", "crest": "jsn_craft:block/race/crest", "top": "jsn_craft:block/race/top", "gold": "jsn_craft:block/casino/pk_gold",
       "particle": "jsn_craft:block/race/side"}
 wj(f"{A}/models/block/race_terminal.json", {"parent": "minecraft:block/block", "textures": rt, "elements": [
-    box([1, 0, 2], [15, 10, 15], "lower", s="side", u="top", uvs={"north": [0, 6, 16, 16]}),
+    box([1, 0, 2], [15, 8, 15], "lower", s="side", u="top", uvs={"north": [0, 8, 16, 16]}),
     box([0.5, 0, 1.5], [15.5, 1.5, 15.5], "top"),
-    box([0.5, 9, 0], [15.5, 10, 8], "desk", s="top", e="top", u="desk", dn="top",
-        rot={"angle": -22.5, "axis": "x", "origin": [8, 9, 8]}, uvs={"up": [0, 0, 16, 16]}),
-    box([1, 10, 9], [15, 18, 15], "upper", s="side", e="side", w="side", u="top", uvs={"north": [0, 0, 16, 16]}),
+    box([1, 8, 5], [15, 9.3, 9], "side", u="side"),
+    box([1, 9.3, 7.5], [15, 10.3, 9], "side", u="side"),
+    box([0.5, 7, 2], [15.5, 8, 9.7], "top", u="desk", rot={"angle": -22.5, "axis": "x", "origin": [8, 8, 2]}, uvs={"up": [0, 0, 16, 16]}),
+    box([1, 8, 9], [15, 18, 15], "upper", s="side", e="side", w="side", u="top", uvs={"north": [0, 0, 16, 16]}),
     box([0.5, 18, 8.5], [15.5, 18.8, 15.5], "gold"),
 ]})
 states_facing("race_terminal", "jsn_craft:block/race_terminal")
@@ -235,11 +236,12 @@ wt = {"side": "jsn_craft:block/wheel/t_side", "lower": "jsn_craft:block/wheel/t_
       "upper": "jsn_craft:block/wheel/t_upper", "marquee": "jsn_craft:block/wheel/t_marquee", "top": "jsn_craft:block/wheel/t_top",
       "gold": "jsn_craft:block/casino/pk_gold", "particle": "jsn_craft:block/wheel/t_side"}
 wj(f"{A}/models/block/wheel_terminal.json", {"parent": "minecraft:block/block", "textures": wt, "elements": [
-    box([1, 0, 2], [15, 10, 15], "lower", s="side", u="top", uvs={"north": [0, 6, 16, 16]}),
+    box([1, 0, 2], [15, 8, 15], "lower", s="side", u="top", uvs={"north": [0, 8, 16, 16]}),
     box([0.5, 0, 1.5], [15.5, 1.5, 15.5], "top"),
-    box([0.5, 9, 0], [15.5, 10, 8], "desk", s="top", e="top", u="desk", dn="top",
-        rot={"angle": -22.5, "axis": "x", "origin": [8, 9, 8]}, uvs={"up": [0, 0, 16, 16]}),
-    box([1, 10, 9], [15, 18, 15], "upper", s="side", e="side", w="side", u="top", uvs={"north": [0, 0, 16, 16]}),
+    box([1, 8, 5], [15, 9.3, 9], "side", u="side"),
+    box([1, 9.3, 7.5], [15, 10.3, 9], "side", u="side"),
+    box([0.5, 7, 2], [15.5, 8, 9.7], "top", u="desk", rot={"angle": -22.5, "axis": "x", "origin": [8, 8, 2]}, uvs={"up": [0, 0, 16, 16]}),
+    box([1, 8, 9], [15, 18, 15], "upper", s="side", e="side", w="side", u="top", uvs={"north": [0, 0, 16, 16]}),
     box([0.5, 18, 8.5], [15.5, 18.8, 15.5], "gold"),
 ]})
 states_facing("wheel_terminal", "jsn_craft:block/wheel_terminal")

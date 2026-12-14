@@ -19,7 +19,7 @@
       ],
       "to": [
         15,
-        10,
+        8,
         15
       ],
       "faces": {
@@ -27,7 +27,7 @@
           "texture": "#lower",
           "uv": [
             0,
-            6,
+            8,
             16,
             16
           ]
@@ -83,18 +83,82 @@
     },
     {
       "from": [
-        0.5,
-        9,
-        0
+        1,
+        8,
+        5
       ],
       "to": [
-        15.5,
-        10,
-        8
+        15,
+        9.3,
+        9
       ],
       "faces": {
         "north": {
-          "texture": "#desk"
+          "texture": "#side"
+        },
+        "south": {
+          "texture": "#side"
+        },
+        "east": {
+          "texture": "#side"
+        },
+        "west": {
+          "texture": "#side"
+        },
+        "up": {
+          "texture": "#side"
+        },
+        "down": {
+          "texture": "#side"
+        }
+      }
+    },
+    {
+      "from": [
+        1,
+        9.3,
+        7.5
+      ],
+      "to": [
+        15,
+        10.3,
+        9
+      ],
+      "faces": {
+        "north": {
+          "texture": "#side"
+        },
+        "south": {
+          "texture": "#side"
+        },
+        "east": {
+          "texture": "#side"
+        },
+        "west": {
+          "texture": "#side"
+        },
+        "up": {
+          "texture": "#side"
+        },
+        "down": {
+          "texture": "#side"
+        }
+      }
+    },
+    {
+      "from": [
+        0.5,
+        7,
+        2
+      ],
+      "to": [
+        15.5,
+        8,
+        9.7
+      ],
+      "faces": {
+        "north": {
+          "texture": "#top"
         },
         "south": {
           "texture": "#top"
@@ -123,15 +187,15 @@
         "axis": "x",
         "origin": [
           8,
-          9,
-          8
+          8,
+          2
         ]
       }
     },
     {
       "from": [
         1,
-        10,
+        8,
         9
       ],
       "to": [
