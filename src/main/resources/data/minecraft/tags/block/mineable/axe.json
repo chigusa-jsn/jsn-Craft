@@ -27,6 +27,7 @@
     "jsn_craft:garapon",
     "jsn_craft:highlow_table",
     "jsn_craft:holdem_table",
-    "jsn_craft:mahjong_table"
+    "jsn_craft:mahjong_table",
+    "jsn_craft:prize_counter"
   ]
 }

@@ -557,3 +557,63 @@ simple_block("mahjong_table", E, {"felt": "jsn_craft:block/casino/mj_felt", "woo
              {"pattern": ["BBB", "WGW", "P P"], "key": {"B": {"item": "minecraft:bone_block"}, "W": {"item": "minecraft:green_carpet"},
                                                        "G": {"item": "minecraft:gold_ingot"}, "P": {"tag": "minecraft:planks"}}})
 print("mahjong ok")
+
+# ======================= 景品交換所（横2マス） =======================
+from PIL import ImageFont
+def pz_front(d, big):
+    d.rectangle([0, 0, 255, 127], fill=hx("#a01818"))
+    d.rectangle([0, 0, 255, 10], fill=GOLD); d.rectangle([0, 118, 255, 127], fill=hx("#3a1a08"))
+    for x in range(0, 256, 64): d.rectangle([x, 10, x + 3, 118], fill=hx("#7a1010"))
+    # 看板「景品交換所」
+    d.rectangle([40, 30, 216, 92], fill=hx("#2a1006")); d.rectangle([40, 30, 216, 92], outline=GOLD, width=5)
+    f = ImageFont.truetype("/usr/share/fonts/opentype/noto/NotoSansCJK-Black.ttc", 34, index=0)
+    d.text((128, 61), "景品交換所", font=f, fill=GOLD, anchor="mm")
+    for x in (20, 236): d.ellipse([x - 9, 52, x + 9, 70], fill=hx("#f0c040")); d.ellipse([x - 5, 56, x + 5, 66], fill=hx("#fff0a0"))
+wide_pz = Image.new("RGBA", (256, 128), (0, 0, 0, 0)); pz_front(ImageDraw.Draw(wide_pz), wide_pz)
+small = wide_pz.resize((64, 32), Image.LANCZOS)
+for k, (x0, x1) in enumerate(((0, 32), (32, 64))): save(small.crop((x0, 0, x1, 32)), f"{A}/textures/block/casino/pz_front_{'lr'[k]}.png")
+def pz_top(d, im):
+    d.rectangle([0, 0, 31, 31], fill=hx("#5a2a10"))
+    for y in range(0, 32, 4): d.line([0, y, 31, y], fill=hx("#4a200a"))
+    d.rectangle([0, 0, 31, 31], outline=GOLD)
+tex("casino", "pz_top", pz_top)
+def gift(c1, c2):
+    def f(d, im):
+        d.rectangle([0, 0, 31, 31], fill=hx(c1)); d.rectangle([13, 0, 18, 31], fill=hx(c2)); d.rectangle([0, 13, 31, 18], fill=hx(c2))
+    return f
+tex("casino", "gift_a", gift("#e04060", "#f0d040")); tex("casino", "gift_b", gift("#4070e0", "#f0f0f0")); tex("casino", "gift_c", gift("#40b060", "#e03030"))
+for k, side in ((0, "l"), (1, "r")):
+    E = [box([0, 0, 2], [16, 13, 15], "front", s="top", e="top", w="top", u="top", uvs={"north": [0, 0, 16, 16]}),
+         box([0, 13, 1], [16, 14.5, 15.5], "gold"),
+         box([0, 0, 1.5], [16, 1, 15.5], "top")]
+    if side == "l":
+        E += [box([2, 14.5, 7], [7, 19, 12], "ga", s="ga", e="ga", w="ga", u="ga"), box([8.5, 14.5, 8], [12, 17, 11.5], "gb", s="gb", e="gb", w="gb", u="gb"),
+              box([2.5, 19, 8], [6.5, 21.5, 11], "gc", s="gc", e="gc", w="gc", u="gc")]
+    else:
+        E += [box([3, 14.5, 6], [9, 18, 12], "gb", s="gb", e="gb", w="gb", u="gb"), box([10, 14.5, 8], [14, 20, 12], "gc", s="gc", e="gc", w="gc", u="gc"),
+              box([4, 18, 7], [8, 20, 11], "ga", s="ga", e="ga", w="ga", u="ga")]
+    wj(f"{A}/models/block/prize_counter_{k}.json", {"parent": "minecraft:block/block", "textures": {
+        "front": f"jsn_craft:block/casino/pz_front_{side}", "top": "jsn_craft:block/casino/pz_top", "gold": "jsn_craft:block/casino/pk_gold",
+        "ga": "jsn_craft:block/casino/gift_a", "gb": "jsn_craft:block/casino/gift_b", "gc": "jsn_craft:block/casino/gift_c",
+        "particle": "jsn_craft:block/casino/pz_top"}, "elements": E})
+v = {}
+for part in range(2):
+    for f, y in (("north", 0), ("east", 90), ("south", 180), ("west", 270)):
+        v[f"facing={f},part={part}"] = {"model": f"jsn_craft:block/prize_counter_{part}"} | ({"y": y} if y else {})
+wj(f"{A}/blockstates/prize_counter.json", {"variants": v})
+def pz_item(d):
+    d.rectangle([0, 6, 15, 15], fill=hx("#a01818")); d.rectangle([0, 6, 15, 7], fill=GOLD); d.rectangle([4, 9, 11, 12], fill=hx("#2a1006"))
+    d.rectangle([2, 1, 6, 5], fill=hx("#e04060")); d.rectangle([4, 1, 4, 5], fill=hx("#f0d040")); d.rectangle([9, 2, 13, 5], fill=hx("#4070e0"))
+item_png("prize_counter", pz_item)
+wj(f"{D}/loot_table/blocks/prize_counter.json", {"type": "minecraft:block", "pools": [{"rolls": 1, "entries": [{"type": "minecraft:item", "name": "jsn_craft:prize_counter",
+    "conditions": [{"condition": "minecraft:block_state_property", "block": "jsn_craft:prize_counter", "properties": {"part": "0"}}]}],
+    "conditions": [{"condition": "minecraft:survives_explosion"}]}]})
+wj(f"{D}/recipe/prize_counter.json", {"type": "minecraft:crafting_shaped", "category": "misc", "pattern": ["CGC", "RER", "PPP"],
+    "key": {"C": {"item": "minecraft:chest"}, "G": {"item": "minecraft:gold_ingot"}, "R": {"item": "minecraft:red_dye"},
+            "E": {"item": "minecraft:emerald"}, "P": {"tag": "minecraft:planks"}}, "result": {"id": "jsn_craft:prize_counter", "count": 1}})
+pk = f"{R}/data/minecraft/tags/block/mineable/axe.json"; dd = json.load(open(pk, encoding="utf-8"))
+if "jsn_craft:prize_counter" not in dd["values"]: dd["values"].append("jsn_craft:prize_counter")
+wj(pk, dd)
+for lang, name in (("ja_jp", "景品交換所"), ("en_us", "Prize Counter")):
+    p = f"{A}/lang/{lang}.json"; dd = json.load(open(p, encoding="utf-8")); dd["block.jsn_craft.prize_counter"] = name; wj(p, dd)
+print("prize ok")

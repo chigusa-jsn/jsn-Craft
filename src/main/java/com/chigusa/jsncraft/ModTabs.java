@@ -222,6 +222,7 @@ public final class ModTabs {
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> CASINO = tab("casino", "jsn-Craft：カジノ",
             () -> new ItemStack(com.chigusa.jsncraft.casino.ModCasino.SLOT_MACHINE_ITEM.get()), out -> {
                 out.accept(com.chigusa.jsncraft.casino.ModCasino.EXCHANGER_ITEM.get());
+                out.accept(com.chigusa.jsncraft.casino.ModCasino.PRIZE_ITEM.get());
                 out.accept(com.chigusa.jsncraft.casino.ModCasino.SLOT_MACHINE_ITEM.get());
                 out.accept(com.chigusa.jsncraft.casino.ModCasino.PACHI_CROWN_ITEM.get());
                 out.accept(com.chigusa.jsncraft.casino.ModCasino.PACHI_TROPICAL_ITEM.get());

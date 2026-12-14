@@ -73,6 +73,14 @@ public final class ModCasino {
             ModCooking.BLOCK_ENTITIES.register("mahjong_table", () -> net.minecraft.world.level.block.entity.BlockEntityType.Builder
                     .of(com.chigusa.jsncraft.casino.mahjong.MahjongTableBlockEntity::new, MAHJONG.get()).build(null));
 
+    public static final DeferredBlock<com.chigusa.jsncraft.casino.prize.PrizeCounterBlock> PRIZE = ModCooking.BLOCKS.register("prize_counter",
+            () -> new com.chigusa.jsncraft.casino.prize.PrizeCounterBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED)
+                    .strength(2F).sound(SoundType.WOOD).noOcclusion()));
+    public static final DeferredItem<BlockItem> PRIZE_ITEM = ModEntities.ITEMS.registerSimpleBlockItem(PRIZE);
+    public static final java.util.function.Supplier<net.minecraft.world.level.block.entity.BlockEntityType<com.chigusa.jsncraft.casino.prize.PrizeCounterBlockEntity>> PRIZE_BE =
+            ModCooking.BLOCK_ENTITIES.register("prize_counter", () -> net.minecraft.world.level.block.entity.BlockEntityType.Builder
+                    .of(com.chigusa.jsncraft.casino.prize.PrizeCounterBlockEntity::new, PRIZE.get()).build(null));
+
     private static DeferredBlock<CasinoBlock> block(String id, CasinoGame game) {
         return ModCooking.BLOCKS.register(id, () -> new CasinoBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED)
                 .strength(2.5F).sound(SoundType.METAL).lightLevel(s -> 6).noOcclusion(), game));
