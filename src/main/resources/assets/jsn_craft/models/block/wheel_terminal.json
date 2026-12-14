@@ -2,7 +2,7 @@
   "parent": "minecraft:block/block",
   "textures": {
     "side": "jsn_craft:block/wheel/t_side",
-    "lower": "jsn_craft:block/wheel/t_lower",
+    "lower": "jsn_craft:block/wheel/t_low1",
     "desk": "jsn_craft:block/wheel/t_desk",
     "upper": "jsn_craft:block/wheel/t_upper",
     "marquee": "jsn_craft:block/wheel/t_marquee",
@@ -27,7 +27,7 @@
           "texture": "#lower",
           "uv": [
             0,
-            4,
+            6,
             16,
             16
           ]
@@ -119,7 +119,7 @@
         }
       },
       "rotation": {
-        "angle": -22.5,
+        "angle": 22.5,
         "axis": "x",
         "origin": [
           8,

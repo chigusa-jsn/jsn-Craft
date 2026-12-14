@@ -153,14 +153,20 @@ def rc_crest(d, im):
 tex("race", "crest", rc_crest)
 def rc_top(d, im): d.rectangle([0, 0, 31, 31], fill=TURF_D); d.rectangle([0, 0, 31, 31], outline=GOLD, width=2)
 tex("race", "top", rc_top)
-rt = {"side": "jsn_craft:block/race/side", "lower": "jsn_craft:block/race/lower", "desk": "jsn_craft:block/race/desk",
+def rc_low1(d, im):
+    rc_side(d, im)
+    d.rectangle([4, 14, 27, 21], fill=hx("#2a1a08")); d.rectangle([4, 14, 27, 21], outline=GOLD)
+    d.rectangle([8, 17, 23, 18], fill=hx("#101010"))   # 券の出口
+    for i in range(8): d.rectangle([3 + i * 3 + (i >= 4) * 2, 25, 4 + i * 3 + (i >= 4) * 2, 27], fill=hx(SILK[i]))
+tex("race", "low1", rc_low1)
+rt = {"side": "jsn_craft:block/race/side", "lower": "jsn_craft:block/race/low1", "desk": "jsn_craft:block/race/desk",
       "upper": "jsn_craft:block/race/upper", "crest": "jsn_craft:block/race/crest", "top": "jsn_craft:block/race/top", "gold": "jsn_craft:block/casino/pk_gold",
       "particle": "jsn_craft:block/race/side"}
 wj(f"{A}/models/block/race_terminal.json", {"parent": "minecraft:block/block", "textures": rt, "elements": [
-    box([1, 0, 2], [15, 10, 15], "lower", s="side", u="top", uvs={"north": [0, 4, 16, 16]}),
+    box([1, 0, 2], [15, 10, 15], "lower", s="side", u="top", uvs={"north": [0, 6, 16, 16]}),
     box([0.5, 0, 1.5], [15.5, 1.5, 15.5], "top"),
     box([0.5, 9, 0], [15.5, 10, 8], "desk", s="top", e="top", u="desk", dn="top",
-        rot={"angle": -22.5, "axis": "x", "origin": [8, 9, 8]}, uvs={"up": [0, 0, 16, 16]}),
+        rot={"angle": 22.5, "axis": "x", "origin": [8, 9, 8]}, uvs={"up": [0, 0, 16, 16]}),
     box([1, 10, 9], [15, 18, 15], "upper", s="side", e="side", w="side", u="top", uvs={"north": [0, 0, 16, 16]}),
     box([0.5, 18, 8.5], [15.5, 18.8, 15.5], "gold"),
 ]})
@@ -218,14 +224,21 @@ def wh_marquee(d, im):
 tex("wheel", "t_marquee", wh_marquee)
 def wh_top(d, im): d.rectangle([0, 0, 31, 31], fill=WR_D); d.rectangle([0, 0, 31, 31], outline=GOLD, width=2)
 tex("wheel", "t_top", wh_top)
-wt = {"side": "jsn_craft:block/wheel/t_side", "lower": "jsn_craft:block/wheel/t_lower", "desk": "jsn_craft:block/wheel/t_desk",
+def wh_low1(d, im):
+    d.rectangle([0, 0, 31, 31], fill=WR); d.rectangle([0, 0, 31, 31], outline=GOLD, width=1)
+    for y in range(0, 32, 4): d.line([1, y, 30, y], fill=hx("#901414"))
+    d.rectangle([4, 14, 27, 21], fill=hx("#2a0a0a")); d.rectangle([4, 14, 27, 21], outline=GOLD)
+    d.rectangle([8, 17, 23, 18], fill=hx("#101010"))
+    for i, v in enumerate((1, 3, 5, 10, 20)): d.rectangle([5 + i * 5, 25, 7 + i * 5, 27], fill=hx(WCOL[v]))
+tex("wheel", "t_low1", wh_low1)
+wt = {"side": "jsn_craft:block/wheel/t_side", "lower": "jsn_craft:block/wheel/t_low1", "desk": "jsn_craft:block/wheel/t_desk",
       "upper": "jsn_craft:block/wheel/t_upper", "marquee": "jsn_craft:block/wheel/t_marquee", "top": "jsn_craft:block/wheel/t_top",
       "gold": "jsn_craft:block/casino/pk_gold", "particle": "jsn_craft:block/wheel/t_side"}
 wj(f"{A}/models/block/wheel_terminal.json", {"parent": "minecraft:block/block", "textures": wt, "elements": [
-    box([1, 0, 2], [15, 10, 15], "lower", s="side", u="top", uvs={"north": [0, 4, 16, 16]}),
+    box([1, 0, 2], [15, 10, 15], "lower", s="side", u="top", uvs={"north": [0, 6, 16, 16]}),
     box([0.5, 0, 1.5], [15.5, 1.5, 15.5], "top"),
     box([0.5, 9, 0], [15.5, 10, 8], "desk", s="top", e="top", u="desk", dn="top",
-        rot={"angle": -22.5, "axis": "x", "origin": [8, 9, 8]}, uvs={"up": [0, 0, 16, 16]}),
+        rot={"angle": 22.5, "axis": "x", "origin": [8, 9, 8]}, uvs={"up": [0, 0, 16, 16]}),
     box([1, 10, 9], [15, 18, 15], "upper", s="side", e="side", w="side", u="top", uvs={"north": [0, 0, 16, 16]}),
     box([0.5, 18, 8.5], [15.5, 18.8, 15.5], "gold"),
 ]})
@@ -465,7 +478,7 @@ for k, side in ((0, "l"), (1, "r")):
         box([0, 0, 1], [16, 16, 15], "lower", s="side", u="top", uvs={"north": full}),
         box([0, 0, 0.5], [16, 1.5, 15.5], "top"),
         box([0, 13, -2], [16, 14, 4], "desk", s="top", e="top", u="desk", dn="top",
-            rot={"angle": -22.5, "axis": "x", "origin": [8, 13, 4]}, uvs={"up": full})]})
+            rot={"angle": 22.5, "axis": "x", "origin": [8, 13, 4]}, uvs={"up": full})]})
     wj(f"{A}/models/block/crane_game_{k + 2}.json", {"parent": "minecraft:block/block", "textures": t, "elements": [
         box([0, 0, 1.5], [16, 12, 14.5], "glass", s="glass", e="glass", w="glass", u="top", uvs={q: full for q in ("north", "south", "east", "west")}),
         box([px[0], 0, 1], [px[1], 12, 2.5], "gold"), box([px[0], 0, 13.5], [px[1], 12, 15], "gold"),
