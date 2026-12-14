@@ -156,18 +156,18 @@ tex("race", "top", rc_top)
 rt = {"side": "jsn_craft:block/race/side", "lower": "jsn_craft:block/race/lower", "desk": "jsn_craft:block/race/desk",
       "upper": "jsn_craft:block/race/upper", "crest": "jsn_craft:block/race/crest", "top": "jsn_craft:block/race/top", "gold": "jsn_craft:block/casino/pk_gold",
       "particle": "jsn_craft:block/race/side"}
-wj(f"{A}/models/block/race_terminal_lower.json", {"parent": "minecraft:block/block", "textures": rt, "elements": [
-    box([1, 0, 3], [15, 16, 15], "lower", s="side", u="top"),
-    box([0.5, 0, 2.5], [15.5, 1.5, 15.5], "top", u="top"),
-    box([0.5, 11, 0], [15.5, 12, 8], "desk", s="top", e="top", u="desk", dn="top",
-        rot={"angle": -22.5, "axis": "x", "origin": [8, 11, 8]}, uvs={"up": [0, 0, 16, 16]}),
+wj(f"{A}/models/block/race_terminal.json", {"parent": "minecraft:block/block", "textures": rt, "elements": [
+    box([1, 0, 2], [15, 10, 15], "lower", s="side", u="top", uvs={"north": [0, 4, 16, 16]}),
+    box([0.5, 0, 1.5], [15.5, 1.5, 15.5], "top"),
+    box([0.5, 9, 0], [15.5, 10, 8], "desk", s="top", e="top", u="desk", dn="top",
+        rot={"angle": -22.5, "axis": "x", "origin": [8, 9, 8]}, uvs={"up": [0, 0, 16, 16]}),
+    box([1, 10, 9], [15, 18, 15], "upper", s="side", e="side", w="side", u="top", uvs={"north": [0, 0, 16, 16]}),
+    box([0.5, 18, 8.5], [15.5, 18.8, 15.5], "gold"),
 ]})
-wj(f"{A}/models/block/race_terminal_upper.json", {"parent": "minecraft:block/block", "textures": rt, "elements": [
-    box([1, 0, 4], [15, 11, 15], "upper", s="side", u="top"),
-    box([0.5, 11, 3.5], [15.5, 12, 15.5], "gold"),
-    box([2.5, 12, 6], [13.5, 22, 8], "crest", s="crest", e="top", u="top", uvs={"north": [0, 0, 16, 16], "south": [0, 0, 16, 16]}),
-]})
-states_tall("race_terminal"); loot_tall("race_terminal")
+states_facing("race_terminal", "jsn_craft:block/race_terminal")
+wj(f"{D}/loot_table/blocks/race_terminal.json", {"type": "minecraft:block", "pools": [{"rolls": 1, "entries": [{"type": "minecraft:item", "name": "jsn_craft:race_terminal"}],
+                                                                                  "conditions": [{"condition": "minecraft:survives_explosion"}]}]})
+
 def rc_item(d):
     d.rectangle([3, 1, 12, 14], fill=TURF); d.rectangle([4, 2, 11, 7], fill=hx("#061008"))
     for i in range(3): d.line([5, 3 + i * 2, 5 + [4, 2, 5][i], 3 + i * 2], fill=hx(SILK[i]))
@@ -221,18 +221,18 @@ tex("wheel", "t_top", wh_top)
 wt = {"side": "jsn_craft:block/wheel/t_side", "lower": "jsn_craft:block/wheel/t_lower", "desk": "jsn_craft:block/wheel/t_desk",
       "upper": "jsn_craft:block/wheel/t_upper", "marquee": "jsn_craft:block/wheel/t_marquee", "top": "jsn_craft:block/wheel/t_top",
       "gold": "jsn_craft:block/casino/pk_gold", "particle": "jsn_craft:block/wheel/t_side"}
-wj(f"{A}/models/block/wheel_terminal_lower.json", {"parent": "minecraft:block/block", "textures": wt, "elements": [
-    box([1, 0, 3], [15, 16, 15], "lower", s="side", u="top"),
-    box([0.5, 0, 2.5], [15.5, 1.5, 15.5], "top"),
-    box([0.5, 11, 0], [15.5, 12, 8], "desk", s="top", e="top", u="desk", dn="top",
-        rot={"angle": -22.5, "axis": "x", "origin": [8, 11, 8]}, uvs={"up": [0, 0, 16, 16]}),
+wj(f"{A}/models/block/wheel_terminal.json", {"parent": "minecraft:block/block", "textures": wt, "elements": [
+    box([1, 0, 2], [15, 10, 15], "lower", s="side", u="top", uvs={"north": [0, 4, 16, 16]}),
+    box([0.5, 0, 1.5], [15.5, 1.5, 15.5], "top"),
+    box([0.5, 9, 0], [15.5, 10, 8], "desk", s="top", e="top", u="desk", dn="top",
+        rot={"angle": -22.5, "axis": "x", "origin": [8, 9, 8]}, uvs={"up": [0, 0, 16, 16]}),
+    box([1, 10, 9], [15, 18, 15], "upper", s="side", e="side", w="side", u="top", uvs={"north": [0, 0, 16, 16]}),
+    box([0.5, 18, 8.5], [15.5, 18.8, 15.5], "gold"),
 ]})
-wj(f"{A}/models/block/wheel_terminal_upper.json", {"parent": "minecraft:block/block", "textures": wt, "elements": [
-    box([1, 0, 4], [15, 12, 15], "upper", s="side", u="top", uvs={"north": [0, 0, 16, 16]}),
-    box([0.5, 12, 3.5], [15.5, 13, 15.5], "gold"),
-    box([1.5, 13, 6], [14.5, 20, 8], "marquee", s="marquee", e="top", u="top", uvs={"north": [0, 0, 16, 16], "south": [0, 0, 16, 16]}),
-]})
-states_tall("wheel_terminal"); loot_tall("wheel_terminal")
+states_facing("wheel_terminal", "jsn_craft:block/wheel_terminal")
+wj(f"{D}/loot_table/blocks/wheel_terminal.json", {"type": "minecraft:block", "pools": [{"rolls": 1, "entries": [{"type": "minecraft:item", "name": "jsn_craft:wheel_terminal"}],
+                                                                                  "conditions": [{"condition": "minecraft:survives_explosion"}]}]})
+
 def wh_item(d):
     d.rectangle([3, 1, 12, 14], fill=WR); d.ellipse([4, 2, 11, 8], fill=hx("#f0c030")); d.ellipse([5, 3, 10, 7], fill=hx("#4080f0"))
     d.point((7, 5), fill=GOLD); d.rectangle([2, 9, 13, 10], fill=GOLD)
