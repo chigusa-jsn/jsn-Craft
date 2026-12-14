@@ -108,7 +108,7 @@ for lang, name in (("ja_jp", "ポーカー台"), ("en_us", "Poker Table")):
 
 # ======================= 競馬の台（縦2マス） =======================
 TURF, TURF_D, TURF_L = hx("#1c5a32"), hx("#123e22"), hx("#2f8a4c")
-SILK = ["#e03030", "#3060e0", "#f0d030", "#30b050", "#f08020", "#a040d0", "#f0f0f0", "#202020"]
+SILK = ["#f0f0f0", "#303030", "#e03030", "#3060e0", "#f0d030", "#30a050", "#f08020", "#f080b0"]   # RaceNames.COLORS と同じ
 def rc_side(d, im):
     d.rectangle([0, 0, 31, 31], fill=TURF)
     for x in range(0, 32, 4): d.line([x, 0, x, 31], fill=TURF_D)
@@ -120,7 +120,7 @@ def rc_lower(d, im):
     # 馬の名前の札（ボタン）
     for i in range(8):
         x, y = 5 + (i % 4) * 6, 7 + (i // 4) * 7
-        d.rectangle([x, y, x + 4, y + 4], fill=hx(SILK[i])); num(d, x + 1, y, str(i + 1), hx("#101010") if i in (2, 6) else hx("#ffffff"))
+        d.rectangle([x, y, x + 4, y + 4], fill=hx(SILK[i])); num(d, x + 1, y, str(i + 1), hx("#101010") if i in (0, 4, 7) else hx("#ffffff"))
     d.rectangle([6, 25, 25, 28], fill=hx("#101010")); d.rectangle([7, 26, 24, 27], fill=GOLD_D)
 tex("race", "lower", rc_lower)
 def rc_desk(d, im):
@@ -249,3 +249,33 @@ def wh_item(d):
     d.rectangle([3, 15, 12, 15], fill=WR_D)
 item_png("wheel_terminal", wh_item)
 print("tables ok")
+
+# ======================= 競馬の大型モニター =======================
+save(Image.new("RGBA", (16, 16), (255, 255, 255, 255)), f"{A}/textures/misc/white.png")
+def mon_front(d, im):
+    d.rectangle([0, 0, 31, 31], fill=hx("#050a06"))
+    for y in range(0, 32, 2): d.line([0, y, 31, y], fill=hx("#081008"))
+tex("race", "monitor_front", mon_front)
+def mon_side(d, im):
+    d.rectangle([0, 0, 31, 31], fill=hx("#1a1a1a")); d.rectangle([0, 0, 31, 31], outline=hx("#3a3a3a"))
+tex("race", "monitor_side", mon_side)
+wj(f"{A}/models/block/race_monitor.json", {"parent": "minecraft:block/block", "textures": {
+    "f": "jsn_craft:block/race/monitor_front", "s": "jsn_craft:block/race/monitor_side", "particle": "jsn_craft:block/race/monitor_side"},
+    "elements": [box([0, 0, 14], [16, 16, 16], "f", s="s", e="s", u="s")]})
+states_facing("race_monitor", "jsn_craft:block/race_monitor")
+def mon_item(d):
+    d.rectangle([0, 3, 15, 12], fill=hx("#1a1a1a")); d.rectangle([1, 4, 14, 11], fill=hx("#3a8a3a"))
+    for i, c in enumerate(("#e03030", "#3060e0", "#f0d030")): d.rectangle([3 + i * 3, 5 + i * 2, 5 + i * 3, 6 + i * 2], fill=hx(c))
+    d.line([12, 4, 12, 11], fill=hx("#ffffff")); d.rectangle([6, 13, 9, 14], fill=hx("#3a3a3a"))
+item_png("race_monitor", mon_item)
+wj(f"{D}/loot_table/blocks/race_monitor.json", {"type": "minecraft:block", "pools": [{"rolls": 1, "entries": [{"type": "minecraft:item", "name": "jsn_craft:race_monitor"}],
+                                                                                    "conditions": [{"condition": "minecraft:survives_explosion"}]}]})
+wj(f"{D}/recipe/race_monitor.json", {"type": "minecraft:crafting_shaped", "category": "misc", "pattern": ["IGI", "GRG", "IGI"],
+    "key": {"I": {"item": "minecraft:iron_ingot"}, "G": {"item": "minecraft:glass_pane"}, "R": {"item": "minecraft:redstone"}},
+    "result": {"id": "jsn_craft:race_monitor", "count": 4}})
+pk = f"{R}/data/minecraft/tags/block/mineable/pickaxe.json"; dd = json.load(open(pk, encoding="utf-8"))
+if "jsn_craft:race_monitor" not in dd["values"]: dd["values"].append("jsn_craft:race_monitor")
+wj(pk, dd)
+for lang, name in (("ja_jp", "競馬の大型モニター"), ("en_us", "Horse Race Monitor")):
+    p = f"{A}/lang/{lang}.json"; dd = json.load(open(p, encoding="utf-8")); dd["block.jsn_craft.race_monitor"] = name; wj(p, dd)
+print("monitor ok")

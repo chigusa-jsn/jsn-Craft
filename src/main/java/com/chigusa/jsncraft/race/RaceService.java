@@ -74,6 +74,7 @@ public final class RaceService {
         MinecraftServer server = e.getServer();
         if (horses == null) newRace(server);
         long now = server.getTickCount();
+        if (now % 100 == 0) broadcast(server);
         if (now - phaseStart < phaseLength()) return;
         if (phase == BETTING) {
             raceSeed = server.overworld().random.nextLong() | 1;
@@ -88,6 +89,31 @@ public final class RaceService {
             raceNo++;
             newRace(server);
         }
+        broadcast(server);
+    }
+
+    /** 大型モニター用に、みんなにレースの様子を送る */
+    static void broadcast(MinecraftServer server) {
+        if (horses == null || server.getPlayerList().getPlayerCount() == 0) return;
+        PacketDistributor.sendToAllPlayers(board(server));
+    }
+
+    static RacePayloads.Board board(MinecraftServer server) {
+        List<Float> ow = new ArrayList<>(), op = new ArrayList<>();
+        for (int i = 0; i < 8; i++) {
+            ow.add(oddsWin[i]);
+            op.add(oddsPlace[i]);
+        }
+        List<Integer> hist = new ArrayList<>();
+        for (int[] h : HISTORY) for (int v : h) hist.add(v);
+        long now = server.getTickCount();
+        return new RacePayloads.Board(raceNo, phase, (int) Math.max(0, phaseStart + phaseLength() - now), (int) (now - phaseStart),
+                horseSeed, phase == BETTING ? 0 : raceSeed, ow, op, hist, BETS.size());
+    }
+
+    @SubscribeEvent
+    public static void login(net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedInEvent e) {
+        if (e.getEntity() instanceof ServerPlayer p && horses != null) PacketDistributor.sendToPlayer(p, board(p.server));
     }
 
     private static void payout(MinecraftServer server) {
