@@ -166,7 +166,7 @@ wj(f"{A}/models/block/race_terminal.json", {"parent": "minecraft:block/block", "
     box([1, 0, 2], [15, 10, 15], "lower", s="side", u="top", uvs={"north": [0, 6, 16, 16]}),
     box([0.5, 0, 1.5], [15.5, 1.5, 15.5], "top"),
     box([0.5, 9, 0], [15.5, 10, 8], "desk", s="top", e="top", u="desk", dn="top",
-        rot={"angle": 22.5, "axis": "x", "origin": [8, 9, 8]}, uvs={"up": [0, 0, 16, 16]}),
+        rot={"angle": -22.5, "axis": "x", "origin": [8, 9, 8]}, uvs={"up": [0, 0, 16, 16]}),
     box([1, 10, 9], [15, 18, 15], "upper", s="side", e="side", w="side", u="top", uvs={"north": [0, 0, 16, 16]}),
     box([0.5, 18, 8.5], [15.5, 18.8, 15.5], "gold"),
 ]})
@@ -238,7 +238,7 @@ wj(f"{A}/models/block/wheel_terminal.json", {"parent": "minecraft:block/block", 
     box([1, 0, 2], [15, 10, 15], "lower", s="side", u="top", uvs={"north": [0, 6, 16, 16]}),
     box([0.5, 0, 1.5], [15.5, 1.5, 15.5], "top"),
     box([0.5, 9, 0], [15.5, 10, 8], "desk", s="top", e="top", u="desk", dn="top",
-        rot={"angle": 22.5, "axis": "x", "origin": [8, 9, 8]}, uvs={"up": [0, 0, 16, 16]}),
+        rot={"angle": -22.5, "axis": "x", "origin": [8, 9, 8]}, uvs={"up": [0, 0, 16, 16]}),
     box([1, 10, 9], [15, 18, 15], "upper", s="side", e="side", w="side", u="top", uvs={"north": [0, 0, 16, 16]}),
     box([0.5, 18, 8.5], [15.5, 18.8, 15.5], "gold"),
 ]})
@@ -478,7 +478,7 @@ for k, side in ((0, "l"), (1, "r")):
         box([0, 0, 1], [16, 16, 15], "lower", s="side", u="top", uvs={"north": full}),
         box([0, 0, 0.5], [16, 1.5, 15.5], "top"),
         box([0, 13, -2], [16, 14, 4], "desk", s="top", e="top", u="desk", dn="top",
-            rot={"angle": 22.5, "axis": "x", "origin": [8, 13, 4]}, uvs={"up": full})]})
+            rot={"angle": -22.5, "axis": "x", "origin": [8, 13, 4]}, uvs={"up": full})]})
     wj(f"{A}/models/block/crane_game_{k + 2}.json", {"parent": "minecraft:block/block", "textures": t, "elements": [
         box([0, 0, 1.5], [16, 12, 14.5], "glass", s="glass", e="glass", w="glass", u="top", uvs={q: full for q in ("north", "south", "east", "west")}),
         box([px[0], 0, 1], [px[1], 12, 2.5], "gold"), box([px[0], 0, 13.5], [px[1], 12, 15], "gold"),
