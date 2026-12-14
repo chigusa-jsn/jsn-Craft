@@ -425,3 +425,32 @@ wj(pk, dd)
 for lang, name in (("ja_jp", "クレーンゲーム"), ("en_us", "Crane Game")):
     p = f"{A}/lang/{lang}.json"; dd = json.load(open(p, encoding="utf-8")); dd["block.jsn_craft.crane_game"] = name; wj(p, dd)
 print("crane ok")
+
+# ======================= テキサスホールデムの卓 =======================
+def he_felt(d, im):
+    d.rectangle([0, 0, 31, 31], fill=hx("#0b5a3a"))
+    for i in range(0, 32, 2):
+        for j in range(0, 32, 2):
+            if (i * 5 + j * 3) % 7 == 0: d.point((i, j), fill=hx("#094e32"))
+    d.ellipse([3, 6, 28, 25], outline=hx("#e6c050", 170))
+    for k in range(5):
+        x = 6 + k * 4
+        d.rectangle([x, 13, x + 3, 18], fill=hx("#f8f4ea")); d.point((x + 1, 15), fill=hx("#c01818" if k in (1, 2) else "#101010"))
+    for (x, y, c) in ((5, 22, "#d83030"), (14, 24, "#2a4ad0"), (23, 22, "#1a1a1a"), (8, 6, "#d83030"), (21, 6, "#2a4ad0")):
+        d.ellipse([x, y, x + 3, y + 2], fill=hx(c)); d.point((x + 1, y + 1), fill=hx("#f0f0f0"))
+    d.ellipse([14, 7, 17, 10], fill=hx("#f8f8f8")); d.point((15, 8), fill=hx("#202020"))
+tex("casino", "he_felt", he_felt, flip=True)
+E = [box([0, 11, 2], [16, 13.5, 14], "wood", u="felt"), box([2, 11, 0.5], [14, 13.5, 15.5], "wood", u="felt"),
+     box([1, 11, 1], [15, 13.5, 15], "wood", u="felt"),
+     box([2, 13.5, 0], [14, 14.8, 1.5], "rail"), box([2, 13.5, 14.5], [14, 14.8, 16], "rail"),
+     box([-0.5, 13.5, 2], [1, 14.8, 14], "rail"), box([15, 13.5, 2], [16.5, 14.8, 14], "rail"),
+     box([0.3, 13.5, 0.3], [2.5, 14.8, 2.5], "rail"), box([13.5, 13.5, 0.3], [15.7, 14.8, 2.5], "rail"),
+     box([0.3, 13.5, 13.5], [2.5, 14.8, 15.7], "rail"), box([13.5, 13.5, 13.5], [15.7, 14.8, 15.7], "rail"),
+     box([2, 10, 2], [14, 11, 14], "wood"), box([5.5, 1.5, 5.5], [10.5, 10, 10.5], "wood"),
+     box([5, 5, 5], [11, 6, 11], "gold"), box([2.5, 0, 2.5], [13.5, 1.5, 13.5], "wood", u="wood")]
+simple_block("holdem_table", E, {"felt": "jsn_craft:block/casino/he_felt", "rail": "jsn_craft:block/casino/pk_rail", "wood": "jsn_craft:block/casino/pk_wood",
+                                 "gold": "jsn_craft:block/casino/pk_gold", "particle": "jsn_craft:block/casino/pk_rail"},
+             "テキサスホールデムの卓", "Texas Hold'em Table",
+             {"pattern": ["GWG", "PCP", "P P"], "key": {"G": {"item": "minecraft:gold_ingot"}, "W": {"item": "minecraft:green_carpet"},
+                                                       "P": {"tag": "minecraft:planks"}, "C": {"item": "jsn_craft:video_poker"}}})
+print("holdem ok")

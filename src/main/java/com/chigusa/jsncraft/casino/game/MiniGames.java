@@ -14,6 +14,14 @@ public final class MiniGames {
     public static void handle(ServerPlayer p, GamePayloads.Act act) {
         if (act.game() < 0 || act.game() >= CasinoGame.values().length) return;
         CasinoGame game = CasinoGame.values()[act.game()];
+        // みんなで囲む卓
+        if (p.blockPosition().distSqr(act.pos()) <= 100 && p.level().getBlockEntity(act.pos()) instanceof com.chigusa.jsncraft.casino.table.CardTable t) {
+            t.act(p, act.data());
+            CompoundTag v = t.view(p);
+            v.putLong("x", act.pos().asLong());
+            send(p, game, v);
+            return;
+        }
         if (!near(p, act.pos(), game)) return;
         CompoundTag d = act.data();
         switch (game) {
@@ -29,6 +37,9 @@ public final class MiniGames {
         switch (game) {
             case HIGHLOW -> HighLow.open(p);
             case CRANE -> Crane.open(p);
+            case HOLDEM -> {
+                if (p.level().getBlockEntity(pos) instanceof com.chigusa.jsncraft.casino.table.CardTable t) send(p, game, t.view(p));
+            }
             default -> {}
         }
     }

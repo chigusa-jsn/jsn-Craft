@@ -52,6 +52,14 @@ public final class ModCasino {
     public static final DeferredBlock<TallCasinoBlock> CRANE = tall("crane_game", CasinoGame.CRANE);
     public static final DeferredItem<BlockItem> CRANE_ITEM = ModEntities.ITEMS.registerSimpleBlockItem(CRANE);
 
+    public static final DeferredBlock<com.chigusa.jsncraft.casino.holdem.HoldemTableBlock> HOLDEM = ModCooking.BLOCKS.register("holdem_table",
+            () -> new com.chigusa.jsncraft.casino.holdem.HoldemTableBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GREEN)
+                    .strength(2F).sound(SoundType.WOOD).noOcclusion()));
+    public static final DeferredItem<BlockItem> HOLDEM_ITEM = ModEntities.ITEMS.registerSimpleBlockItem(HOLDEM);
+    public static final java.util.function.Supplier<net.minecraft.world.level.block.entity.BlockEntityType<com.chigusa.jsncraft.casino.holdem.HoldemTableBlockEntity>> HOLDEM_BE =
+            ModCooking.BLOCK_ENTITIES.register("holdem_table", () -> net.minecraft.world.level.block.entity.BlockEntityType.Builder
+                    .of(com.chigusa.jsncraft.casino.holdem.HoldemTableBlockEntity::new, HOLDEM.get()).build(null));
+
     private static DeferredBlock<CasinoBlock> block(String id, CasinoGame game) {
         return ModCooking.BLOCKS.register(id, () -> new CasinoBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED)
                 .strength(2.5F).sound(SoundType.METAL).lightLevel(s -> 6).noOcclusion(), game));
