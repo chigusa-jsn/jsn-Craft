@@ -60,6 +60,14 @@ public final class ModCasino {
             ModCooking.BLOCK_ENTITIES.register("holdem_table", () -> net.minecraft.world.level.block.entity.BlockEntityType.Builder
                     .of(com.chigusa.jsncraft.casino.holdem.HoldemTableBlockEntity::new, HOLDEM.get()).build(null));
 
+    public static final DeferredBlock<com.chigusa.jsncraft.casino.mahjong.MahjongTableBlock> MAHJONG = ModCooking.BLOCKS.register("mahjong_table",
+            () -> new com.chigusa.jsncraft.casino.mahjong.MahjongTableBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GREEN)
+                    .strength(2F).sound(SoundType.WOOD).noOcclusion()));
+    public static final DeferredItem<BlockItem> MAHJONG_ITEM = ModEntities.ITEMS.registerSimpleBlockItem(MAHJONG);
+    public static final java.util.function.Supplier<net.minecraft.world.level.block.entity.BlockEntityType<com.chigusa.jsncraft.casino.mahjong.MahjongTableBlockEntity>> MAHJONG_BE =
+            ModCooking.BLOCK_ENTITIES.register("mahjong_table", () -> net.minecraft.world.level.block.entity.BlockEntityType.Builder
+                    .of(com.chigusa.jsncraft.casino.mahjong.MahjongTableBlockEntity::new, MAHJONG.get()).build(null));
+
     private static DeferredBlock<CasinoBlock> block(String id, CasinoGame game) {
         return ModCooking.BLOCKS.register(id, () -> new CasinoBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED)
                 .strength(2.5F).sound(SoundType.METAL).lightLevel(s -> 6).noOcclusion(), game));

@@ -1,0 +1,27 @@
+{
+  "pattern": [
+    "BBB",
+    "WGW",
+    "P P"
+  ],
+  "key": {
+    "B": {
+      "item": "minecraft:bone_block"
+    },
+    "W": {
+      "item": "minecraft:green_carpet"
+    },
+    "G": {
+      "item": "minecraft:gold_ingot"
+    },
+    "P": {
+      "tag": "minecraft:planks"
+    }
+  },
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "jsn_craft:mahjong_table",
+    "count": 1
+  }
+}

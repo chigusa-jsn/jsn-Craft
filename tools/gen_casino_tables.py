@@ -454,3 +454,39 @@ simple_block("holdem_table", E, {"felt": "jsn_craft:block/casino/he_felt", "rail
              {"pattern": ["GWG", "PCP", "P P"], "key": {"G": {"item": "minecraft:gold_ingot"}, "W": {"item": "minecraft:green_carpet"},
                                                        "P": {"tag": "minecraft:planks"}, "C": {"item": "jsn_craft:video_poker"}}})
 print("holdem ok")
+
+# ======================= 麻雀卓 =======================
+def mj_felt(d, im):
+    d.rectangle([0, 0, 31, 31], fill=hx("#16804a"))
+    for i in range(0, 32, 2):
+        for j in range(0, 32, 2):
+            if (i * 3 + j * 5) % 7 == 0: d.point((i, j), fill=hx("#137040"))
+    d.rectangle([12, 12, 19, 19], fill=hx("#2a2a2a")); d.rectangle([13, 13, 18, 18], fill=hx("#3a3a3a"))
+    d.point((14, 14), fill=hx("#f0f0f0")); d.point((17, 17), fill=hx("#e03030"))
+tex("casino", "mj_felt", mj_felt)
+def mj_tile(d, im):
+    d.rectangle([0, 0, 31, 31], fill=hx("#f6f0e0"))
+    for x in range(0, 32, 4): d.line([x, 0, x, 31], fill=hx("#d8d0c0"))
+    d.rectangle([0, 0, 31, 9], fill=hx("#e8a83a"))
+tex("casino", "mj_tile", mj_tile)
+def mj_tile_top(d, im):
+    d.rectangle([0, 0, 31, 31], fill=hx("#e8a83a"))
+    for x in range(0, 32, 4): d.line([x, 0, x, 31], fill=hx("#c88820"))
+tex("casino", "mj_tile_top", mj_tile_top)
+def mj_wood(d, im):
+    d.rectangle([0, 0, 31, 31], fill=hx("#3a2414"))
+    for y in range(0, 32, 3): d.line([0, y, 31, y], fill=hx("#2e1c0e"))
+tex("casino", "mj_wood", mj_wood)
+E = [box([0, 11, 0], [16, 13, 16], "wood", u="felt"),
+     box([0, 13, 0], [16, 13.8, 1], "wood"), box([0, 13, 15], [16, 13.8, 16], "wood"),
+     box([0, 13, 1], [1, 13.8, 15], "wood"), box([15, 13, 1], [16, 13.8, 15], "wood"),
+     box([3, 13, 2.5], [13, 14.3, 3.7], "tile", u="ttop"), box([3, 13, 12.3], [13, 14.3, 13.5], "tile", u="ttop"),
+     box([2.5, 13, 3], [3.7, 14.3, 13], "tile", u="ttop"), box([12.3, 13, 3], [13.5, 14.3, 13], "tile", u="ttop"),
+     box([1, 0, 1], [3, 11, 3], "wood"), box([13, 0, 1], [15, 11, 3], "wood"), box([1, 0, 13], [3, 11, 15], "wood"), box([13, 0, 13], [15, 11, 15], "wood"),
+     box([1.5, 10, 1.5], [14.5, 11, 14.5], "wood")]
+simple_block("mahjong_table", E, {"felt": "jsn_craft:block/casino/mj_felt", "wood": "jsn_craft:block/casino/mj_wood", "tile": "jsn_craft:block/casino/mj_tile",
+                                  "ttop": "jsn_craft:block/casino/mj_tile_top", "particle": "jsn_craft:block/casino/mj_wood"},
+             "麻雀卓（東風戦）", "Mahjong Table",
+             {"pattern": ["BBB", "WGW", "P P"], "key": {"B": {"item": "minecraft:bone_block"}, "W": {"item": "minecraft:green_carpet"},
+                                                       "G": {"item": "minecraft:gold_ingot"}, "P": {"tag": "minecraft:planks"}}})
+print("mahjong ok")
