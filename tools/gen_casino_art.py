@@ -378,3 +378,6 @@ wj(f"{D}/recipe/pachinko.json", {"type": "minecraft:crafting_shaped", "category"
 for lang, add in {"ja_jp": {"block.jsn_craft.pachinko": "パチンコ台"}, "en_us": {"block.jsn_craft.pachinko": "Pachinko Machine"}}.items():
     p = f"{A}/lang/{lang}.json"; dd = json.load(open(p, encoding="utf-8")); dd.update(add); wj(p, dd)
 print("pachinko ok")
+
+# 作り直した台の見た目で上書きする
+exec(open(os.path.join(os.path.dirname(__file__), "gen_casino_tables.py"), encoding="utf-8").read())

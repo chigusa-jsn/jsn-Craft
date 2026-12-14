@@ -6,7 +6,16 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "jsn_craft:wheel_terminal"
+          "name": "jsn_craft:wheel_terminal",
+          "conditions": [
+            {
+              "condition": "minecraft:block_state_property",
+              "block": "jsn_craft:wheel_terminal",
+              "properties": {
+                "half": "lower"
+              }
+            }
+          ]
         }
       ],
       "conditions": [

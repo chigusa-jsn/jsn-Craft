@@ -1,0 +1,251 @@
+"""カジノの台の見た目（作り直し版）：ポーカー台・競馬の台（縦2マス）・ホイールのかけ台（縦2マス）"""
+import json, math, os
+from PIL import Image, ImageDraw
+
+R = os.path.join(os.path.dirname(__file__), "..", "src/main/resources")
+A = f"{R}/assets/jsn_craft"; D = f"{R}/data/jsn_craft"
+def hx(s, a=255): s = s.lstrip("#"); return tuple(int(s[i:i + 2], 16) for i in (0, 2, 4)) + (a,)
+def save(img, path): os.makedirs(os.path.dirname(path), exist_ok=True); img.save(path)
+def wj(path, obj):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f: json.dump(obj, f, ensure_ascii=False, indent=2); f.write("\n")
+def tex(folder, name, draw, size=32, flip=False):
+    """flip=True：上向きの面用（前に立った人から見て正しい向きになるように180度回す）"""
+    im = Image.new("RGBA", (size, size), (0, 0, 0, 0)); draw(ImageDraw.Draw(im), im)
+    if flip: im = im.rotate(180)
+    save(im, f"{A}/textures/block/{folder}/{name}.png")
+
+# 小さな数字（3×5）
+DIG = {"0": "111101101101111", "1": "010110010010111", "2": "111001111100111", "3": "111001111001111", "4": "101101111001001",
+       "5": "111100111001111", "6": "111100111101111", "7": "111001010010010", "8": "111101111101111", "9": "111101111001111",
+       "x": "000101010101000"}
+def num(d, x, y, s, col):
+    for k, ch in enumerate(s):
+        g = DIG[ch]
+        for i in range(15):
+            if g[i] == "1": d.point((x + k * 4 + i % 3, y + i // 3), fill=col)
+
+def face(t, uv=None, rot=0):
+    f = {"texture": "#" + t}
+    if uv: f["uv"] = list(uv)
+    if rot: f["rotation"] = rot
+    return f
+def box(fr, to, n, s=None, e=None, w=None, u=None, dn=None, rot=None, uvs=None):
+    s = s or n; e = e or s; w = w or e; u = u or s; dn = dn or s
+    uvs = uvs or {}
+    el = {"from": fr, "to": to, "faces": {k: face(t, uvs.get(k)) for k, t in
+                                           (("north", n), ("south", s), ("east", e), ("west", w), ("up", u), ("down", dn))}}
+    if rot: el["rotation"] = rot
+    return el
+def states_facing(b, model):
+    wj(f"{A}/blockstates/{b}.json", {"variants": {f"facing={f}": ({"model": model} | ({"y": y} if y else {}))
+                                                  for f, y in (("north", 0), ("east", 90), ("south", 180), ("west", 270))}})
+def states_tall(b):
+    v = {}
+    for half in ("lower", "upper"):
+        for f, y in (("north", 0), ("east", 90), ("south", 180), ("west", 270)):
+            v[f"facing={f},half={half}"] = {"model": f"jsn_craft:block/{b}_{half}"} | ({"y": y} if y else {})
+    wj(f"{A}/blockstates/{b}.json", {"variants": v})
+def loot_tall(b):
+    wj(f"{D}/loot_table/blocks/{b}.json", {"type": "minecraft:block", "pools": [{"rolls": 1, "entries": [{"type": "minecraft:item", "name": f"jsn_craft:{b}",
+        "conditions": [{"condition": "minecraft:block_state_property", "block": f"jsn_craft:{b}", "properties": {"half": "lower"}}]}],
+        "conditions": [{"condition": "minecraft:survives_explosion"}]}]})
+def item_png(b, draw):
+    im = Image.new("RGBA", (16, 16), (0, 0, 0, 0)); draw(ImageDraw.Draw(im)); save(im, f"{A}/textures/item/{b}.png")
+    wj(f"{A}/models/item/{b}.json", {"parent": "minecraft:item/generated", "textures": {"layer0": f"jsn_craft:item/{b}"}})
+
+GOLD, GOLD_D = hx("#f0c040"), hx("#9a7018")
+
+# ======================= ポーカー台 =======================
+FELT, FELT_D = hx("#0f6a40"), hx("#0b5532")
+def pk_felt(d, im):
+    d.rectangle([0, 0, 31, 31], fill=FELT)
+    for i in range(0, 32, 2):
+        for j in range(0, 32, 2):
+            if (i * 7 + j * 3) % 5 == 0: d.point((i, j), fill=FELT_D)
+    d.ellipse([5, 5, 26, 26], outline=hx("#e6c050", 160))
+    # 5まいのカード
+    for k in range(5):
+        x = 6 + k * 4
+        d.rectangle([x, 13, x + 3, 18], fill=hx("#f8f4ea")); d.point((x + 1, 15), fill=hx("#c01818" if k % 2 else "#101010"))
+        d.line([x + 3, 13, x + 3, 18], fill=hx("#cfc8b8"))
+    # チップの山
+    for (x, y, c) in ((9, 22, "#d83030"), (13, 23, "#2a4ad0"), (19, 22, "#1a1a1a")):
+        d.ellipse([x, y, x + 3, y + 2], fill=hx(c)); d.point((x + 1, y + 1), fill=hx("#f0f0f0"))
+    # ディーラーのボタン
+    d.ellipse([20, 7, 23, 10], fill=hx("#f8f8f8")); d.point((21, 8), fill=hx("#202020"))
+    d.rectangle([12, 6, 19, 9], fill=hx("#3a1a10")); d.rectangle([13, 7, 18, 8], fill=GOLD)
+tex("casino", "pk_felt", pk_felt, flip=True)
+def pk_rail(d, im):
+    d.rectangle([0, 0, 31, 31], fill=hx("#5a1414"))
+    for y in range(0, 32, 4): d.line([0, y, 31, y], fill=hx("#4a1010"))
+    for x in range(1, 32, 3): d.point((x, 1), fill=hx("#c09050")); d.point((x, 30), fill=hx("#c09050"))
+tex("casino", "pk_rail", pk_rail)
+def pk_wood(d, im):
+    d.rectangle([0, 0, 31, 31], fill=hx("#4a2a14"))
+    for y in range(0, 32, 3): d.line([0, y, 31, y], fill=hx("#3c2010"))
+    d.rectangle([0, 0, 31, 1], fill=GOLD_D); d.rectangle([0, 30, 31, 31], fill=GOLD_D)
+tex("casino", "pk_wood", pk_wood)
+def pk_gold(d, im): d.rectangle([0, 0, 31, 31], fill=GOLD); d.rectangle([0, 0, 31, 31], outline=GOLD_D, width=2)
+tex("casino", "pk_gold", pk_gold)
+E = []
+# 天板（八角形）
+E += [box([1, 11, 3], [15, 13.5, 13], "wood", u="felt"), box([3, 11, 1], [13, 13.5, 15], "wood", u="felt"),
+      box([2, 11, 2], [14, 13.5, 14], "wood", u="felt")]
+# まわりのクッション（ふち）
+E += [box([3, 13.5, 0.5], [13, 14.8, 2], "rail"), box([3, 13.5, 14], [13, 14.8, 15.5], "rail"),
+      box([0.5, 13.5, 3], [2, 14.8, 13], "rail"), box([14, 13.5, 3], [15.5, 14.8, 13], "rail")]
+for (x, z) in ((1.2, 1.2), (12.3, 1.2), (1.2, 12.3), (12.3, 12.3)):
+    E.append(box([x, 13.5, z], [x + 2.5, 14.8, z + 2.5], "rail"))
+# 脚
+E += [box([2.5, 10, 2.5], [13.5, 11, 13.5], "wood"), box([6, 1.5, 6], [10, 10, 10], "wood"),
+      box([5.5, 6, 5.5], [10.5, 7, 10.5], "gold"), box([3, 0, 3], [13, 1.5, 13], "wood", u="wood")]
+wj(f"{A}/models/block/video_poker.json", {"parent": "minecraft:block/block", "textures": {
+    "felt": "jsn_craft:block/casino/pk_felt", "rail": "jsn_craft:block/casino/pk_rail", "wood": "jsn_craft:block/casino/pk_wood",
+    "gold": "jsn_craft:block/casino/pk_gold", "particle": "jsn_craft:block/casino/pk_rail"}, "elements": E})
+for lang, name in (("ja_jp", "ポーカー台"), ("en_us", "Poker Table")):
+    p = f"{A}/lang/{lang}.json"; dd = json.load(open(p, encoding="utf-8")); dd["block.jsn_craft.video_poker"] = name; wj(p, dd)
+
+# ======================= 競馬の台（縦2マス） =======================
+TURF, TURF_D, TURF_L = hx("#1c5a32"), hx("#123e22"), hx("#2f8a4c")
+SILK = ["#e03030", "#3060e0", "#f0d030", "#30b050", "#f08020", "#a040d0", "#f0f0f0", "#202020"]
+def rc_side(d, im):
+    d.rectangle([0, 0, 31, 31], fill=TURF)
+    for x in range(0, 32, 4): d.line([x, 0, x, 31], fill=TURF_D)
+    d.rectangle([0, 0, 31, 31], outline=GOLD_D, width=1); d.rectangle([0, 0, 31, 2], fill=GOLD)
+tex("race", "side", rc_side)
+def rc_lower(d, im):
+    rc_side(d, im)
+    d.rectangle([3, 4, 28, 22], fill=hx("#0e2a18")); d.rectangle([3, 4, 28, 22], outline=GOLD)
+    # 馬の名前の札（ボタン）
+    for i in range(8):
+        x, y = 5 + (i % 4) * 6, 7 + (i // 4) * 7
+        d.rectangle([x, y, x + 4, y + 4], fill=hx(SILK[i])); num(d, x + 1, y, str(i + 1), hx("#101010") if i in (2, 6) else hx("#ffffff"))
+    d.rectangle([6, 25, 25, 28], fill=hx("#101010")); d.rectangle([7, 26, 24, 27], fill=GOLD_D)
+tex("race", "lower", rc_lower)
+def rc_desk(d, im):
+    d.rectangle([0, 0, 31, 31], fill=hx("#0e2a18")); d.rectangle([0, 0, 31, 31], outline=GOLD, width=2)
+    for i in range(8):
+        x = 3 + i * 3 + (i >= 4) * 2
+        d.rectangle([x, 9, x + 1, 13], fill=hx(SILK[i]))
+    d.rectangle([4, 18, 13, 24], fill=hx("#e03030")); d.rectangle([18, 18, 27, 24], fill=hx("#3060e0"))
+    d.rectangle([5, 19, 12, 20], fill=hx("#ff7070")); d.rectangle([19, 19, 26, 20], fill=hx("#70a0ff"))
+tex("race", "desk", rc_desk, flip=True)
+def rc_upper(d, im):
+    rc_side(d, im)
+    d.rectangle([2, 3, 29, 29], fill=hx("#061008")); d.rectangle([2, 3, 29, 29], outline=GOLD)
+    # オッズの表（8頭）
+    for i in range(8):
+        y = 5 + i * 3
+        d.rectangle([4, y, 5, y + 1], fill=hx(SILK[i]))
+        w = [9, 4, 12, 6, 15, 3, 7, 10][i]
+        d.rectangle([7, y, 7 + w, y + 1], fill=hx("#40e070" if i == 1 else "#2a8a4a"))
+        d.rectangle([24, y, 27, y + 1], fill=hx("#f0c040" if i in (1, 3) else "#c08020"))
+tex("race", "upper", rc_upper)
+def rc_crest(d, im):
+    d.rectangle([0, 0, 31, 31], fill=hx("#2a1a08")); d.rectangle([0, 0, 31, 31], outline=GOLD, width=2)
+    # 蹄鉄（大きく描いて縮める）
+    big = Image.new("RGBA", (128, 128), (0, 0, 0, 0)); bd = ImageDraw.Draw(big)
+    bd.ellipse([28, 14, 100, 96], fill=GOLD); bd.ellipse([46, 32, 82, 78], fill=(0, 0, 0, 0))
+    bd.rectangle([50, 60, 78, 112], fill=(0, 0, 0, 0)); bd.rectangle([28, 86, 48, 104], fill=GOLD); bd.rectangle([80, 86, 100, 104], fill=GOLD)
+    for (x, y) in ((36, 40), (92, 40), (32, 62), (96, 62)): bd.ellipse([x - 4, y - 4, x + 4, y + 4], fill=hx("#2a1a08"))
+    im.alpha_composite(big.resize((32, 32), Image.LANCZOS))
+tex("race", "crest", rc_crest)
+def rc_top(d, im): d.rectangle([0, 0, 31, 31], fill=TURF_D); d.rectangle([0, 0, 31, 31], outline=GOLD, width=2)
+tex("race", "top", rc_top)
+rt = {"side": "jsn_craft:block/race/side", "lower": "jsn_craft:block/race/lower", "desk": "jsn_craft:block/race/desk",
+      "upper": "jsn_craft:block/race/upper", "crest": "jsn_craft:block/race/crest", "top": "jsn_craft:block/race/top", "gold": "jsn_craft:block/casino/pk_gold",
+      "particle": "jsn_craft:block/race/side"}
+wj(f"{A}/models/block/race_terminal_lower.json", {"parent": "minecraft:block/block", "textures": rt, "elements": [
+    box([1, 0, 3], [15, 16, 15], "lower", s="side", u="top"),
+    box([0.5, 0, 2.5], [15.5, 1.5, 15.5], "top", u="top"),
+    box([0.5, 11, 0], [15.5, 12, 8], "desk", s="top", e="top", u="desk", dn="top",
+        rot={"angle": -22.5, "axis": "x", "origin": [8, 11, 8]}, uvs={"up": [0, 0, 16, 16]}),
+]})
+wj(f"{A}/models/block/race_terminal_upper.json", {"parent": "minecraft:block/block", "textures": rt, "elements": [
+    box([1, 0, 4], [15, 11, 15], "upper", s="side", u="top"),
+    box([0.5, 11, 3.5], [15.5, 12, 15.5], "gold"),
+    box([2.5, 12, 6], [13.5, 22, 8], "crest", s="crest", e="top", u="top", uvs={"north": [0, 0, 16, 16], "south": [0, 0, 16, 16]}),
+]})
+states_tall("race_terminal"); loot_tall("race_terminal")
+def rc_item(d):
+    d.rectangle([3, 1, 12, 14], fill=TURF); d.rectangle([4, 2, 11, 7], fill=hx("#061008"))
+    for i in range(3): d.line([5, 3 + i * 2, 5 + [4, 2, 5][i], 3 + i * 2], fill=hx(SILK[i]))
+    d.rectangle([2, 8, 13, 9], fill=GOLD); d.rectangle([5, 11, 10, 12], fill=hx("#e03030")); d.rectangle([3, 15, 12, 15], fill=TURF_D)
+item_png("race_terminal", rc_item)
+
+# ======================= ホイールのかけ台（縦2マス） =======================
+WCOL = {1: "#b0b0b0", 3: "#40c060", 5: "#4080f0", 10: "#b050e0", 20: "#f0c030"}
+WR, WR_D = hx("#a01818"), hx("#6a0e0e")
+def wh_side(d, im):
+    d.rectangle([0, 0, 31, 31], fill=WR)
+    for y in range(0, 32, 4): d.line([0, y, 31, y], fill=hx("#901414"))
+    d.rectangle([0, 0, 31, 31], outline=GOLD, width=1)
+    for y in range(4, 32, 6): d.ellipse([1, y, 3, y + 2], fill=hx("#fff0a0")); d.ellipse([28, y, 30, y + 2], fill=hx("#fff0a0"))
+tex("wheel", "t_side", wh_side)
+def wh_lower(d, im):
+    d.rectangle([0, 0, 31, 31], fill=WR); d.rectangle([0, 0, 31, 31], outline=GOLD, width=1)
+    d.rectangle([4, 4, 27, 20], fill=WR_D); d.rectangle([4, 4, 27, 20], outline=GOLD)
+    # ×の倍率の札
+    for i, v in enumerate((1, 3, 5, 10, 20)):
+        y = 6 + i * 3 - 1
+        d.rectangle([6, y, 9, y + 1], fill=hx(WCOL[v]))
+    for y in range(6, 20, 3): d.line([12, y, 24, y], fill=hx("#d8a030"))
+    d.rectangle([8, 24, 23, 28], fill=hx("#2a0a0a")); d.rectangle([10, 25, 21, 26], fill=GOLD_D)
+tex("wheel", "t_lower", wh_lower)
+def wh_desk(d, im):
+    d.rectangle([0, 0, 31, 31], fill=hx("#2a0a0a")); d.rectangle([0, 0, 31, 31], outline=GOLD, width=2)
+    for i, v in enumerate((1, 3, 5, 10, 20)):
+        x = 3 + i * 5 + (1 if i else 0)
+        d.ellipse([x, 6, x + 4, 10], fill=hx("#1a0606")); d.ellipse([x, 5, x + 4, 9], fill=hx(WCOL[v]))
+        d.point((x + 1, 6), fill=hx("#ffffff", 200))
+    for x in range(4, 28, 2): d.point((x, 16), fill=GOLD_D)
+    d.rectangle([4, 20, 27, 26], fill=hx("#101010")); num(d, 6, 21, "100", hx("#f0c040")); num(d, 19, 21, "x5", hx("#40e070"))
+tex("wheel", "t_desk", wh_desk, flip=True)
+def wh_upper(d, im):
+    d.rectangle([0, 0, 31, 31], fill=WR_D); d.rectangle([0, 0, 31, 31], outline=GOLD, width=2)
+    # 小さなホイール
+    seg = [20, 1, 3, 1, 5, 1, 3, 1, 10, 1, 3, 1, 5, 1, 3, 1, 5, 1, 10, 1, 3, 1, 5, 3, 1]
+    big = Image.new("RGBA", (256, 256), (0, 0, 0, 0)); bd = ImageDraw.Draw(big)
+    bd.ellipse([8, 8, 248, 248], fill=hx("#3a1a10"))
+    st = 360 / len(seg)
+    for i, v in enumerate(seg): bd.pieslice([18, 18, 238, 238], -90 + (i - .5) * st, -90 + (i + .5) * st, fill=hx(WCOL[v]))
+    bd.ellipse([100, 100, 156, 156], fill=hx("#f0c030"))
+    sm = big.resize((24, 24), Image.LANCZOS); im.alpha_composite(sm, (4, 5))
+    d.polygon([(14, 2), (18, 2), (16, 7)], fill=hx("#f8f8f8"))
+    for k in range(10):
+        a = k * 2 * math.pi / 10; x, y = 16 + 14 * math.cos(a), 17 + 14 * math.sin(a)
+tex("wheel", "t_upper", wh_upper)
+def wh_marquee(d, im):
+    d.rectangle([0, 0, 31, 31], fill=hx("#2a0a0a")); d.rectangle([0, 0, 31, 31], outline=GOLD, width=2)
+    for x in range(3, 30, 4): d.ellipse([x - 1, 3, x + 1, 5], fill=hx("#fff0a0" if x % 8 == 3 else "#ff8060"))
+    for x in range(3, 30, 4): d.ellipse([x - 1, 26, x + 1, 28], fill=hx("#ff8060" if x % 8 == 3 else "#fff0a0"))
+    # 「WHEEL」っぽい大きな ×20
+    num(d, 9, 12, "x20", GOLD)
+    for dx in range(2):
+        num(d, 9 + dx, 12, "x20", GOLD)
+tex("wheel", "t_marquee", wh_marquee)
+def wh_top(d, im): d.rectangle([0, 0, 31, 31], fill=WR_D); d.rectangle([0, 0, 31, 31], outline=GOLD, width=2)
+tex("wheel", "t_top", wh_top)
+wt = {"side": "jsn_craft:block/wheel/t_side", "lower": "jsn_craft:block/wheel/t_lower", "desk": "jsn_craft:block/wheel/t_desk",
+      "upper": "jsn_craft:block/wheel/t_upper", "marquee": "jsn_craft:block/wheel/t_marquee", "top": "jsn_craft:block/wheel/t_top",
+      "gold": "jsn_craft:block/casino/pk_gold", "particle": "jsn_craft:block/wheel/t_side"}
+wj(f"{A}/models/block/wheel_terminal_lower.json", {"parent": "minecraft:block/block", "textures": wt, "elements": [
+    box([1, 0, 3], [15, 16, 15], "lower", s="side", u="top"),
+    box([0.5, 0, 2.5], [15.5, 1.5, 15.5], "top"),
+    box([0.5, 11, 0], [15.5, 12, 8], "desk", s="top", e="top", u="desk", dn="top",
+        rot={"angle": -22.5, "axis": "x", "origin": [8, 11, 8]}, uvs={"up": [0, 0, 16, 16]}),
+]})
+wj(f"{A}/models/block/wheel_terminal_upper.json", {"parent": "minecraft:block/block", "textures": wt, "elements": [
+    box([1, 0, 4], [15, 12, 15], "upper", s="side", u="top"),
+    box([0.5, 12, 3.5], [15.5, 13, 15.5], "gold"),
+    box([1.5, 13, 6], [14.5, 20, 8], "marquee", s="marquee", e="top", u="top", uvs={"north": [0, 0, 16, 16], "south": [0, 0, 16, 16]}),
+]})
+states_tall("wheel_terminal"); loot_tall("wheel_terminal")
+def wh_item(d):
+    d.rectangle([3, 1, 12, 14], fill=WR); d.ellipse([4, 2, 11, 8], fill=hx("#f0c030")); d.ellipse([5, 3, 10, 7], fill=hx("#4080f0"))
+    d.point((7, 5), fill=GOLD); d.rectangle([2, 9, 13, 10], fill=GOLD)
+    for i, v in enumerate((1, 3, 5, 10)): d.point((4 + i * 2, 12), fill=hx(WCOL[v]))
+    d.rectangle([3, 15, 12, 15], fill=WR_D)
+item_png("wheel_terminal", wh_item)
+print("tables ok")

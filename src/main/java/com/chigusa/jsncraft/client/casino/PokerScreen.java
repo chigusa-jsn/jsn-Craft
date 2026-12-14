@@ -123,7 +123,7 @@ public class PokerScreen extends Screen {
     public void render(GuiGraphics g, int mx, int my, float pt) {
         renderTransparentBackground(g);
         CasinoUi.panel(g, left, top, W, H);
-        g.drawCenteredString(font, "§6§l♣ ビデオポーカー ♦", left + W / 2, top + 10, 0xFFFFFF);
+        g.drawCenteredString(font, "§6§l♣ ポーカー台 ♦", left + W / 2, top + 10, 0xFFFFFF);
         g.drawCenteredString(font, "§7ジャックス・オア・ベター（J以上のワンペアから）", left + W / 2, top + 22, 0xFFFFFF);
 
         int y = top + 60;

@@ -1,3 +1,6 @@
 {
-  "parent": "jsn_craft:block/race_terminal"
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "jsn_craft:item/race_terminal"
+  }
 }

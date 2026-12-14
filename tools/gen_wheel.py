@@ -168,3 +168,6 @@ wj(pk, dd)
 for lang, name in (("ja_jp", "チンチロ対戦の卓"), ("en_us", "Chinchiro Table")):
     p = f"{A}/lang/{lang}.json"; dd = json.load(open(p, encoding="utf-8")); dd["block.jsn_craft.chinchiro_versus"] = name; wj(p, dd)
 print("chinchiro ok")
+
+# 作り直した台の見た目で上書きする
+exec(open(os.path.join(os.path.dirname(__file__), "gen_casino_tables.py"), encoding="utf-8").read())

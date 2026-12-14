@@ -1,18 +1,33 @@
 {
   "variants": {
-    "facing=north": {
-      "model": "jsn_craft:block/race_terminal"
+    "facing=north,half=lower": {
+      "model": "jsn_craft:block/race_terminal_lower"
     },
-    "facing=east": {
-      "model": "jsn_craft:block/race_terminal",
+    "facing=east,half=lower": {
+      "model": "jsn_craft:block/race_terminal_lower",
       "y": 90
     },
-    "facing=south": {
-      "model": "jsn_craft:block/race_terminal",
+    "facing=south,half=lower": {
+      "model": "jsn_craft:block/race_terminal_lower",
       "y": 180
     },
-    "facing=west": {
-      "model": "jsn_craft:block/race_terminal",
+    "facing=west,half=lower": {
+      "model": "jsn_craft:block/race_terminal_lower",
+      "y": 270
+    },
+    "facing=north,half=upper": {
+      "model": "jsn_craft:block/race_terminal_upper"
+    },
+    "facing=east,half=upper": {
+      "model": "jsn_craft:block/race_terminal_upper",
+      "y": 90
+    },
+    "facing=south,half=upper": {
+      "model": "jsn_craft:block/race_terminal_upper",
+      "y": 180
+    },
+    "facing=west,half=upper": {
+      "model": "jsn_craft:block/race_terminal_upper",
       "y": 270
     }
   }
