@@ -6,7 +6,16 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "jsn_craft:bulletin_board"
+          "name": "jsn_craft:bulletin_board",
+          "conditions": [
+            {
+              "condition": "minecraft:block_state_property",
+              "block": "jsn_craft:bulletin_board",
+              "properties": {
+                "part": "0"
+              }
+            }
+          ]
         }
       ],
       "conditions": [

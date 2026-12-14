@@ -6,7 +6,16 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "jsn_craft:card_machine"
+          "name": "jsn_craft:card_machine",
+          "conditions": [
+            {
+              "condition": "minecraft:block_state_property",
+              "block": "jsn_craft:card_machine",
+              "properties": {
+                "half": "lower"
+              }
+            }
+          ]
         }
       ],
       "conditions": [

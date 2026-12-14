@@ -192,6 +192,29 @@ b.chochin(4, 5, 8, "white"); b.chochin(12, 5, 6, "white")
 b.set(2, 1, 0, F("bonsai")); b.set(14, 1, 0, F("bonsai")); b.stone_lantern(4, 1); b.stone_lantern(12, 1)
 b.save("house_large", "民家（大）", "2階建ての大きな和風の家（17×16）。こたつ・台所・2階に布団3つ")
 
+# ---- 民家（大）の色違い：壁・柱・屋根の色だけ替える ----
+def recolor(src, wall, pillar, roof, beam_log):
+    out = {}
+    for k, v in src.items():
+        n, _, props = v.partition("[")
+        props = "[" + props if props else ""
+        if n == "minecraft:white_concrete": n = M(wall)
+        elif n == "minecraft:dark_oak_log": n = M(pillar)
+        elif n == "minecraft:stripped_dark_oak_log": n = M(beam_log)
+        elif n == "minecraft:deepslate_tile_stairs": n = M(roof + "_stairs")
+        elif n == "minecraft:deepslate_tile_slab": n = M(roof + "_slab")
+        out[k] = n + props
+    return out
+BASE = dict(b.B)
+for (vid, name, desc, wall, pillar, roof, beam_log) in (
+        ("house_large_earth", "民家（大）土壁", "土壁と茶色い瓦の2階建ての家（17×16）", "white_terracotta", "spruce_log", "mud_brick", "stripped_spruce_log"),
+        ("house_large_dark", "民家（大）焼杉", "黒い焼杉の板壁の2階建ての家（17×16）", "black_terracotta", "stripped_dark_oak_log", "deepslate_tile", "stripped_spruce_log"),
+        ("house_large_blue", "民家（大）青瓦", "白壁に青い瓦の2階建ての家（17×16）", "white_concrete", "dark_oak_log", "dark_prismarine", "stripped_dark_oak_log"),
+        ("house_large_red", "民家（大）赤壁", "紅殻（べんがら）色の壁の2階建ての家（17×16）", "terracotta", "dark_oak_log", "deepslate_tile", "stripped_dark_oak_log")):
+    b.B = recolor(BASE, wall, pillar, roof, beam_log)
+    b.save(vid, name, desc)
+b.B = BASE
+
 # =====================================================================  名所
 # ---- 神社 ----
 b = Build(23, 18, 34, 51); b.ground()

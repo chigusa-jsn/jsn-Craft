@@ -142,28 +142,8 @@ if "card_binder" not in ent["slots"]: ent["slots"].append("card_binder")
 wj(p, ent)
 wj(f"{R}/data/curios/tags/item/card_binder.json", {"values": ["jsn_craft:card_binder"]})
 
-# カードマシン（ブロック）
-def tex(name, draw):
-    im = Image.new("RGBA", (32, 32), (0, 0, 0, 0)); dd = ImageDraw.Draw(im); dd.im_pixels = im.load(); draw(dd); save(im, f"{A}/textures/block/gacha/{name}.png")
-def cm_front(d):
-    d.rectangle([0, 0, 31, 31], fill=hx("#2a3a8a")); d.rectangle([0, 0, 31, 2], fill=hx("#5a7af0"))
-    d.rectangle([3, 4, 28, 9], fill=hx("#f0f0ff")); pixfont.draw(d.im_pixels, 16, 4, "CARDS", hx("#2a3a8a"))
-    for i, c in enumerate(FR):
-        x = 3 + (i % 3) * 9; y = 12 + (i // 3) * 9
-        d.rectangle([x, y, x + 6, y + 7], fill=hx(c)); d.rectangle([x + 1, y + 1, x + 5, y + 6], fill=hx("#20202a"))
-    d.rectangle([22, 21, 28, 24], fill=hx("#f0d040")); d.rectangle([4, 27, 27, 30], fill=hx("#101020"))
-def cm_side(d):
-    d.rectangle([0, 0, 31, 31], fill=hx("#2a3a8a")); d.rectangle([0, 0, 31, 31], outline=hx("#5a7af0"), width=2)
-tex("card_front", cm_front); tex("card_side", cm_side)
-def face(t): return {"texture": "#" + t, "uv": [0, 0, 16, 16]}
-wj(f"{A}/models/block/card_machine.json", {"parent": "minecraft:block/block", "textures": {"front": "jsn_craft:block/gacha/card_front", "side": "jsn_craft:block/gacha/card_side",
-    "particle": "jsn_craft:block/gacha/card_side"}, "elements": [{"from": [1, 0, 2], "to": [15, 16, 15], "faces": {"north": face("front"), "south": face("side"),
-    "east": face("side"), "west": face("side"), "up": face("side"), "down": face("side")}}]})
-wj(f"{A}/blockstates/card_machine.json", {"variants": {f"facing={f}": ({"model": "jsn_craft:block/card_machine"} | ({"y": y} if y else {}))
-                                                       for f, y in (("north", 0), ("east", 90), ("south", 180), ("west", 270))}})
-wj(f"{A}/models/item/card_machine.json", {"parent": "jsn_craft:block/card_machine"})
-wj(f"{D}/loot_table/blocks/card_machine.json", {"type": "minecraft:block", "pools": [{"rolls": 1, "entries": [{"type": "minecraft:item", "name": "jsn_craft:card_machine"}],
-                                                                                    "conditions": [{"condition": "minecraft:survives_explosion"}]}]})
+# カードマシン（ブロック・縦2マス）は gen_card_machine.py
+exec(open(os.path.join(os.path.dirname(__file__), "gen_card_machine.py"), encoding="utf-8").read())
 wj(f"{D}/recipe/card_machine.json", {"type": "minecraft:crafting_shaped", "category": "misc", "pattern": ["PPP", "BCB", "III"],
     "key": {"P": {"item": "minecraft:paper"}, "B": {"item": "minecraft:blue_dye"}, "C": {"item": "minecraft:chest"}, "I": {"item": "minecraft:iron_ingot"}},
     "result": {"id": "jsn_craft:card_machine", "count": 1}})

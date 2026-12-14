@@ -18,7 +18,7 @@ import java.util.function.Consumer;
 
 /** カード：カードマシン・カード・装備用バインダー・アルバム */
 public final class ModCards {
-    public static final DeferredBlock<CasinoBlock> CARD_MACHINE = ModCooking.BLOCKS.register("card_machine", () -> new CasinoBlock(
+    public static final DeferredBlock<com.chigusa.jsncraft.casino.TallCasinoBlock> CARD_MACHINE = ModCooking.BLOCKS.register("card_machine", () -> new com.chigusa.jsncraft.casino.TallCasinoBlock(
             BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLUE).strength(2.5F).sound(SoundType.METAL).lightLevel(s -> 6).noOcclusion(), CasinoGame.CARD));
     public static final DeferredItem<BlockItem> CARD_MACHINE_ITEM = ModEntities.ITEMS.registerSimpleBlockItem(CARD_MACHINE);
     public static final DeferredItem<CardItem> CARD = ModEntities.ITEMS.register("card", () -> new CardItem(new Item.Properties()));

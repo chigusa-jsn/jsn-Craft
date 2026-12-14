@@ -1,18 +1,33 @@
 {
   "variants": {
-    "facing=north": {
-      "model": "jsn_craft:block/card_machine"
+    "facing=north,half=lower": {
+      "model": "jsn_craft:block/card_machine_lower"
     },
-    "facing=east": {
-      "model": "jsn_craft:block/card_machine",
+    "facing=north,half=upper": {
+      "model": "jsn_craft:block/card_machine_upper"
+    },
+    "facing=east,half=lower": {
+      "model": "jsn_craft:block/card_machine_lower",
       "y": 90
     },
-    "facing=south": {
-      "model": "jsn_craft:block/card_machine",
+    "facing=east,half=upper": {
+      "model": "jsn_craft:block/card_machine_upper",
+      "y": 90
+    },
+    "facing=south,half=lower": {
+      "model": "jsn_craft:block/card_machine_lower",
       "y": 180
     },
-    "facing=west": {
-      "model": "jsn_craft:block/card_machine",
+    "facing=south,half=upper": {
+      "model": "jsn_craft:block/card_machine_upper",
+      "y": 180
+    },
+    "facing=west,half=lower": {
+      "model": "jsn_craft:block/card_machine_lower",
+      "y": 270
+    },
+    "facing=west,half=upper": {
+      "model": "jsn_craft:block/card_machine_upper",
       "y": 270
     }
   }

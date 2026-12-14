@@ -1,3 +1,6 @@
 {
-  "parent": "jsn_craft:block/card_machine"
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "jsn_craft:item/card_machine"
+  }
 }

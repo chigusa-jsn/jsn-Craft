@@ -110,65 +110,89 @@
       "predicate": {
         "jsn_craft:house": 18
       },
-      "model": "jsn_craft:item/house/ryugu_house_small"
+      "model": "jsn_craft:item/house/house_large_earth"
     },
     {
       "predicate": {
         "jsn_craft:house": 19
       },
-      "model": "jsn_craft:item/house/ryugu_house_large"
+      "model": "jsn_craft:item/house/house_large_dark"
     },
     {
       "predicate": {
         "jsn_craft:house": 20
       },
-      "model": "jsn_craft:item/house/ryugu_pavilion"
+      "model": "jsn_craft:item/house/house_large_blue"
     },
     {
       "predicate": {
         "jsn_craft:house": 21
       },
-      "model": "jsn_craft:item/house/cabin"
+      "model": "jsn_craft:item/house/house_large_red"
     },
     {
       "predicate": {
         "jsn_craft:house": 22
       },
-      "model": "jsn_craft:item/house/brick"
+      "model": "jsn_craft:item/house/ryugu_house_small"
     },
     {
       "predicate": {
         "jsn_craft:house": 23
       },
-      "model": "jsn_craft:item/house/wood"
+      "model": "jsn_craft:item/house/ryugu_house_large"
     },
     {
       "predicate": {
         "jsn_craft:house": 24
       },
-      "model": "jsn_craft:item/house/road_straight"
+      "model": "jsn_craft:item/house/ryugu_pavilion"
     },
     {
       "predicate": {
         "jsn_craft:house": 25
       },
-      "model": "jsn_craft:item/house/road_corner"
+      "model": "jsn_craft:item/house/cabin"
     },
     {
       "predicate": {
         "jsn_craft:house": 26
       },
-      "model": "jsn_craft:item/house/road_t"
+      "model": "jsn_craft:item/house/brick"
     },
     {
       "predicate": {
         "jsn_craft:house": 27
       },
-      "model": "jsn_craft:item/house/road_cross"
+      "model": "jsn_craft:item/house/wood"
     },
     {
       "predicate": {
         "jsn_craft:house": 28
+      },
+      "model": "jsn_craft:item/house/road_straight"
+    },
+    {
+      "predicate": {
+        "jsn_craft:house": 29
+      },
+      "model": "jsn_craft:item/house/road_corner"
+    },
+    {
+      "predicate": {
+        "jsn_craft:house": 30
+      },
+      "model": "jsn_craft:item/house/road_t"
+    },
+    {
+      "predicate": {
+        "jsn_craft:house": 31
+      },
+      "model": "jsn_craft:item/house/road_cross"
+    },
+    {
+      "predicate": {
+        "jsn_craft:house": 32
       },
       "model": "jsn_craft:item/house/road_plaza"
     }

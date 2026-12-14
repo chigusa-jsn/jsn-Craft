@@ -1,7 +1,7 @@
 {
   "parent": "minecraft:block/block",
   "textures": {
-    "front": "jsn_craft:block/bulletin/front",
+    "front": "jsn_craft:block/bulletin/front_3",
     "back": "jsn_craft:block/bulletin/back",
     "side": "jsn_craft:block/bulletin/side",
     "particle": "jsn_craft:block/bulletin/side"
@@ -10,7 +10,7 @@
     {
       "from": [
         0,
-        4,
+        0,
         6
       ],
       "to": [
@@ -77,82 +77,14 @@
     },
     {
       "from": [
-        1,
         0,
-        7
+        16,
+        4
       ],
       "to": [
-        3,
-        4,
-        9
-      ],
-      "faces": {
-        "north": {
-          "texture": "#side",
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ]
-        },
-        "south": {
-          "texture": "#side",
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ]
-        },
-        "east": {
-          "texture": "#side",
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ]
-        },
-        "west": {
-          "texture": "#side",
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ]
-        },
-        "up": {
-          "texture": "#side",
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ]
-        },
-        "down": {
-          "texture": "#side",
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ]
-        }
-      }
-    },
-    {
-      "from": [
-        13,
-        0,
-        7
-      ],
-      "to": [
-        15,
-        4,
-        9
+        16,
+        17,
+        12
       ],
       "faces": {
         "north": {

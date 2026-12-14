@@ -256,7 +256,8 @@ public final class Houses {
         // 2マスのもの（扉・ベッド・ふすまや柱時計などの背の高い家具・布団）は、最後にまとめて、形を直さずに置く
         boolean multi = s0.getBlock() instanceof DoorBlock || s0.getBlock() instanceof BedBlock
                 || s0.hasProperty(net.minecraft.world.level.block.state.properties.BlockStateProperties.DOUBLE_BLOCK_HALF)
-                || s0.hasProperty(net.minecraft.world.level.block.state.properties.BlockStateProperties.BED_PART);
+                || s0.hasProperty(net.minecraft.world.level.block.state.properties.BlockStateProperties.BED_PART)
+                || s0.getBlock() instanceof com.chigusa.jsncraft.bulletin.BulletinBlock;
         int want = s0.isAir() ? 0 : multi ? 2 : 1;
         if (want != t.pass) return false;
         BlockPos w = b.world(t.origin, t.rot, x, t.y, z);
