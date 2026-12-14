@@ -40,7 +40,6 @@ def face(t): return {"texture": "#" + t, "uv": [0, 0, 16, 16]}
 for half, fr in (("lower", "card_lower"), ("upper", "card_upper")):
     els = [{"from": [1, 0, 2], "to": [15, 16 if half == "lower" else 15, 15],
             "faces": {"north": face("front"), "south": face("side"), "east": face("side"), "west": face("side"), "up": face("top"), "down": face("side")}}]
-    if half == "lower": els.append({"from": [2, 13, 0.5], "to": [14, 15, 2], "faces": {f: face("side") for f in ("north", "south", "east", "west", "up", "down")}})
     if half == "upper": els.append({"from": [0, 14, 1], "to": [16, 16, 16], "faces": {f: face("top" if f in ("up", "down") else "side") for f in ("north", "south", "east", "west", "up", "down")}})
     wj(f"{A}/models/block/card_machine_{half}.json", {"parent": "minecraft:block/block",
         "textures": {"front": f"jsn_craft:block/gacha/{fr}", "side": "jsn_craft:block/gacha/card_side", "top": "jsn_craft:block/gacha/card_top", "particle": "jsn_craft:block/gacha/card_side"},
