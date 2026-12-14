@@ -27,7 +27,7 @@ public final class MiniGames {
         switch (game) {
             case LOTTERY -> Lottery.act(p, act.pos(), d);
             case HIGHLOW -> HighLow.act(p, d);
-            case CRANE -> Crane.act(p, d);
+            case CRANE -> Crane.act(p, act.pos(), d);
             default -> {}
         }
     }
@@ -36,7 +36,7 @@ public final class MiniGames {
     public static void open(ServerPlayer p, CasinoGame game, BlockPos pos) {
         switch (game) {
             case HIGHLOW -> HighLow.open(p);
-            case CRANE -> Crane.open(p);
+            case CRANE -> Crane.open(p, pos);
             case HOLDEM, MAHJONG -> {
                 if (p.level().getBlockEntity(pos) instanceof com.chigusa.jsncraft.casino.table.CardTable t) send(p, game, t.view(p));
             }

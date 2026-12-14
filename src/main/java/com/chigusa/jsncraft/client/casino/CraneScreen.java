@@ -67,11 +67,16 @@ public class CraneScreen extends MiniGameScreen {
         act("pay");
     }
 
+    private static net.minecraft.core.HolderLookup.Provider reg() {
+        return net.minecraft.client.Minecraft.getInstance().level.registryAccess();
+    }
+
     private static List<P> read(ListTag l) {
         List<P> out = new ArrayList<>();
         for (Tag t : l) {
             CompoundTag c = (CompoundTag) t;
-            out.add(new P(c.getString("id"), c.getInt("tier"), c.getDouble("x"), c.getDouble("y"), FigureItem.of(c.getString("id"))));
+            ItemStack st = c.contains("item") ? ItemStack.parseOptional(reg(), c.getCompound("item")) : FigureItem.of(c.getString("id"));
+            out.add(new P(c.getString("id"), c.getInt("tier"), c.getDouble("x"), c.getDouble("y"), st));
         }
         return out;
     }
@@ -228,9 +233,9 @@ public class CraneScreen extends MiniGameScreen {
                 switch (o) {
                     case "win", "lucky" -> {
                         int tier = result.getInt("tier");
-                        gotStack = FigureItem.of(result.getString("prize"));
+                        gotStack = ItemStack.parseOptional(reg(), result.getCompound("prize"));
                         gotAt = ticks;
-                        message = (o.equals("lucky") ? "§d§lラッキー！ " : "§a§lゲット！ ") + "§f" + GachaPool.RARITY[tier] + " のフィギュア";
+                        message = (o.equals("lucky") ? "§d§lラッキー！ " : "§a§lゲット！ ") + "§f" + gotStack.getHoverName().getString();
                         CasinoUi.sound(tier >= 3 ? SoundEvents.UI_TOAST_CHALLENGE_COMPLETE : SoundEvents.PLAYER_LEVELUP, 1.2F);
                     }
                     case "slip" -> message = "§eつかんだけど、すべっちゃった…";

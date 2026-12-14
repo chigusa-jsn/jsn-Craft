@@ -32,8 +32,9 @@ public final class Crane {
     static final double[] BASE = {0.40, 0.30, 0.20, 0.10, 0.05};
 
     static final class Prize {
-        String id;
-        int tier;
+        String id = "";
+        int tier, slot = -1;   // slot：台の在庫の何番目か（-1 はフィギュア）
+        ItemStack stack = ItemStack.EMPTY;
         double x, y;
     }
 
@@ -43,20 +44,63 @@ public final class Crane {
     }
 
     private static final Map<UUID, Field> FIELDS = new ConcurrentHashMap<>();
+    private static final java.util.Set<UUID> PAID = ConcurrentHashMap.newKeySet();
 
-    static void open(ServerPlayer p) {
-        Field f = field(p);
+    static void open(ServerPlayer p, net.minecraft.core.BlockPos pos) {
+        Field f = field(p, pos);
         CompoundTag d = new CompoundTag();
         d.putString("ev", "open");
-        d.put("field", save(f));
-        d.putBoolean("paid", f.paid);
+        d.put("field", save(f, p));
+        d.putBoolean("paid", PAID.contains(p.getUUID()));
         MiniGames.send(p, CasinoGame.CRANE, d);
     }
 
-    static Field field(ServerPlayer p) {
+    static CraneBlockEntity stock(ServerPlayer p, net.minecraft.core.BlockPos pos) {
+        return p.level().getBlockEntity(pos) instanceof CraneBlockEntity be && be.stocked() ? be : null;
+    }
+
+    /** 在庫があればその台の箱（みんな共通）、なければその人用のフィギュアの箱 */
+    static Field field(ServerPlayer p, net.minecraft.core.BlockPos pos) {
+        CraneBlockEntity be = stock(p, pos);
+        if (be != null) {
+            if (be.field == null) be.field = new Field();
+            sync(p, be);
+            return be.field;
+        }
         Field f = FIELDS.computeIfAbsent(p.getUUID(), u -> new Field());
         while (f.prizes.size() < COUNT) f.prizes.add(newPrize(p, f));
         return f;
+    }
+
+    /** 在庫と箱の中をそろえる：なくなった・入れかわった景品は消して、空いた分を在庫から並べる */
+    static void sync(ServerPlayer p, CraneBlockEntity be) {
+        Field f = be.field;
+        f.prizes.removeIf(z -> z.slot < 0 || !ItemStack.matches(be.items.getItem(z.slot), z.stack));
+        java.util.Set<Integer> shown = new java.util.HashSet<>();
+        for (Prize z : f.prizes) shown.add(z.slot);
+        java.util.List<Integer> free = new java.util.ArrayList<>();
+        for (int i = 0; i < be.items.getContainerSize(); i++) if (!be.items.getItem(i).isEmpty() && !shown.contains(i)) free.add(i);
+        java.util.Collections.shuffle(free, new java.util.Random(p.getRandom().nextLong()));
+        for (int i : free) {
+            if (f.prizes.size() >= COUNT) break;
+            Prize z = new Prize();
+            z.slot = i;
+            z.stack = be.items.getItem(i).copy();
+            z.tier = Math.min(4, z.stack.getRarity().ordinal());
+            place(p, f, z);
+            f.prizes.add(z);
+        }
+    }
+
+    private static void place(ServerPlayer p, Field f, Prize z) {
+        RandomSource r = p.getRandom();
+        for (int tries = 0; tries < 40; tries++) {
+            z.x = 34 + r.nextDouble() * (FW - 46);
+            z.y = 12 + r.nextDouble() * (FH - 24);
+            boolean ok = true;
+            for (Prize o : f.prizes) if (Math.hypot(o.x - z.x, o.y - z.y) < 17) ok = false;
+            if (ok) break;
+        }
     }
 
     private static Prize newPrize(ServerPlayer p, Field f) {
@@ -67,21 +111,17 @@ public final class Crane {
         ItemStack s = pool.roll(r, z.tier);
         String id = FigureItem.entityId(s);
         z.id = id.isEmpty() ? "minecraft:pig" : id;
-        for (int tries = 0; tries < 40; tries++) {
-            z.x = 34 + r.nextDouble() * (FW - 46);
-            z.y = 12 + r.nextDouble() * (FH - 24);
-            boolean ok = true;
-            for (Prize o : f.prizes) if (Math.hypot(o.x - z.x, o.y - z.y) < 17) ok = false;
-            if (ok) break;
-        }
+        z.stack = FigureItem.of(z.id);
+        place(p, f, z);
         return z;
     }
 
-    static ListTag save(Field f) {
+    static ListTag save(Field f, ServerPlayer p) {
         ListTag l = new ListTag();
         for (Prize z : f.prizes) {
             CompoundTag t = new CompoundTag();
             t.putString("id", z.id);
+            if (!z.stack.isEmpty()) t.put("item", z.stack.save(p.registryAccess()));
             t.putInt("tier", z.tier);
             t.putDouble("x", z.x);
             t.putDouble("y", z.y);
@@ -95,24 +135,23 @@ public final class Crane {
     }
 
     /** d: op = "pay" / "drop"(x, y) */
-    static void act(ServerPlayer p, CompoundTag d) {
-        Field f = field(p);
+    static void act(ServerPlayer p, net.minecraft.core.BlockPos pos, CompoundTag d) {
+        Field f = field(p, pos);
         String op = d.getString("op");
         CompoundTag out = new CompoundTag();
         if (op.equals("pay")) {
-            if (f.paid) return;
+            if (PAID.contains(p.getUUID())) return;
             if (!Chips.take(p, PRICE)) {
                 out.putString("ev", "noChips");
                 MiniGames.send(p, CasinoGame.CRANE, out);
                 return;
             }
-            f.paid = true;
+            PAID.add(p.getUUID());
             out.putString("ev", "paid");
             MiniGames.send(p, CasinoGame.CRANE, out);
             return;
         }
-        if (!op.equals("drop") || !f.paid) return;
-        f.paid = false;
+        if (!op.equals("drop") || !PAID.remove(p.getUUID())) return;
         double x = Math.max(0, Math.min(FW, d.getDouble("x"))), y = Math.max(0, Math.min(FH, d.getDouble("y")));
         RandomSource r = p.getRandom();
         // いちばん近い景品
@@ -154,20 +193,30 @@ public final class Crane {
             best.x = Math.max(6, Math.min(FW - 6, best.x));
             best.y = Math.max(6, Math.min(FH - 6, best.y));
             if (outcome.equals("win") || outcome.equals("lucky")) {
-                ItemStack prize = FigureItem.of(best.id);
-                if (!p.getInventory().add(prize)) p.drop(prize, false);
-                out.putString("prize", best.id);
+                CraneBlockEntity be = best.slot >= 0 ? stock(p, pos) : null;
+                ItemStack prize;
+                if (best.slot >= 0) {
+                    // 在庫の景品：取られたら在庫から減る
+                    prize = be == null ? ItemStack.EMPTY : be.items.getItem(best.slot).copy();
+                    if (be != null) be.items.setItem(best.slot, ItemStack.EMPTY);
+                } else prize = FigureItem.of(best.id);
+                out.put("prize", (prize.isEmpty() ? best.stack : prize).save(p.registryAccess()));
                 out.putInt("tier", best.tier);
+                if (!prize.isEmpty()) {
+                    String name = prize.getHoverName().getString();
+                    if (best.tier >= 3 || best.slot >= 0 && best.tier >= 2) p.server.getPlayerList().broadcastSystemMessage(Component.literal(
+                            "§d§l🧸 " + p.getName().getString() + " がクレーンゲームで " + name + " をゲット！"), false);
+                    if (!p.getInventory().add(prize)) p.drop(prize, false);
+                }
                 f.prizes.remove(best);
                 won = PRICE * (best.tier + 3L);   // 経験値の計算用（チップは出ない）
-                if (best.tier >= 3) p.server.getPlayerList().broadcastSystemMessage(Component.literal(
-                        "§d§l🧸 " + p.getName().getString() + " がクレーンゲームで " + GachaPool.RARITY[best.tier] + " のフィギュアをゲット！"), false);
-                f.prizes.add(newPrize(p, f));
+                if (best.slot < 0) f.prizes.add(newPrize(p, f));
+                else if (be != null) sync(p, be);
             }
         }
         CasinoLuck.played(p, PRICE, outcome.equals("win") || outcome.equals("lucky") ? won : 0);
         out.putString("outcome", outcome);
-        out.put("field", save(f));
+        out.put("field", save(field(p, pos), p));
         MiniGames.send(p, CasinoGame.CRANE, out);
     }
 
