@@ -83,9 +83,19 @@ public final class GuardEvents {
         if (!(event.getEntity() instanceof ServerPlayer p) || !event.getBlocked()) return;
         SkillDefinition counter = SkillService.passive(p, "guard_counter");
         if (counter == null || !(event.getDamageSource().getEntity() instanceof LivingEntity attacker) || attacker == p) return;
+        // トゲ（ガーディアンなど）の反射や、反撃中の反撃にはやり返さない（無限ループ防止）
+        if (COUNTERING.get() || event.getDamageSource().is(net.minecraft.world.damagesource.DamageTypes.THORNS)) return;
         float dmg = event.getBlockedDamage() * (float) counter.power() + AxeSkills.atk(p) * 0.5F;
-        if (dmg > 0) SkillEffects.hit(p, attacker, dmg);
+        if (dmg <= 0) return;
+        COUNTERING.set(true);
+        try {
+            SkillEffects.hit(p, attacker, dmg);
+        } finally {
+            COUNTERING.set(false);
+        }
     }
+
+    private static final ThreadLocal<Boolean> COUNTERING = ThreadLocal.withInitial(() -> false);
 
     /** 不動：ノックバックしない */
     @SubscribeEvent
