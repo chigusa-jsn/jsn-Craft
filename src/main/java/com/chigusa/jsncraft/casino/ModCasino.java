@@ -49,6 +49,9 @@ public final class ModCasino {
     public static final DeferredBlock<CasinoBlock> HIGHLOW = block("highlow_table", CasinoGame.HIGHLOW);
     public static final DeferredItem<BlockItem> HIGHLOW_ITEM = ModEntities.ITEMS.registerSimpleBlockItem(HIGHLOW);
 
+    public static final DeferredBlock<TallCasinoBlock> CRANE = tall("crane_game", CasinoGame.CRANE);
+    public static final DeferredItem<BlockItem> CRANE_ITEM = ModEntities.ITEMS.registerSimpleBlockItem(CRANE);
+
     private static DeferredBlock<CasinoBlock> block(String id, CasinoGame game) {
         return ModCooking.BLOCKS.register(id, () -> new CasinoBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED)
                 .strength(2.5F).sound(SoundType.METAL).lightLevel(s -> 6).noOcclusion(), game));

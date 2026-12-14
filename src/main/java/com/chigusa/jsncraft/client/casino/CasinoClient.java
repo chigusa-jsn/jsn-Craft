@@ -29,6 +29,7 @@ public final class CasinoClient {
             case CARD -> new com.chigusa.jsncraft.client.card.CardMachineScreen(p.pos());
             case LOTTERY -> new LotteryScreen(p.pos());
             case HIGHLOW -> new HighLowScreen(p.pos());
+            case CRANE -> new CraneScreen(p.pos());
         });
     }
 

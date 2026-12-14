@@ -352,3 +352,85 @@ simple_block("highlow_table", E, {"felt": "jsn_craft:block/casino/hl_felt", "rai
              {"pattern": ["GWG", "PBP", " P "], "key": {"G": {"item": "minecraft:gold_ingot"}, "W": {"item": "minecraft:blue_carpet"},
                                                        "P": {"tag": "minecraft:planks"}, "B": {"item": "minecraft:paper"}}})
 print("lottery/highlow ok")
+
+# ======================= クレーンゲーム（縦2マス） =======================
+PINK, PINK_D, PURP = hx("#e868a8"), hx("#b04080"), hx("#6a3aa0")
+def cr_side(d, im):
+    d.rectangle([0, 0, 31, 31], fill=PINK)
+    for y in range(0, 32, 4): d.line([0, y, 31, y], fill=hx("#dc5c9c"))
+    d.rectangle([0, 0, 31, 31], outline=hx("#f8f0a0"), width=1)
+    for y in range(3, 32, 6): d.ellipse([1, y, 3, y + 2], fill=hx("#fff0a0")); d.ellipse([28, y, 30, y + 2], fill=hx("#a0f0ff"))
+tex("crane", "side", cr_side)
+def cr_lower(d, im):
+    d.rectangle([0, 0, 31, 31], fill=PINK); d.rectangle([0, 0, 31, 31], outline=hx("#f8f0a0"))
+    d.rectangle([3, 4, 14, 18], fill=hx("#201018")); d.rectangle([3, 4, 14, 18], outline=hx("#f0c030"))   # 景品の取り出し口
+    d.rectangle([5, 14, 12, 17], fill=hx("#3a2030"))
+    d.rectangle([18, 6, 28, 12], fill=hx("#101010")); d.rectangle([19, 7, 27, 8], fill=hx("#40e070"))   # コイン
+    d.rectangle([21, 14, 25, 17], fill=hx("#303030")); d.rectangle([22, 15, 24, 16], fill=hx("#f0c030"))
+    for x in range(2, 30, 4): d.rectangle([x, 24, x + 1, 27], fill=hx("#fff0a0") if x % 8 == 2 else hx("#a0f0ff"))
+tex("crane", "lower", cr_lower)
+def cr_desk(d, im):
+    d.rectangle([0, 0, 31, 31], fill=PURP); d.rectangle([0, 0, 31, 31], outline=hx("#f0c030"), width=2)
+    d.ellipse([6, 9, 14, 17], fill=hx("#701010")); d.ellipse([6, 8, 14, 16], fill=hx("#e04040"))
+    d.ellipse([18, 9, 26, 17], fill=hx("#102070")); d.ellipse([18, 8, 26, 16], fill=hx("#4070e0"))
+    d.polygon([(8, 12), (12, 10), (12, 14)], fill=hx("#ffffff")) if False else d.polygon([(12, 12), (8, 10), (8, 14)], fill=hx("#ffffff"))
+    d.polygon([(22, 9), (19, 14), (25, 14)], fill=hx("#ffffff"))
+tex("crane", "desk", cr_desk, flip=True)
+def cr_glass(d, im):
+    big = Image.new("RGBA", (128, 128), (0, 0, 0, 0)); bd = ImageDraw.Draw(big)
+    bd.rectangle([0, 0, 127, 127], fill=hx("#f6d8e6"))
+    for (x, y) in ((0, 64), (32, 96), (64, 64), (96, 96)): bd.rectangle([x, y, x + 31, y + 31], fill=hx("#f0ccdc"))
+    # ぬいぐるみの山
+    for (x, y, c, e) in ((14, 92, "#f0d060", "#202020"), (44, 98, "#80c0f0", "#202020"), (78, 92, "#f09090", "#202020"),
+                         (104, 100, "#a0e090", "#202020"), (30, 74, "#d0a0f0", "#202020"), (66, 70, "#f0f0f0", "#202020"), (96, 76, "#f0a050", "#202020")):
+        bd.ellipse([x - 14, y - 14, x + 14, y + 14], fill=hx(c)); bd.ellipse([x - 13, y - 22, x - 5, y - 10], fill=hx(c)); bd.ellipse([x + 5, y - 22, x + 13, y - 10], fill=hx(c))
+        bd.ellipse([x - 6, y - 4, x - 2, y], fill=hx(e)); bd.ellipse([x + 2, y - 4, x + 6, y], fill=hx(e))
+    # アーム
+    bd.rectangle([62, 0, 66, 30], fill=hx("#8a8a9a"))
+    bd.rectangle([50, 28, 78, 36], fill=hx("#5a5a6a"))
+    bd.line([52, 36, 44, 54], fill=hx("#8a8a9a"), width=5); bd.line([76, 36, 84, 54], fill=hx("#8a8a9a"), width=5)
+    bd.line([44, 54, 50, 60], fill=hx("#8a8a9a"), width=5); bd.line([84, 54, 78, 60], fill=hx("#8a8a9a"), width=5)
+    # ガラスの光
+    bd.polygon([(8, 0), (28, 0), (0, 40), (0, 12)], fill=(255, 255, 255, 90))
+    bd.polygon([(100, 0), (108, 0), (70, 127), (62, 127)], fill=(255, 255, 255, 60))
+    im.alpha_composite(big.resize((32, 32), Image.LANCZOS))
+tex("crane", "glass", cr_glass)
+def cr_marquee(d, im):
+    d.rectangle([0, 0, 31, 31], fill=PURP); d.rectangle([0, 0, 31, 31], outline=hx("#f0c030"), width=2)
+    for x in range(3, 30, 4): d.ellipse([x - 1, 3, x + 1, 5], fill=hx("#fff0a0" if x % 8 == 3 else "#ff80c0")); d.ellipse([x - 1, 26, x + 1, 28], fill=hx("#ff80c0" if x % 8 == 3 else "#fff0a0"))
+    big = Image.new("RGBA", (128, 128), (0, 0, 0, 0)); bd = ImageDraw.Draw(big)
+    bd.ellipse([40, 36, 88, 92], fill=hx("#f0d060")); bd.ellipse([38, 26, 58, 48], fill=hx("#f0d060")); bd.ellipse([70, 26, 90, 48], fill=hx("#f0d060"))
+    bd.ellipse([52, 54, 58, 60], fill=hx("#202020")); bd.ellipse([70, 54, 76, 60], fill=hx("#202020")); bd.ellipse([58, 64, 70, 72], fill=hx("#e06070"))
+    im.alpha_composite(big.resize((32, 32), Image.LANCZOS))
+tex("crane", "marquee", cr_marquee)
+def cr_top(d, im): d.rectangle([0, 0, 31, 31], fill=PINK_D); d.rectangle([0, 0, 31, 31], outline=hx("#f0c030"), width=2)
+tex("crane", "top", cr_top)
+ct = {"side": "jsn_craft:block/crane/side", "lower": "jsn_craft:block/crane/lower", "desk": "jsn_craft:block/crane/desk",
+      "glass": "jsn_craft:block/crane/glass", "marquee": "jsn_craft:block/crane/marquee", "top": "jsn_craft:block/crane/top",
+      "gold": "jsn_craft:block/casino/pk_gold", "particle": "jsn_craft:block/crane/side"}
+wj(f"{A}/models/block/crane_game_lower.json", {"parent": "minecraft:block/block", "textures": ct, "elements": [
+    box([1, 0, 1], [15, 16, 15], "lower", s="side", u="top"),
+    box([0.5, 0, 0.5], [15.5, 1.5, 15.5], "top"),
+    box([0.5, 13, -2], [15.5, 14, 4], "desk", s="top", e="top", u="desk", dn="top",
+        rot={"angle": -22.5, "axis": "x", "origin": [8, 13, 4]}, uvs={"up": [0, 0, 16, 16]}),
+]})
+wj(f"{A}/models/block/crane_game_upper.json", {"parent": "minecraft:block/block", "textures": ct, "elements": [
+    box([1.5, 0, 1.5], [14.5, 12, 14.5], "glass", s="glass", e="glass", w="glass", u="top", uvs={k: [0, 0, 16, 16] for k in ("north", "south", "east", "west")}),
+    box([1, 0, 1], [2.5, 12, 2.5], "gold"), box([13.5, 0, 1], [15, 12, 2.5], "gold"), box([1, 0, 13.5], [2.5, 12, 15], "gold"), box([13.5, 0, 13.5], [15, 12, 15], "gold"),
+    box([0.5, 12, 0.5], [15.5, 16, 15.5], "marquee", s="marquee", e="marquee", w="marquee", u="top", uvs={k: [0, 0, 16, 16] for k in ("north", "south", "east", "west")}),
+]})
+states_tall("crane_game"); loot_tall("crane_game")
+def cr_item(d):
+    d.rectangle([3, 0, 12, 3], fill=PURP); d.rectangle([3, 4, 12, 9], fill=hx("#f6d8e6")); d.point((7, 4), fill=hx("#8a8a9a")); d.point((7, 5), fill=hx("#8a8a9a"))
+    d.ellipse([4, 6, 7, 9], fill=hx("#f0d060")); d.ellipse([8, 6, 11, 9], fill=hx("#80c0f0"))
+    d.rectangle([3, 10, 12, 15], fill=PINK); d.rectangle([4, 11, 6, 13], fill=hx("#201018")); d.point((10, 12), fill=hx("#e04040"))
+item_png("crane_game", cr_item)
+wj(f"{D}/recipe/crane_game.json", {"type": "minecraft:crafting_shaped", "category": "misc", "pattern": ["PGP", "GWG", "IRI"],
+    "key": {"P": {"item": "minecraft:pink_dye"}, "G": {"item": "minecraft:glass"}, "W": {"tag": "minecraft:wool"},
+            "I": {"item": "minecraft:iron_ingot"}, "R": {"item": "minecraft:redstone"}}, "result": {"id": "jsn_craft:crane_game", "count": 1}})
+pk = f"{R}/data/minecraft/tags/block/mineable/pickaxe.json"; dd = json.load(open(pk, encoding="utf-8"))
+if "jsn_craft:crane_game" not in dd["values"]: dd["values"].append("jsn_craft:crane_game")
+wj(pk, dd)
+for lang, name in (("ja_jp", "クレーンゲーム"), ("en_us", "Crane Game")):
+    p = f"{A}/lang/{lang}.json"; dd = json.load(open(p, encoding="utf-8")); dd["block.jsn_craft.crane_game"] = name; wj(p, dd)
+print("crane ok")

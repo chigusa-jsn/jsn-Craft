@@ -19,6 +19,7 @@ public final class MiniGames {
         switch (game) {
             case LOTTERY -> Lottery.act(p, act.pos(), d);
             case HIGHLOW -> HighLow.act(p, d);
+            case CRANE -> Crane.act(p, d);
             default -> {}
         }
     }
@@ -27,6 +28,7 @@ public final class MiniGames {
     public static void open(ServerPlayer p, CasinoGame game, BlockPos pos) {
         switch (game) {
             case HIGHLOW -> HighLow.open(p);
+            case CRANE -> Crane.open(p);
             default -> {}
         }
     }
