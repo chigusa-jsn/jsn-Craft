@@ -27,6 +27,8 @@ public abstract class MiniGameScreen extends Screen {
 
     public static void onState(GamePayloads.State s) {
         if (s.data().contains("chips")) CasinoClient.chips = s.data().getLong("chips");
+        if (s.game() == CasinoGame.NPC_SHOP.ordinal() && s.data().getBoolean("open") && !(Minecraft.getInstance().screen instanceof ShopNpcScreen))
+            Minecraft.getInstance().setScreen(new ShopNpcScreen(s.data().getInt("eid")));
         if (Minecraft.getInstance().screen instanceof MiniGameScreen m && m.game.ordinal() == s.game()) m.onData(s.data());
     }
 

@@ -34,6 +34,7 @@ public final class CasinoClient {
             case MAHJONG -> new MahjongScreen(p.pos());
             case PRIZE -> new PrizeScreen(p.pos());
             case STALL -> new StallScreen(p.pos());
+            case NPC_SHOP -> new ShopNpcScreen(-1);
         });
     }
 

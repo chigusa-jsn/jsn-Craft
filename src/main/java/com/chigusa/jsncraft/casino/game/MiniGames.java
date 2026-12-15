@@ -14,6 +14,14 @@ public final class MiniGames {
     public static void handle(ServerPlayer p, GamePayloads.Act act) {
         if (act.game() < 0 || act.game() >= CasinoGame.values().length) return;
         CasinoGame game = CasinoGame.values()[act.game()];
+        // ショップのNPC（台の位置ではなく、NPC の番号で）
+        if (game == CasinoGame.NPC_SHOP) {
+            if (p.level().getEntity(act.data().getInt("eid")) instanceof com.chigusa.jsncraft.npc.ShopNpcEntity n && n.isAlive() && n.distanceToSqr(p) <= 100) {
+                n.act(p, act.data());
+                send(p, game, n.view(p));
+            }
+            return;
+        }
         // みんなで囲む卓
         if (p.blockPosition().distSqr(act.pos()) <= 100 && p.level().getBlockEntity(act.pos()) instanceof com.chigusa.jsncraft.casino.table.CardTable t) {
             t.act(p, act.data());

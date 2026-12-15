@@ -71,6 +71,12 @@ public final class ModTabs {
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> COMMON = tab("common", "jsn-Craft：共通",
             () -> new ItemStack(ModEntities.JOB_MASTER_EGG.get()), out -> {
                 out.accept(ModEntities.RECEPTIONIST_EGG.get());
+                out.accept(ModEntities.SHOP_NPC_EGG.get());
+                for (var f : java.util.List.of(com.chigusa.jsncraft.npc.FestivalFoods.TAKOYAKI, com.chigusa.jsncraft.npc.FestivalFoods.YAKISOBA,
+                        com.chigusa.jsncraft.npc.FestivalFoods.IKAYAKI, com.chigusa.jsncraft.npc.FestivalFoods.YAKI_TOUMOROKOSHI,
+                        com.chigusa.jsncraft.npc.FestivalFoods.TAIYAKI, com.chigusa.jsncraft.npc.FestivalFoods.RINGO_AME,
+                        com.chigusa.jsncraft.npc.FestivalFoods.CHOCO_BANANA, com.chigusa.jsncraft.npc.FestivalFoods.WATAAME,
+                        com.chigusa.jsncraft.npc.FestivalFoods.KAKIGORI, com.chigusa.jsncraft.npc.FestivalFoods.RAMUNE)) out.accept(f.get());
                 out.accept(ModEntities.JOB_MASTER_EGG.get());
                 out.accept(com.chigusa.jsncraft.affix.ModAffix.WORKSHOP_MASTER_EGG.get());
                 out.accept(com.chigusa.jsncraft.fishing.FishShopReg.FISHMONGER_EGG.get());

@@ -35,6 +35,17 @@ public final class ModEntities {
                     .clientTrackingRange(10)
                     .build("job_master"));
 
+    public static final DeferredHolder<EntityType<?>, EntityType<ShopNpcEntity>> SHOP_NPC = ENTITY_TYPES.register(
+            "shop_npc",
+            () -> EntityType.Builder.of(ShopNpcEntity::new, MobCategory.MISC)
+                    .sized(0.6F, 1.8F)
+                    .clientTrackingRange(10)
+                    .build("shop_npc"));
+
+    public static final DeferredItem<DeferredSpawnEggItem> SHOP_NPC_EGG = ITEMS.register(
+            "shop_npc_spawn_egg",
+            () -> new DeferredSpawnEggItem(SHOP_NPC, 0xC8742A, 0xF6E8C8, new Item.Properties()));
+
     public static final DeferredItem<DeferredSpawnEggItem> JOB_MASTER_EGG = ITEMS.register(
             "job_master_spawn_egg",
             () -> new DeferredSpawnEggItem(JOB_MASTER, 0x2A2A2A, 0xD4AF37, new Item.Properties()));
@@ -51,6 +62,7 @@ public final class ModEntities {
     public static void onAttributes(EntityAttributeCreationEvent event) {
         event.put(RECEPTIONIST.get(), ReceptionistEntity.createAttributes().build());
         event.put(JOB_MASTER.get(), ReceptionistEntity.createAttributes().build());
+        event.put(SHOP_NPC.get(), ReceptionistEntity.createAttributes().build());
         event.put(com.chigusa.jsncraft.affix.ModAffix.WORKSHOP_MASTER.get(), ReceptionistEntity.createAttributes().build());
         event.put(com.chigusa.jsncraft.fishing.FishShopReg.FISHMONGER.get(), ReceptionistEntity.createAttributes().build());
     }

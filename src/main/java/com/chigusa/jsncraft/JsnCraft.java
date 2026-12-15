@@ -41,6 +41,7 @@ public class JsnCraft {
         com.chigusa.jsncraft.wheel.ModWheel.init(); // ビッグホイール
         com.chigusa.jsncraft.race.ModRace.init(); // 競馬
         com.chigusa.jsncraft.stall.ModStall.init(); // 露店
+        com.chigusa.jsncraft.npc.FestivalFoods.init(); // 屋台の食べ物
         com.chigusa.jsncraft.chinchiro.ModChinchiro.init(); // チンチロ対戦
         com.chigusa.jsncraft.armor.ModArmor.MATERIALS.register(modEventBus);
         com.chigusa.jsncraft.down.ModGraves.init(); // 墓

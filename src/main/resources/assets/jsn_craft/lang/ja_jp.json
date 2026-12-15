@@ -1297,5 +1297,17 @@
   "block.jsn_craft.prize_counter": "景品交換所",
   "block.jsn_craft.stall_counter": "露店の帳場（小・9種類）",
   "block.jsn_craft.stall_counter_large": "露店の帳場（大・18種類）",
-  "block.jsn_craft.stall_sign": "露店の看板"
+  "block.jsn_craft.stall_sign": "露店の看板",
+  "item.jsn_craft.takoyaki": "たこ焼き",
+  "item.jsn_craft.yakisoba": "焼きそば",
+  "item.jsn_craft.ringo_ame": "りんご飴",
+  "item.jsn_craft.wataame": "わたあめ",
+  "item.jsn_craft.yaki_toumorokoshi": "焼きとうもろこし",
+  "item.jsn_craft.ikayaki": "いか焼き",
+  "item.jsn_craft.kakigori": "かき氷",
+  "item.jsn_craft.ramune": "ラムネ",
+  "item.jsn_craft.choco_banana": "チョコバナナ",
+  "item.jsn_craft.taiyaki": "たい焼き",
+  "entity.jsn_craft.shop_npc": "ショップのNPC",
+  "item.jsn_craft.shop_npc_spawn_egg": "ショップのNPCのスポーンエッグ"
 }

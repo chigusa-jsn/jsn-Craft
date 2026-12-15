@@ -1297,5 +1297,17 @@
   "block.jsn_craft.prize_counter": "Prize Counter",
   "block.jsn_craft.stall_counter": "Stall Counter (Small)",
   "block.jsn_craft.stall_counter_large": "Stall Counter (Large)",
-  "block.jsn_craft.stall_sign": "Stall Sign"
+  "block.jsn_craft.stall_sign": "Stall Sign",
+  "item.jsn_craft.takoyaki": "Takoyaki",
+  "item.jsn_craft.yakisoba": "Yakisoba",
+  "item.jsn_craft.ringo_ame": "Candy Apple",
+  "item.jsn_craft.wataame": "Cotton Candy",
+  "item.jsn_craft.yaki_toumorokoshi": "Grilled Corn",
+  "item.jsn_craft.ikayaki": "Grilled Squid",
+  "item.jsn_craft.kakigori": "Shaved Ice",
+  "item.jsn_craft.ramune": "Ramune",
+  "item.jsn_craft.choco_banana": "Choco Banana",
+  "item.jsn_craft.taiyaki": "Taiyaki",
+  "entity.jsn_craft.shop_npc": "Shop NPC",
+  "item.jsn_craft.shop_npc_spawn_egg": "Shop NPC Spawn Egg"
 }
