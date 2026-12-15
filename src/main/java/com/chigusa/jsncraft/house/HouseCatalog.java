@@ -27,6 +27,8 @@ public final class HouseCatalog {
             {"ryugu_house_small", "竜宮の家（小）"},
             {"ryugu_house_large", "竜宮の屋敷（大）"},
             {"ryugu_pavilion", "竜宮の離れ"},
+            {"stall_small", "露店（2×2）"},
+            {"stall_large", "露店（3×3）"},
             {"cabin", "小さな小屋"},
             {"brick", "レンガの家"},
             {"wood", "木の家"},

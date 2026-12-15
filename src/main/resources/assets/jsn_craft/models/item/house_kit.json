@@ -152,47 +152,59 @@
       "predicate": {
         "jsn_craft:house": 25
       },
-      "model": "jsn_craft:item/house/cabin"
+      "model": "jsn_craft:item/house/stall_small"
     },
     {
       "predicate": {
         "jsn_craft:house": 26
       },
-      "model": "jsn_craft:item/house/brick"
+      "model": "jsn_craft:item/house/stall_large"
     },
     {
       "predicate": {
         "jsn_craft:house": 27
       },
-      "model": "jsn_craft:item/house/wood"
+      "model": "jsn_craft:item/house/cabin"
     },
     {
       "predicate": {
         "jsn_craft:house": 28
       },
-      "model": "jsn_craft:item/house/road_straight"
+      "model": "jsn_craft:item/house/brick"
     },
     {
       "predicate": {
         "jsn_craft:house": 29
       },
-      "model": "jsn_craft:item/house/road_corner"
+      "model": "jsn_craft:item/house/wood"
     },
     {
       "predicate": {
         "jsn_craft:house": 30
       },
-      "model": "jsn_craft:item/house/road_t"
+      "model": "jsn_craft:item/house/road_straight"
     },
     {
       "predicate": {
         "jsn_craft:house": 31
       },
-      "model": "jsn_craft:item/house/road_cross"
+      "model": "jsn_craft:item/house/road_corner"
     },
     {
       "predicate": {
         "jsn_craft:house": 32
+      },
+      "model": "jsn_craft:item/house/road_t"
+    },
+    {
+      "predicate": {
+        "jsn_craft:house": 33
+      },
+      "model": "jsn_craft:item/house/road_cross"
+    },
+    {
+      "predicate": {
+        "jsn_craft:house": 34
       },
       "model": "jsn_craft:item/house/road_plaza"
     }

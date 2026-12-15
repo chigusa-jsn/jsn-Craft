@@ -1294,5 +1294,8 @@
   "block.jsn_craft.crane_game": "クレーンゲーム",
   "block.jsn_craft.holdem_table": "テキサスホールデムの卓",
   "block.jsn_craft.mahjong_table": "麻雀卓（東風戦）",
-  "block.jsn_craft.prize_counter": "景品交換所"
+  "block.jsn_craft.prize_counter": "景品交換所",
+  "block.jsn_craft.stall_counter": "露店の帳場（小・9種類）",
+  "block.jsn_craft.stall_counter_large": "露店の帳場（大・18種類）",
+  "block.jsn_craft.stall_sign": "露店の看板"
 }

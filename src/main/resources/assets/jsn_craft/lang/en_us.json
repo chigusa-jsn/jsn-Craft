@@ -1294,5 +1294,8 @@
   "block.jsn_craft.crane_game": "Crane Game",
   "block.jsn_craft.holdem_table": "Texas Hold'em Table",
   "block.jsn_craft.mahjong_table": "Mahjong Table",
-  "block.jsn_craft.prize_counter": "Prize Counter"
+  "block.jsn_craft.prize_counter": "Prize Counter",
+  "block.jsn_craft.stall_counter": "Stall Counter (Small)",
+  "block.jsn_craft.stall_counter_large": "Stall Counter (Large)",
+  "block.jsn_craft.stall_sign": "Stall Sign"
 }

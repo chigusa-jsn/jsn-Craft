@@ -1,0 +1,24 @@
+{
+  "pattern": [
+    "RRR",
+    "PCP",
+    "P P"
+  ],
+  "key": {
+    "R": {
+      "item": "minecraft:red_wool"
+    },
+    "P": {
+      "tag": "minecraft:planks"
+    },
+    "C": {
+      "item": "minecraft:chest"
+    }
+  },
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "jsn_craft:stall_counter",
+    "count": 1
+  }
+}

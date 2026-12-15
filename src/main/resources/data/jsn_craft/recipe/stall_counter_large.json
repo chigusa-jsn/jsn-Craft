@@ -1,0 +1,24 @@
+{
+  "pattern": [
+    "BBB",
+    "PCP",
+    "PCP"
+  ],
+  "key": {
+    "B": {
+      "item": "minecraft:blue_wool"
+    },
+    "P": {
+      "tag": "minecraft:planks"
+    },
+    "C": {
+      "item": "minecraft:chest"
+    }
+  },
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "result": {
+    "id": "jsn_craft:stall_counter_large",
+    "count": 1
+  }
+}

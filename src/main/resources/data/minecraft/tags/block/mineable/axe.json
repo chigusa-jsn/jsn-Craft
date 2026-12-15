@@ -28,6 +28,9 @@
     "jsn_craft:highlow_table",
     "jsn_craft:holdem_table",
     "jsn_craft:mahjong_table",
-    "jsn_craft:prize_counter"
+    "jsn_craft:prize_counter",
+    "jsn_craft:stall_counter",
+    "jsn_craft:stall_counter_large",
+    "jsn_craft:stall_sign"
   ]
 }

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "jsn_craft:block/stall_counter_large"
+    },
+    "facing=east": {
+      "model": "jsn_craft:block/stall_counter_large",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "jsn_craft:block/stall_counter_large",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "jsn_craft:block/stall_counter_large",
+      "y": 270
+    }
+  }
+}

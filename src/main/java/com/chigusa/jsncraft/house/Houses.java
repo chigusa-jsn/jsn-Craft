@@ -257,7 +257,8 @@ public final class Houses {
         boolean multi = s0.getBlock() instanceof DoorBlock || s0.getBlock() instanceof BedBlock
                 || s0.hasProperty(net.minecraft.world.level.block.state.properties.BlockStateProperties.DOUBLE_BLOCK_HALF)
                 || s0.hasProperty(net.minecraft.world.level.block.state.properties.BlockStateProperties.BED_PART)
-                || s0.getBlock() instanceof com.chigusa.jsncraft.bulletin.BulletinBlock;
+                || s0.getBlock() instanceof com.chigusa.jsncraft.bulletin.BulletinBlock
+                || s0.getProperties().stream().anyMatch(p -> p.getName().equals("part"));   // 露店の看板・景品交換所・クレーンゲームなど
         int want = s0.isAir() ? 0 : multi ? 2 : 1;
         if (want != t.pass) return false;
         BlockPos w = b.world(t.origin, t.rot, x, t.y, z);

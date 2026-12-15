@@ -18,11 +18,12 @@ CATALOG = [
     ("house_small", "民家（小）"), ("house_large", "民家（大）"), ("house_large_earth", "民家（大）土壁"), ("house_large_dark", "民家（大）焼杉"),
     ("house_large_blue", "民家（大）青瓦"), ("house_large_red", "民家（大）赤壁"),
     ("ryugu_house_small", "竜宮の家（小）"), ("ryugu_house_large", "竜宮の屋敷（大）"), ("ryugu_pavilion", "竜宮の離れ"),
+    ("stall_small", "露店（2×2）"), ("stall_large", "露店（3×3）"),
     ("cabin", "小さな小屋"), ("brick", "レンガの家"), ("wood", "木の家"),
     ("road_straight", "道：まっすぐ"), ("road_corner", "道：曲がり角"), ("road_t", "道：T字路"), ("road_cross", "道：十字路"), ("road_plaza", "道：広場"),
 ]
 
-C = [("white_terracotta", (210, 180, 160)), ("black_terracotta", (45, 32, 28)), ("minecraft:terracotta", (155, 90, 65)), ("mud_brick", (150, 110, 80)), ("dark_prismarine", (50, 95, 85)), ("stripped_spruce", (120, 90, 55)), ("oxidized_cut_copper", (80, 165, 145)), ("yellow_concrete", (240, 190, 40)), ("gold", (245, 200, 60)), ("water", (60, 110, 220)), ("lily_pad", (60, 120, 40)),
+C = [("stall_sign", (240, 230, 200)), ("stall_counter", (168, 112, 64)), ("red_wool", (200, 50, 45)), ("blue_wool", (50, 70, 170)), ("white_wool", (240, 240, 240)), ("barrel", (120, 85, 50)), ("white_terracotta", (210, 180, 160)), ("black_terracotta", (45, 32, 28)), ("minecraft:terracotta", (155, 90, 65)), ("mud_brick", (150, 110, 80)), ("dark_prismarine", (50, 95, 85)), ("stripped_spruce", (120, 90, 55)), ("oxidized_cut_copper", (80, 165, 145)), ("yellow_concrete", (240, 190, 40)), ("gold", (245, 200, 60)), ("water", (60, 110, 220)), ("lily_pad", (60, 120, 40)),
      ("minecraft:bricks", (160, 80, 65)), ("light_blue_concrete", (120, 180, 230)), ("blue_concrete", (50, 70, 160)), ("tatami", (200, 190, 110)),
      ("chochin_red", (230, 60, 50)), ("chochin_white", (250, 240, 220)), ("noren", (200, 40, 40)), ("glass_pane", (170, 210, 230)), ("white_stained", (235, 235, 240)),
      ("white_concrete", (236, 236, 232)), ("deepslate_tile", (62, 64, 72)), ("stripped_dark_oak", (95, 70, 45)), ("dark_oak", (70, 48, 30)), ("spruce", (115, 85, 52)),
@@ -69,7 +70,7 @@ def render(path, size=64, pad=2):
     return Image.alpha_composite(edge, out)
 
 # 角の小さな札（のれんの色＋1文字）：小さく表示しても見分けやすいように
-BADGE = {"guild": ("ギ", (190, 40, 40)), "casino": ("賭", (40, 150, 130)), "shrine": ("社", (190, 40, 40)), "watchtower": ("櫓", (110, 80, 50)),
+BADGE = {"stall_small": ("店", (200, 60, 40)), "stall_large": ("店", (50, 70, 160)), "guild": ("ギ", (190, 40, 40)), "casino": ("賭", (40, 150, 130)), "shrine": ("社", (190, 40, 40)), "watchtower": ("櫓", (110, 80, 50)),
          "bathhouse": ("湯", (50, 90, 190)), "shop_tools": ("道", (50, 90, 190)), "shop_smith": ("鍛", (30, 30, 35)), "shop_tea": ("茶", (60, 140, 60)),
          "shop_medicine": ("薬", (60, 140, 60)), "shop_books": ("本", (120, 80, 45)), "shop_kimono": ("呉", (130, 60, 170)), "shop_rice": ("米", (200, 200, 200)),
          "shop_soba": ("蕎", (190, 40, 40)), "shop_antique": ("骨", (30, 30, 35)), "shop_materials": ("素", (220, 120, 30)),

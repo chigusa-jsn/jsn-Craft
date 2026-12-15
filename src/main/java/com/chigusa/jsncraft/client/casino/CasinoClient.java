@@ -33,6 +33,7 @@ public final class CasinoClient {
             case HOLDEM -> new HoldemScreen(p.pos());
             case MAHJONG -> new MahjongScreen(p.pos());
             case PRIZE -> new PrizeScreen(p.pos());
+            case STALL -> new StallScreen(p.pos());
         });
     }
 

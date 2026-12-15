@@ -1,0 +1,54 @@
+{
+"name": "露店（3×3）",
+"description": "大きな露店。帳場（18種類）と看板つき。プレイヤーが借りて店を出せる",
+"size": [
+3,
+6,
+3
+],
+"palette": {
+".": "minecraft:air",
+"a": "jsn_craft:stall_counter_large[facing=north]",
+"b": "jsn_craft:stall_sign[facing=north,part=0]",
+"c": "jsn_craft:stall_sign[facing=north,part=1]",
+"d": "jsn_furniture:chochin_red[facing=north,lit=true]",
+"e": "minecraft:barrel[facing=north,open=false]",
+"f": "minecraft:barrel[facing=up,open=false]",
+"g": "minecraft:blue_wool",
+"h": "minecraft:spruce_fence[waterlogged=false]",
+"i": "minecraft:spruce_planks",
+"j": "minecraft:white_wool"
+},
+"layers": [
+[
+"iii",
+"iii",
+"iii"
+],
+[
+"faf",
+"...",
+"heh"
+],
+[
+"h.h",
+"...",
+"h.h"
+],
+[
+"h.h",
+"...",
+"h.h"
+],
+[
+"h.h",
+"dcb",
+"h.h"
+],
+[
+"gjg",
+"gjg",
+"gjg"
+]
+]
+}
