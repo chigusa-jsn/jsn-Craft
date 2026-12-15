@@ -35,6 +35,10 @@ public final class CasinoClient {
             case PRIZE -> new PrizeScreen(p.pos());
             case STALL -> new StallScreen(p.pos());
             case NPC_SHOP -> new ShopNpcScreen(-1);
+            case GOLDFISH -> new GoldfishScreen(p.pos());
+            case SHOOTING -> new ShootingScreen(p.pos());
+            case RINGTOSS -> new RingTossScreen(p.pos());
+            case YOYO -> new YoyoScreen(p.pos());
         });
     }
 

@@ -45,7 +45,7 @@ public final class MiniGames {
         switch (game) {
             case HIGHLOW -> HighLow.open(p);
             case CRANE -> Crane.open(p, pos);
-            case HOLDEM, MAHJONG, PRIZE, STALL -> {
+            case HOLDEM, MAHJONG, PRIZE, STALL, GOLDFISH, SHOOTING, RINGTOSS, YOYO -> {
                 if (p.level().getBlockEntity(pos) instanceof com.chigusa.jsncraft.casino.table.CardTable t) send(p, game, t.view(p));
             }
             default -> {}

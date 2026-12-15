@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " S ",
+    "RCR",
+    "PPP"
+  ],
+  "key": {
+    "S": {
+      "item": "minecraft:stick"
+    },
+    "P": {
+      "tag": "minecraft:planks"
+    },
+    "R": {
+      "item": "minecraft:string"
+    },
+    "C": {
+      "item": "minecraft:green_carpet"
+    }
+  },
+  "result": {
+    "id": "jsn_craft:ring_toss",
+    "count": 1
+  }
+}

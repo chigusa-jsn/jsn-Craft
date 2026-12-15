@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " G ",
+    "BCB",
+    "PPP"
+  ],
+  "key": {
+    "G": {
+      "item": "minecraft:crossbow"
+    },
+    "P": {
+      "tag": "minecraft:planks"
+    },
+    "B": {
+      "item": "minecraft:barrel"
+    },
+    "C": {
+      "item": "minecraft:oak_button"
+    }
+  },
+  "result": {
+    "id": "jsn_craft:shooting_gallery",
+    "count": 1
+  }
+}

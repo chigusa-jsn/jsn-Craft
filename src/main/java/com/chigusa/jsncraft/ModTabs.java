@@ -232,6 +232,11 @@ public final class ModTabs {
                 out.accept(com.chigusa.jsncraft.stall.ModStall.COUNTER_SMALL_ITEM.get());
                 out.accept(com.chigusa.jsncraft.stall.ModStall.COUNTER_LARGE_ITEM.get());
                 out.accept(com.chigusa.jsncraft.stall.ModStall.SIGN_ITEM.get());
+                for (var b : com.chigusa.jsncraft.festival.ModFestival.games()) out.accept(b);
+                out.accept(com.chigusa.jsncraft.festival.ModFestival.BAG_RED_ITEM.get());
+                out.accept(com.chigusa.jsncraft.festival.ModFestival.BAG_BLACK_ITEM.get());
+                out.accept(com.chigusa.jsncraft.festival.ModFestival.BAG_GOLD_ITEM.get());
+                for (var y : com.chigusa.jsncraft.festival.ModFestival.YOYOS) out.accept(y.get());
                 out.accept(com.chigusa.jsncraft.casino.ModCasino.SLOT_MACHINE_ITEM.get());
                 out.accept(com.chigusa.jsncraft.casino.ModCasino.PACHI_CROWN_ITEM.get());
                 out.accept(com.chigusa.jsncraft.casino.ModCasino.PACHI_TROPICAL_ITEM.get());

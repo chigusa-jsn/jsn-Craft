@@ -1309,5 +1309,16 @@
   "item.jsn_craft.choco_banana": "チョコバナナ",
   "item.jsn_craft.taiyaki": "たい焼き",
   "entity.jsn_craft.shop_npc": "ショップのNPC",
-  "item.jsn_craft.shop_npc_spawn_egg": "ショップのNPCのスポーンエッグ"
+  "item.jsn_craft.shop_npc_spawn_egg": "ショップのNPCのスポーンエッグ",
+  "block.jsn_craft.goldfish_scooping": "金魚すくい",
+  "block.jsn_craft.yoyo_fishing": "ヨーヨー釣り",
+  "block.jsn_craft.shooting_gallery": "射的",
+  "block.jsn_craft.ring_toss": "輪投げ",
+  "block.jsn_craft.goldfish_bag_red": "金魚の袋（赤い金魚）",
+  "block.jsn_craft.goldfish_bag_black": "金魚の袋（出目金）",
+  "block.jsn_craft.goldfish_bag_gold": "金魚の袋（金の金魚）",
+  "item.jsn_craft.water_yoyo_red": "水ヨーヨー（赤）",
+  "item.jsn_craft.water_yoyo_blue": "水ヨーヨー（青）",
+  "item.jsn_craft.water_yoyo_yellow": "水ヨーヨー（黄）",
+  "item.jsn_craft.water_yoyo_green": "水ヨーヨー（緑）"
 }

@@ -31,6 +31,10 @@
     "jsn_craft:prize_counter",
     "jsn_craft:stall_counter",
     "jsn_craft:stall_counter_large",
-    "jsn_craft:stall_sign"
+    "jsn_craft:stall_sign",
+    "jsn_craft:goldfish_scooping",
+    "jsn_craft:yoyo_fishing",
+    "jsn_craft:shooting_gallery",
+    "jsn_craft:ring_toss"
   ]
 }

@@ -1309,5 +1309,16 @@
   "item.jsn_craft.choco_banana": "Choco Banana",
   "item.jsn_craft.taiyaki": "Taiyaki",
   "entity.jsn_craft.shop_npc": "Shop NPC",
-  "item.jsn_craft.shop_npc_spawn_egg": "Shop NPC Spawn Egg"
+  "item.jsn_craft.shop_npc_spawn_egg": "Shop NPC Spawn Egg",
+  "block.jsn_craft.goldfish_scooping": "Goldfish Scooping",
+  "block.jsn_craft.yoyo_fishing": "Yo-yo Fishing",
+  "block.jsn_craft.shooting_gallery": "Shooting Gallery",
+  "block.jsn_craft.ring_toss": "Ring Toss",
+  "block.jsn_craft.goldfish_bag_red": "Goldfish Bag (Goldfish)",
+  "block.jsn_craft.goldfish_bag_black": "Goldfish Bag (Black Moor)",
+  "block.jsn_craft.goldfish_bag_gold": "Goldfish Bag (Golden Goldfish)",
+  "item.jsn_craft.water_yoyo_red": "Water Yo-yo",
+  "item.jsn_craft.water_yoyo_blue": "Water Yo-yo",
+  "item.jsn_craft.water_yoyo_yellow": "Water Yo-yo",
+  "item.jsn_craft.water_yoyo_green": "Water Yo-yo"
 }
