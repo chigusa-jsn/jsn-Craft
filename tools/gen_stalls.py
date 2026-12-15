@@ -31,7 +31,7 @@ for x in (0, 2):
     for y in (2, 3, 4): b.set(x, y, 0, fence("spruce"))
     for y in (1, 2, 3, 4): b.set(x, y, 2, fence("spruce"))
 b.set(1, 1, 2, st("barrel", facing="north", open="false"))
-stall_sign(b, 2, 4, 1)   # 看板は1列おくに（前の柱のあいだから見える）
-b.chochin(0, 4, 1)
+# 横3マスの看板（北向き：正面から見て左＝x の大きい側が part 0）
+for k in range(3): b.set(2 - k, 4, 1, st("jsn_craft:stall_sign_large", facing="north", part=str(k)))
 canopy(b, 5, 3, 3, "blue_wool", "white_wool")
 b.save("stall_large", "露店（3×3）", "大きな露店。帳場（18種類）と看板つき。プレイヤーが借りて店を出せる")

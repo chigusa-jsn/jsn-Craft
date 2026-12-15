@@ -409,14 +409,20 @@ public class StallBlockEntity extends BlockEntity implements CardTable {
         readSign(tag);
     }
 
-    /** 画面側（看板を描くため）には看板と店主名だけ送る */
+    /** 画面側には看板・店主名・商品の見本（帳場の上に浮かべる）だけ送る */
     @Override
     public CompoundTag getUpdateTag(HolderLookup.Provider reg) {
         CompoundTag t = new CompoundTag();
         writeSign(t);
         t.putString("ownerName", ownerName);
+        ListTag l = new ListTag();
+        if (owner != null) for (Product pr : products) if (pr.stock >= pr.sample.getCount()) l.add(pr.sample.copyWithCount(1).save(reg));
+        t.put("show", l);
         return t;
     }
+
+    /** 画面側：帳場の上に浮かべる商品 */
+    public final List<ItemStack> shown = new ArrayList<>();
 
     @Override
     public Packet<ClientGamePacketListener> getUpdatePacket() {
@@ -427,6 +433,11 @@ public class StallBlockEntity extends BlockEntity implements CardTable {
     public void handleUpdateTag(CompoundTag tag, HolderLookup.Provider reg) {
         readSign(tag);
         ownerName = tag.getString("ownerName");
+        shown.clear();
+        for (Tag x : tag.getList("show", Tag.TAG_COMPOUND)) {
+            ItemStack s = ItemStack.parseOptional(reg, (CompoundTag) x);
+            if (!s.isEmpty()) shown.add(s);
+        }
     }
 
     @Override

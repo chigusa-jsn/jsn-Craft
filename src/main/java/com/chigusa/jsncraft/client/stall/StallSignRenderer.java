@@ -37,22 +37,27 @@ public class StallSignRenderer implements BlockEntityRenderer<StallSignBlockEnti
         StallBlockEntity c = be.counter();
         if (c == null || c.ownerName().isEmpty()) return;
         Direction f = be.getBlockState().getValue(StallSignBlock.FACING);
+        int width = be.getBlockState().getBlock() instanceof StallSignBlock sb ? sb.width() : 2;
         for (int side = 0; side < 2; side++) {
             ps.pushPose();
             ps.translate(0.5, 0.5, 0.5);
             ps.mulPose(Axis.YP.rotationDegrees(-f.toYRot() + side * 180));
-            // 表：左はしは -0.5。裏から見ると左右が逆なので、裏は -1.5 から
-            ps.translate(side == 0 ? -0.5 : -1.5, 0.5, 1 / 16F + 0.004F);
+            // 表：左はしは -0.5。裏から見ると左右が逆なので、裏は -(width - 0.5) から
+            ps.translate(side == 0 ? -0.5 : -(width - 0.5), 0.5, 1 / 16F + 0.004F);
             ps.scale(1 / 16F, -1 / 16F, 1 / 16F);
-            draw(c, ps, buf, light);
+            draw(c, ps, buf, light, width * 16);
             ps.popPose();
         }
     }
 
-    private void draw(StallBlockEntity c, PoseStack ps, MultiBufferSource buf, int light) {
+    private void draw(StallBlockEntity c, PoseStack ps, MultiBufferSource buf, int light, int cw) {
         VertexConsumer vc = buf.getBuffer(RenderType.entityCutoutNoCull(WHITE));
         PoseStack.Pose pose = ps.last();
-        fill(vc, pose, 0, 0, W, H, 0, StallBlockEntity.PALETTE[c.bg()], light);
+        fill(vc, pose, 0, 0, cw, H, 0, StallBlockEntity.PALETTE[c.bg()], light);
+        // ドット絵は真ん中に
+        ps.pushPose();
+        ps.translate((cw - W) / 2F, 0, 0);
+        pose = ps.last();
         byte[] px = c.pixels();
         for (int y = 0; y < H; y++) {
             int x = 0;
@@ -64,19 +69,20 @@ public class StallSignRenderer implements BlockEntityRenderer<StallSignBlockEnti
                 x = x1;
             }
         }
+        ps.popPose();
         String l1 = c.line1().isEmpty() ? c.ownerName() + "の店" : c.line1();
         int tc = StallBlockEntity.PALETTE[c.fg()];
-        text(ps, buf, l1, StallBlockEntity.LINE1_Y, StallBlockEntity.LINE1_SCALE, tc, light);
-        text(ps, buf, c.line2(), StallBlockEntity.LINE2_Y, StallBlockEntity.LINE2_SCALE, tc, light);
+        text(ps, buf, l1, StallBlockEntity.LINE1_Y, StallBlockEntity.LINE1_SCALE, tc, light, cw);
+        text(ps, buf, c.line2(), StallBlockEntity.LINE2_Y, StallBlockEntity.LINE2_SCALE, tc, light, cw);
     }
 
-    private void text(PoseStack ps, MultiBufferSource buf, String t, float y, float scale, int color, int light) {
+    private void text(PoseStack ps, MultiBufferSource buf, String t, float y, float scale, int color, int light, int cw) {
         if (t.isEmpty()) return;
         float sc = scale;
-        float maxW = W * 0.94F / scale;
+        float maxW = cw * 0.94F / scale;
         if (font.width(t) > maxW) sc *= maxW / font.width(t);
         ps.pushPose();
-        ps.translate(W / 2F, y, 0.05F);
+        ps.translate(cw / 2F, y, 0.05F);
         ps.scale(sc, sc, sc);
         font.drawInBatch(t, -font.width(t) / 2F, 0, color, false, ps.last().pose(), buf, Font.DisplayMode.POLYGON_OFFSET, 0, light);
         ps.popPose();
@@ -96,7 +102,7 @@ public class StallSignRenderer implements BlockEntityRenderer<StallSignBlockEnti
 
     @Override
     public AABB getRenderBoundingBox(StallSignBlockEntity be) {
-        return new AABB(be.getBlockPos()).inflate(2);
+        return new AABB(be.getBlockPos()).inflate(3);
     }
 
     @EventBusSubscriber(modid = JsnCraft.MODID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)

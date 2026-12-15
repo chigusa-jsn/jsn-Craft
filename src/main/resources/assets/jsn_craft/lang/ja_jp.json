@@ -1297,7 +1297,7 @@
   "block.jsn_craft.prize_counter": "景品交換所",
   "block.jsn_craft.stall_counter": "露店の帳場（小・9種類）",
   "block.jsn_craft.stall_counter_large": "露店の帳場（大・18種類）",
-  "block.jsn_craft.stall_sign": "露店の看板",
+  "block.jsn_craft.stall_sign": "露店の看板（横2マス）",
   "item.jsn_craft.takoyaki": "たこ焼き",
   "item.jsn_craft.yakisoba": "焼きそば",
   "item.jsn_craft.ringo_ame": "りんご飴",
@@ -1320,5 +1320,6 @@
   "item.jsn_craft.water_yoyo_red": "水ヨーヨー（赤）",
   "item.jsn_craft.water_yoyo_blue": "水ヨーヨー（青）",
   "item.jsn_craft.water_yoyo_yellow": "水ヨーヨー（黄）",
-  "item.jsn_craft.water_yoyo_green": "水ヨーヨー（緑）"
+  "item.jsn_craft.water_yoyo_green": "水ヨーヨー（緑）",
+  "block.jsn_craft.stall_sign_large": "露店の看板（横3マス）"
 }
