@@ -114,8 +114,10 @@ public class ShopNpcEntity extends ReceptionistEntity {
                 if (!isOp) return;
                 String name = d.getString("name").replace('§', ' ').trim();
                 if (!name.isEmpty()) setCustomName(Component.literal(name.length() > 32 ? name.substring(0, 32) : name));
-                String skin = d.getString("skin").trim();
-                entityData.set(SKIN, skin.matches("[A-Za-z0-9_]{0,16}") ? skin : "");
+                String skin = d.getString("skin").trim().replace('§', ' ');
+                // プレイヤー名 / preset:（ほかのNPCの見た目）/ file:（サーバーのスキン画像）
+                boolean ok = skin.matches("[A-Za-z0-9_]{0,16}") || skin.matches("preset:[a-z_]{1,32}") || skin.startsWith("file:") && skin.length() <= 48;
+                entityData.set(SKIN, ok ? skin : "");
                 entityData.set(SLIM, d.getBoolean("slim"));
             }
             case "preset" -> {

@@ -39,7 +39,7 @@ public class ShopNpcRenderer extends HumanoidMobRenderer<ShopNpcEntity, PlayerMo
     }
 
     private static PlayerSkin skin(String name) {
-        if (name.isEmpty()) return null;
+        if (name.isEmpty() || !name.matches("[A-Za-z0-9_]{1,16}")) return null;
         PlayerSkin s = SKINS.get(name);
         if (s != null) return s;
         if (ASKED.putIfAbsent(name, true) == null) {
@@ -53,13 +53,23 @@ public class ShopNpcRenderer extends HumanoidMobRenderer<ShopNpcEntity, PlayerMo
     public void render(ShopNpcEntity e, float yaw, float pt, PoseStack ps, MultiBufferSource buf, int light) {
         String name = e.skin();
         boolean useSlim = name.isEmpty() || e.slim();
+        if (name.startsWith("preset:")) {
+            useSlim = false;
+            for (String[] p : com.chigusa.jsncraft.npc.NpcSkins.PRESETS) if (name.equals("preset:" + p[1])) useSlim = p[2].equals("slim");
+        }
         model = useSlim ? slim : wide;
         super.render(e, yaw, pt, ps, buf, light);
     }
 
     @Override
     public ResourceLocation getTextureLocation(ShopNpcEntity e) {
-        PlayerSkin s = skin(e.skin());
+        String name = e.skin();
+        if (name.startsWith("preset:")) return JsnCraft.id("textures/entity/" + name.substring(7) + ".png");
+        if (name.startsWith("file:")) {
+            ResourceLocation r = NpcSkinsClient.texture(name.substring(5));
+            return r == null ? DEFAULT : r;
+        }
+        PlayerSkin s = skin(name);
         return s == null ? DEFAULT : s.texture();
     }
 

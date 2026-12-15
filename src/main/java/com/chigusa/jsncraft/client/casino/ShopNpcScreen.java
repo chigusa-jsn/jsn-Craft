@@ -129,8 +129,10 @@ public class ShopNpcScreen extends MiniGameScreen {
                 send("del" + suf);
                 selected = -1;
             }).bounds(x + 286, y1, 40, 18).build());
-            nameBox = box(x + 30, y2 + 1, 90, nv, null, 32);
-            skinBox = box(x + 156, y2 + 1, 76, kv, "[A-Za-z0-9_]{0,16}", 16);
+            nameBox = box(x + 30, y2 + 1, 70, nv, null, 32);
+            addRenderableWidget(Button.builder(Component.literal("◀"), b -> cycleSkin(-1)).bounds(x + 136, y2, 14, 18).build());
+            skinBox = box(x + 151, y2 + 1, 66, kv, null, 48);
+            addRenderableWidget(Button.builder(Component.literal("▶"), b -> cycleSkin(1)).bounds(x + 218, y2, 14, 18).build());
             addRenderableWidget(Button.builder(Component.literal(slim ? "細腕" : "太腕"), b -> {
                 slim = !slim;
                 rebuild();
@@ -156,6 +158,27 @@ public class ShopNpcScreen extends MiniGameScreen {
                 addRenderableWidget(Button.builder(Component.literal("§lまとめて売る"), b -> send("sellAll")).bounds(left + w - 90, y2, 80, 18).build());
             }
         }
+    }
+
+    /** スキンの候補：プレイヤー名（空欄）→ ほかのNPCの見た目 → サーバーのスキン画像 */
+    private void cycleSkin(int dir) {
+        java.util.List<String> opts = new java.util.ArrayList<>();
+        opts.add("");
+        for (String[] p : com.chigusa.jsncraft.npc.NpcSkins.PRESETS) opts.add("preset:" + p[1]);
+        for (String n : com.chigusa.jsncraft.client.NpcSkinsClient.names()) opts.add("file:" + n);
+        int i = Math.max(0, opts.indexOf(skinBox.getValue()));
+        skinBox.setValue(opts.get(Math.floorMod(i + dir, opts.size())));
+    }
+
+    /** スキン欄の中身を、わかりやすい名前に */
+    private static String skinLabel(String v) {
+        if (v.isEmpty()) return "受付嬢（はじめの見た目）";
+        if (v.startsWith("preset:")) {
+            for (String[] p : com.chigusa.jsncraft.npc.NpcSkins.PRESETS) if (v.equals("preset:" + p[1])) return p[0];
+            return v;
+        }
+        if (v.startsWith("file:")) return "画像：" + v.substring(5);
+        return "プレイヤー：" + v;
     }
 
     private void tab(boolean sell) {
@@ -243,7 +266,8 @@ public class ShopNpcScreen extends MiniGameScreen {
             g.drawString(font, "§7値段", left + 12, top + h - 41, 0xFFFFFF);
             if (!sellTab) g.drawString(font, "§7在庫", left + 100, top + h - 41, 0xFFFFFF);
             g.drawString(font, "§7名前", left + 12, top + h - 19, 0xFFFFFF);
-            g.drawString(font, "§7スキン", left + 132, top + h - 19, 0xFFFFFF);
+            g.drawString(font, "§7見た目", left + 112, top + h - 19, 0xFFFFFF);
+            if (skinBox != null) g.drawString(font, "§b見た目：" + skinLabel(skinBox.getValue()) + "§8（◀▶でえらぶ／プレイヤー名も入れられる）", left + 10, iy + 12, 0xFFFFFF);
             g.drawString(font, "§8" + (sellTab ? "買い取る品物：手持ちの数が1回分" : "在庫が空欄なら無限。手持ちの数が1回分"), left + 140, iy, 0xFFFFFF);
         }
         g.drawString(font, "§7所持金：§f" + st.getString("wallet"), left + 140, top + 26, 0xFFFFFF);
