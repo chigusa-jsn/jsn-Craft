@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " G ",
+    "GLG",
+    "BBB"
+  ],
+  "key": {
+    "G": {
+      "item": "jsn_craft:moon_silver_grain"
+    },
+    "L": {
+      "item": "jsn_craft:moonlight_stone"
+    },
+    "B": {
+      "item": "jsn_craft:moon_rock_bricks"
+    }
+  },
+  "result": {
+    "id": "jsn_craft:moon_ward",
+    "count": 1
+  }
+}

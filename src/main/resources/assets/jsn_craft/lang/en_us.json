@@ -1321,5 +1321,6 @@
   "item.jsn_craft.water_yoyo_blue": "Water Yo-yo",
   "item.jsn_craft.water_yoyo_yellow": "Water Yo-yo",
   "item.jsn_craft.water_yoyo_green": "Water Yo-yo",
-  "block.jsn_craft.stall_sign_large": "Large Stall Sign"
+  "block.jsn_craft.stall_sign_large": "Large Stall Sign",
+  "block.jsn_craft.moon_ward": "Moon Ward Lantern"
 }

@@ -255,6 +255,7 @@ public final class ModMoon {
 
     public static void register(IEventBus bus) {
         com.chigusa.jsncraft.moon.city.ModMoonCity.register(bus);
+        MoonWard.init();                                              // 月の結界灯
         MoonJobItems.init();                                          // 職業の月の道具（ブロックもここで BLOCKS に足す）   // 月の都（ブロックもここで BLOCKS に足す）
         BLOCKS.register(bus);
         FEATURES.register(bus);
