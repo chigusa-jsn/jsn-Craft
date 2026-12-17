@@ -41,15 +41,15 @@ import java.util.Set;
 import java.util.function.Supplier;
 
 /**
- * 月の結界灯：まわり半径6マスを安全地帯にする（月の中だけ）。
+ * 月の結界灯：まわり半径6マスを安全地帯にする（どのディメンションでも）。
  * ・敵がわかない ・入ってきた敵は外へ押し出す ・中にいる人は敵からダメージを受けない
  * レゴリスワームのように足元へワープしてくる敵もいるので、壁ではなく「結界」で守る。
- * ボスのような強い敵（最大HP 300 より上）には効かない。
+ * ボスのような強い敵（最大HP 500 より上）や、ボスの体の一部には効かない。
  */
 @EventBusSubscriber(modid = JsnCraft.MODID)
 public final class MoonWard {
     public static final int RADIUS = 6;
-    private static final float BOSS_HP = 300F;
+    private static final float BOSS_HP = 500F;
 
     public static final DeferredBlock<WardBlock> BLOCK = ModMoon.BLOCKS.register("moon_ward", () -> new WardBlock(
             BlockBehaviour.Properties.of().mapColor(MapColor.QUARTZ).strength(2F, 6F).sound(SoundType.STONE)
@@ -63,7 +63,7 @@ public final class MoonWard {
                 () -> new net.minecraft.world.item.BlockItem(BLOCK.get(), new net.minecraft.world.item.Item.Properties()) {
                     @Override
                     public void appendHoverText(net.minecraft.world.item.ItemStack s, TooltipContext c, java.util.List<net.minecraft.network.chat.Component> t, net.minecraft.world.item.TooltipFlag f) {
-                        t.add(net.minecraft.network.chat.Component.literal("月の上に置くと、まわり" + RADIUS + "マスが安全地帯になる").withStyle(net.minecraft.ChatFormatting.AQUA));
+                        t.add(net.minecraft.network.chat.Component.literal("置くと、まわり" + RADIUS + "マスが安全地帯になる").withStyle(net.minecraft.ChatFormatting.AQUA));
                         t.add(net.minecraft.network.chat.Component.literal("・敵がわかない／入ってきた敵を押し出す").withStyle(net.minecraft.ChatFormatting.GRAY));
                         t.add(net.minecraft.network.chat.Component.literal("・中にいる人は敵からダメージを受けない").withStyle(net.minecraft.ChatFormatting.GRAY));
                         t.add(net.minecraft.network.chat.Component.literal("・ボスには効かない").withStyle(net.minecraft.ChatFormatting.DARK_GRAY));
@@ -90,7 +90,7 @@ public final class MoonWard {
 
     /** この場所は結界の中か */
     public static boolean inside(Level level, Vec3 at) {
-        if (level.isClientSide || !ModMoon.isMoon(level)) return false;
+        if (level.isClientSide) return false;
         Set<BlockPos> s = WARDS.get(level.dimension());
         if (s == null || s.isEmpty()) return false;
         for (BlockPos w : s) if (within(w, at, 0)) return true;
@@ -104,7 +104,8 @@ public final class MoonWard {
     }
 
     private static boolean weak(Entity e) {
-        return e instanceof Enemy && e instanceof LivingEntity l && l.getMaxHealth() <= BOSS_HP;
+        return e instanceof Enemy && e instanceof LivingEntity l && l.getMaxHealth() <= BOSS_HP
+                && !net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(e.getType()).getPath().endsWith("_part");
     }
 
     // ---------------------------------------------------------------- イベント
@@ -161,8 +162,7 @@ public final class MoonWard {
         @Override
         public void setPlacedBy(Level level, BlockPos pos, BlockState state, LivingEntity by, net.minecraft.world.item.ItemStack stack) {
             if (by instanceof Player p && !level.isClientSide) {
-                p.displayClientMessage(net.minecraft.network.chat.Component.literal(ModMoon.isMoon(level)
-                        ? "§b結界が張られた（まわり" + RADIUS + "マス）" : "§7結界灯は月の上でだけ光る"), true);
+                p.displayClientMessage(net.minecraft.network.chat.Component.literal("§b結界が張られた（まわり" + RADIUS + "マス）"), true);
             }
         }
     }
@@ -193,7 +193,6 @@ public final class MoonWard {
         }
 
         void serverTick(ServerLevel level) {
-            if (!ModMoon.isMoon(level)) return;
             if (++t % 2 != 0) return;
             Vec3 c = Vec3.atBottomCenterOf(worldPosition);
             AABB box = new AABB(worldPosition).inflate(RADIUS + 2, RADIUS + 2, RADIUS + 2);
