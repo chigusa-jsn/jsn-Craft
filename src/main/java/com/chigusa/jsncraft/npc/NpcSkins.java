@@ -39,7 +39,30 @@ public final class NpcSkins {
             new String[]{"受付嬢", "receptionist", "slim"},
             new String[]{"転職の神官", "job_master", "wide"},
             new String[]{"魚屋", "fishmonger", "wide"},
-            new String[]{"工房の親方", "workshop_master", "wide"});
+            new String[]{"工房の親方", "workshop_master", "wide"},
+            new String[]{"屋台の大将", "npc_yatai", "wide"},
+            new String[]{"茶屋の看板娘", "npc_teahouse", "slim"},
+            new String[]{"八百屋", "npc_greengrocer", "wide"},
+            new String[]{"菓子職人", "npc_sweets", "wide"},
+            new String[]{"よろず屋の番頭", "npc_clerk", "wide"},
+            new String[]{"呉服屋の女将", "npc_okami", "slim"},
+            new String[]{"鍛冶屋", "npc_blacksmith", "wide"},
+            new String[]{"薬師", "npc_herbalist", "wide"},
+            new String[]{"テキ屋", "npc_tekiya", "wide"},
+            new String[]{"巫女", "npc_miko", "slim"},
+            new String[]{"きつね面の子", "npc_fox_child", "slim"},
+            new String[]{"祭り衆", "npc_festival", "wide"},
+            new String[]{"魔道具屋の魔女", "npc_witch", "slim"},
+            new String[]{"旅の行商人", "npc_peddler", "wide"},
+            new String[]{"エルフの雑貨屋", "npc_elf", "slim"},
+            new String[]{"ドワーフの職人", "npc_dwarf", "wide"},
+            new String[]{"本屋の店主", "npc_bookseller", "wide"},
+            new String[]{"米屋", "npc_rice", "wide"},
+            new String[]{"そば屋の主人", "npc_soba", "wide"},
+            new String[]{"骨董屋のご隠居", "npc_antique", "wide"},
+            new String[]{"素材屋（山の採集人）", "npc_gatherer", "wide"},
+            new String[]{"銭湯の番台", "npc_bath", "slim"},
+            new String[]{"竜宮楼のディーラー", "npc_dealer", "wide"});
 
     /** サーバー → 画面：スキン1枚（clear=true なら、先に今までのを消す） */
     public record SkinPayload(String name, byte[] png, boolean clear) implements CustomPacketPayload {
