@@ -66,7 +66,7 @@ public final class MoonWard {
                         t.add(net.minecraft.network.chat.Component.literal("置くと、まわり" + RADIUS + "マスが安全地帯になる").withStyle(net.minecraft.ChatFormatting.AQUA));
                         t.add(net.minecraft.network.chat.Component.literal("・敵がわかない／入ってきた敵を押し出す").withStyle(net.minecraft.ChatFormatting.GRAY));
                         t.add(net.minecraft.network.chat.Component.literal("・中にいる人は敵からダメージを受けない").withStyle(net.minecraft.ChatFormatting.GRAY));
-                        t.add(net.minecraft.network.chat.Component.literal("・ボスには効かない").withStyle(net.minecraft.ChatFormatting.DARK_GRAY));
+                        t.add(net.minecraft.network.chat.Component.literal("・ボスには効かない／ダンジョンの中では使えない").withStyle(net.minecraft.ChatFormatting.DARK_GRAY));
                     }
                 });
         ModMoon.ITEMS.add(i);
@@ -88,9 +88,14 @@ public final class MoonWard {
         if (s != null) s.remove(pos);
     }
 
+    /** ダンジョン（パーティダンジョンの部屋）の中では結界は張れない */
+    public static boolean blocked(Level level) {
+        return level.dimension().location().getNamespace().equals("partydungeon");
+    }
+
     /** この場所は結界の中か */
     public static boolean inside(Level level, Vec3 at) {
-        if (level.isClientSide) return false;
+        if (level.isClientSide || blocked(level)) return false;
         Set<BlockPos> s = WARDS.get(level.dimension());
         if (s == null || s.isEmpty()) return false;
         for (BlockPos w : s) if (within(w, at, 0)) return true;
@@ -149,6 +154,16 @@ public final class MoonWard {
         }
 
         @Override
+        public BlockState getStateForPlacement(net.minecraft.world.item.context.BlockPlaceContext ctx) {
+            if (blocked(ctx.getLevel())) {
+                if (ctx.getPlayer() != null && !ctx.getLevel().isClientSide)
+                    ctx.getPlayer().displayClientMessage(net.minecraft.network.chat.Component.literal("§cダンジョンの中では結界は張れない"), true);
+                return null;
+            }
+            return super.getStateForPlacement(ctx);
+        }
+
+        @Override
         public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
             return new WardBE(pos, state);
         }
@@ -193,6 +208,7 @@ public final class MoonWard {
         }
 
         void serverTick(ServerLevel level) {
+            if (blocked(level)) return;
             if (++t % 2 != 0) return;
             Vec3 c = Vec3.atBottomCenterOf(worldPosition);
             AABB box = new AABB(worldPosition).inflate(RADIUS + 2, RADIUS + 2, RADIUS + 2);
