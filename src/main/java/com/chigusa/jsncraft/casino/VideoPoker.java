@@ -105,7 +105,7 @@ public final class VideoPoker {
         int k = rank(g.hand);
         long pay = (long) g.bet * PAY[k];
         if (k >= 2) com.chigusa.jsncraft.bingo.Bingo.event(p, "poker_two");
-        if (pay > 0) Chips.give(p, pay);
+        if (pay > 0) Chips.win(p, pay, g.bet);
         CasinoLuck.played(p, g.bet, pay);
         CasinoLuck.refund(p, g.bet - pay);
         p.containerMenu.broadcastChanges();

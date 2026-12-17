@@ -210,7 +210,7 @@ public final class PachiService {
                 }
             }
         }
-        if (pay > 0) Chips.give(p, pay);
+        if (pay > 0) Chips.win(p, pay, bet);
         com.chigusa.jsncraft.casino.CasinoLuck.played(p, bet, pay);
         p.containerMenu.broadcastChanges();
         if (event == 4 && wins.stream().anyMatch(w -> w.role() == Reels.Role.BIG)) {

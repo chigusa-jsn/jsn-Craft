@@ -61,6 +61,23 @@ public record CookingRecipe(ResourceLocation result, int count, List<String> ing
         return id.equals(have) || id.equals(com.chigusa.jsncraft.ranch.RanchIngredients.substituteFor(have));
     }
 
+    /** 名指しの材料のうち、代わりではなく「そのもの」が枠に入っている数 */
+    public int exactCount(List<ItemStack> slots) {
+        int n = 0;
+        for (String spec : ingredients) {
+            if (spec.startsWith("#")) continue;
+            ResourceLocation id = ResourceLocation.tryParse(spec);
+            if (id == null) continue;
+            for (ItemStack s : slots) {
+                if (!s.isEmpty() && id.equals(BuiltInRegistries.ITEM.getKey(s.getItem()))) {
+                    n++;
+                    break;
+                }
+            }
+        }
+        return n;
+    }
+
     /**
      * 材料の枠（空きを含む）がこのレシピにぴったり合うか。合えば「どの枠を使うか」を返す（合わなければ null）。
      */

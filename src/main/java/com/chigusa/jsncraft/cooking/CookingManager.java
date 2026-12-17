@@ -67,7 +67,8 @@ public class CookingManager<T> extends SimpleJsonResourceReloadListener {
             CookingRecipe r = list.get(i).getValue();
             int specific = 0;
             for (String s : r.ingredients()) if (!s.startsWith("#")) specific++;
-            int score = r.ingredients().size() * 10 + specific;
+            // 同じ点なら、代わりの材料（搾りたてミルク→ミルク入りバケツ など）でなく、そのものが入っているレシピを優先
+            int score = (r.ingredients().size() * 10 + specific) * 10 + r.exactCount(slots);
             if (score > bestScore && r.match(slots) != null) {
                 best = i;
                 bestScore = score;

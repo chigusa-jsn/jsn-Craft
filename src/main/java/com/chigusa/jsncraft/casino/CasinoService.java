@@ -85,7 +85,7 @@ public final class CasinoService {
         CasinoLuck.played(p, bet, payout);
         com.chigusa.jsncraft.bingo.Bingo.event(p, "slot_spin");
         if (a == b && b == c) com.chigusa.jsncraft.bingo.Bingo.event(p, "slot_triple");
-        if (payout > 0) Chips.give(p, payout);
+        if (payout > 0) Chips.win(p, payout, bet);
         p.containerMenu.broadcastChanges();
         PacketDistributor.sendToPlayer(p, new CasinoPayloads.SpinResult(true, a, b, c, payout, Chips.count(p)));
         if (a == 0 && b == 0 && c == 0) {

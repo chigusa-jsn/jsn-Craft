@@ -44,14 +44,23 @@ public final class Chips {
         return true;
     }
 
-    /** 渡す。「勝ったチップはスマホに入れる」にしている人はスマホの中へ */
+    /**
+     * ゲームで勝ったとき：payout（かけた分ふくむ）を渡す。博徒の「ツキ」は、勝った分（payout − stake）だけが 5% で2倍。
+     * 両替・返金・預かりの返却などは give を使う（ツキはかからない）
+     */
+    public static void win(ServerPlayer p, long payout, long stake) {
+        if (payout <= 0) return;
+        long profit = payout - Math.max(0, stake);
+        if (profit > 0 && com.chigusa.jsncraft.skill.SkillService.passive(p, "gamble_lucky") != null && p.getRandom().nextDouble() < 0.05) {
+            payout += profit;
+            p.displayClientMessage(net.minecraft.network.chat.Component.literal("§6§l★ ツキが来た！ 勝ち分2倍 §f+" + profit + " 枚"), false);
+        }
+        give(p, payout);
+    }
+
+    /** 渡す。「勝ったチップはスマホに入れる」にしている人はスマホの中へ（ツキはかからない） */
     public static void give(ServerPlayer p, long n) {
         if (n <= 0) return;
-        // 博徒の「ツキ」：もらうチップが 5% で2倍
-        if (com.chigusa.jsncraft.skill.SkillService.passive(p, "gamble_lucky") != null && p.getRandom().nextDouble() < 0.05) {
-            n *= 2;
-            p.displayClientMessage(net.minecraft.network.chat.Component.literal("§6§l★ ツキが来た！ チップ2倍 §f+" + n + " 枚"), false);
-        }
         ChipBank bank = ChipBank.get(p.server);
         if (bank.auto(p.getUUID())) {
             bank.set(p.getUUID(), bank.balance(p.getUUID()) + n);

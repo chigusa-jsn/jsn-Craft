@@ -215,9 +215,9 @@ public final class Blackjack {
             else if (v == d) { h.result = R_PUSH; pay += h.bet; }
             else h.result = R_LOSE;
         }
-        if (pay > 0) Chips.give(p, pay);
         long bet = 0;
         for (Hand h : t.hands) bet += h.bet;
+        if (pay > 0) Chips.win(p, pay, bet);
         if (pay > bet) com.chigusa.jsncraft.bingo.Bingo.event(p, "bj_win");
         CasinoLuck.played(p, bet, pay);
         CasinoLuck.refund(p, bet - pay);

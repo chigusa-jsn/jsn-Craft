@@ -73,7 +73,7 @@ public final class Roulette {
         int n = p.getRandom().nextInt(37);
         long payout = 0;
         for (CasinoPayloads.Bet b : bets) payout += (long) b.amount() * multiplier(b.type(), b.value(), n);
-        if (payout > 0) Chips.give(p, payout);
+        if (payout > 0) Chips.win(p, payout, total);
         CasinoLuck.played(p, total, payout);
         // 結果を見せてから（盤が止まってから）もどす
         long lost = total - payout;
