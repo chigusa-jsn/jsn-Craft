@@ -176,8 +176,24 @@ public final class Graves {
 
     // ---------------- 開ける・取り出す ----------------
 
+    /** この人の墓の一覧に、この場所が入っているか */
+    public static boolean listed(ServerPlayer p, Level level, BlockPos pos) {
+        for (Tag t : p.getPersistentData().getList(LIST_KEY, Tag.TAG_COMPOUND)) {
+            CompoundTag g = (CompoundTag) t;
+            if (g.getString("dim").equals(level.dimension().location().toString()) && g.getInt("x") == pos.getX() && g.getInt("y") == pos.getY() && g.getInt("z") == pos.getZ()) return true;
+        }
+        return false;
+    }
+
+    /** 持ち主として扱ってよいか。持ち主の記録が消えた墓は、一覧に載っている人か、中身が空ならだれでも */
+    public static boolean canTake(ServerPlayer p, GraveBlockEntity be) {
+        if (be.isOwner(p)) return true;
+        if (be.owner() != null) return false;
+        return be.items().isEmpty() || listed(p, be.getLevel(), be.getBlockPos());
+    }
+
     public static void open(ServerPlayer p, GraveBlockEntity be) {
-        if (be.isOwner(p)) {
+        if (canTake(p, be)) {
             collect(p, be, true);
             return;
         }

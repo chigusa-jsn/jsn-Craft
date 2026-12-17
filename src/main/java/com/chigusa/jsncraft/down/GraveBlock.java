@@ -75,14 +75,16 @@ public class GraveBlock extends BaseEntityBlock {
     /** 持ち主（とクリエイティブの人）だけ壊せる。壊すと中身が戻る */
     @Override
     public float getDestroyProgress(BlockState state, Player player, BlockGetter level, BlockPos pos) {
-        if (level.getBlockEntity(pos) instanceof GraveBlockEntity be && !be.isOwner(player) && !player.isCreative()
-                && !(player.level().isClientSide && be.owner() == null)) return 0;   // クライアントで持ち主が未着なら、判定はサーバーにまかせる
+        if (level.getBlockEntity(pos) instanceof GraveBlockEntity be && !player.isCreative()) {
+            if (player instanceof ServerPlayer sp) { if (!Graves.canTake(sp, be)) return 0; }
+            else if (be.owner() != null && !be.isOwner(player)) return 0;   // クライアントで持ち主が未着なら、判定はサーバーにまかせる
+        }   // クライアントで持ち主が未着なら、判定はサーバーにまかせる
         return super.getDestroyProgress(state, player, level, pos);
     }
 
     @Override
     public BlockState playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
-        if (!level.isClientSide && player instanceof ServerPlayer sp && level.getBlockEntity(pos) instanceof GraveBlockEntity be && be.isOwner(sp)) {
+        if (!level.isClientSide && player instanceof ServerPlayer sp && level.getBlockEntity(pos) instanceof GraveBlockEntity be && Graves.canTake(sp, be)) {
             Graves.collect(sp, be, false);
         }
         return super.playerWillDestroy(level, pos, state, player);

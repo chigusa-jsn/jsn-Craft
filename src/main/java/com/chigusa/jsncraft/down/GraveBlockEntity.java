@@ -83,7 +83,20 @@ public class GraveBlockEntity extends BlockEntity {
             if (e.getValue().isEmpty()) continue;
             CompoundTag t = new CompoundTag();
             t.putString("slot", e.getKey());
-            t.put("item", e.getValue().save(reg));
+            ItemStack st = e.getValue();
+            try {
+                t.put("item", st.save(reg));
+            } catch (Exception ex) {
+                // 1つでも保存に失敗すると墓ごと消えてしまうので、数を99にして保存し、残りの数は別に覚える
+                try {
+                    ItemStack small = st.copyWithCount(Math.min(99, st.getCount()));
+                    t.put("item", small.save(reg));
+                    t.putInt("count", st.getCount());
+                } catch (Exception ex2) {
+                    com.chigusa.jsncraft.JsnCraft.LOGGER.error("墓のアイテムを保存できませんでした: {} @ {}", st, worldPosition, ex2);
+                    continue;
+                }
+            }
             list.add(t);
         }
         tag.put("items", list);
@@ -126,7 +139,10 @@ public class GraveBlockEntity extends BlockEntity {
         items.clear();
         for (Tag t : tag.getList("items", Tag.TAG_COMPOUND)) {
             CompoundTag c = (CompoundTag) t;
-            ItemStack.parse(reg, c.getCompound("item")).ifPresent(s -> items.put(c.getString("slot"), s));
+            ItemStack.parse(reg, c.getCompound("item")).ifPresent(s -> {
+                if (c.contains("count")) s.setCount(c.getInt("count"));
+                items.put(c.getString("slot"), s);
+            });
         }
     }
 }
