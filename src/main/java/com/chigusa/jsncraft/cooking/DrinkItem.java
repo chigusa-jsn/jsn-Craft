@@ -46,9 +46,9 @@ public class DrinkItem extends DishItem {
 
     @Override
     public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity entity) {
-        boolean bottle = bottled(stack);
+        boolean keepBottle = bottled(stack);
         ItemStack rest = super.finishUsingItem(stack, level, entity);
-        if (bottle && entity instanceof Player p && !p.getAbilities().instabuild) {
+        if (keepBottle && entity instanceof Player p && !p.getAbilities().instabuild) {
             ItemStack bottle = new ItemStack(Items.GLASS_BOTTLE);
             if (rest.isEmpty()) return bottle;
             if (!p.getInventory().add(bottle)) p.drop(bottle, false);
