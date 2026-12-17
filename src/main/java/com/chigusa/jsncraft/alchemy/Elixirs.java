@@ -134,10 +134,11 @@ public final class Elixirs {
         ADDS_RW.add(new Additive("absorb", () -> Items.GOLDEN_APPLE, "extra", "衝撃吸収（60秒）"));
         ADDS_RW.add(new Additive("fin_dolphin", fish("fish_fin"), "extra", "イルカの好意（60秒）"));
         ADDS_RW.add(new Additive("fin_night", fish("deep_fish_fin"), "extra", "暗視（180秒）"));
-        ADDS_RW.add(new Additive("fin_fire", fish("nether_fish_fin"), "extra", "火炎耐性（120秒）"));
+        ADDS_RW.add(new Additive("fin_fire", fish("nether_fish_fin"), "extra", "火炎耐性（120秒・グロウストーンで II／III）"));
         ADDS_RW.add(new Additive("fin_feather", fish("end_fish_fin"), "extra", "低速落下（90秒）"));
         ADDS_RW.add(new Additive("night", () -> Items.GOLDEN_CARROT, "extra", "暗視（3分）"));
-        ADDS_RW.add(new Additive("fire", () -> Items.MAGMA_CREAM, "extra", "火炎耐性（3分）"));
+        ADDS_RW.add(new Additive("fire", () -> Items.MAGMA_CREAM, "extra", "火炎耐性（3分・グロウストーンで II／III）"));
+        ADDS_RW.add(new Additive("blast", () -> Items.OBSIDIAN, "extra", "爆発耐性（3分・グロウストーンで II／III）"));
         ADDS_RW.add(new Additive("water", () -> Items.PUFFERFISH, "extra", "水中呼吸（3分）"));
         ADDS_RW.add(new Additive("feather", () -> Items.PHANTOM_MEMBRANE, "extra", "落下速度低下（1分）"));
     }
@@ -148,12 +149,13 @@ public final class Elixirs {
             case "regen" -> new Object[]{MobEffects.REGENERATION, 10, 1};
             case "absorb" -> new Object[]{MobEffects.ABSORPTION, 60, 0};
             case "night" -> new Object[]{MobEffects.NIGHT_VISION, 180, 0};
-            case "fire" -> new Object[]{MobEffects.FIRE_RESISTANCE, 180, 0};
+            case "fire" -> new Object[]{com.chigusa.jsncraft.stat.HazardWard.FIRE, 180, 0};
+            case "blast" -> new Object[]{com.chigusa.jsncraft.stat.HazardWard.BLAST, 180, 0};
             case "water" -> new Object[]{MobEffects.WATER_BREATHING, 180, 0};
             case "feather" -> new Object[]{MobEffects.SLOW_FALLING, 60, 0};
             case "fin_dolphin" -> new Object[]{MobEffects.DOLPHINS_GRACE, 60, 0};
             case "fin_night" -> new Object[]{MobEffects.NIGHT_VISION, 180, 0};
-            case "fin_fire" -> new Object[]{MobEffects.FIRE_RESISTANCE, 120, 0};
+            case "fin_fire" -> new Object[]{com.chigusa.jsncraft.stat.HazardWard.FIRE, 120, 0};
             case "fin_feather" -> new Object[]{MobEffects.SLOW_FALLING, 90, 0};
             default -> null;
         };

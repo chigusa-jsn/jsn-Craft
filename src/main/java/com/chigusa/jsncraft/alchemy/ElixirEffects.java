@@ -70,7 +70,9 @@ public final class ElixirEffects {
                 }
             }
         }
-        for (String ex : new HashSet<>(d.extras())) extra(target, ex);
+        // 「強さ」の追加素材を足すほど、火炎耐性・爆発耐性の段階が上がる（1つで II、2つで III）
+        int wardAmp = d.power() >= 2.2 ? 2 : d.power() >= 1.45 ? 1 : 0;
+        for (String ex : new HashSet<>(d.extras())) extra(target, ex, wardAmp);
         if (t.kind().equals("ancient")) target.setHealth(target.getMaxHealth());
 
         // 見た目
@@ -82,7 +84,12 @@ public final class ElixirEffects {
                 .append(Component.literal(String.join(" ", Elixirs.describe(t, power, time))).withStyle(ChatFormatting.WHITE)), true);
     }
 
-    private static void extra(ServerPlayer p, String id) {
+    private static void extra(ServerPlayer p, String id, int wardAmp) {
+        if (id.equals("fire") || id.equals("fin_fire") || id.equals("blast")) {
+            Object[] e = Elixirs.extraEffect(id);
+            if (e != null) com.chigusa.jsncraft.stat.HazardWard.give(p, Elixirs.effectOf(e), (int) e[1] * 20, wardAmp);
+            return;
+        }
         if (PotionUses.applyExtra(p, id)) return;
         PlayerResources res = ResourceService.get(p);
         switch (id) {

@@ -44,6 +44,7 @@ public final class BuffEffects {
     }
 
     public static void register(IEventBus bus) {
+        com.chigusa.jsncraft.stat.HazardWard.init();   // 火炎耐性・爆発耐性（I〜III）
         EFFECTS.register(bus);
     }
 

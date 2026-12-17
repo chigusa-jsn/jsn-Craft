@@ -1322,5 +1322,7 @@
   "item.jsn_craft.water_yoyo_yellow": "水ヨーヨー（黄）",
   "item.jsn_craft.water_yoyo_green": "水ヨーヨー（緑）",
   "block.jsn_craft.stall_sign_large": "露店の看板（横3マス）",
-  "block.jsn_craft.moon_ward": "月の結界灯"
+  "block.jsn_craft.moon_ward": "月の結界灯",
+  "effect.jsn_craft.fire_ward": "火炎耐性",
+  "effect.jsn_craft.blast_ward": "爆発耐性"
 }
