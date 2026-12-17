@@ -35,6 +35,7 @@ public class GraveBlockEntity extends BlockEntity {
         this.items.clear();
         this.items.putAll(items);
         setChanged();
+        if (level != null && !level.isClientSide) level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 3);
     }
 
     public boolean isOwner(Player p) {
@@ -86,6 +87,33 @@ public class GraveBlockEntity extends BlockEntity {
             list.add(t);
         }
         tag.put("items", list);
+    }
+
+    /** 持ち主だけクライアントへ送る（壊せるかの判定がクライアントでも行われるため）。中身は送らない */
+    @Override
+    public CompoundTag getUpdateTag(HolderLookup.Provider reg) {
+        CompoundTag tag = new CompoundTag();
+        if (owner != null) tag.putUUID("owner", owner);
+        tag.putString("name", ownerName);
+        tag.putLong("time", deathTime);
+        return tag;
+    }
+
+    @Override
+    public void handleUpdateTag(CompoundTag tag, HolderLookup.Provider reg) {
+        owner = tag.hasUUID("owner") ? tag.getUUID("owner") : null;
+        ownerName = tag.getString("name");
+        deathTime = tag.getLong("time");
+    }
+
+    @Override
+    public net.minecraft.network.protocol.Packet<net.minecraft.network.protocol.game.ClientGamePacketListener> getUpdatePacket() {
+        return net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket.create(this);
+    }
+
+    @Override
+    public void onDataPacket(net.minecraft.network.Connection net, net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket pkt, HolderLookup.Provider reg) {
+        handleUpdateTag(pkt.getTag(), reg);
     }
 
     @Override

@@ -75,7 +75,8 @@ public class GraveBlock extends BaseEntityBlock {
     /** 持ち主（とクリエイティブの人）だけ壊せる。壊すと中身が戻る */
     @Override
     public float getDestroyProgress(BlockState state, Player player, BlockGetter level, BlockPos pos) {
-        if (level.getBlockEntity(pos) instanceof GraveBlockEntity be && !be.isOwner(player) && !player.isCreative()) return 0;
+        if (level.getBlockEntity(pos) instanceof GraveBlockEntity be && !be.isOwner(player) && !player.isCreative()
+                && !(player.level().isClientSide && be.owner() == null)) return 0;   // クライアントで持ち主が未着なら、判定はサーバーにまかせる
         return super.getDestroyProgress(state, player, level, pos);
     }
 
