@@ -82,7 +82,10 @@ public final class Jewels {
             new Gem(10, "pearl", "真珠", 0xF4F0E8, 3, "necklace",
                     List.of(add(ModAttributes.HP_REGEN, 0.15, "HP回復/秒"), pct(ModAttributes.HEALING_POWER, 0.02, "回復の力"))),
             new Gem(11, "black_pearl", "黒真珠", 0x2A2A3A, 3, "charm",
-                    List.of(add(Attributes.LUCK, 0.4, "幸運"), pct(ModAttributes.MAGIC_POWER, 0.02, "魔法の威力"), pct(ModAttributes.COOLDOWN_REDUCTION, 0.01, "クールタイム短縮"))));
+                    List.of(add(Attributes.LUCK, 0.4, "幸運"), pct(ModAttributes.MAGIC_POWER, 0.02, "魔法の威力"), pct(ModAttributes.COOLDOWN_REDUCTION, 0.01, "クールタイム短縮"))),
+            // 火守石：ネザーで掘ると出る／爆守石：深い所（Y-20 より下）で掘ると出る
+            new Gem(12, "fire_ward_stone", "火守石", 0xE8602A, 2, "bracelet", List.of(pct(ModAttributes.FIRE_GUARD, 0.03, "火耐性"))),
+            new Gem(13, "blast_ward_stone", "爆守石", 0x8A7A6A, 2, "bracelet", List.of(pct(ModAttributes.BLAST_GUARD, 0.03, "爆発耐性"))));
 
     // ================= 特別な装飾品（宝飾師だけ） =================
 

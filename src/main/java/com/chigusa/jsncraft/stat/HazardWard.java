@@ -48,6 +48,9 @@ public final class HazardWard {
 
     /** ボスあつかいにする最大HP */
     private static final float BOSS_HP = 500F;
+    /** 中ボスあつかい（炎の従者など）：燃やされたら強火 */
+    private static final float MID_HP = 400F;
+    private static final String MID_HIT = "jsn_ward_mid_hit";
     private static final String BOSS_HIT = "jsn_ward_boss_hit", LAVA = "jsn_ward_lava", WARNED = "jsn_ward_warned";
 
     public static class Ward extends MobEffect {
@@ -105,12 +108,17 @@ public final class HazardWard {
         Entity atk = src.getEntity();
         Level level = p.level();
         if (atk != null && boss(atk)) p.getPersistentData().putLong(BOSS_HIT, level.getGameTime());
+        else if (atk instanceof LivingEntity l && l.getMaxHealth() >= MID_HP) p.getPersistentData().putLong(MID_HIT, level.getGameTime());
         boolean fire = src.is(DamageTypeTags.IS_FIRE), blast = src.is(DamageTypeTags.IS_EXPLOSION);
         if (!fire && !blast) return;
         int lv = fire ? fireLevel(p, src) : blastLevel(src);
         MobEffectInstance ward = p.getEffect(fire ? FIRE : BLAST);
-        if (ward == null) return;
-        double cut = CUT[Math.min(3, ward.getAmplifier() + 1)][lv];
+        double cut = ward == null ? 0 : CUT[Math.min(3, ward.getAmplifier() + 1)][lv];
+        // 宝石・宝珠の「火耐性 +○%」「爆発耐性 +○%」（合計 80% まで）
+        var gear = p.getAttribute(fire ? com.chigusa.jsncraft.stat.ModAttributes.FIRE_GUARD : com.chigusa.jsncraft.stat.ModAttributes.BLAST_GUARD);
+        double g = gear == null ? 0 : Math.min(0.8, Math.max(0, gear.getValue()));
+        cut = 1 - (1 - cut) * (1 - g);
+        if (cut <= 0) return;
         if (cut >= 1) {
             e.setCanceled(true);
             return;
@@ -118,7 +126,7 @@ public final class HazardWard {
         e.setAmount((float) (e.getAmount() * (1 - cut)));
         // 耐性が足りないことを、たまに知らせる（10秒に1回）
         long now = level.getGameTime();
-        if (now - p.getPersistentData().getLong(WARNED) > 200) {
+        if (ward != null && now - p.getPersistentData().getLong(WARNED) > 200) {
             p.getPersistentData().putLong(WARNED, now);
             p.displayClientMessage(Component.literal("§6" + levelName(fire, lv) + "！ §f" + (fire ? "火炎" : "爆発") + "耐性が足りない（"
                     + (int) Math.round(cut * 100) + "%しか防げない）"), true);
@@ -135,6 +143,7 @@ public final class HazardWard {
         if (src.is(DamageTypes.ON_FIRE)) {
             // 燃えているとき：だれ・どこで燃えたか
             if (now - p.getPersistentData().getLong(BOSS_HIT) < 200) return 3;   // ボスに燃やされた（10秒以内）
+            if (now - p.getPersistentData().getLong(MID_HIT) < 200) return 2;    // 中ボスに燃やされた
             if (now - p.getPersistentData().getLong(LAVA) < 200) return 2;       // 溶岩に入った
             if (p.level().dimension() == Level.NETHER) return 2;
             return 1;

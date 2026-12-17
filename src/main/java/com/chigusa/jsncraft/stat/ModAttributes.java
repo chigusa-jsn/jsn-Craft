@@ -43,6 +43,10 @@ public final class ModAttributes {
     public static final DeferredHolder<Attribute, Attribute> DAMAGE_REDUCTION = register("damage_reduction", 0, 0, 5);
     /** 吸血：与えたダメージの○%だけHPが回復 */
     public static final DeferredHolder<Attribute, Attribute> LIFESTEAL = register("lifesteal", 0, 0, 1);
+    /** 火耐性 +○%（宝石・宝珠。合計 80% まで） */
+    public static final DeferredHolder<Attribute, Attribute> FIRE_GUARD = register("fire_guard", 0, 0, 1);
+    /** 爆発耐性 +○%（宝石・宝珠。合計 80% まで） */
+    public static final DeferredHolder<Attribute, Attribute> BLAST_GUARD = register("blast_guard", 0, 0, 1);
     /** 職業経験値 +○% */
     public static final DeferredHolder<Attribute, Attribute> JOB_XP_BONUS = register("job_xp_bonus", 0, 0, 10);
 
@@ -88,6 +92,8 @@ public final class ModAttributes {
     @SubscribeEvent
     public static void onAttributeModification(EntityAttributeModificationEvent event) {
         event.add(EntityType.PLAYER, MAX_MANA);
+        event.add(EntityType.PLAYER, FIRE_GUARD);
+        event.add(EntityType.PLAYER, BLAST_GUARD);
         event.add(EntityType.PLAYER, DODGE_DISTANCE);
         event.add(EntityType.PLAYER, MANA_REGEN);
         event.add(EntityType.PLAYER, MAX_STAMINA);

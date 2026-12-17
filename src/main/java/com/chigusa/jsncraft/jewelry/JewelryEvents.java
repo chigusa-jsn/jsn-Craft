@@ -41,7 +41,8 @@ public final class JewelryEvents {
         if (!(event.getBreaker() instanceof ServerPlayer player) || player.isCreative()) return;
         BlockState st = event.getState();
         boolean ore = st.is(Tags.Blocks.ORES);
-        boolean stone = ore || st.is(Tags.Blocks.STONES) || st.is(Blocks.STONE) || st.is(Blocks.DEEPSLATE) || st.is(Blocks.TUFF);
+        boolean stone = ore || st.is(Tags.Blocks.STONES) || st.is(Blocks.STONE) || st.is(Blocks.DEEPSLATE) || st.is(Blocks.TUFF)
+                || st.is(Tags.Blocks.NETHERRACKS) || st.is(Blocks.BLACKSTONE) || st.is(Blocks.BASALT);
         if (!stone) return;
         int jl = JewelryService.jewelLevel(player);
         double chance;
@@ -56,7 +57,8 @@ public final class JewelryEvents {
         RandomSource r = player.getRandom();
         if (r.nextDouble() >= chance) return;
         BlockPos pos = event.getPos();
-        Jewels.Gem g = pick(r, pos.getY() < 0, SkillService.passive(player, "rare_find") != null);
+        boolean nether = event.getLevel().dimension() == net.minecraft.world.level.Level.NETHER;
+        Jewels.Gem g = pick(r, pos.getY() < 0, pos.getY() < -20, nether, SkillService.passive(player, "rare_find") != null);
         Item raw = ModJewelry.RAW_GEMS.get(g.index()).get();
         event.getDrops().add(new ItemEntity(event.getLevel(), pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, new ItemStack(raw)));
         event.getLevel().sendParticles(ParticleTypes.WAX_OFF, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 8, 0.3, 0.3, 0.3, 0.1);
@@ -65,7 +67,7 @@ public final class JewelryEvents {
         if (g.rarity() == 2) player.displayClientMessage(Component.literal("✦ めずらしい原石を見つけた！").withStyle(ChatFormatting.LIGHT_PURPLE), true);
     }
 
-    private static Jewels.Gem pick(RandomSource r, boolean deep, boolean rareFind) {
+    private static Jewels.Gem pick(RandomSource r, boolean deep, boolean deeper, boolean nether, boolean rareFind) {
         double[] w = new double[Jewels.GEMS.size()];
         double sum = 0;
         for (Jewels.Gem g : Jewels.GEMS) {
@@ -73,6 +75,9 @@ public final class JewelryEvents {
             if (deep && g.rarity() == 2) v *= 3;
             if (deep && g.rarity() == 1) v *= 1.5;
             if (rareFind && g.rarity() >= 1 && g.rarity() <= 2) v *= 2;
+            // 火守石はネザーだけ（ネザーではよく出る）、爆守石は深い所だけ
+            if (g.id().equals("fire_ward_stone")) v = nether ? v * 4 : 0;
+            if (g.id().equals("blast_ward_stone")) v = deeper ? v : 0;
             w[g.index()] = v;
             sum += v;
         }

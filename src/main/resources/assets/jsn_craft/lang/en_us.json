@@ -1324,5 +1324,17 @@
   "block.jsn_craft.stall_sign_large": "Large Stall Sign",
   "block.jsn_craft.moon_ward": "Moon Ward Lantern",
   "effect.jsn_craft.fire_ward": "Fire Ward",
-  "effect.jsn_craft.blast_ward": "Blast Ward"
+  "effect.jsn_craft.blast_ward": "Blast Ward",
+  "item.jsn_craft.fire_ward_stone": "Fire Ward Stone",
+  "item.jsn_craft.raw_fire_ward_stone": "Raw Fire Ward Stone",
+  "item.jsn_craft.orb_fire_ward_stone_1": "Fire Ward Stone Orb 1",
+  "item.jsn_craft.orb_fire_ward_stone_2": "Fire Ward Stone Orb 2",
+  "item.jsn_craft.orb_fire_ward_stone_3": "Fire Ward Stone Orb 3",
+  "item.jsn_craft.blast_ward_stone": "Blast Ward Stone",
+  "item.jsn_craft.raw_blast_ward_stone": "Raw Blast Ward Stone",
+  "item.jsn_craft.orb_blast_ward_stone_1": "Blast Ward Stone Orb 1",
+  "item.jsn_craft.orb_blast_ward_stone_2": "Blast Ward Stone Orb 2",
+  "item.jsn_craft.orb_blast_ward_stone_3": "Blast Ward Stone Orb 3",
+  "attribute.name.jsn_craft.fire_guard": "Fire Guard",
+  "attribute.name.jsn_craft.blast_guard": "Blast Guard"
 }
