@@ -101,7 +101,13 @@ public final class MoonJobItems {
     public static final DeferredItem<Elixir> ELIXIR = job("moonlight_elixir", "alchemist", "alchemy_sage", "調合師", () -> new Elixir(p().stacksTo(16)));
     public static final DeferredItem<MoonRune> RUNE = job("moon_rune", "enchanter", "rune_master", "付与術師", () -> new MoonRune(p().stacksTo(16)));
     public static final DeferredItem<Hairpin> HAIRPIN = job("moonstone_hairpin", "jeweler", "gem_master", "細工師", () -> new Hairpin(p().stacksTo(1)));
-    public static final DeferredItem<BlockItem> TSUKIMI_ITEM = job("tsukimi_set", "gadabout", "grand_gadabout", "遊び人", () -> new BlockItem(TSUKIMI.get(), p()));
+    public static final DeferredItem<BlockItem> TSUKIMI_ITEM = job("tsukimi_set", "gadabout", "grand_gadabout", "遊び人", () -> new BlockItem(TSUKIMI.get(), p()) {
+        @Override
+        public void appendHoverText(ItemStack s, TooltipContext c, List<Component> t, TooltipFlag f) {
+            t.add(Component.literal("遊び人の宴の道具（食べ物ではありません）").withStyle(ChatFormatting.GOLD));
+            t.add(Component.literal("置くと、まわり8ブロックの人に幸運と再生がつく").withStyle(ChatFormatting.GRAY));
+        }
+    });
     /** 月の臼と杵でついた白玉（月のだんごの材料） */
     public static final DeferredItem<Item> SHIRATAMA_MOCHI = ModEntities.ITEMS.register("shiratama_mochi", () -> new Item(new Item.Properties()));
 
