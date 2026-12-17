@@ -134,6 +134,7 @@ public final class ModNetwork {
                 (p, c) -> c.enqueueWork(() -> {
                     if (p.brewing()) com.chigusa.jsncraft.client.BrewingScreen.BrewingRecipesCache.brewing = p;
                     else CookingRecipesPayload.client = p;
+                    com.chigusa.jsncraft.compat.JeiHook.cookingChanged();   // JEI の一覧も入れ替える
                 }));
         registrar.playToClient(SeasoningsPayload.TYPE, SeasoningsPayload.STREAM_CODEC,
                 (p, c) -> c.enqueueWork(() -> SeasoningsPayload.client = p));

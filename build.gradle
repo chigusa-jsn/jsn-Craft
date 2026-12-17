@@ -43,10 +43,14 @@ repositories {
     maven { url = "https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/" }
     // プレイヤーの体の動き（Player Animator）：武器の振り・技の動き
     maven { url = "https://maven.kosmx.dev/" }
+    // レシピ表示（JEI）：入っていれば作業台のレシピを出す（なくても動く）
+    maven { url = "https://maven.blamejared.com/" }
 }
 
 dependencies {
     compileOnly "top.theillusivec4.curios:curios-neoforge:${curios_version}:api"
+    compileOnly "mezz.jei:jei-${minecraft_version}-common-api:${jei_version}"
+    compileOnly "mezz.jei:jei-${minecraft_version}-neoforge-api:${jei_version}"
     runtimeOnly "top.theillusivec4.curios:curios-neoforge:${curios_version}"
     implementation "software.bernie.geckolib:geckolib-neoforge-${minecraft_version}:${geckolib_version}"
     implementation "dev.kosmx.player-anim:player-animation-lib-forge:${player_anim_version}"
