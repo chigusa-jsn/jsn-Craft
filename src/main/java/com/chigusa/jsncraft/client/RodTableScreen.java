@@ -79,7 +79,8 @@ public class RodTableScreen extends AbstractContainerScreen<RodTableMenu> {
         if (rod.getItem() instanceof FishingRodItem) {
             int n = 0;
             for (RodPart p : RodPart.values()) if (RodParts.grade(rod, p) > 0) n++;
-            g.drawString(font, "§7部品 " + n + "/5", 8, 58, 0xFFFFFF, false);
+            String t = "§7部品 " + n + "/5";
+            g.drawString(font, t, imageWidth - 8 - font.width(t), 6, 0xFFFFFF, false);   // 右上に（下のボタンと重ならないように）
         }
     }
 

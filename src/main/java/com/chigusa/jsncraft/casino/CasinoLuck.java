@@ -22,6 +22,25 @@ public final class CasinoLuck {
         return Math.min(0.2, e);
     }
 
+    /** カジノの台を開いたとき：いまのツキを画面下に出す（ある人だけ） */
+    public static void announce(ServerPlayer p) {
+        double skill = 0;
+        for (String k : new String[]{"gad_casino_1", "gad_casino_2", "gad_casino_3"}) {
+            SkillDefinition s = SkillService.passive(p, k);
+            if (s != null) skill += s.power();
+        }
+        double shrine = com.chigusa.jsncraft.saisen.Saisen.casinoBonus(p);
+        double total = edge(p);
+        if (total <= 0) return;
+        String pct = String.format("%.1f", total * 100);
+        StringBuilder sb = new StringBuilder("§d🍀 カジノのツキ +" + pct + "%");
+        if (skill > 0 && shrine > 0) sb.append(" §7（勝負勘 " + String.format("%.1f", skill * 100) + "%・おみくじ " + String.format("%.1f", shrine * 100) + "%）");
+        else if (shrine > 0) sb.append(" §7（おみくじの御利益）");
+        else sb.append(" §7（遊び人の勝負勘）");
+        sb.append(" §8当たりやすさ+" + pct + "%／テーブルは負けた分の" + pct + "%がもどる");
+        p.displayClientMessage(Component.literal(sb.toString()), true);
+    }
+
     /** 負けたチップのうち、勝負勘の分だけもどす（テーブルゲーム） */
     public static void refund(ServerPlayer p, long lost) {
         if (lost <= 0) return;

@@ -40,7 +40,10 @@ public record CookingRecipesPayload(boolean brewing, List<Entry> recipes) implem
         List<Entry> list = new ArrayList<>();
         for (var e : (brewing ? CookingManager.BREWING : CookingManager.RECIPES).entries()) {
             CookingRecipe r = e.getValue();
-            list.add(new Entry(new ItemStack(BuiltInRegistries.ITEM.get(r.result()), r.count()), r.level(), r.ingredients()));
+            ItemStack shown = new ItemStack(BuiltInRegistries.ITEM.get(r.result()), r.count());
+            // 効果（バフ）も見られるように、見本に書きこんでおく
+            if (!r.buffs().isEmpty() || r.alcohol() > 0) com.chigusa.jsncraft.cooking.DishItem.write(shown, 0, r.buffs(), r.alcohol());
+            list.add(new Entry(shown, r.level(), r.ingredients()));
         }
         return new CookingRecipesPayload(brewing, list);
     }

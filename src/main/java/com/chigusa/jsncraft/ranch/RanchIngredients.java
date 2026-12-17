@@ -25,6 +25,12 @@ public final class RanchIngredients {
         return SUBSTITUTES.get(id);
     }
 
+    /** ふつうの材料の代わりになる、上質な材料（なければ null） */
+    public static ResourceLocation premiumFor(ResourceLocation normal) {
+        for (var e : SUBSTITUTES.entrySet()) if (e.getValue().equals(normal)) return e.getKey();
+        return null;
+    }
+
     /** 品質の上がりやすさ（高級肉・搾りたてミルク +0.1、金の卵 +0.3） */
     public static double qualityBonus(ItemStack stack) {
         if (stack.is(ModRanch.GOLDEN_EGG.get())) return 0.3;

@@ -184,6 +184,8 @@ public final class CookingService {
             List<FoodBuff> buffs = new ArrayList<>();
             for (FoodBuff b : baseBuffs) buffs.add(b.scaled(TIME_MULT[q - 1], AMOUNT_MULT[q - 1]));
             DishItem.write(result, q, buffs, recipe.alcohol());
+            // 飲み物：材料にガラス瓶を使ったものだけ、飲んだあと瓶が残る（バケツの水で作ったお茶などは残らない）
+            if (result.getItem() instanceof DrinkItem && recipe.ingredients().contains("minecraft:glass_bottle")) DrinkItem.markBottled(result);
         }
         return result;
     }

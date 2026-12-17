@@ -117,6 +117,12 @@ public final class RecipePanel {
             tip.add(Component.literal(have ? " ✔ " : " ・ ").withStyle(have ? ChatFormatting.GREEN : ChatFormatting.DARK_GRAY)
                     .append(name.copy().withStyle(have ? ChatFormatting.GREEN : ChatFormatting.WHITE)));
         }
+        var buffs = com.chigusa.jsncraft.cooking.DishItem.buffs(e.result());
+        if (!buffs.isEmpty()) {
+            tip.add(Component.literal("食べたときの効果：").withStyle(ChatFormatting.AQUA));
+            for (var b : buffs) tip.add(Component.literal(" ").append(b.describe()));
+            tip.add(Component.literal("（隠し味を入れると、効果を足せます）").withStyle(ChatFormatting.DARK_GRAY));
+        }
         tip.add(Component.literal("クリックで持ち物から材料を入れる").withStyle(ChatFormatting.DARK_GRAY));
         g.renderComponentTooltip(font, tip, mx, my);
     }
@@ -125,7 +131,14 @@ public final class RecipePanel {
         if (spec.startsWith("#")) return Component.literal("（" + spec.substring(1) + " のどれか）");
         ResourceLocation id = ResourceLocation.tryParse(spec);
         Item item = id == null ? Items.AIR : BuiltInRegistries.ITEM.get(id);
-        return item == Items.AIR ? Component.literal(spec) : new ItemStack(item).getHoverName();
+        if (item == Items.AIR) return Component.literal(spec);
+        // 代わりに使える上質な材料（搾りたてミルク・高級肉など）も書いておく
+        ResourceLocation premium = com.chigusa.jsncraft.ranch.RanchIngredients.premiumFor(id);
+        if (premium != null) {
+            Item other = BuiltInRegistries.ITEM.get(premium);
+            return new ItemStack(item).getHoverName().copy().append(Component.literal("（" + new ItemStack(other).getHoverName().getString() + "でもOK）"));
+        }
+        return new ItemStack(item).getHoverName();
     }
 
     public boolean click(int x, int y, int h, double mx, double my) {

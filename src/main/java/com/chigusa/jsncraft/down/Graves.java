@@ -181,7 +181,21 @@ public final class Graves {
             collect(p, be, true);
             return;
         }
-        p.displayClientMessage(GraveBlock.ownerLine(be).copy().append(Component.literal("（ほかの人の墓は開けられません）").withStyle(ChatFormatting.DARK_GRAY)), true);
+        // 管理者：持ち主がいればその人に返す。いなければ管理者があずかる（あとで渡してあげる）
+        if (p.hasPermissions(2) && p.isShiftKeyDown()) {
+            ServerPlayer owner = be.owner() == null ? null : p.server.getPlayerList().getPlayer(be.owner());
+            if (owner != null) {
+                collect(owner, be, true);
+                p.displayClientMessage(Component.literal("✝ " + be.ownerName() + " の墓の中身を、本人に返した").withStyle(ChatFormatting.GREEN), true);
+            } else {
+                Map<String, ItemStack> items = be.take();
+                restore(p, items);
+                be.getLevel().removeBlock(be.getBlockPos(), false);
+                p.displayClientMessage(Component.literal("✝ " + be.ownerName() + " がいないので、墓の中身をあずかった（経験値はなし）").withStyle(ChatFormatting.YELLOW), false);
+            }
+            return;
+        }
+        p.displayClientMessage(GraveBlock.ownerLine(be).copy().append(Component.literal("（ほかの人の墓は開けられません）").withStyle(ChatFormatting.DARK_GRAY)), false);
     }
 
     /** 中身を元の場所に戻して、墓を消す */

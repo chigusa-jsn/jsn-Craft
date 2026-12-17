@@ -549,13 +549,13 @@ public class Airship extends Entity implements net.minecraft.world.entity.HasCus
     @Override
     public void tick() {
         super.tick();
-        balloonPart.follow();
         if (level().isClientSide && entityData.get(SPARKLE) && random.nextInt(4) == 0) {
             double w = getBbWidth() / 2 + 0.3;
             level().addParticle(ParticleTypes.WAX_ON, getX() + (random.nextDouble() * 2 - 1) * w, getY() + random.nextDouble() * 0.8, getZ() + (random.nextDouble() * 2 - 1) * w, 0, 0.02, 0);
         }
         float before = getYRot();
         tickLerp();
+        balloonPart.follow();   // 位置を合わせたあとで（気球の判定が1つ前の位置に残らないように）
         if (isControlledByLocalInstance()) {
             control();
             move(MoverType.SELF, getDeltaMovement());
