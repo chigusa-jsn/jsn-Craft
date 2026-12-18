@@ -42,7 +42,7 @@ public final class LoginBonusSaved extends SavedData {
             Day day = new Day();
             day.money = c.getInt("money");
             for (Tag it : c.getList("items", Tag.TAG_COMPOUND)) {
-                ItemStack s = ItemStack.parseOptional(reg, (CompoundTag) it);
+                ItemStack s = com.chigusa.jsncraft.util.SafeItems.parse(reg, it);
                 if (!s.isEmpty()) day.items.add(s);
             }
             d.days.add(day);
@@ -60,7 +60,7 @@ public final class LoginBonusSaved extends SavedData {
             CompoundTag c = new CompoundTag();
             c.putInt("money", day.money);
             ListTag items = new ListTag();
-            for (ItemStack s : day.items) if (!s.isEmpty()) items.add(s.save(reg));
+            for (ItemStack s : day.items) { CompoundTag st = com.chigusa.jsncraft.util.SafeItems.save(s, reg); if (st != null) items.add(st); }
             c.put("items", items);
             list.add(c);
         }

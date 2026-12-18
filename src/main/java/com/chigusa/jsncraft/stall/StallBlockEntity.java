@@ -336,7 +336,7 @@ public class StallBlockEntity extends BlockEntity implements CardTable {
         ListTag l = new ListTag();
         for (Product pr : products) {
             CompoundTag c = new CompoundTag();
-            c.put("item", pr.sample.save(p.registryAccess()));
+            { CompoundTag it = com.chigusa.jsncraft.util.SafeItems.save(pr.sample, p.registryAccess()); if (it != null) c.put("item", it); }
             c.putInt("price", pr.price);
             c.putString("priceText", Money.text(pr.price));
             c.putInt("stock", pr.stock);
@@ -379,7 +379,7 @@ public class StallBlockEntity extends BlockEntity implements CardTable {
         ListTag l = new ListTag();
         for (Product pr : products) {
             CompoundTag c = new CompoundTag();
-            c.put("item", pr.sample.save(reg));
+            { CompoundTag it = com.chigusa.jsncraft.util.SafeItems.save(pr.sample, reg); if (it != null) c.put("item", it); }
             c.putInt("price", pr.price);
             c.putInt("stock", pr.stock);
             l.add(c);
@@ -401,7 +401,7 @@ public class StallBlockEntity extends BlockEntity implements CardTable {
         for (Tag x : tag.getList("products", Tag.TAG_COMPOUND)) {
             CompoundTag c = (CompoundTag) x;
             Product pr = new Product();
-            pr.sample = ItemStack.parseOptional(reg, c.getCompound("item"));
+            pr.sample = com.chigusa.jsncraft.util.SafeItems.parse(reg, c.getCompound("item"));
             pr.price = c.getInt("price");
             pr.stock = c.getInt("stock");
             if (!pr.sample.isEmpty()) products.add(pr);
@@ -435,7 +435,7 @@ public class StallBlockEntity extends BlockEntity implements CardTable {
         ownerName = tag.getString("ownerName");
         shown.clear();
         for (Tag x : tag.getList("show", Tag.TAG_COMPOUND)) {
-            ItemStack s = ItemStack.parseOptional(reg, (CompoundTag) x);
+            ItemStack s = com.chigusa.jsncraft.util.SafeItems.parse(reg, x);
             if (!s.isEmpty()) shown.add(s);
         }
     }

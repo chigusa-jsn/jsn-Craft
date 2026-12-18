@@ -59,7 +59,7 @@ public final class StallBank extends SavedData {
         CompoundTag it = t.getCompound("items");
         for (String k : it.getAllKeys()) {
             List<ItemStack> l = new ArrayList<>();
-            for (Tag x : it.getList(k, Tag.TAG_COMPOUND)) l.add(ItemStack.parseOptional(reg, (CompoundTag) x));
+            for (Tag x : it.getList(k, Tag.TAG_COMPOUND)) l.add(com.chigusa.jsncraft.util.SafeItems.parse(reg, x));
             b.items.put(UUID.fromString(k), l);
         }
         CompoundTag m = t.getCompound("money");
@@ -75,7 +75,7 @@ public final class StallBank extends SavedData {
         CompoundTag it = new CompoundTag();
         items.forEach((u, l) -> {
             ListTag lt = new ListTag();
-            for (ItemStack s : l) if (!s.isEmpty()) lt.add(s.save(reg));
+            for (ItemStack s : l) { CompoundTag st = com.chigusa.jsncraft.util.SafeItems.save(s, reg); if (st != null) lt.add(st); }
             it.put(u.toString(), lt);
         });
         t.put("items", it);

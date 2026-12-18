@@ -98,7 +98,7 @@ public class PrizeCounterBlockEntity extends BlockEntity implements CardTable {
         for (Entry e : entries) {
             CompoundTag c = new CompoundTag();
             if (!e.item.isEmpty()) {
-                c.put("item", e.item.save(reg));
+                { CompoundTag it = com.chigusa.jsncraft.util.SafeItems.save(e.item, reg); if (it != null) c.put("item", it); }
                 c.putInt("price", e.price);
                 c.putInt("stock", e.stock);
             }
@@ -122,7 +122,7 @@ public class PrizeCounterBlockEntity extends BlockEntity implements CardTable {
             if (i >= l.size()) continue;
             CompoundTag c = l.getCompound(i);
             if (!c.contains("item")) continue;
-            entries[i].item = ItemStack.parseOptional(reg, c.getCompound("item"));
+            entries[i].item = com.chigusa.jsncraft.util.SafeItems.parse(reg, c.getCompound("item"));
             entries[i].price = c.getInt("price");
             entries[i].stock = c.getInt("stock");
         }

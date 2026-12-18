@@ -71,14 +71,14 @@ public final class BulletinData extends SavedData {
 
     private static ListTag items(List<ItemStack> list, HolderLookup.Provider reg) {
         ListTag l = new ListTag();
-        for (ItemStack s : list) if (!s.isEmpty()) l.add(s.save(reg));
+        for (ItemStack s : list) { CompoundTag st = com.chigusa.jsncraft.util.SafeItems.save(s, reg); if (st != null) l.add(st); }
         return l;
     }
 
     private static List<ItemStack> items(ListTag l, HolderLookup.Provider reg) {
         List<ItemStack> out = new ArrayList<>();
         for (int i = 0; i < l.size(); i++) {
-            ItemStack s = ItemStack.parseOptional(reg, l.getCompound(i));
+            ItemStack s = com.chigusa.jsncraft.util.SafeItems.parse(reg, l.getCompound(i));
             if (!s.isEmpty()) out.add(s);
         }
         return out;
@@ -94,7 +94,7 @@ public final class BulletinData extends SavedData {
             r.id = t.getLong("id");
             r.poster = t.getUUID("poster");
             r.posterName = t.getString("name");
-            r.wanted = ItemStack.parseOptional(reg, t.getCompound("wanted"));
+            r.wanted = com.chigusa.jsncraft.util.SafeItems.parse(reg, t.getCompound("wanted"));
             r.count = t.getInt("count");
             r.rewards = items(t.getList("rewards", Tag.TAG_COMPOUND), reg);
             r.chips = t.getLong("chips");
@@ -135,7 +135,7 @@ public final class BulletinData extends SavedData {
             t.putLong("id", r.id);
             t.putUUID("poster", r.poster);
             t.putString("name", r.posterName);
-            t.put("wanted", r.wanted.save(reg));
+            { CompoundTag wt = com.chigusa.jsncraft.util.SafeItems.save(r.wanted, reg); if (wt != null) t.put("wanted", wt); }
             t.putInt("count", r.count);
             t.put("rewards", items(r.rewards, reg));
             t.putLong("chips", r.chips);

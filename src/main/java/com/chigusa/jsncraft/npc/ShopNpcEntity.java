@@ -209,7 +209,7 @@ public class ShopNpcEntity extends ReceptionistEntity {
         ListTag out = new ListTag();
         for (Offer o : l) {
             CompoundTag c = new CompoundTag();
-            c.put("item", o.item.save(reg));
+            { CompoundTag it = com.chigusa.jsncraft.util.SafeItems.save(o.item, reg); if (it != null) c.put("item", it); }
             c.putInt("price", o.price);
             c.putString("priceText", Money.text(o.price));
             c.putInt("stock", o.stock);
@@ -224,7 +224,7 @@ public class ShopNpcEntity extends ReceptionistEntity {
         for (Tag x : t) {
             CompoundTag c = (CompoundTag) x;
             Offer o = new Offer();
-            o.item = ItemStack.parseOptional(reg, c.getCompound("item"));
+            o.item = com.chigusa.jsncraft.util.SafeItems.parse(reg, c.getCompound("item"));
             o.price = c.getInt("price");
             o.stock = c.contains("stock") ? c.getInt("stock") : -1;
             if (!o.item.isEmpty()) l.add(o);

@@ -51,7 +51,7 @@ public class AquariumBlockEntity extends BlockEntity {
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider reg) {
         super.saveAdditional(tag, reg);
         ListTag l = new ListTag();
-        for (ItemStack s : fish) if (!s.isEmpty()) l.add(s.save(reg));
+        for (ItemStack s : fish) { net.minecraft.nbt.CompoundTag st = com.chigusa.jsncraft.util.SafeItems.save(s, reg); if (st != null) l.add(st); }
         tag.put("fish", l);
     }
 
@@ -59,7 +59,7 @@ public class AquariumBlockEntity extends BlockEntity {
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider reg) {
         super.loadAdditional(tag, reg);
         fish.clear();
-        for (Tag t : tag.getList("fish", 10)) ItemStack.parse(reg, t).ifPresent(fish::add);
+        for (Tag t : tag.getList("fish", 10)) { ItemStack s = com.chigusa.jsncraft.util.SafeItems.parse(reg, t); if (!s.isEmpty()) fish.add(s); }
     }
 
     @Override
