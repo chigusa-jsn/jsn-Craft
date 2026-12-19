@@ -87,6 +87,12 @@ public class ShopNpcEntity extends ReceptionistEntity {
                 if (!isOp) return;
                 List<Offer> l = op.equals("setSell") ? sell : buy;
                 ItemStack hand = p.getMainHandItem();
+                if (d.contains("item")) {   // 一覧から選んだ
+                    var id = net.minecraft.resources.ResourceLocation.tryParse(d.getString("item"));
+                    var it = id == null ? null : net.minecraft.core.registries.BuiltInRegistries.ITEM.getOptional(id).orElse(null);
+                    if (it == null || it == net.minecraft.world.item.Items.AIR) return;
+                    hand = new ItemStack(it, Math.max(1, Math.min(64, d.getInt("count"))));
+                }
                 if (hand.isEmpty()) {
                     p.displayClientMessage(Component.literal("アイテムを手に持ってね"), true);
                     return;

@@ -123,7 +123,21 @@ public class ShopNpcScreen extends MiniGameScreen {
             priceBox = box(x + 30, y1 + 1, 56, pv, "\\d{0,7}", 7);
             if (!sellTab) stockBox = box(x + 124, y1 + 1, 40, sv, "\\d{0,5}", 5);
             String suf = sellTab ? "Buy" : "Sell";
-            addRenderableWidget(Button.builder(Component.literal("手持ちを置く"), b -> send("set" + suf)).bounds(x + 170, y1, 72, 18).build());
+            addRenderableWidget(Button.builder(Component.literal("手持ち"), b -> send("set" + suf)).bounds(x + 170, y1, 36, 18).build());
+            // 一覧から選ぶ（クリエイティブのように検索できる）
+            addRenderableWidget(Button.builder(Component.literal("一覧"), b -> {
+                int price = num(priceBox, 1), stock = stockBox == null || stockBox.getValue().isEmpty() ? -1 : num(stockBox, -1), idx = selected;
+                minecraft.setScreen(new com.chigusa.jsncraft.client.ItemPickerScreen(this, (id, n) -> {
+                    CompoundTag d = new CompoundTag();
+                    d.putString("op", "set" + suf);
+                    d.putInt("i", idx);
+                    d.putInt("price", price);
+                    d.putInt("stock", stock);
+                    d.putString("item", id.toString());
+                    d.putInt("count", n);
+                    act(d);
+                }));
+            }).bounds(x + 207, y1, 36, 18).build());
             addRenderableWidget(Button.builder(Component.literal("更新"), b -> send("edit" + suf)).bounds(x + 244, y1, 40, 18).build());
             addRenderableWidget(Button.builder(Component.literal("§c消す"), b -> {
                 send("del" + suf);
