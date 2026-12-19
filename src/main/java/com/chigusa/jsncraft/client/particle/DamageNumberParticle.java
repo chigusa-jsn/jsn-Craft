@@ -14,7 +14,7 @@ import org.joml.Vector3f;
 
 /**
  * ダメージの数字。敵の上にポンと出て、ふわっと浮かんで消える。
- * style：0 = ふつう（白）、1 = 会心（金・大きめ）、2 = スキル（蒼）
+ * style：0 = ふつう（白）、1 = 会心（金・大きめ）、2 = スキル（蒼）、4 = 弱点（橙・大きめ）、5 = いまひとつ（灰・小さめ）
  */
 public class DamageNumberParticle extends Particle {
 
@@ -28,7 +28,7 @@ public class DamageNumberParticle extends Particle {
     public DamageNumberParticle(ClientLevel level, double x, double y, double z, float amount, int style) {
         super(level, x, y, z);
         this.text = String.valueOf(Math.max(1, Math.round(amount)));
-        this.size = style == 1 ? 0.2F : 0.14F;
+        this.size = style == 1 || style == 4 ? 0.2F : style == 5 ? 0.11F : 0.14F;
         this.lifetime = 22;
         this.hasPhysics = false;
         this.gravity = 0;
@@ -39,6 +39,8 @@ public class DamageNumberParticle extends Particle {
             case 1 -> { r = 1.0F; g = 0.85F; b = 0.25F; }
             case 2 -> { r = 0.5F; g = 0.85F; b = 1.0F; }
             case 3 -> { r = 0.4F; g = 1.0F; b = 0.45F; }   // 回復
+            case 4 -> { r = 1.0F; g = 0.45F; b = 0.15F; }  // 弱点
+            case 5 -> { r = 0.55F; g = 0.55F; b = 0.6F; }  // いまひとつ
             default -> { r = 1.0F; g = 1.0F; b = 1.0F; }
         }
     }

@@ -15,21 +15,34 @@ public class MonsterDexData {
     public static final Codec<MonsterDexData> CODEC = RecordCodecBuilder.create(i -> i.group(
             Codec.unboundedMap(Codec.STRING, Codec.INT).optionalFieldOf("kills", Map.of()).forGetter(d -> d.kills),
             Codec.STRING.listOf().optionalFieldOf("figures", List.of()).forGetter(d -> new ArrayList<>(d.figures)),
-            Codec.STRING.listOf().optionalFieldOf("claimed", List.of()).forGetter(d -> new ArrayList<>(d.claimed))
+            Codec.STRING.listOf().optionalFieldOf("claimed", List.of()).forGetter(d -> new ArrayList<>(d.claimed)),
+            Codec.STRING.listOf().optionalFieldOf("affinity", List.of()).forGetter(d -> new ArrayList<>(d.affinity))
     ).apply(i, MonsterDexData::new));
 
     final Map<String, Integer> kills;
     final Set<String> figures;
     final Set<String> claimed;
+    /** 見つけた弱点・いまひとつ（「敵のid|w か r|属性や種類」） */
+    final Set<String> affinity;
 
     public MonsterDexData() {
-        this(Map.of(), List.of(), List.of());
+        this(Map.of(), List.of(), List.of(), List.of());
     }
 
-    private MonsterDexData(Map<String, Integer> kills, List<String> figures, List<String> claimed) {
+    private MonsterDexData(Map<String, Integer> kills, List<String> figures, List<String> claimed, List<String> affinity) {
         this.kills = new HashMap<>(kills);
         this.figures = new HashSet<>(figures);
         this.claimed = new HashSet<>(claimed);
+        this.affinity = new HashSet<>(affinity);
+    }
+
+    /** 弱点・いまひとつを見つけた印。初めてなら true */
+    public boolean learn(String key) {
+        return affinity.add(key);
+    }
+
+    public boolean knows(String key) {
+        return affinity.contains(key);
     }
 
     /** 倒した数を1つ増やす。初めてなら true */

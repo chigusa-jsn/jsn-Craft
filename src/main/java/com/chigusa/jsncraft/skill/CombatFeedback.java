@@ -19,16 +19,19 @@ public final class CombatFeedback {
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void onIncoming(LivingIncomingDamageEvent event) {
         HitFlags.CRIT.set(false);
+        com.chigusa.jsncraft.combat.Affinity.RESULT.set(0);
     }
 
     @SubscribeEvent
     public static void onDamaged(LivingDamageEvent.Post event) {
         boolean crit = HitFlags.CRIT.get();
         HitFlags.CRIT.set(false);
+        int aff = com.chigusa.jsncraft.combat.Affinity.RESULT.get();
+        com.chigusa.jsncraft.combat.Affinity.RESULT.set(0);
         if (!(event.getSource().getEntity() instanceof ServerPlayer player)) return;
         LivingEntity victim = event.getEntity();
         if (victim == player || event.getNewDamage() <= 0) return;
-        int style = HitFlags.SKILL.get() ? 2 : crit ? 1 : 0;
+        int style = aff > 0 ? 4 : aff < 0 ? 5 : HitFlags.SKILL.get() ? 2 : crit ? 1 : 0;
         PacketDistributor.sendToPlayer(player, new DamageNumberPayload(
                 victim.getX(), victim.getY() + victim.getBbHeight() + 0.3, victim.getZ(), event.getNewDamage(), style));
     }

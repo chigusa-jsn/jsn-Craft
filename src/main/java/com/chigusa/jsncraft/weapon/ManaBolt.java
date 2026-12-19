@@ -51,7 +51,7 @@ public final class ManaBolt {
         level.sendParticles(ParticleTypes.END_ROD, end.x, end.y, end.z, 1, 0.03, 0.03, 0.03, 0.005);
 
         if (eh != null && eh.getEntity() instanceof LivingEntity target) {
-            SkillEffects.hit(player, target, damage);
+            com.chigusa.jsncraft.combat.Affinity.magic(com.chigusa.jsncraft.magic.MageSpells.Elem.NONE, () -> SkillEffects.hit(player, target, damage));
             Vec3 push = vel.normalize().scale(0.25);
             target.push(push.x, 0.08, push.z);
             target.hurtMarked = true;

@@ -157,6 +157,12 @@ public final class PhoneBridge {
     }
 
     // ---------------- スマホのアプリに渡す情報（JSONの文字） ----------------
+    /** 「？？？」と「なし」以外が1つでもあれば true */
+    private static boolean known(String list) {
+        for (String x : list.split("・")) if (!x.isEmpty() && !x.equals("？？？") && !x.equals("なし")) return true;
+        return false;
+    }
+
     public static String info(ServerPlayer p) {
         JsonObject o = new JsonObject();
         PlayerJobData data = JobService.data(p);
@@ -188,6 +194,22 @@ public final class PhoneBridge {
             jobs.add(j);
         }
         o.add("jobs", jobs);
+        // 弱点の図鑑（倒したか、相性を1つでも見つけた敵だけ。見つけていない相性は「？？？」）
+        JsonArray dex = new JsonArray();
+        var md = com.chigusa.jsncraft.dex.MonsterDex.data(p);
+        for (String id : com.chigusa.jsncraft.combat.Affinity.ids()) {
+            String[] t = com.chigusa.jsncraft.combat.Affinity.dexParts(p, id);
+            int kills = md.kills(id);
+            if (t == null || (kills == 0 && !known(t[0]) && !known(t[1]))) continue;
+            var type = net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.get(ResourceLocation.parse(id));
+            JsonObject m = new JsonObject();
+            m.addProperty("name", type.getDescription().getString());
+            m.addProperty("kills", kills);
+            m.addProperty("weak", t[0]);
+            m.addProperty("resist", t[1]);
+            dex.add(m);
+        }
+        o.add("dex", dex);
         // セットしているスキル
         JsonArray skills = new JsonArray();
         for (String s : SkillService.data(p).slots) {

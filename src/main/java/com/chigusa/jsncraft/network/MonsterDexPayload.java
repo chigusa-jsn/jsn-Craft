@@ -59,7 +59,8 @@ public record MonsterDexPayload(List<Mon> monsters, List<Fig> figures, int monst
             if (rl == null) continue;
             EntityType<?> t = BuiltInRegistries.ENTITY_TYPE.get(rl);
             float[] st = MonsterDex.stats(t);
-            mons.add(new Mon(id, d.kills(id), st[0], st[1], MonsterDex.weakness(t)));
+            String aff = com.chigusa.jsncraft.combat.Affinity.dexText(player, id);
+            mons.add(new Mon(id, d.kills(id), st[0], st[1], aff != null ? aff : MonsterDex.weakness(t)));
         }
         List<Fig> figs = new ArrayList<>();
         for (Map.Entry<String, Integer> e : MonsterDex.figures(player.server).entrySet())

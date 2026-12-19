@@ -155,6 +155,10 @@ public final class MageSpells {
 
     /** 魔法でダメージ。属性の組み合わせと状態（燃焼・冷気・帯電・刻印）もここで */
     public static void magicHit(ServerPlayer p, LivingEntity e, float dmg, Elem el) {
+        com.chigusa.jsncraft.combat.Affinity.magic(el, () -> magicHit0(p, e, dmg, el));
+    }
+
+    private static void magicHit0(ServerPlayer p, LivingEntity e, float dmg, Elem el) {
         if (!SkillEffects.isEnemy(p, e)) return;
         ServerLevel level = p.serverLevel();
         String combo = null;
