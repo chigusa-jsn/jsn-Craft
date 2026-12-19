@@ -138,6 +138,15 @@ public final class SkillEffects {
         if (e == player || e instanceof Player || e instanceof ReceptionistEntity || !e.isAlive()) return false;
         if (e instanceof net.minecraft.world.entity.TamableAnimal pet && pet.isOwnedBy(player)) return false;
         if (com.chigusa.jsncraft.beast.PetCommon.isPet(e)) return false; // 獣使いの相棒
+        if (e instanceof net.minecraft.world.entity.monster.Enemy) return e.isAttackable();
+        // ここから下は敵ではない生き物：大事にされている子はスキルや魔法の巻きぞえにしない
+        if (e.hasCustomName()) return false;                                                     // 名前をつけた動物
+        if (e instanceof net.minecraft.world.entity.OwnableEntity o && o.getOwnerUUID() != null) return false; // だれかのペット
+        if (e instanceof net.minecraft.world.entity.animal.horse.AbstractHorse h && h.isTamed()) return false;  // 慣らした馬
+        if (e instanceof net.minecraft.world.entity.npc.AbstractVillager) return false;           // 村人・行商人
+        if (e instanceof net.minecraft.world.entity.animal.AbstractGolem) return false;           // ゴーレム
+        if (e instanceof net.minecraft.world.entity.animal.allay.Allay) return false;
+        if (e instanceof net.minecraft.world.entity.Mob m && m.isLeashed()) return false;         // リードでつないだ子
         return e.isAttackable();
     }
 
