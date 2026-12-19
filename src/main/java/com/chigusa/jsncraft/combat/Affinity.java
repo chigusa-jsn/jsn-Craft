@@ -28,8 +28,8 @@ import java.util.Set;
 
 /**
  * ボスの「弱点」と「いまひとつ」。
- * ・属性（火・氷・雷・風・地・水・闇・光）：弱点なら 1.5倍、いまひとつなら 0.5倍
- * ・攻撃の種類（物理・魔法）：弱点なら 1.3倍、いまひとつなら 0.7倍
+ * ・属性（火・氷・雷・風・地・水・闇・光）：弱点なら 1.2倍、いまひとつなら 0.8倍
+ * ・攻撃の種類（物理・魔法）：弱点なら 1.1倍、いまひとつなら 0.9倍
  * 無属性と星は属性の相性を受けない（種類の相性だけ受ける）。
  * 見つけた相性は、その人の図鑑にだけ記録される（ほかの人には見えない）。
  */
@@ -43,7 +43,7 @@ public final class Affinity {
         Elem element(ItemStack stack);
     }
 
-    public static final float ELEM_WEAK = 1.5F, ELEM_RESIST = 0.5F, KIND_WEAK = 1.3F, KIND_RESIST = 0.7F;
+    public static final float ELEM_WEAK = 1.2F, ELEM_RESIST = 0.8F, KIND_WEAK = 1.1F, KIND_RESIST = 0.9F;
 
     /** 今の攻撃が魔法なら、その属性（魔法の当たり判定の間だけ立てる） */
     private static final ThreadLocal<Elem> MAGIC = new ThreadLocal<>();
