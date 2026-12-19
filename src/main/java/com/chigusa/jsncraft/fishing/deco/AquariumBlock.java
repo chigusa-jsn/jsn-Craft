@@ -93,6 +93,18 @@ public class AquariumBlock extends BaseEntityBlock {
         super.onRemove(state, level, pos, newState, moved);
     }
 
+    /** となりも水槽なら、くっついている面のガラスは描かない（2枚のガラスが同じ所に重なって、ちらつくため） */
+    @Override
+    protected boolean skipRendering(BlockState state, BlockState adjacent, net.minecraft.core.Direction dir) {
+        return adjacent.is(this) || super.skipRendering(state, adjacent, dir);
+    }
+
+    /** 影でガラスが暗くならないように */
+    @Override
+    protected float getShadeBrightness(BlockState state, BlockGetter level, BlockPos pos) {
+        return 1.0F;
+    }
+
     @Override
     protected boolean propagatesSkylightDown(BlockState state, BlockGetter level, BlockPos pos) {
         return true;
