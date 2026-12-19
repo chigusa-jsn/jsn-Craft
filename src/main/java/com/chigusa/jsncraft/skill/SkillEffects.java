@@ -144,7 +144,7 @@ public final class SkillEffects {
         if (e instanceof net.minecraft.world.entity.OwnableEntity o && o.getOwnerUUID() != null) return false; // だれかのペット
         if (e instanceof net.minecraft.world.entity.animal.horse.AbstractHorse h && h.isTamed()) return false;  // 慣らした馬
         if (e instanceof net.minecraft.world.entity.npc.AbstractVillager) return false;           // 村人・行商人
-        if (e instanceof net.minecraft.world.entity.animal.AbstractGolem) return false;           // ゴーレム
+        if (e instanceof net.minecraft.world.entity.animal.SnowGolem) return false;               // スノーゴーレム（アイアンゴーレムは当たる）
         if (e instanceof net.minecraft.world.entity.animal.allay.Allay) return false;
         if (e instanceof net.minecraft.world.entity.Mob m && m.isLeashed()) return false;         // リードでつないだ子
         return e.isAttackable();
