@@ -17,6 +17,7 @@ import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 
 import java.util.ArrayList;
@@ -25,6 +26,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.UUID;
+import java.util.WeakHashMap;
 
 /**
  * ボスの「弱点」と「いまひとつ」。
@@ -32,6 +35,7 @@ import java.util.Set;
  * ・攻撃の種類（物理・魔法）：弱点なら 1.1倍、いまひとつなら 0.9倍
  * 無属性と星は属性の相性を受けない（種類の相性だけ受ける）。
  * 見つけた相性は、その人の図鑑にだけ記録される（ほかの人には見えない）。
+ * 戦っている途中は、当てて見つけた相性だけが記録される。倒すと、戦った人全員の図鑑に全部の相性が記録される。
  */
 @EventBusSubscriber(modid = JsnCraft.MODID)
 public final class Affinity {
@@ -164,6 +168,7 @@ public final class Affinity {
         if (pr == null) return;
         DamageSource src = e.getSource();
         if (!(src.getEntity() instanceof ServerPlayer p)) return;
+        FOUGHT.computeIfAbsent(target, k -> new java.util.HashSet<>()).add(p.getUUID());
 
         Elem el;
         Kind kind;
@@ -204,6 +209,37 @@ public final class Affinity {
         RESULT.set(mult > 1.01F ? 1 : mult < 0.99F ? -1 : 0);
         feedback(p, target, good, bad);
         learn(p, target, keys, good, bad);
+    }
+
+    /** 相性表のある敵ごとに、攻撃した人 */
+    private static final Map<LivingEntity, Set<UUID>> FOUGHT = new WeakHashMap<>();
+
+    /** 倒したら、戦った人全員の図鑑に全部の相性を記録する */
+    @SubscribeEvent
+    public static void onDeath(LivingDeathEvent e) {
+        LivingEntity target = e.getEntity();
+        if (target.level().isClientSide) return;
+        Set<UUID> who = FOUGHT.remove(target);
+        String id = BuiltInRegistries.ENTITY_TYPE.getKey(target.getType()).toString();
+        Profile pr = TABLE.get(id);
+        if (pr == null) return;
+        if (who == null) who = new java.util.HashSet<>();
+        if (e.getSource().getEntity() instanceof ServerPlayer killer) who.add(killer.getUUID());
+        for (UUID u : who) {
+            if (!(target.level().getPlayerByUUID(u) instanceof ServerPlayer p)) continue;
+            MonsterDexData d = MonsterDex.data(p);
+            boolean any = false;
+            for (Elem el : pr.weak()) any |= d.learn(id + "|w|" + el.name());
+            for (Elem el : pr.resist()) any |= d.learn(id + "|r|" + el.name());
+            if (pr.weakKind() != null) any |= d.learn(id + "|w|" + pr.weakKind().name());
+            if (pr.resistKind() != null) any |= d.learn(id + "|r|" + pr.resistKind().name());
+            if (!any) continue;
+            String[] t = dexParts(p, id);
+            p.sendSystemMessage(Component.literal("[図鑑] ").withStyle(ChatFormatting.AQUA)
+                    .append(Component.literal(target.getType().getDescription().getString() + "の相性をすべて記録した！ ").withStyle(ChatFormatting.WHITE))
+                    .append(Component.literal("弱点：" + t[0] + (t[1].isEmpty() ? "" : "　いまひとつ：" + t[1])).withStyle(ChatFormatting.YELLOW)));
+            p.level().playSound(null, p.blockPosition(), SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 0.8F, 1.0F);
+        }
     }
 
     private static Elem weaponElem(ItemStack s) {
