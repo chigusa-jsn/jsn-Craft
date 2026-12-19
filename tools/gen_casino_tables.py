@@ -90,13 +90,13 @@ def pk_gold(d, im): d.rectangle([0, 0, 31, 31], fill=GOLD); d.rectangle([0, 0, 3
 tex("casino", "pk_gold", pk_gold)
 E = []
 # 天板（八角形）
-E += [box([1, 11, 3], [15, 13.5, 13], "wood", u="felt"), box([3, 11, 1], [13, 13.5, 15], "wood", u="felt"),
-      box([2, 11, 2], [14, 13.5, 14], "wood", u="felt")]
+E += [box([1, 11, 3], [15, 13.5, 13], "wood", u="felt"), box([3, 11.02, 1], [13, 13.48, 15], "wood", u="felt"),
+      box([2, 11.04, 2], [14, 13.46, 14], "wood", u="felt")]   # 天板の重なりがちらつかないよう、少しずらす
 # まわりのクッション（ふち）
 E += [box([3, 13.5, 0.5], [13, 14.8, 2], "rail"), box([3, 13.5, 14], [13, 14.8, 15.5], "rail"),
       box([0.5, 13.5, 3], [2, 14.8, 13], "rail"), box([14, 13.5, 3], [15.5, 14.8, 13], "rail")]
 for (x, z) in ((1.2, 1.2), (12.3, 1.2), (1.2, 12.3), (12.3, 12.3)):
-    E.append(box([x, 13.5, z], [x + 2.5, 14.8, z + 2.5], "rail"))
+    E.append(box([x, 13.48, z], [x + 2.5, 14.83, z + 2.5], "rail"))   # 角は少し高く（重なりのちらつき防止）
 # 脚
 E += [box([2.5, 10, 2.5], [13.5, 11, 13.5], "wood"), box([6, 1.5, 6], [10, 10, 10], "wood"),
       box([5.5, 6, 5.5], [10.5, 7, 10.5], "gold"), box([3, 0, 3], [13, 1.5, 13], "wood", u="wood")]
@@ -474,11 +474,11 @@ for k, side in ((0, "l"), (1, "r")):
     t = dict(ct2, glass=f"jsn_craft:block/crane/glass_{side}", marquee=f"jsn_craft:block/crane/marquee_{side}",
              lower=f"jsn_craft:block/crane/lower_{side}", desk=f"jsn_craft:block/crane/desk_{side}")
     out_x = 16 if side == "l" else 0    # 外側のふち（北向きで、正面から見て左は +x）
-    px = [14.5, 16] if side == "l" else [0, 1.5]
+    px = [14.5, 16.03] if side == "l" else [-0.03, 1.5]
     full = [0, 0, 16, 16]
     wj(f"{A}/models/block/crane_game_{k}.json", {"parent": "minecraft:block/block", "textures": t, "elements": [
         box([0, 0, 1], [16, 16, 15], "lower", s="side", u="top", uvs={"north": full}),
-        box([0, 0, 0.5], [16, 1.5, 15.5], "top"),
+        box([-0.03, 0, 0.5], [16.03, 1.5, 15.5], "top"),   # 横の面が本体と重ならないよう、少しはみ出す
         box([0, 13, -2], [16, 14, 4], "desk", s="top", e="top", u="desk", dn="top",
             rot={"angle": -22.5, "axis": "x", "origin": [8, 13, 4]}, uvs={"up": full})]})
     wj(f"{A}/models/block/crane_game_{k + 2}.json", {"parent": "minecraft:block/block", "textures": t, "elements": [
@@ -522,12 +522,12 @@ def he_felt(d, im):
         d.ellipse([x, y, x + 3, y + 2], fill=hx(c)); d.point((x + 1, y + 1), fill=hx("#f0f0f0"))
     d.ellipse([14, 7, 17, 10], fill=hx("#f8f8f8")); d.point((15, 8), fill=hx("#202020"))
 tex("casino", "he_felt", he_felt, flip=True)
-E = [box([0, 11, 2], [16, 13.5, 14], "wood", u="felt"), box([2, 11, 0.5], [14, 13.5, 15.5], "wood", u="felt"),
-     box([1, 11, 1], [15, 13.5, 15], "wood", u="felt"),
+E = [box([0, 11, 2], [16, 13.5, 14], "wood", u="felt"), box([2, 11.02, 0.5], [14, 13.48, 15.5], "wood", u="felt"),
+     box([1, 11.04, 1], [15, 13.46, 15], "wood", u="felt"),
      box([2, 13.5, 0], [14, 14.8, 1.5], "rail"), box([2, 13.5, 14.5], [14, 14.8, 16], "rail"),
      box([-0.5, 13.5, 2], [1, 14.8, 14], "rail"), box([15, 13.5, 2], [16.5, 14.8, 14], "rail"),
-     box([0.3, 13.5, 0.3], [2.5, 14.8, 2.5], "rail"), box([13.5, 13.5, 0.3], [15.7, 14.8, 2.5], "rail"),
-     box([0.3, 13.5, 13.5], [2.5, 14.8, 15.7], "rail"), box([13.5, 13.5, 13.5], [15.7, 14.8, 15.7], "rail"),
+     box([0.3, 13.48, 0.3], [2.5, 14.83, 2.5], "rail"), box([13.5, 13.48, 0.3], [15.7, 14.83, 2.5], "rail"),
+     box([0.3, 13.48, 13.5], [2.5, 14.83, 15.7], "rail"), box([13.5, 13.48, 13.5], [15.7, 14.83, 15.7], "rail"),
      box([2, 10, 2], [14, 11, 14], "wood"), box([5.5, 1.5, 5.5], [10.5, 10, 10.5], "wood"),
      box([5, 5, 5], [11, 6, 11], "gold"), box([2.5, 0, 2.5], [13.5, 1.5, 13.5], "wood", u="wood")]
 simple_block("holdem_table", E, {"felt": "jsn_craft:block/casino/he_felt", "rail": "jsn_craft:block/casino/pk_rail", "wood": "jsn_craft:block/casino/pk_wood",
@@ -600,7 +600,7 @@ tex("casino", "gift_a", gift("#e04060", "#f0d040")); tex("casino", "gift_b", gif
 for k, side in ((0, "l"), (1, "r")):
     E = [box([0, 0, 2], [16, 13, 15], "front", s="top", e="top", w="top", u="top", uvs={"north": [0, 0, 16, 16]}),
          box([0, 13, 1], [16, 14.5, 15.5], "gold"),
-         box([0, 0, 1.5], [16, 1, 15.5], "top")]
+         box([-0.03, 0, 1.5], [16.03, 1, 15.5], "top")]
     if side == "l":
         E += [box([2, 14.5, 7], [7, 19, 12], "ga", s="ga", e="ga", w="ga", u="ga"), box([8.5, 14.5, 8], [12, 17, 11.5], "gb", s="gb", e="gb", w="gb", u="gb"),
               box([2.5, 19, 8], [6.5, 21.5, 11], "gc", s="gc", e="gc", w="gc", u="gc")]
