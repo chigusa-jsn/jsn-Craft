@@ -35,7 +35,7 @@ import java.util.WeakHashMap;
  * ・攻撃の種類（物理・魔法）：弱点なら 1.1倍、いまひとつなら 0.9倍
  * 無属性と星は属性の相性を受けない（種類の相性だけ受ける）。
  * 見つけた相性は、その人の図鑑にだけ記録される（ほかの人には見えない）。
- * 戦っている途中は、当てて見つけた相性だけが記録される。倒すと、戦った人全員の図鑑に全部の相性が記録される。
+ * 戦っている途中は、当てて見つけた相性だけが記録される。倒すと、戦った人と近く（48マス）にいた人全員の図鑑に全部の相性が記録される。
  */
 @EventBusSubscriber(modid = JsnCraft.MODID)
 public final class Affinity {
@@ -214,7 +214,7 @@ public final class Affinity {
     /** 相性表のある敵ごとに、攻撃した人 */
     private static final Map<LivingEntity, Set<UUID>> FOUGHT = new WeakHashMap<>();
 
-    /** 倒したら、戦った人全員の図鑑に全部の相性を記録する */
+    /** 倒したら、戦った人と近くにいた人全員の図鑑に全部の相性を記録する */
     @SubscribeEvent
     public static void onDeath(LivingDeathEvent e) {
         LivingEntity target = e.getEntity();
@@ -225,6 +225,9 @@ public final class Affinity {
         if (pr == null) return;
         if (who == null) who = new java.util.HashSet<>();
         if (e.getSource().getEntity() instanceof ServerPlayer killer) who.add(killer.getUUID());
+        // 近くにいた人（回復役など、攻撃していない仲間も）
+        for (var pl : target.level().players())
+            if (pl instanceof ServerPlayer sp && !sp.isSpectator() && sp.distanceToSqr(target) < 48 * 48) who.add(sp.getUUID());
         for (UUID u : who) {
             if (!(target.level().getPlayerByUUID(u) instanceof ServerPlayer p)) continue;
             MonsterDexData d = MonsterDex.data(p);
