@@ -44,7 +44,7 @@ public final class Saisen {
     public static final ResourceLocation BLOCK = ResourceLocation.fromNamespaceAndPath("jsn_furniture", "saisenbako");
     /** お賽銭の額（チップ何枚分）と名前 */
     public static final long[] AMOUNT = {1, 10, 100, 1000};
-    public static final String[] AMOUNT_NAME = {"鉄コイン1枚", "金コイン1枚", "エメラルドコイン1枚", "ダイヤコイン1枚"};
+    public static final String[] AMOUNT_NAME = {"10円", "100円", "1,000円", "1万円"};
 
     static final String[] FORTUNE = {"大吉", "中吉", "吉", "小吉", "末吉", "凶"};
     static final ChatFormatting[] COLOR = {ChatFormatting.GOLD, ChatFormatting.YELLOW, ChatFormatting.GREEN, ChatFormatting.AQUA, ChatFormatting.WHITE, ChatFormatting.GRAY};

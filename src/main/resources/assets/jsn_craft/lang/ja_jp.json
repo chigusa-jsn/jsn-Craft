@@ -1336,5 +1336,7 @@
   "item.jsn_craft.orb_blast_ward_stone_2": "爆守石の宝珠",
   "item.jsn_craft.orb_blast_ward_stone_3": "爆守石の大宝珠",
   "attribute.name.jsn_craft.fire_guard": "火耐性",
-  "attribute.name.jsn_craft.blast_guard": "爆発耐性"
+  "attribute.name.jsn_craft.blast_guard": "爆発耐性",
+  "item.jsn_craft.coin_moon_silver": "月銀コイン",
+  "item.jsn_craft.coin_star_silver": "星銀コイン"
 }

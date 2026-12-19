@@ -70,12 +70,12 @@ public class FishShopMenu extends AbstractContainerMenu {
         for (int k = 0; k < box.getContainerSize(); k++) if (!box.getItem(k).isEmpty()) list.add(box.getItem(k));
         long got = FishShop.sell(sp, list);
         if (got <= 0) {
-            sp.displayClientMessage(Component.literal("売れる物が入っていない（合計が鉄コイン1枚に満たない）").withStyle(ChatFormatting.GRAY), true);
+            sp.displayClientMessage(Component.literal("売れる物が入っていない（合計が10円に満たない）").withStyle(ChatFormatting.GRAY), true);
             return false;
         }
         box.clearContent();
         sp.level().playSound(null, sp.blockPosition(), SoundEvents.EXPERIENCE_ORB_PICKUP, SoundSource.PLAYERS, 0.8F, 1.2F);
-        sp.displayClientMessage(Component.literal("毎度あり！ 鉄コイン " + got + " 枚ぶん受け取った").withStyle(ChatFormatting.GOLD), true);
+        sp.displayClientMessage(Component.literal("毎度あり！ " + com.chigusa.jsncraft.casino.Money.text(got) + " 受け取った").withStyle(ChatFormatting.GOLD), true);
         return true;
     }
 

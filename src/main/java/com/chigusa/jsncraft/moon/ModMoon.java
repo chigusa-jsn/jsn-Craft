@@ -78,6 +78,9 @@ public final class ModMoon {
     public static final DeferredItem<Item> FULL_MOON_ORE = item("full_moon_ore", Rarity.COMMON);
     public static final DeferredItem<Item> CRESCENT_SHARD = item("crescent_shard", Rarity.UNCOMMON);
     public static final DeferredItem<Item> SILENCE_CRYSTAL = item("silence_crystal", Rarity.UNCOMMON);
+    /** お金：ネザライトコインの上（ライトマンのコイン表 MasterCoinList.json に入れて使う）。月銀＝100万円、星銀＝1,000万円 */
+    public static final DeferredItem<Item> COIN_MOON_SILVER = item("coin_moon_silver", Rarity.RARE);
+    public static final DeferredItem<Item> COIN_STAR_SILVER = item("coin_star_silver", Rarity.EPIC);
     public static final DeferredItem<Item> STAR_FRAGMENT = item("star_fragment", Rarity.UNCOMMON);
     public static final DeferredItem<Item> METEORIC_IRON = item("meteoric_iron", Rarity.UNCOMMON);
     public static final DeferredItem<Item> MOONLIGHT_DROP = item("moonlight_drop", Rarity.UNCOMMON);

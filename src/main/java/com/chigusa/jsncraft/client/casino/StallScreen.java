@@ -59,11 +59,17 @@ public class StallScreen extends MiniGameScreen {
         CompoundTag d = new CompoundTag();
         d.putString("op", op);
         d.putInt("i", i);
-        if (priceBox != null) d.putInt("price", num(priceBox, 1));
+        if (priceBox != null) d.putInt("price", yenToChips(priceBox));
         if (bundleBox != null) d.putInt("bundle", num(bundleBox, 1));
         if (rentBox != null) d.putInt("rent", num(rentBox, 0));
         if (daysBox != null) d.putInt("days", num(daysBox, 30));
         act(d);
+    }
+
+    /** 値段の欄は円で打つ。中ではチップ（10円＝1枚）で数えるので、10円未満は切り上げ */
+    private static int yenToChips(EditBox b) {
+        long yen = num(b, 10);
+        return (int) Math.max(1, Math.min(Integer.MAX_VALUE, (yen + 9) / 10));
     }
 
     private static int num(EditBox b, int def) {
@@ -95,7 +101,7 @@ public class StallScreen extends MiniGameScreen {
         if (!rented) {
             addRenderableWidget(Button.builder(Component.literal("§l借りる"), b -> send("rent", 0)).bounds(left + w / 2 - 40, top + 120, 80, 20).build());
         } else if (owner) {
-            priceBox = box(x + 30, y1 + 1, 56, pv, 7);
+            priceBox = box(x + 30, y1 + 1, 56, pv, 8);
             bundleBox = box(x + 126, y1 + 1, 28, bv, 2);
             addRenderableWidget(Button.builder(Component.literal("手持ちを商品に"), b -> send("add", 0)).bounds(x + 160, y1, 86, 18).build());
             if (selected >= 0) {
@@ -154,7 +160,7 @@ public class StallScreen extends MiniGameScreen {
         int i = cellAt(mx, my);
         if (i >= 0) {
             selected = i;
-            if (priceBox != null) priceBox.setValue(String.valueOf(product(i).getInt("price")));
+            if (priceBox != null) priceBox.setValue(String.valueOf(10L * product(i).getInt("price")));
             rebuild();
             return true;
         }
@@ -225,9 +231,9 @@ public class StallScreen extends MiniGameScreen {
         } else g.drawString(font, owner ? "§7商品にしたいアイテムを手に持って「手持ちを商品に」" : "§7商品をえらんでね", left + 10, iy, 0xFFFFFF);
         if (owner) {
             g.drawString(font, "§a売上：" + st.getString("earningsText"), left + 10, iy + 12, 0xFFFFFF);
-            g.drawString(font, "§7値段", left + 12, top + h - 41, 0xFFFFFF);
+            g.drawString(font, "§7値段(円)", left + 12, top + h - 41, 0xFFFFFF);
             g.drawString(font, "§71回の数", left + 100, top + h - 41, 0xFFFFFF);
-            g.drawString(font, "§8（値段はチップ換算：1 ＝ 鉄コイン1枚）", left + 120, iy + 12, 0xFFFFFF);
+            g.drawString(font, "§8（値段は10円単位）", left + 120, iy + 12, 0xFFFFFF);
         } else if (st.getBoolean("op")) g.drawString(font, "§7家賃", left + w - 230, top + 10, 0xFFFFFF);
         super.render(g, mx, my, pt);
         if (hover >= 0) g.renderTooltip(font, items.get(hover), mx, my);

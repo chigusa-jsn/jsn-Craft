@@ -107,16 +107,7 @@ public class GachaScreen extends Screen {
 
     static String money(long chips) {
         if (!CasinoClient.lightman) return chips % 10 == 0 ? "エメラルド" + chips / 10 + "個" : chips + "枚";
-        long copper = chips * 10;
-        String[] n = {"銅", "鉄", "金", "エメラルド", "ダイヤ", "ネザライト"};
-        long[] v = {1, 10, 100, 1000, 10000, 100000};
-        StringBuilder sb = new StringBuilder();
-        for (int i = 5; i >= 0; i--) if (copper >= v[i]) {
-            long k = copper / v[i];
-            copper -= k * v[i];
-            sb.append(sb.length() > 0 ? "＋" : "").append(n[i]).append("コイン").append(k).append("枚");
-        }
-        return sb.length() == 0 ? "0" : sb.toString();
+        return String.format("%,d円", Math.max(0, chips) * 10);
     }
 
     private int best() {

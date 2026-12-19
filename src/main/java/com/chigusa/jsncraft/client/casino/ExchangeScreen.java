@@ -48,7 +48,7 @@ public class ExchangeScreen extends Screen {
         CasinoUi.panel(g, left, top, W, H);
         g.drawCenteredString(font, "§6§l両替機", left + W / 2, top + 10, 0xFFFFFF);
         g.drawString(font, "チップ： §e" + CasinoUi.fmt(CasinoClient.chips) + " 枚", left + 14, top + 28, 0xFFFFFF);
-        String money = CasinoClient.lightman ? "お金：§a" + CasinoUi.fmt(CasinoClient.wallet) + " §f枚ぶん（鉄コイン1枚＝チップ1枚）"
+        String money = CasinoClient.lightman ? "お金：§a" + CasinoUi.fmt(CasinoClient.wallet * 10) + "円 §f（10円＝チップ1枚）"
                 : "エメラルド：§a" + CasinoUi.fmt(CasinoClient.wallet / 10) + " §f個（1個＝チップ10枚）";
         g.drawString(font, money, left + 14, top + 40, 0xFFFFFF);
         g.drawString(font, "§bお金 → チップ", left + 14, top + 60, 0xFFFFFF);

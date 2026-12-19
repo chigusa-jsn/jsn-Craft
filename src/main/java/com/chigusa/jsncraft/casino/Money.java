@@ -10,7 +10,8 @@ import net.minecraft.world.item.Items;
 
 /**
  * お金の出入り口（jsn-Craft の中で、お金にさわるのはここだけ）。
- * Lightman's Currency が入っていれば、そのコイン（銅・鉄・金・エメラルド・ダイヤ・ネザライト、10枚で1つ上）を使う。
+ * Lightman's Currency が入っていれば、そのコイン（銅・鉄・金・エメラルド・ダイヤ・ネザライト・月銀・星銀、10枚で1つ上）を使う。
+ * 表示は「円」：銅コイン1枚＝1円（チップ1枚＝10円）。
  * 入っていなければ、エメラルド（1個＝チップ10枚）で代わりにする。
  * 値段は「チップの枚数」で数える。チップ1枚 ＝ 鉄コイン1枚（銅コイン10枚）。
  */
@@ -18,40 +19,34 @@ public final class Money {
 
     private static final String LC = "lightmanscurrency";
     /** ライトマンのコイン（銅コインいくつ分か） */
-    private static final String[] COINS = {"coin_copper", "coin_iron", "coin_gold", "coin_emerald", "coin_diamond", "coin_netherite"};
-    private static final long[] COIN_VALUE = {1, 10, 100, 1_000, 10_000, 100_000};
+    private static final String[] COINS = {"lightmanscurrency:coin_copper", "lightmanscurrency:coin_iron", "lightmanscurrency:coin_gold",
+            "lightmanscurrency:coin_emerald", "lightmanscurrency:coin_diamond", "lightmanscurrency:coin_netherite",
+            "jsn_craft:coin_moon_silver", "jsn_craft:coin_star_silver"};
+    private static final long[] COIN_VALUE = {1, 10, 100, 1_000, 10_000, 100_000, 1_000_000, 10_000_000};
+    /** おつりで渡すのはネザライトコインまで（月銀・星銀はATMで両替してもらう） */
+    private static final int GIVE_MAX = 5;
     /** チップ1枚 ＝ 銅コイン10枚 */
     public static final long COPPER_PER_CHIP = 10;
     /** ライトマンがないとき：エメラルド1個 ＝ チップ10枚 */
     public static final int CHIPS_PER_EMERALD = 10;
 
-    private static final String[] COIN_NAME = {"銅", "鉄", "金", "エメラルド", "ダイヤ", "ネザライト"};
-
-    /** チップ chips 枚分の金額をコインで書く（例：30 → 「金コイン3枚」、25 → 「金コイン2枚・鉄コイン5枚」）。大きいほうから2種類まで */
+    /** チップ chips 枚分の金額を円で書く（例：25 → 「250円」、12345 → 「123,450円」） */
     public static String text(long chips) {
         if (!hasLightman()) return "エメラルド" + Math.max(1, (chips + CHIPS_PER_EMERALD - 1) / CHIPS_PER_EMERALD) + "個";
-        long c = Math.max(0, chips) * COPPER_PER_CHIP;
-        if (c == 0) return "0";
-        StringBuilder sb = new StringBuilder();
-        int parts = 0;
-        for (int i = COIN_VALUE.length - 1; i >= 0 && parts < 2; i--) {
-            long n = c / COIN_VALUE[i];
-            if (n == 0) { if (parts > 0) break; continue; }
-            if (parts > 0) sb.append("・");
-            sb.append(COIN_NAME[i]).append("コイン").append(n).append("枚");
-            c -= n * COIN_VALUE[i];
-            parts++;
-            if (c == 0) break;
-        }
-        return sb.toString();
+        return yen(Math.max(0, chips) * COPPER_PER_CHIP);
+    }
+
+    /** 銅コイン copper 枚分を円で書く（銅1枚＝1円） */
+    public static String yen(long copper) {
+        return String.format("%,d円", copper);
     }
 
     public static boolean hasLightman() {
-        return BuiltInRegistries.ITEM.containsKey(ResourceLocation.fromNamespaceAndPath(LC, COINS[0]));
+        return BuiltInRegistries.ITEM.containsKey(ResourceLocation.fromNamespaceAndPath(LC, "coin_copper"));
     }
 
     private static Item coin(int i) {
-        return BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath(LC, COINS[i]));
+        return BuiltInRegistries.ITEM.get(ResourceLocation.parse(COINS[i]));
     }
 
     // ================= ライトマンのお金の窓口（財布の中のコインも数える） =================
@@ -219,7 +214,7 @@ public final class Money {
     }
 
     private static void giveCopperItems(ServerPlayer p, long copper) {
-        for (int c = COINS.length - 1; c >= 0 && copper > 0; c--) {
+        for (int c = GIVE_MAX; c >= 0 && copper > 0; c--) {
             long n = copper / COIN_VALUE[c];
             if (n > 0) {
                 giveItems(p, coin(c), n);

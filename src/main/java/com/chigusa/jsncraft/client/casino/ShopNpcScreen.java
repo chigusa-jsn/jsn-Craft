@@ -75,6 +75,12 @@ public class ShopNpcScreen extends MiniGameScreen {
         return st.getList(sellTab ? "buy" : "sell", Tag.TAG_COMPOUND).getCompound(i);
     }
 
+    /** 値段の欄は円で打つ。中ではチップ（10円＝1枚）で数えるので、10円未満は切り上げ */
+    private static int yenToChips(EditBox b) {
+        long yen = num(b, 10);
+        return (int) Math.max(1, Math.min(Integer.MAX_VALUE, (yen + 9) / 10));
+    }
+
     private static int num(EditBox b, int def) {
         try {
             return b == null || b.getValue().isEmpty() ? def : Integer.parseInt(b.getValue());
@@ -87,7 +93,7 @@ public class ShopNpcScreen extends MiniGameScreen {
         CompoundTag d = new CompoundTag();
         d.putString("op", op);
         d.putInt("i", selected);
-        d.putInt("price", num(priceBox, 1));
+        d.putInt("price", yenToChips(priceBox));
         d.putInt("stock", stockBox == null || stockBox.getValue().isEmpty() ? -1 : num(stockBox, -1));
         act(d);
     }
@@ -120,13 +126,13 @@ public class ShopNpcScreen extends MiniGameScreen {
         }).bounds(left + w - 84, top + 6, 76, 16).build());
         int y1 = top + h - 46, y2 = top + h - 24, x = left + 10;
         if (editing) {
-            priceBox = box(x + 30, y1 + 1, 56, pv, "\\d{0,7}", 7);
+            priceBox = box(x + 30, y1 + 1, 56, pv, "\\d{0,8}", 8);
             if (!sellTab) stockBox = box(x + 124, y1 + 1, 40, sv, "\\d{0,5}", 5);
             String suf = sellTab ? "Buy" : "Sell";
             addRenderableWidget(Button.builder(Component.literal("手持ち"), b -> send("set" + suf)).bounds(x + 170, y1, 36, 18).build());
             // 一覧から選ぶ（クリエイティブのように検索できる）
             addRenderableWidget(Button.builder(Component.literal("一覧"), b -> {
-                int price = num(priceBox, 1), stock = stockBox == null || stockBox.getValue().isEmpty() ? -1 : num(stockBox, -1), idx = selected;
+                int price = yenToChips(priceBox), stock = stockBox == null || stockBox.getValue().isEmpty() ? -1 : num(stockBox, -1), idx = selected;
                 minecraft.setScreen(new com.chigusa.jsncraft.client.ItemPickerScreen(this, (id, n) -> {
                     CompoundTag d = new CompoundTag();
                     d.putString("op", "set" + suf);
@@ -216,7 +222,7 @@ public class ShopNpcScreen extends MiniGameScreen {
         if (i >= 0) {
             selected = i;
             if (editing && priceBox != null && i < list().size()) {
-                priceBox.setValue(String.valueOf(offer(i).getInt("price")));
+                priceBox.setValue(String.valueOf(10L * offer(i).getInt("price")));
                 if (stockBox != null) stockBox.setValue(offer(i).getInt("stock") < 0 ? "" : String.valueOf(offer(i).getInt("stock")));
             }
             rebuild();
@@ -277,7 +283,7 @@ public class ShopNpcScreen extends MiniGameScreen {
             g.drawString(font, "§f" + s.getHoverName().getString() + " ×" + s.getCount() + "　" + (sellTab ? "§a買い取り " : "§e") + o.getString("priceText"), left + 10, iy, 0xFFFFFF);
         } else if (!editing) g.drawString(font, sellTab ? "§7売りたい品物をえらんでね" : "§7ほしい品物をえらんでね", left + 10, iy, 0xFFFFFF);
         if (editing) {
-            g.drawString(font, "§7値段", left + 12, top + h - 41, 0xFFFFFF);
+            g.drawString(font, "§7値段(円)", left + 12, top + h - 41, 0xFFFFFF);
             if (!sellTab) g.drawString(font, "§7在庫", left + 100, top + h - 41, 0xFFFFFF);
             g.drawString(font, "§7名前", left + 12, top + h - 19, 0xFFFFFF);
             g.drawString(font, "§7見た目", left + 112, top + h - 19, 0xFFFFFF);

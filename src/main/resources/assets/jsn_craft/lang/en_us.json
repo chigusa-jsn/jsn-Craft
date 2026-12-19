@@ -1336,5 +1336,7 @@
   "item.jsn_craft.orb_blast_ward_stone_2": "Blast Ward Stone Orb 2",
   "item.jsn_craft.orb_blast_ward_stone_3": "Blast Ward Stone Orb 3",
   "attribute.name.jsn_craft.fire_guard": "Fire Guard",
-  "attribute.name.jsn_craft.blast_guard": "Blast Guard"
+  "attribute.name.jsn_craft.blast_guard": "Blast Guard",
+  "item.jsn_craft.coin_moon_silver": "Moon Silver Coin",
+  "item.jsn_craft.coin_star_silver": "Star Silver Coin"
 }
