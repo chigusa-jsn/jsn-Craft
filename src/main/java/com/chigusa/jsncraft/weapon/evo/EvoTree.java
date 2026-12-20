@@ -74,7 +74,7 @@ public final class EvoTree {
         return switch (tier) {
             case 2 -> new Need("minecraft:iron_ingot", 5);
             case 3 -> new Need("minecraft:diamond", 5);
-            case 4 -> new Need("minecraft:netherite_ingot", 4);
+            case 4 -> new Need("minecraft:netherite_ingot", 3);
             case 5 -> new Need("minecraft:shulker_shell", 4);   // エンドの新素材ができるまでの代わり
             case 6 -> new Need("jsn_craft:moon_silver_ingot", 3);
             case 7 -> new Need("jsn_craft:star_silver_ingot", 2);
