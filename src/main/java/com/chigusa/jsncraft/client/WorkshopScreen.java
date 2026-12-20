@@ -29,7 +29,8 @@ public class WorkshopScreen extends Screen {
     private static final String[][] JOBS = {{"mage", "魔導士"}, {"warrior", "剣士"}, {"axeman", "斧使い"}, {"archer", "射手"}, {"lancer", "槍兵"}, {"shield_knight", "盾騎士"},
             {"beast", "獣使い"}, {"brawler", "拳闘士"}, {"elementalist", "術師"}, {"healer", "癒し手"}, {"assassin", "暗殺者"}, {"gambler", "博徒"}};
     private static final String[] TIER_NAME = {"段階1", "段階2", "段階3", "ネザライト"};
-    private static final int CRAFT_Y = 92, CRAFT_ROW = 24;
+    /** 作るタブ：一度に見える行の数（多いときはホイールでスクロール） */
+    private static final int CRAFT_Y = 92, CRAFT_ROW = 24, CRAFT_ROWS = 5;
     private static JsonObject state = new JsonObject();
     private int tab;
     private int left, top;
@@ -130,22 +131,23 @@ public class WorkshopScreen extends Screen {
         int bw = (W - 16) / 6;
         for (int i = 0; i < JOBS.length; i++) {
             String id = JOBS[i][0];
-            Button b = addRenderableWidget(Button.builder(Component.literal(JOBS[i][1]), x -> act(6, tier, id))
+            Button b = addRenderableWidget(Button.builder(Component.literal(JOBS[i][1]), x -> { scroll = 0; act(6, tier, id); })
                     .bounds(left + 8 + (i % 6) * bw, top + 40 + (i / 6) * 16, bw - 2, 15).build());
             b.active = !id.equals(cur);
         }
         for (int t = 1; t <= 4; t++) {
             int tt = t;
-            Button b = addRenderableWidget(Button.builder(Component.literal(TIER_NAME[t - 1]), x -> act(6, tt, cur))
+            Button b = addRenderableWidget(Button.builder(Component.literal(TIER_NAME[t - 1]), x -> { scroll = 0; act(6, tt, cur); })
                     .bounds(left + 40 + (t - 1) * 66, top + 74, 64, 14).build());
             b.active = t != tier;
         }
         JsonArray c = state.has("craft") ? state.getAsJsonArray("craft") : new JsonArray();
-        for (int i = 0; i < c.size() && i < 6; i++) {
-            JsonObject o = c.get(i).getAsJsonObject();
+        scroll = Math.max(0, Math.min(scroll, Math.max(0, c.size() - CRAFT_ROWS)));
+        for (int r = 0; r < CRAFT_ROWS && scroll + r < c.size(); r++) {
+            JsonObject o = c.get(scroll + r).getAsJsonObject();
             String item = o.get("item").getAsString();
             Button b = addRenderableWidget(Button.builder(Component.literal("作る"), x -> act(4, 0, item))
-                    .bounds(left + W - 48, top + CRAFT_Y + i * CRAFT_ROW + 2, 40, 18).build());
+                    .bounds(left + W - 48, top + CRAFT_Y + r * CRAFT_ROW + 2, 40, 18).build());
             b.active = o.get("ok").getAsBoolean();
         }
     }
@@ -155,6 +157,15 @@ public class WorkshopScreen extends Screen {
         if (tab == 0) {
             int rows = (items().size() + COLS - 1) / COLS;
             listScroll = Math.max(0, Math.min(Math.max(0, rows - ROWS), listScroll - (int) Math.signum(sy)));
+            return true;
+        }
+        if (tab == 1) {
+            int n = state.has("craft") ? state.getAsJsonArray("craft").size() : 0;
+            int next = Math.max(0, Math.min(Math.max(0, n - CRAFT_ROWS), scroll - (int) Math.signum(sy)));
+            if (next != scroll) {
+                scroll = next;
+                rebuild();
+            }
             return true;
         }
         return super.mouseScrolled(mx, my, sx, sy);
@@ -273,12 +284,19 @@ public class WorkshopScreen extends Screen {
         int tier = state.has("craftTier") ? state.get("craftTier").getAsInt() : 1;
         g.drawString(font, "§7段階", left + 10, top + 77, 0xFFFFFF, false);
         String note = tier == 1 ? "§8素材はふつうの作り方の2倍。レア度と能力つき" : "§8いきなり作るのはお高め。1段ずつ上げるなら鍛冶台で「進化」";
-        g.drawString(font, note, left + 8, top + CRAFT_Y + 6 * CRAFT_ROW + 2, 0xFFFFFF, false);
+        if (!state.has("msg")) g.drawString(font, note, left + 8, top + CRAFT_Y + CRAFT_ROWS * CRAFT_ROW + 4, 0xFFFFFF, false);
         if (c.isEmpty()) g.drawString(font, "§7この職業・段階で作れる装備はないよ", left + 10, top + CRAFT_Y + 6, 0xFFFFFF, false);
         ItemStack hover = ItemStack.EMPTY;
-        for (int i = 0; i < c.size() && i < 6; i++) {
-            JsonObject o = c.get(i).getAsJsonObject();
-            int y = top + CRAFT_Y + i * CRAFT_ROW;
+        scroll = Math.max(0, Math.min(scroll, Math.max(0, c.size() - CRAFT_ROWS)));
+        if (c.size() > CRAFT_ROWS) {   // スクロールの棒（右はし）
+            int h = CRAFT_ROWS * CRAFT_ROW, bar = Math.max(10, h * CRAFT_ROWS / c.size());
+            int by = (h - bar) * scroll / Math.max(1, c.size() - CRAFT_ROWS);
+            g.fill(left + W - 5, top + CRAFT_Y, left + W - 3, top + CRAFT_Y + h, 0xFF3A2E20);
+            g.fill(left + W - 5, top + CRAFT_Y + by, left + W - 3, top + CRAFT_Y + by + bar, 0xFFE0C090);
+        }
+        for (int r = 0; r < CRAFT_ROWS && scroll + r < c.size(); r++) {
+            JsonObject o = c.get(scroll + r).getAsJsonObject();
+            int y = top + CRAFT_Y + r * CRAFT_ROW;
             ItemStack s = new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse(o.get("item").getAsString())));
             g.renderItem(s, left + 8, y + 3);
             if (mx >= left + 8 && mx < left + 24 && my >= y + 3 && my < y + 19) hover = s;
