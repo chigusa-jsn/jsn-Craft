@@ -86,7 +86,8 @@ public class JsnJeiPlugin implements IModPlugin {
                 new SimpleCategory(g, FORGE, "鍛冶台：製作", stack(ModSmithing.FORGE_ITEM), 1, 1),
                 new SimpleCategory(g, WORKSHOP, "工房の親方：生産", new ItemStack(Items.SMITHING_TABLE), 2, 2),
                 new SimpleCategory(g, COKE, "コークス炉", stack(ModFurnaces.COKE_OVEN_ITEM), 1, 1),
-                new SimpleCategory(g, SAWMILL, "製材台", stack(ModFurnaces.SAWMILL_ITEM), 1, 1));
+                new SimpleCategory(g, SAWMILL, "製材台", stack(ModFurnaces.SAWMILL_ITEM), 1, 1),
+                new EvoCategory(g));
     }
 
     @Override
@@ -98,6 +99,7 @@ public class JsnJeiPlugin implements IModPlugin {
         reg.addRecipeCatalyst(stack(ModSmithing.FORGE_ITEM), FORGE);
         reg.addRecipeCatalyst(stack(ModFurnaces.COKE_OVEN_ITEM), COKE);
         reg.addRecipeCatalyst(stack(ModFurnaces.SAWMILL_ITEM), SAWMILL);
+        reg.addRecipeCatalyst(new ItemStack(com.chigusa.jsncraft.weapon.evo.EvoTable.TABLE_ITEM.get()), EvoCategory.TYPE);
         reg.addRecipeCatalyst(stack(ModFurnaces.BIG_FURNACE_ITEM), RecipeTypes.SMELTING);   // 大きい炉はかまどのレシピ
     }
 
@@ -118,6 +120,8 @@ public class JsnJeiPlugin implements IModPlugin {
         reg.addRecipes(WORKSHOP, safe(JsnJeiPlugin::workshop));
         reg.addRecipes(COKE, safe(JsnJeiPlugin::coke));
         reg.addRecipes(SAWMILL, safe(JsnJeiPlugin::sawmill));
+        shownEvo = evoRecipes();
+        reg.addRecipes(EvoCategory.TYPE, shownEvo);
 
         // 調合の追加素材は、何に効くかを説明に
         for (Elixirs.Additive a : Elixirs.ADDITIVES) {
@@ -135,12 +139,66 @@ public class JsnJeiPlugin implements IModPlugin {
         runtime = rt;
         JeiHook.refreshCooking = JsnJeiPlugin::refreshCooking;
         refreshCooking();   // 先にレシピが届いていたとき
+        JeiHook.refreshEvo = JsnJeiPlugin::refreshEvo;
+        hiddenEvo.clear();
+        refreshEvo();
     }
 
     @Override
     public void onRuntimeUnavailable() {
         runtime = null;
         JeiHook.refreshCooking = null;
+        JeiHook.refreshEvo = null;
+    }
+
+    // ---------------------------------------------------------------- 進化台
+
+    private static List<EvoRecipe> shownEvo = List.of();
+    /** JEI の一覧から隠している分岐ツリーの武器（作ったことがないもの） */
+    private static final java.util.Set<Item> hiddenEvo = new java.util.HashSet<>();
+
+    private static Item evoItem(String id) {
+        return BuiltInRegistries.ITEM.get(JsnCraft.id(id));
+    }
+
+    private static List<EvoRecipe> evoRecipes() {
+        java.util.Set<String> known = com.chigusa.jsncraft.network.EvoKnownPayload.client;
+        List<EvoRecipe> out = new ArrayList<>();
+        for (var n : com.chigusa.jsncraft.weapon.evo.EvoTree.NODES.values()) {
+            if (n.parent() == null) continue;
+            var pn = com.chigusa.jsncraft.weapon.evo.EvoTree.NODES.get(n.parent());
+            boolean fromKnown = pn == null || pn.kind() == com.chigusa.jsncraft.weapon.evo.EvoTree.Kind.START || known.contains(n.parent());
+            ItemStack from = fromKnown ? new ItemStack(evoItem(n.parent())) : ItemStack.EMPTY;
+            ItemStack to = known.contains(n.id()) ? new ItemStack(evoItem(n.id())) : ItemStack.EMPTY;
+            List<List<ItemStack>> mats = new ArrayList<>();
+            for (var need : n.needs()) {
+                Item it = need.resolve();
+                if (it != Items.AIR) mats.add(List.of(new ItemStack(it, need.count())));
+            }
+            out.add(new EvoRecipe(n, from, pn == null ? "" : pn.name(), mats, to));
+        }
+        return out;
+    }
+
+    /** 作ったことのある武器が変わったら、進化台のレシピと、一覧に出す武器を入れ替える */
+    private static void refreshEvo() {
+        IJeiRuntime rt = runtime;
+        if (rt == null) return;
+        var rm = rt.getRecipeManager();
+        if (!shownEvo.isEmpty()) rm.hideRecipes(EvoCategory.TYPE, shownEvo);
+        shownEvo = evoRecipes();
+        if (!shownEvo.isEmpty()) rm.addRecipes(EvoCategory.TYPE, shownEvo);
+        java.util.Set<String> known = com.chigusa.jsncraft.network.EvoKnownPayload.client;
+        List<ItemStack> hide = new ArrayList<>(), show = new ArrayList<>();
+        for (var d : com.chigusa.jsncraft.weapon.evo.EvoTable.ALL) {
+            Item it = d.get();
+            boolean k = known.contains(d.getId().getPath());
+            if (!k && hiddenEvo.add(it)) hide.add(new ItemStack(it));
+            if (k && hiddenEvo.remove(it)) show.add(new ItemStack(it));
+        }
+        var im = rt.getIngredientManager();
+        if (!hide.isEmpty()) im.removeIngredientsAtRuntime(mezz.jei.api.constants.VanillaTypes.ITEM_STACK, hide);
+        if (!show.isEmpty()) im.addIngredientsAtRuntime(mezz.jei.api.constants.VanillaTypes.ITEM_STACK, show);
     }
 
     /** 調理台・酒樽のレシピを、今届いているものに入れ替える */

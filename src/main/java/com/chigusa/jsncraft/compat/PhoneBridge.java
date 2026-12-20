@@ -243,6 +243,50 @@ public final class PhoneBridge {
         return o.toString();
     }
 
+    // ---------------- スマホの「武器の図鑑」（分岐ツリー） ----------------
+
+    /** 武器ごとのツリー。自分が作ったことのない武器は名前を「？？？」で送る（ほかの人が作っても見えない） */
+    public static String evo(ServerPlayer p) {
+        JsonObject o = new JsonObject();
+        JsonArray ws = new JsonArray();
+        for (var w : com.chigusa.jsncraft.weapon.evo.EvoTree.W.values()) {
+            JsonObject wo = new JsonObject();
+            wo.addProperty("label", w.label);
+            JsonArray nodes = new JsonArray();
+            int found = 0, total = 0;
+            for (var n : com.chigusa.jsncraft.weapon.evo.EvoTree.NODES.values()) {
+                if (n.w() != w) continue;
+                boolean start = n.kind() == com.chigusa.jsncraft.weapon.evo.EvoTree.Kind.START;
+                boolean known = start || com.chigusa.jsncraft.weapon.evo.EvoTable.known(p, n.id());
+                if (!start) {
+                    total++;
+                    if (known) found++;
+                }
+                JsonObject no = new JsonObject();
+                no.addProperty("id", n.id());
+                no.addProperty("parent", n.parent() == null ? "" : n.parent());
+                no.addProperty("tier", n.tier());
+                no.addProperty("known", known);
+                no.addProperty("name", known ? n.name() : "？？？");
+                String kind = switch (n.kind()) {
+                    case MU -> "無";
+                    case KIWAMI -> w.magic() ? "極・星" : "極";
+                    case ELEM -> com.chigusa.jsncraft.combat.Affinity.name(n.elem());
+                    default -> "";
+                };
+                no.addProperty("tag", n.style() + (kind.isEmpty() ? "" : (n.style().isEmpty() ? "" : "・") + kind));
+                no.addProperty("elem", n.kind() == com.chigusa.jsncraft.weapon.evo.EvoTree.Kind.KIWAMI ? "kiwami" : n.elem().name().toLowerCase(java.util.Locale.ROOT));
+                nodes.add(no);
+            }
+            wo.addProperty("found", found);
+            wo.addProperty("total", total);
+            wo.add("nodes", nodes);
+            ws.add(wo);
+        }
+        o.add("weapons", ws);
+        return o.toString();
+    }
+
     // ---------------- スマホの「ビンゴ」アプリ ----------------
     /** action: get / reroll（cell 番目のマスを引き直す） */
     public static String bingo(ServerPlayer p, String action, long cell) {

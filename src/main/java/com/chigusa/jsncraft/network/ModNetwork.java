@@ -160,6 +160,8 @@ public final class ModNetwork {
                 (p, c) -> c.enqueueWork(() -> {
                     if (c.player() instanceof ServerPlayer sp) com.chigusa.jsncraft.bulletin.Bulletin.handle(sp, p);
                 }));
+        registrar.playToClient(EvoKnownPayload.TYPE, EvoKnownPayload.STREAM_CODEC,
+                (p, c) -> c.enqueueWork(() -> EvoKnownPayload.receive(p)));
         registrar.playToClient(MonsterDexPayload.TYPE, MonsterDexPayload.STREAM_CODEC,
                 (p, c) -> c.enqueueWork(() -> MonsterDexPayload.client = p));
         registrar.playToClient(FishDexPayload.TYPE, FishDexPayload.STREAM_CODEC,

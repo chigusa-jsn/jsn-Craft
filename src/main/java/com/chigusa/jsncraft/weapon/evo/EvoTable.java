@@ -40,6 +40,7 @@ import java.util.List;
  * 進化台：武器を置いて、鉱石と素材で次の武器へ進化させる（刀・大盾・騎士剣・三叉槍の分岐ツリー）。
  * まだ自分が作ったことのない武器の名前は「？？？」（ほかの人が作っても自分には見えない）。
  */
+@net.neoforged.fml.common.EventBusSubscriber(modid = com.chigusa.jsncraft.JsnCraft.MODID)
 public final class EvoTable {
 
     public static final List<DeferredItem<EvoKatanaItem>> KATANAS = new ArrayList<>();
@@ -138,7 +139,19 @@ public final class EvoTable {
     }
 
     private static void learn(ServerPlayer p, String id) {
-        MonsterDex.data(p).learn("evo|" + id);
+        if (MonsterDex.data(p).learn("evo|" + id)) sendKnown(p);
+    }
+
+    /** 作ったことのある武器を本人に送る（JEI・スマホの図鑑用） */
+    public static void sendKnown(ServerPlayer p) {
+        List<String> ids = new ArrayList<>();
+        for (EvoTree.Node n : EvoTree.NODES.values()) if (n.kind() != EvoTree.Kind.START && known(p, n.id())) ids.add(n.id());
+        net.neoforged.neoforge.network.PacketDistributor.sendToPlayer(p, new com.chigusa.jsncraft.network.EvoKnownPayload(ids));
+    }
+
+    @net.neoforged.bus.api.SubscribeEvent
+    public static void onLogin(net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedInEvent e) {
+        if (e.getEntity() instanceof ServerPlayer p) sendKnown(p);
     }
 
     // ---------------- 必要なものの数え方 ----------------

@@ -19,5 +19,19 @@ public final class JeiHook {
         }
     }
 
+    /** 作ったことのある分岐ツリーの武器が変わったとき、JEI の進化台のレシピと一覧を入れ替える */
+    public static Runnable refreshEvo;
+
+    public static void evoChanged() {
+        Runnable r = refreshEvo;
+        if (r != null) {
+            try {
+                r.run();
+            } catch (Throwable t) {
+                com.chigusa.jsncraft.JsnCraft.LOGGER.warn("JEI の進化台の更新に失敗しました", t);
+            }
+        }
+    }
+
     private JeiHook() {}
 }
