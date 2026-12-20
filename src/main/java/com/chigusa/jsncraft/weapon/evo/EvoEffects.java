@@ -1,0 +1,140 @@
+package com.chigusa.jsncraft.weapon.evo;
+
+import com.chigusa.jsncraft.JsnCraft;
+import com.chigusa.jsncraft.magic.MageSpells;
+import com.chigusa.jsncraft.skill.SkillEffects;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.EntityTypeTags;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LightningBolt;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
+import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
+
+/**
+ * 分岐ツリーの刀の、当てたときの効果。段階が上がるほど発動しやすい。
+ * 火：燃やす／光：アンデッドに強い・ときどき回復／地：強くふっとばす・ときどき足止め／闇：吸血
+ * 水：濡らす／氷：遅くする・ときどき凍らせる／風：ときどきかまいたち（まわりも切る）／雷：ときどき落雷（まわりにも）
+ */
+@EventBusSubscriber(modid = JsnCraft.MODID)
+public final class EvoEffects {
+
+    /** 効果の中で当てたダメージで、また効果が出ないように */
+    private static final ThreadLocal<Boolean> BUSY = ThreadLocal.withInitial(() -> false);
+
+    private static double chance(EvoTree.Node n) {
+        return 0.08 + 0.03 * Math.max(0, n.tier() - 3);
+    }
+
+    public static String describe(EvoTree.Node n) {
+        int pct = (int) Math.round(chance(n) * 100);
+        return switch (n.elem()) {
+            case FIRE -> "火：当てると燃やす";
+            case LIGHT -> "光：アンデッドに +25%・" + pct + "% で少し回復";
+            case EARTH -> "地：強くふっとばす・" + pct + "% で足止め";
+            case DARK -> "闇：与えたダメージの " + (3 + n.tier()) + "% を吸収";
+            case WATER -> "水：" + Math.min(100, pct * 3) + "% で濡らす（雷・地の魔法と組み合わせ技）";
+            case ICE -> "氷：遅くする・" + pct + "% で凍らせる";
+            case WIND -> "風：" + pct + "% でかまいたち（まわりの敵も切る）";
+            case THUNDER -> "雷：" + pct + "% で落雷（まわりの敵にも）";
+            default -> null;
+        };
+    }
+
+    private static EvoTree.Node held(ServerPlayer p) {
+        return p.getMainHandItem().getItem() instanceof EvoKatanaItem k ? k.node() : null;
+    }
+
+    /** 当たる前：光のアンデッド特効 */
+    @SubscribeEvent
+    public static void onIncoming(LivingIncomingDamageEvent e) {
+        if (BUSY.get() || !(e.getSource().getDirectEntity() instanceof ServerPlayer p)) return;
+        EvoTree.Node n = held(p);
+        if (n == null || n.elem() != MageSpells.Elem.LIGHT) return;
+        if (e.getEntity().getType().is(EntityTypeTags.UNDEAD)) e.setAmount(e.getAmount() * 1.25F);
+    }
+
+    /** 当たったあと：属性の効果 */
+    @SubscribeEvent
+    public static void onHit(LivingDamageEvent.Post e) {
+        if (BUSY.get() || !(e.getSource().getDirectEntity() instanceof ServerPlayer p)) return;
+        LivingEntity t = e.getEntity();
+        if (t == p || !(t.level() instanceof ServerLevel level)) return;
+        EvoTree.Node n = held(p);
+        if (n == null || n.elem() == MageSpells.Elem.NONE || !SkillEffects.isEnemy(p, t)) return;
+        float dmg = e.getNewDamage();
+        double c = chance(n);
+        boolean proc = p.getRandom().nextDouble() < c;
+        BUSY.set(true);
+        try {
+            switch (n.elem()) {
+                case FIRE -> t.igniteForSeconds(2 + n.tier() / 2F);
+                case LIGHT -> {
+                    if (proc) {
+                        p.heal(1 + n.tier() / 3F);
+                        level.sendParticles(ParticleTypes.END_ROD, p.getX(), p.getY() + 1, p.getZ(), 6, 0.3, 0.5, 0.3, 0.02);
+                    }
+                }
+                case EARTH -> {
+                    Vec3 d = t.position().subtract(p.position()).multiply(1, 0, 1);
+                    if (d.lengthSqr() > 1e-4) {
+                        d = d.normalize().scale(0.35 + 0.03 * n.tier());
+                        t.push(d.x, 0.08, d.z);
+                        t.hurtMarked = true;
+                    }
+                    if (proc) t.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 40, 2));
+                }
+                case DARK -> {
+                    float heal = dmg * (0.03F + 0.01F * n.tier());
+                    if (heal > 0.05F) p.heal(heal);
+                }
+                case WATER -> {
+                    if (p.getRandom().nextDouble() < c * 3) {
+                        MageSpells.wet(t, 100);
+                        level.sendParticles(ParticleTypes.SPLASH, t.getX(), t.getY() + t.getBbHeight() / 2, t.getZ(), 10, 0.3, 0.4, 0.3, 0.1);
+                    }
+                }
+                case ICE -> {
+                    t.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 30, 0));
+                    if (proc) MageSpells.freeze(t, 30, false);
+                }
+                case WIND -> {
+                    if (proc) {
+                        float d = dmg * 0.5F;
+                        level.sendParticles(ParticleTypes.SWEEP_ATTACK, t.getX(), t.getY() + t.getBbHeight() / 2, t.getZ(), 3, 1.2, 0.2, 1.2, 0);
+                        level.playSound(null, t.blockPosition(), SoundEvents.PLAYER_ATTACK_SWEEP, SoundSource.PLAYERS, 0.8F, 1.4F);
+                        for (LivingEntity o : level.getEntitiesOfClass(LivingEntity.class, t.getBoundingBox().inflate(3)))
+                            if (o != t && o != p && SkillEffects.isEnemy(p, o)) SkillEffects.hit(p, o, d);
+                    }
+                }
+                case THUNDER -> {
+                    if (proc) {
+                        LightningBolt bolt = EntityType.LIGHTNING_BOLT.create(level);
+                        if (bolt != null) {
+                            bolt.moveTo(t.getX(), t.getY(), t.getZ());
+                            bolt.setVisualOnly(true);
+                            level.addFreshEntity(bolt);
+                        }
+                        float d = dmg * 0.6F;
+                        for (LivingEntity o : level.getEntitiesOfClass(LivingEntity.class, t.getBoundingBox().inflate(2.5)))
+                            if (o != p && SkillEffects.isEnemy(p, o)) SkillEffects.hit(p, o, o == t ? d * 0.5F : d);
+                    }
+                }
+                default -> {}
+            }
+        } finally {
+            BUSY.set(false);
+        }
+    }
+
+    private EvoEffects() {}
+}

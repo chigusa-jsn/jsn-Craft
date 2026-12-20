@@ -212,6 +212,8 @@ public final class ModTabs {
                 out.accept(com.chigusa.jsncraft.weapon.ModWeapons.HOLY_CRYSTAL.get());
                 all(out, com.chigusa.jsncraft.weapon.ModWeapons.HOLY_STAFFS);
                 all(out, com.chigusa.jsncraft.weapon.ModWeapons.KATANAS);
+                out.accept(com.chigusa.jsncraft.weapon.evo.EvoTable.TABLE_ITEM.get());
+                all(out, com.chigusa.jsncraft.weapon.evo.EvoTable.KATANAS);
                 all(out, com.chigusa.jsncraft.weapon.ModWeapons.JOB_SWORDS);
                 all(out, com.chigusa.jsncraft.weapon.ModWeapons.TOWER_SHIELDS);
                 all(out, com.chigusa.jsncraft.weapon.ModWeapons.JOB_AXES);

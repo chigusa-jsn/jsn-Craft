@@ -171,6 +171,10 @@ public final class Affixes {
         weapons(out, ModWeapons.JOB_AXES, ArmorStyle.AXEMAN);
         weapons(out, ModWeapons.JOB_SWORDS, ArmorStyle.WARRIOR);
         weapons(out, ModWeapons.KATANAS, ArmorStyle.WARRIOR);
+        for (var k : com.chigusa.jsncraft.weapon.evo.EvoTable.KATANAS) {   // 分岐ツリーの刀（7段階 → 防具の6段階に合わせる）
+            int t = k.get().node().tier();
+            out.add(new Gear(k.get(), t <= 4 ? t : t - 1, ArmorStyle.WARRIOR, "W"));
+        }
         weapons(out, ModWeapons.JOB_BOWS, ArmorStyle.ARCHER);
         weapons(out, ModWeapons.TOWER_SHIELDS, ArmorStyle.SHIELD_KNIGHT);
         weapons(out, ModWeapons.SPEARS, ArmorStyle.LANCER);

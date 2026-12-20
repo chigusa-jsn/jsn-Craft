@@ -87,6 +87,9 @@ public final class WeaponEvents {
         if (stack.getItem() instanceof KatanaItem katana) {
             event.addModifier(ModAttributes.SKILL_DAMAGE, new AttributeModifier(JsnCraft.id("katana/skill"), katana.spec().skill(),
                     AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND);
+            if (katana instanceof com.chigusa.jsncraft.weapon.evo.EvoKatanaItem evo && evo.node().crit() > 0)
+                event.addModifier(ModAttributes.CRIT_CHANCE, new AttributeModifier(JsnCraft.id("katana/crit"), evo.node().crit(),
+                        AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND);
             return;
         }
         if (stack.getItem() instanceof JobSwordItem sword) {
