@@ -1,13 +1,13 @@
 {
   "type": "minecraft:smithing_transform",
   "template": {
-    "item": "jsn_craft:moon_silver_template"
+    "item": "jsn_craft:utsuro_silver_template"
   },
   "base": {
     "item": "jsn_craft:mage_4_chest"
   },
   "addition": {
-    "item": "jsn_craft:moon_silver_ingot"
+    "item": "jsn_craft:utsuro_silver_ingot"
   },
   "result": {
     "id": "jsn_craft:mage_5_chest",

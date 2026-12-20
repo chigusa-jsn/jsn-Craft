@@ -72,6 +72,18 @@
     "jsn_craft:gambler_3_feet",
     "jsn_craft:gambler_4_feet",
     "jsn_craft:gambler_5_feet",
-    "jsn_craft:gambler_6_feet"
+    "jsn_craft:gambler_6_feet",
+    "jsn_craft:mage_7_feet",
+    "jsn_craft:warrior_7_feet",
+    "jsn_craft:axeman_7_feet",
+    "jsn_craft:archer_7_feet",
+    "jsn_craft:lancer_7_feet",
+    "jsn_craft:shield_knight_7_feet",
+    "jsn_craft:beast_7_feet",
+    "jsn_craft:brawler_7_feet",
+    "jsn_craft:elementalist_7_feet",
+    "jsn_craft:healer_7_feet",
+    "jsn_craft:assassin_7_feet",
+    "jsn_craft:gambler_7_feet"
   ]
 }

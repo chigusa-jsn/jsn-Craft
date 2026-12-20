@@ -61,6 +61,6 @@ public class JobArmorItem extends ArmorItem implements GeoItem {
         for (int i = 0; i < style.setBonus.size(); i++) sb.append(i > 0 ? "・" : "").append(style.setBonus.get(i).text(tier));
         lines.add(Component.literal(sb.toString()).withStyle(ChatFormatting.DARK_AQUA));
         lines.add(Component.literal("（セットの強さは、いちばん低い段で決まる）").withStyle(ChatFormatting.DARK_GRAY));
-        if (tier < 6) lines.add(Component.literal("鍛冶台で鍛冶型を使うと次の段へ（魔紋と強化はそのまま）").withStyle(ChatFormatting.DARK_GRAY));
+        if (tier < ModArmor.TIERS) lines.add(Component.literal("鍛冶台で鍛冶型を使うと次の段へ（魔紋と強化はそのまま）").withStyle(ChatFormatting.DARK_GRAY));
     }
 }

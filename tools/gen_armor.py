@@ -1,8 +1,11 @@
 """
 戦闘職の服（立体の防具、GeckoLib）を作る。
   - 形（geo）：職業ごとに1つ   → assets/jsn_craft/geo/armor/<style>.geo.json
-  - 絵：職業 × 6段階            → assets/jsn_craft/textures/armor/<style>_<tier>.png
-  - 持ち物の絵：4部位 × 6段階    → assets/jsn_craft/textures/item/armor/<style>_<tier>_<piece>.png
+  - 絵：職業 × 7段階            → assets/jsn_craft/textures/armor/<style>_<tier>.png
+  - 持ち物の絵：4部位 × 7段階    → assets/jsn_craft/textures/item/armor/<style>_<tier>_<piece>.png
+  段階：1見習い 2・3 素材 4ネザライト 5虚銀 6月銀 7星銀。
+  形と色の表（下の職業ごとの関数）は、虚銀を足す前の6段階の番号のまま書いてある（5=月銀、6=星銀）。
+  build() で7段階に読みかえる：虚銀は月銀と同じ飾りで、色は月銀の色を紫と銀に染めたもの。
     python3 tools/gen_armor.py [style ...]
 座標はプレイヤーの足元が y=0、頭のてっぺんが y=32（ブロックベンチの「防具」の形と同じ）。
 面ごとに絵の場所を決める（per-face UV）ので、面ごとに好きな模様を描ける。
@@ -78,7 +81,7 @@ def paint_face(img, c, f, pal, tier, style):
     d = ImageDraw.Draw(img)
     r = rng(zlib.crc32(f"{style}{tier}{part}{f}{c.origin}".encode()))
     side = f in ("north", "south", "east", "west")
-    if tier == 6:
+    if tier == 7:
         paint6(img, c, f, pal, style, x0, y0, W, H, col, r)
         cutouts(img, c, f, pal, x0, y0, W, H, r, PX * 2)
         return
@@ -149,7 +152,7 @@ def paint_face(img, c, f, pal, tier, style):
         for (px, py) in ((x0 + 3, y0 + 3), (x0 + W - 4, y0 + 3), (x0 + 3, y0 + H - 4), (x0 + W - 4, y0 + H - 4)):
             d.rectangle([px - 1, py - 1, px, py], fill=trim + (255,))
     # 星銀：金の星と星座
-    if tier == 6 and part in CLOTH and side and W >= 12 and H >= 12:
+    if tier == 7 and part in CLOTH and side and W >= 12 and H >= 12:
         g = pal["star"]
         pts = []
         for _ in range(int(W * H / 420) + 1):
@@ -380,6 +383,22 @@ def extras6(style):
     for c in C: c.uvs = 0.5
     return C
 
+def utsuro(p):
+    """月銀の色を、エンドの虚銀の色（暗い紫と、銀のふち、紫に光る宝石）に染める"""
+    out = {}
+    dark, lite = (30, 16, 52), (168, 132, 214)
+    for k, v in p.items():
+        if not (isinstance(v, tuple) and len(v) >= 3):
+            out[k] = v; continue
+        L = (0.3 * v[0] + 0.59 * v[1] + 0.11 * v[2]) / 255
+        if k in ("trim", "lapel", "trim2"): out[k] = (222, 220, 236)
+        elif k == "star": out[k] = (206, 150, 255)
+        elif k == "gem": out[k] = (186, 110, 255)
+        else:
+            t = 0.1 + 0.5 * L
+            out[k] = tuple(int(dark[i] + (lite[i] - dark[i]) * t) for i in range(3))
+    return out
+
 def build(style, cubes, palettes, emblem=None):
     global PX
     cubes = cubes + extras6(style)
@@ -403,8 +422,16 @@ def build(style, cubes, palettes, emblem=None):
     os.makedirs(f"{ROOT}/textures/armor", exist_ok=True)
     os.makedirs(f"{ROOT}/textures/item/armor", exist_ok=True)
     sheets = []
-    for tier in range(1, 7):
-        PX = 8 if tier == 6 else 4    # 星銀は2倍の細かさ（1024×1024）
+    # 6段階の表 → 7段階（5虚銀を足して、月銀と星銀を1つずつ後ろへ）
+    def nf(x): return 7 if x == 6 else x                 # 飾りが出はじめる段：月銀の飾りは虚銀から、星銀の飾りは星銀から
+    def nt(x): return x + 1 if x in (5, 6) else x         # 飾りが消える段
+    for c in cubes: c.tier_from, c.tier_to = nf(c.tier_from), nt(c.tier_to)
+    palettes = {1: palettes[1], 2: palettes[2], 3: palettes[3], 4: palettes[4], 5: utsuro(palettes[5]), 6: palettes[5], 7: palettes[6]}
+    for t in palettes:
+        g = palettes[t].get("gem_from")
+        if g is not None: palettes[t] = {**palettes[t], "gem_from": nf(g)}
+    for tier in range(1, 8):
+        PX = 8 if tier == 7 else 4    # 星銀は2倍の細かさ（1024×1024）
         pal = palettes[tier]
         img = Image.new("RGBA", (TW * PX, TW * PX), (0, 0, 0, 0))
         for c in cubes:
@@ -986,11 +1013,11 @@ if __name__ == "__main__":
     # 見本の一覧（持ち物の絵）
     out = os.environ.get("ARMOR_PREVIEW")
     if out:
-        rows = len(prev) * 6
+        rows = len(prev) * 7
         sheet = Image.new("RGBA", (4 * 72 + 8, rows * 72 + 8), (40, 44, 60, 255))
         for i, (s, sh) in enumerate(prev):
             for t, (_, icons) in enumerate(sh):
                 for j, ic in enumerate(icons):
-                    sheet.alpha_composite(ic.resize((64, 64), Image.NEAREST), (8 + j * 72, 8 + (i * 6 + t) * 72))
+                    sheet.alpha_composite(ic.resize((64, 64), Image.NEAREST), (8 + j * 72, 8 + (i * 7 + t) * 72))
         sheet.save(out)
     print("ok", names)

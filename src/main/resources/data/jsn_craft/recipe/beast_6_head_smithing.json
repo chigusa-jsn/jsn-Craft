@@ -1,13 +1,13 @@
 {
   "type": "minecraft:smithing_transform",
   "template": {
-    "item": "jsn_craft:star_silver_template"
+    "item": "jsn_craft:moon_silver_template"
   },
   "base": {
     "item": "jsn_craft:beast_5_head"
   },
   "addition": {
-    "item": "jsn_craft:star_silver_ingot"
+    "item": "jsn_craft:moon_silver_ingot"
   },
   "result": {
     "id": "jsn_craft:beast_6_head",

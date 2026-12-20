@@ -72,6 +72,18 @@
     "jsn_craft:gambler_3_chest",
     "jsn_craft:gambler_4_chest",
     "jsn_craft:gambler_5_chest",
-    "jsn_craft:gambler_6_chest"
+    "jsn_craft:gambler_6_chest",
+    "jsn_craft:mage_7_chest",
+    "jsn_craft:warrior_7_chest",
+    "jsn_craft:axeman_7_chest",
+    "jsn_craft:archer_7_chest",
+    "jsn_craft:lancer_7_chest",
+    "jsn_craft:shield_knight_7_chest",
+    "jsn_craft:beast_7_chest",
+    "jsn_craft:brawler_7_chest",
+    "jsn_craft:elementalist_7_chest",
+    "jsn_craft:healer_7_chest",
+    "jsn_craft:assassin_7_chest",
+    "jsn_craft:gambler_7_chest"
   ]
 }

@@ -5620,326 +5620,6 @@
         "weight": 0.0833
       },
       {
-        "item": "jsn_craft:mage_5_head",
-        "count": 1,
-        "weight": 1
-      },
-      {
-        "item": "jsn_craft:mage_5_chest",
-        "count": 1,
-        "weight": 1
-      },
-      {
-        "item": "jsn_craft:mage_5_legs",
-        "count": 1,
-        "weight": 1
-      },
-      {
-        "item": "jsn_craft:mage_5_feet",
-        "count": 1,
-        "weight": 1
-      },
-      {
-        "item": "jsn_craft:warrior_5_head",
-        "count": 1,
-        "weight": 1
-      },
-      {
-        "item": "jsn_craft:warrior_5_chest",
-        "count": 1,
-        "weight": 1
-      },
-      {
-        "item": "jsn_craft:warrior_5_legs",
-        "count": 1,
-        "weight": 1
-      },
-      {
-        "item": "jsn_craft:warrior_5_feet",
-        "count": 1,
-        "weight": 1
-      },
-      {
-        "item": "jsn_craft:axeman_5_head",
-        "count": 1,
-        "weight": 1
-      },
-      {
-        "item": "jsn_craft:axeman_5_chest",
-        "count": 1,
-        "weight": 1
-      },
-      {
-        "item": "jsn_craft:axeman_5_legs",
-        "count": 1,
-        "weight": 1
-      },
-      {
-        "item": "jsn_craft:axeman_5_feet",
-        "count": 1,
-        "weight": 1
-      },
-      {
-        "item": "jsn_craft:archer_5_head",
-        "count": 1,
-        "weight": 1
-      },
-      {
-        "item": "jsn_craft:archer_5_chest",
-        "count": 1,
-        "weight": 1
-      },
-      {
-        "item": "jsn_craft:archer_5_legs",
-        "count": 1,
-        "weight": 1
-      },
-      {
-        "item": "jsn_craft:archer_5_feet",
-        "count": 1,
-        "weight": 1
-      },
-      {
-        "item": "jsn_craft:lancer_5_head",
-        "count": 1,
-        "weight": 1
-      },
-      {
-        "item": "jsn_craft:lancer_5_chest",
-        "count": 1,
-        "weight": 1
-      },
-      {
-        "item": "jsn_craft:lancer_5_legs",
-        "count": 1,
-        "weight": 1
-      },
-      {
-        "item": "jsn_craft:lancer_5_feet",
-        "count": 1,
-        "weight": 1
-      },
-      {
-        "item": "jsn_craft:shield_knight_5_head",
-        "count": 1,
-        "weight": 1
-      },
-      {
-        "item": "jsn_craft:shield_knight_5_chest",
-        "count": 1,
-        "weight": 1
-      },
-      {
-        "item": "jsn_craft:shield_knight_5_legs",
-        "count": 1,
-        "weight": 1
-      },
-      {
-        "item": "jsn_craft:shield_knight_5_feet",
-        "count": 1,
-        "weight": 1
-      },
-      {
-        "item": "jsn_craft:beast_5_head",
-        "count": 1,
-        "weight": 1
-      },
-      {
-        "item": "jsn_craft:beast_5_chest",
-        "count": 1,
-        "weight": 1
-      },
-      {
-        "item": "jsn_craft:beast_5_legs",
-        "count": 1,
-        "weight": 1
-      },
-      {
-        "item": "jsn_craft:beast_5_feet",
-        "count": 1,
-        "weight": 1
-      },
-      {
-        "item": "jsn_craft:brawler_5_head",
-        "count": 1,
-        "weight": 1
-      },
-      {
-        "item": "jsn_craft:brawler_5_chest",
-        "count": 1,
-        "weight": 1
-      },
-      {
-        "item": "jsn_craft:brawler_5_legs",
-        "count": 1,
-        "weight": 1
-      },
-      {
-        "item": "jsn_craft:brawler_5_feet",
-        "count": 1,
-        "weight": 1
-      },
-      {
-        "item": "jsn_craft:ninja_5_head",
-        "count": 1,
-        "weight": 1
-      },
-      {
-        "item": "jsn_craft:ninja_5_chest",
-        "count": 1,
-        "weight": 1
-      },
-      {
-        "item": "jsn_craft:ninja_5_legs",
-        "count": 1,
-        "weight": 1
-      },
-      {
-        "item": "jsn_craft:ninja_5_feet",
-        "count": 1,
-        "weight": 1
-      },
-      {
-        "item": "jsn_craft:cleric_5_head",
-        "count": 1,
-        "weight": 1
-      },
-      {
-        "item": "jsn_craft:cleric_5_chest",
-        "count": 1,
-        "weight": 1
-      },
-      {
-        "item": "jsn_craft:cleric_5_legs",
-        "count": 1,
-        "weight": 1
-      },
-      {
-        "item": "jsn_craft:cleric_5_feet",
-        "count": 1,
-        "weight": 1
-      },
-      {
-        "item": "jsn_craft:assassin_5_head",
-        "count": 1,
-        "weight": 1
-      },
-      {
-        "item": "jsn_craft:assassin_5_chest",
-        "count": 1,
-        "weight": 1
-      },
-      {
-        "item": "jsn_craft:assassin_5_legs",
-        "count": 1,
-        "weight": 1
-      },
-      {
-        "item": "jsn_craft:assassin_5_feet",
-        "count": 1,
-        "weight": 1
-      },
-      {
-        "item": "jsn_craft:gambler_5_head",
-        "count": 1,
-        "weight": 1
-      },
-      {
-        "item": "jsn_craft:gambler_5_chest",
-        "count": 1,
-        "weight": 1
-      },
-      {
-        "item": "jsn_craft:gambler_5_legs",
-        "count": 1,
-        "weight": 1
-      },
-      {
-        "item": "jsn_craft:gambler_5_feet",
-        "count": 1,
-        "weight": 1
-      },
-      {
-        "item": "jsn_craft:rogue_5_head",
-        "count": 1,
-        "weight": 1
-      },
-      {
-        "item": "jsn_craft:rogue_5_chest",
-        "count": 1,
-        "weight": 1
-      },
-      {
-        "item": "jsn_craft:rogue_5_legs",
-        "count": 1,
-        "weight": 1
-      },
-      {
-        "item": "jsn_craft:rogue_5_feet",
-        "count": 1,
-        "weight": 1
-      },
-      {
-        "item": "jsn_craft:samurai_5_head",
-        "count": 1,
-        "weight": 1
-      },
-      {
-        "item": "jsn_craft:samurai_5_chest",
-        "count": 1,
-        "weight": 1
-      },
-      {
-        "item": "jsn_craft:samurai_5_legs",
-        "count": 1,
-        "weight": 1
-      },
-      {
-        "item": "jsn_craft:samurai_5_feet",
-        "count": 1,
-        "weight": 1
-      },
-      {
-        "item": "jsn_craft:monk_5_head",
-        "count": 1,
-        "weight": 1
-      },
-      {
-        "item": "jsn_craft:monk_5_chest",
-        "count": 1,
-        "weight": 1
-      },
-      {
-        "item": "jsn_craft:monk_5_legs",
-        "count": 1,
-        "weight": 1
-      },
-      {
-        "item": "jsn_craft:monk_5_feet",
-        "count": 1,
-        "weight": 1
-      },
-      {
-        "item": "jsn_craft:bard_5_head",
-        "count": 1,
-        "weight": 1
-      },
-      {
-        "item": "jsn_craft:bard_5_chest",
-        "count": 1,
-        "weight": 1
-      },
-      {
-        "item": "jsn_craft:bard_5_legs",
-        "count": 1,
-        "weight": 1
-      },
-      {
-        "item": "jsn_craft:bard_5_feet",
-        "count": 1,
-        "weight": 1
-      },
-      {
         "item": "jsn_craft:mage_6_head",
         "count": 1,
         "weight": 1
@@ -6100,42 +5780,42 @@
         "weight": 1
       },
       {
-        "item": "jsn_craft:ninja_6_head",
+        "item": "jsn_craft:ninja_5_head",
         "count": 1,
         "weight": 1
       },
       {
-        "item": "jsn_craft:ninja_6_chest",
+        "item": "jsn_craft:ninja_5_chest",
         "count": 1,
         "weight": 1
       },
       {
-        "item": "jsn_craft:ninja_6_legs",
+        "item": "jsn_craft:ninja_5_legs",
         "count": 1,
         "weight": 1
       },
       {
-        "item": "jsn_craft:ninja_6_feet",
+        "item": "jsn_craft:ninja_5_feet",
         "count": 1,
         "weight": 1
       },
       {
-        "item": "jsn_craft:cleric_6_head",
+        "item": "jsn_craft:cleric_5_head",
         "count": 1,
         "weight": 1
       },
       {
-        "item": "jsn_craft:cleric_6_chest",
+        "item": "jsn_craft:cleric_5_chest",
         "count": 1,
         "weight": 1
       },
       {
-        "item": "jsn_craft:cleric_6_legs",
+        "item": "jsn_craft:cleric_5_legs",
         "count": 1,
         "weight": 1
       },
       {
-        "item": "jsn_craft:cleric_6_feet",
+        "item": "jsn_craft:cleric_5_feet",
         "count": 1,
         "weight": 1
       },
@@ -6176,6 +5856,326 @@
       },
       {
         "item": "jsn_craft:gambler_6_feet",
+        "count": 1,
+        "weight": 1
+      },
+      {
+        "item": "jsn_craft:rogue_5_head",
+        "count": 1,
+        "weight": 1
+      },
+      {
+        "item": "jsn_craft:rogue_5_chest",
+        "count": 1,
+        "weight": 1
+      },
+      {
+        "item": "jsn_craft:rogue_5_legs",
+        "count": 1,
+        "weight": 1
+      },
+      {
+        "item": "jsn_craft:rogue_5_feet",
+        "count": 1,
+        "weight": 1
+      },
+      {
+        "item": "jsn_craft:samurai_5_head",
+        "count": 1,
+        "weight": 1
+      },
+      {
+        "item": "jsn_craft:samurai_5_chest",
+        "count": 1,
+        "weight": 1
+      },
+      {
+        "item": "jsn_craft:samurai_5_legs",
+        "count": 1,
+        "weight": 1
+      },
+      {
+        "item": "jsn_craft:samurai_5_feet",
+        "count": 1,
+        "weight": 1
+      },
+      {
+        "item": "jsn_craft:monk_5_head",
+        "count": 1,
+        "weight": 1
+      },
+      {
+        "item": "jsn_craft:monk_5_chest",
+        "count": 1,
+        "weight": 1
+      },
+      {
+        "item": "jsn_craft:monk_5_legs",
+        "count": 1,
+        "weight": 1
+      },
+      {
+        "item": "jsn_craft:monk_5_feet",
+        "count": 1,
+        "weight": 1
+      },
+      {
+        "item": "jsn_craft:bard_5_head",
+        "count": 1,
+        "weight": 1
+      },
+      {
+        "item": "jsn_craft:bard_5_chest",
+        "count": 1,
+        "weight": 1
+      },
+      {
+        "item": "jsn_craft:bard_5_legs",
+        "count": 1,
+        "weight": 1
+      },
+      {
+        "item": "jsn_craft:bard_5_feet",
+        "count": 1,
+        "weight": 1
+      },
+      {
+        "item": "jsn_craft:mage_7_head",
+        "count": 1,
+        "weight": 1
+      },
+      {
+        "item": "jsn_craft:mage_7_chest",
+        "count": 1,
+        "weight": 1
+      },
+      {
+        "item": "jsn_craft:mage_7_legs",
+        "count": 1,
+        "weight": 1
+      },
+      {
+        "item": "jsn_craft:mage_7_feet",
+        "count": 1,
+        "weight": 1
+      },
+      {
+        "item": "jsn_craft:warrior_7_head",
+        "count": 1,
+        "weight": 1
+      },
+      {
+        "item": "jsn_craft:warrior_7_chest",
+        "count": 1,
+        "weight": 1
+      },
+      {
+        "item": "jsn_craft:warrior_7_legs",
+        "count": 1,
+        "weight": 1
+      },
+      {
+        "item": "jsn_craft:warrior_7_feet",
+        "count": 1,
+        "weight": 1
+      },
+      {
+        "item": "jsn_craft:axeman_7_head",
+        "count": 1,
+        "weight": 1
+      },
+      {
+        "item": "jsn_craft:axeman_7_chest",
+        "count": 1,
+        "weight": 1
+      },
+      {
+        "item": "jsn_craft:axeman_7_legs",
+        "count": 1,
+        "weight": 1
+      },
+      {
+        "item": "jsn_craft:axeman_7_feet",
+        "count": 1,
+        "weight": 1
+      },
+      {
+        "item": "jsn_craft:archer_7_head",
+        "count": 1,
+        "weight": 1
+      },
+      {
+        "item": "jsn_craft:archer_7_chest",
+        "count": 1,
+        "weight": 1
+      },
+      {
+        "item": "jsn_craft:archer_7_legs",
+        "count": 1,
+        "weight": 1
+      },
+      {
+        "item": "jsn_craft:archer_7_feet",
+        "count": 1,
+        "weight": 1
+      },
+      {
+        "item": "jsn_craft:lancer_7_head",
+        "count": 1,
+        "weight": 1
+      },
+      {
+        "item": "jsn_craft:lancer_7_chest",
+        "count": 1,
+        "weight": 1
+      },
+      {
+        "item": "jsn_craft:lancer_7_legs",
+        "count": 1,
+        "weight": 1
+      },
+      {
+        "item": "jsn_craft:lancer_7_feet",
+        "count": 1,
+        "weight": 1
+      },
+      {
+        "item": "jsn_craft:shield_knight_7_head",
+        "count": 1,
+        "weight": 1
+      },
+      {
+        "item": "jsn_craft:shield_knight_7_chest",
+        "count": 1,
+        "weight": 1
+      },
+      {
+        "item": "jsn_craft:shield_knight_7_legs",
+        "count": 1,
+        "weight": 1
+      },
+      {
+        "item": "jsn_craft:shield_knight_7_feet",
+        "count": 1,
+        "weight": 1
+      },
+      {
+        "item": "jsn_craft:beast_7_head",
+        "count": 1,
+        "weight": 1
+      },
+      {
+        "item": "jsn_craft:beast_7_chest",
+        "count": 1,
+        "weight": 1
+      },
+      {
+        "item": "jsn_craft:beast_7_legs",
+        "count": 1,
+        "weight": 1
+      },
+      {
+        "item": "jsn_craft:beast_7_feet",
+        "count": 1,
+        "weight": 1
+      },
+      {
+        "item": "jsn_craft:brawler_7_head",
+        "count": 1,
+        "weight": 1
+      },
+      {
+        "item": "jsn_craft:brawler_7_chest",
+        "count": 1,
+        "weight": 1
+      },
+      {
+        "item": "jsn_craft:brawler_7_legs",
+        "count": 1,
+        "weight": 1
+      },
+      {
+        "item": "jsn_craft:brawler_7_feet",
+        "count": 1,
+        "weight": 1
+      },
+      {
+        "item": "jsn_craft:ninja_6_head",
+        "count": 1,
+        "weight": 1
+      },
+      {
+        "item": "jsn_craft:ninja_6_chest",
+        "count": 1,
+        "weight": 1
+      },
+      {
+        "item": "jsn_craft:ninja_6_legs",
+        "count": 1,
+        "weight": 1
+      },
+      {
+        "item": "jsn_craft:ninja_6_feet",
+        "count": 1,
+        "weight": 1
+      },
+      {
+        "item": "jsn_craft:cleric_6_head",
+        "count": 1,
+        "weight": 1
+      },
+      {
+        "item": "jsn_craft:cleric_6_chest",
+        "count": 1,
+        "weight": 1
+      },
+      {
+        "item": "jsn_craft:cleric_6_legs",
+        "count": 1,
+        "weight": 1
+      },
+      {
+        "item": "jsn_craft:cleric_6_feet",
+        "count": 1,
+        "weight": 1
+      },
+      {
+        "item": "jsn_craft:assassin_7_head",
+        "count": 1,
+        "weight": 1
+      },
+      {
+        "item": "jsn_craft:assassin_7_chest",
+        "count": 1,
+        "weight": 1
+      },
+      {
+        "item": "jsn_craft:assassin_7_legs",
+        "count": 1,
+        "weight": 1
+      },
+      {
+        "item": "jsn_craft:assassin_7_feet",
+        "count": 1,
+        "weight": 1
+      },
+      {
+        "item": "jsn_craft:gambler_7_head",
+        "count": 1,
+        "weight": 1
+      },
+      {
+        "item": "jsn_craft:gambler_7_chest",
+        "count": 1,
+        "weight": 1
+      },
+      {
+        "item": "jsn_craft:gambler_7_legs",
+        "count": 1,
+        "weight": 1
+      },
+      {
+        "item": "jsn_craft:gambler_7_feet",
         "count": 1,
         "weight": 1
       },

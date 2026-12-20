@@ -409,7 +409,10 @@ public final class MoonJobItems {
         public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
             ItemStack me = player.getItemInHand(hand), gear = other(player, hand);
             String id = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(gear.getItem()).getPath();
-            if (gear.isEmpty() || !(id.contains("moon_silver") || id.contains("star_silver"))) {
+            boolean moonGear = id.contains("moon_silver") || id.contains("star_silver")
+                    || gear.getItem() instanceof com.chigusa.jsncraft.armor.JobArmorItem ja && ja.tier >= 6            // 職業防具：6月銀・7星銀
+                    || gear.getItem() instanceof com.chigusa.jsncraft.weapon.evo.EvoItem ev && ev.node().tier() >= 6;  // 進化武器：6・7段目
+            if (gear.isEmpty() || !moonGear) {
                 if (!level.isClientSide) player.displayClientMessage(Component.literal("もう片方の手に月銀か星銀の装備を持ってね").withStyle(ChatFormatting.GRAY), true);
                 return InteractionResultHolder.fail(me);
             }

@@ -101,7 +101,7 @@ public final class EvoTree {
 
     /**
      * どの武器でも、その段階で追加でいるもの：
-     * 鍛冶型（2・3・4・6・7段目）、エンドの虚晶（5・6段目）、虚ろの涙（6・7段目）、常世の羽根（7段目）
+     * 鍛冶型（2〜7段目）、エンドの虚晶（5・6段目）、虚ろの涙（6・7段目）、常世の羽根（7段目）
      */
     public static List<Need> common(int tier) {
         List<Need> l = new ArrayList<>();
@@ -109,7 +109,10 @@ public final class EvoTree {
             case 2 -> l.add(new Need("jsn_craft:job_template_2", 1));
             case 3 -> l.add(new Need("jsn_craft:job_template_3", 1));
             case 4 -> l.add(new Need("minecraft:netherite_upgrade_smithing_template", 1));
-            case 5 -> l.add(new Need("jsn_craft:utsuro_shard", 4));
+            case 5 -> {
+                l.add(new Need("jsn_craft:utsuro_silver_template", 1));
+                l.add(new Need("jsn_craft:utsuro_shard", 4));
+            }
             case 6 -> {
                 l.add(new Need("jsn_craft:moon_silver_template", 1));
                 l.add(new Need("jsn_craft:utsuro_shard", 6));

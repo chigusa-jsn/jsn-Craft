@@ -171,7 +171,7 @@ public final class Affixes {
         weapons(out, ModWeapons.JOB_AXES, ArmorStyle.AXEMAN);
         weapons(out, ModWeapons.JOB_SWORDS, ArmorStyle.SHIELD_KNIGHT);   // 騎士剣は盾騎士の武器
         weapons(out, ModWeapons.KATANAS, ArmorStyle.WARRIOR);
-        for (var k : com.chigusa.jsncraft.weapon.evo.EvoTable.ALL) {   // 分岐ツリーの武器（7段階 → 防具の6段階に合わせる）
+        for (var k : com.chigusa.jsncraft.weapon.evo.EvoTable.ALL) {   // 分岐ツリーの武器（7段階。防具も7段階）
             var n = ((com.chigusa.jsncraft.weapon.evo.EvoItem) k.get()).node();
             int t = n.tier();
             ArmorStyle st = switch (n.w()) {
@@ -188,7 +188,7 @@ public final class Affixes {
                 case GRIMOIRE -> ArmorStyle.ELEMENTALIST;
                 case HOLY -> ArmorStyle.HEALER;
             };
-            out.add(new Gear(k.get(), t <= 4 ? t : t - 1, st, "W"));
+            out.add(new Gear(k.get(), t, st, "W"));
         }
         weapons(out, ModWeapons.JOB_BOWS, ArmorStyle.ARCHER);
         weapons(out, ModWeapons.TOWER_SHIELDS, ArmorStyle.SHIELD_KNIGHT);

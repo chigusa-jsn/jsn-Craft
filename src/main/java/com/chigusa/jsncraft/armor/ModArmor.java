@@ -30,19 +30,21 @@ public final class ModArmor {
 
     /** 守り：［重さ］［段階-1］＝｛頭, 胴, 脚, 足｝ */
     private static final int[][][] DEF = {
-            {{1, 3, 2, 1}, {1, 4, 3, 1}, {2, 5, 4, 2}, {3, 6, 5, 2}, {3, 7, 6, 3}, {4, 8, 6, 3}},
-            {{2, 4, 3, 1}, {2, 5, 4, 2}, {3, 6, 5, 2}, {3, 7, 6, 3}, {4, 8, 6, 3}, {4, 9, 7, 4}},
-            {{2, 5, 4, 2}, {3, 6, 5, 2}, {3, 8, 6, 3}, {4, 8, 7, 3}, {4, 9, 7, 4}, {5, 10, 8, 4}}};
-    private static final float[][] TOUGH = {{0, 0, 1, 2, 2, 3}, {0, 1, 1.5F, 2.5F, 3, 3.5F}, {1, 1.5F, 2, 3, 3.5F, 4}};
-    private static final int[] DURA = {10, 15, 25, 37, 40, 45};
-    private static final Rarity[] RARITY = {Rarity.COMMON, Rarity.COMMON, Rarity.UNCOMMON, Rarity.RARE, Rarity.RARE, Rarity.EPIC};
+            {{1, 3, 2, 1}, {1, 4, 3, 1}, {2, 5, 4, 2}, {3, 6, 5, 2}, {3, 7, 5, 3}, {3, 7, 6, 3}, {4, 8, 6, 3}},
+            {{2, 4, 3, 1}, {2, 5, 4, 2}, {3, 6, 5, 2}, {3, 7, 6, 3}, {3, 8, 6, 3}, {4, 8, 6, 3}, {4, 9, 7, 4}},
+            {{2, 5, 4, 2}, {3, 6, 5, 2}, {3, 8, 6, 3}, {4, 8, 7, 3}, {4, 9, 7, 3}, {4, 9, 7, 4}, {5, 10, 8, 4}}};
+    private static final float[][] TOUGH = {{0, 0, 1, 2, 2, 2.5F, 3}, {0, 1, 1.5F, 2.5F, 2.75F, 3, 3.5F}, {1, 1.5F, 2, 3, 3.25F, 3.5F, 4}};
+    private static final int[] DURA = {10, 15, 25, 37, 39, 42, 45};
+    private static final Rarity[] RARITY = {Rarity.COMMON, Rarity.COMMON, Rarity.UNCOMMON, Rarity.RARE, Rarity.RARE, Rarity.RARE, Rarity.EPIC};
+    /** 段階の数：1見習い 2・3 素材 4ネザライト 5虚銀 6月銀 7星銀 */
+    public static final int TIERS = 7;
 
     @SuppressWarnings("unchecked")
-    private static final DeferredHolder<ArmorMaterial, ArmorMaterial>[][] MAT = new DeferredHolder[3][6];
+    private static final DeferredHolder<ArmorMaterial, ArmorMaterial>[][] MAT = new DeferredHolder[3][7];
 
     static {
         for (ArmorStyle.Weight w : ArmorStyle.Weight.values()) {
-            for (int t = 1; t <= 6; t++) {
+            for (int t = 1; t <= TIERS; t++) {
                 final int wi = w.ordinal(), ti = t - 1, tt = t;
                 String name = "job_" + w.name().toLowerCase() + "_" + t;
                 MAT[wi][ti] = MATERIALS.register(name, () -> new ArmorMaterial(Util.make(new EnumMap<>(ArmorItem.Type.class), m -> {
@@ -61,7 +63,7 @@ public final class ModArmor {
     public static void init() {
         ArmorItem.Type[] types = {ArmorItem.Type.HELMET, ArmorItem.Type.CHESTPLATE, ArmorItem.Type.LEGGINGS, ArmorItem.Type.BOOTS};
         for (ArmorStyle s : ArmorStyle.values()) {
-            for (int t = 1; t <= 6; t++) {
+            for (int t = 1; t <= TIERS; t++) {
                 for (ArmorItem.Type type : types) {
                     int tier = t;
                     Holder<ArmorMaterial> mat = MAT[s.weight.ordinal()][t - 1];
