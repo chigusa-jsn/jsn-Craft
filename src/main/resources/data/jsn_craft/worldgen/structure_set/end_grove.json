@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "jsn_craft:end_grove",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 61270091,
+    "spacing": 36,
+    "separation": 12
+  }
+}

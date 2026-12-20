@@ -12,7 +12,7 @@ import java.util.Optional;
 
 /**
  * エンドの外側の島の建物（プログラムで組み立てる）。
- * kind：shrine 虚ろの社 / garden 浮き庭 / fort 虚ろの砦（中ボス） / pagoda 天空の塔（五重塔・ボス）
+ * kind：shrine 虚ろの社 / garden 浮き庭 / fort 虚ろの砦（中ボス） / pagoda 天空の塔（五重塔・ボス） / grove 紫晶の森（中ボス）
  */
 public class EndStructure extends Structure {
     public static final MapCodec<EndStructure> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
@@ -33,6 +33,7 @@ public class EndStructure extends Structure {
             case "pagoda" -> 9;
             case "fort" -> 12;
             case "garden" -> 7;
+            case "grove" -> 12;
             default -> 5;
         };
     }

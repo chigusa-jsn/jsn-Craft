@@ -126,6 +126,14 @@ public final class Affinity {
         put("kaguya", s(Elem.DARK), s(Elem.LIGHT), null, Kind.MAGIC);
         put("gyokuto", s(Elem.DARK), s(Elem.LIGHT));
         put("moon_envoy", s(Elem.DARK), s(Elem.LIGHT));
+        // ---- エンドの外側の島
+        put("utsuro_musha", s(Elem.LIGHT), s(Elem.DARK));
+        put("utsuro_taisho", s(Elem.LIGHT, Elem.THUNDER), s(Elem.DARK), null, Kind.PHYS);
+        put("uki_tourou", s(Elem.WATER), s(Elem.FIRE));
+        put("oo_tourou", s(Elem.WATER, Elem.WIND), s(Elem.FIRE, Elem.DARK), Kind.PHYS, Kind.MAGIC);
+        put("shishou_kui", s(Elem.EARTH), s(Elem.ICE));
+        put("shishou_joou", s(Elem.EARTH, Elem.FIRE), s(Elem.ICE, Elem.LIGHT), Kind.MAGIC, Kind.PHYS);
+        put("tokoyo_mamoribito", s(Elem.DARK), s(Elem.LIGHT, Elem.WIND));
         // ---- 強い敵（ダンジョンのエリート）
         put("blade_wyvern", s(Elem.THUNDER), s(Elem.WIND));
         put("blackwing_attendant", s(Elem.LIGHT), s(Elem.DARK));

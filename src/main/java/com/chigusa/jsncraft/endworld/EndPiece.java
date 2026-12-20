@@ -61,6 +61,7 @@ public class EndPiece extends StructurePiece {
             case "pagoda" -> PAGODA_FLOORS * PAGODA_FH + 14;
             case "fort" -> 12;
             case "garden" -> 12;
+            case "grove" -> 16;
             default -> 10;
         };
         return new BoundingBox(o.getX() - h, o.getY() - FOUNDATION, o.getZ() - h, o.getX() + h, o.getY() + top, o.getZ() + h);
@@ -129,6 +130,14 @@ public class EndPiece extends StructurePiece {
         }
     }
 
+    /** 封印：プレイヤーが range ブロックまで近づくと、一度だけ mob（jsnboss の id）が up ブロック上に出る */
+    private void seal(int x, int y, int z, String mob, int range, int up) {
+        BlockPos p = new BlockPos(x, y, z);
+        if (!chunk.isInside(p)) return;
+        level.setBlock(p, ModEnd.SEAL.get().defaultBlockState(), 2);
+        if (level.getBlockEntity(p) instanceof EndSealBlockEntity be) be.setup(mob, range, up);
+    }
+
     private void chest(RandomSource r, int x, int y, int z, Direction facing, String table) {
         BlockPos p = new BlockPos(x, y, z);
         if (!chunk.isInside(p)) return;
@@ -181,6 +190,7 @@ public class EndPiece extends StructurePiece {
             case "garden" -> garden(r);
             case "fort" -> fort(r);
             case "pagoda" -> pagoda(r);
+            case "grove" -> grove(r);
             default -> shrine(r);
         }
     }
@@ -282,9 +292,9 @@ public class EndPiece extends StructurePiece {
             fill(c[0], y0 + 1, c[1], c[0], y0 + 5, c[1], PILLAR);
             put(c[0], y0 + 6, c[1], lantern(false));
         }
-        // 広間のまん中：中ボスが出る台（敵は次の更新で）
+        // 広間のまん中：中ボス「虚ろの大将」の封印
         fill(cx - 1, y0, cz - 5, cx + 1, y0, cz - 3, glow());
-        put(cx, y0 + 1, cz - 4, ModEnd.UTSURO_CLUSTER.get().defaultBlockState());
+        seal(cx, y0, cz - 4, "utsuro_taisho", 8, 1);
         chest(r, ax0 + 1, y0 + 1, az0 + 1, Direction.SOUTH, "end_fort");
         chest(r, ax1 - 1, y0 + 1, az0 + 1, Direction.SOUTH, "end_fort");
         // 中庭の石灯籠
@@ -343,6 +353,9 @@ public class EndPiece extends StructurePiece {
             put(cx - 2, yb, cz - 2, glow());
             put(cx + 2, yb, cz + 2, glow());
             chest(fr, cx - w + 1, yb + 1, cz - w + 1, Direction.SOUTH, f == PAGODA_FLOORS - 1 ? "end_tower_top" : "end_tower_floor");
+            // 3階：中ボス「大灯籠」、5階（いちばん上）：ボス「常世の守り人」
+            if (f == 2) seal(cx - 2, yb, cz + 2, "oo_tourou", 5, 1);
+            if (f == PAGODA_FLOORS - 1) seal(cx - 2, yb, cz + 2, "tokoyo_mamoribito", 5, 1);
         }
         // 入口（南）
         fill(cx - 1, y0 + 2, cz + half[0], cx + 1, y0 + 4, cz + half[0], AIR);
@@ -355,6 +368,49 @@ public class EndPiece extends StructurePiece {
         put(cx + 1, top, cz, ladder());
         for (int y = top + w + 1; y <= top + w + 6; y++) put(cx, y, cz, y % 2 == 0 ? Blocks.END_ROD.defaultBlockState() : PILLAR);
         put(cx, top + w + 7, cz, glow());
+    }
+
+    /** 紫晶の森：虚晶の大きな柱がにょきにょき生えた丸い広場。まん中に中ボス「紫晶の女王」の封印 */
+    private void grove(RandomSource r) {
+        int cx = origin.getX(), y0 = origin.getY(), cz = origin.getZ();
+        int R = 12;
+        BlockState cl = ModEnd.UTSURO_CLUSTER.get().defaultBlockState();
+        BlockState am = Blocks.AMETHYST_BLOCK.defaultBlockState();
+        BlockState gl = Blocks.PURPLE_STAINED_GLASS.defaultBlockState();
+        for (int dx = -R; dx <= R; dx++)
+            for (int dz = -R; dz <= R; dz++) {
+                double d = Math.sqrt(dx * dx + dz * dz);
+                if (d > R + 0.5) continue;
+                int x = cx + dx, z = cz + dz;
+                foundation(x, z, y0, Blocks.END_STONE.defaultBlockState());
+                int k = r.nextInt(10);
+                put(x, y0, z, d < 3 ? glow() : k < 2 ? am : k < 3 ? glow() : Blocks.END_STONE.defaultBlockState());
+                fill(x, y0 + 1, z, x, y0 + 12, z, AIR);
+                if (d > 3.5 && r.nextInt(7) == 0) put(x, y0 + 1, z, cl);
+            }
+        // 大きな虚晶の柱（ななめのものもある）
+        for (int i = 0; i < 9; i++) {
+            double a = i * (Math.PI * 2 / 9) + r.nextDouble() * 0.4;
+            double dist = 6 + r.nextDouble() * 4.5;
+            int bx = cx + (int) Math.round(Math.cos(a) * dist), bz = cz + (int) Math.round(Math.sin(a) * dist);
+            int h = 4 + r.nextInt(6);
+            int lx = r.nextInt(3) - 1, lz = r.nextInt(3) - 1;
+            for (int y = 0; y < h; y++) {
+                int ox = bx + (lx * y) / 3, oz = bz + (lz * y) / 3;
+                put(ox, y0 + 1 + y, oz, y == h - 1 ? gl : am);
+                if (y < h / 2) {
+                    put(ox + 1, y0 + 1 + y, oz, am);
+                    put(ox, y0 + 1 + y, oz + 1, y % 2 == 0 ? glow() : am);
+                }
+            }
+            put(bx + (lx * h) / 3, y0 + 1 + h, bz + (lz * h) / 3, cl);
+        }
+        // まん中：封印と、まわりの小さな結晶
+        seal(cx, y0, cz, "shishou_joou", 9, 1);
+        for (int[] c : new int[][]{{-3, 0}, {3, 0}, {0, -3}, {0, 3}}) put(cx + c[0], y0 + 1, cz + c[1], cl);
+        chest(r, cx + 5, y0 + 1, cz - 6, Direction.SOUTH, "end_grove");
+        stoneLantern(cx - 2, y0 + 1, cz + R - 1);
+        stoneLantern(cx + 2, y0 + 1, cz + R - 1);
     }
 
     private static BlockState ladder() {

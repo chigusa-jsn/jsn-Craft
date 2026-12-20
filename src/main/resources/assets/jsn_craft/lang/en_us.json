@@ -1985,5 +1985,8 @@
   "block.jsn_craft.utsuro_cluster": "Utsuro Crystal Cluster",
   "item.jsn_craft.raw_utsuro": "Raw Utsuro Silver",
   "item.jsn_craft.utsuro_silver_ingot": "Utsuro Silver Ingot",
-  "item.jsn_craft.utsuro_shard": "Utsuro Shard"
+  "item.jsn_craft.utsuro_shard": "Utsuro Shard",
+  "item.jsn_craft.utsuro_tear": "Utsuro Tear",
+  "item.jsn_craft.tokoyo_feather": "Tokoyo Feather",
+  "block.jsn_craft.end_seal": "Utsuro Seal"
 }

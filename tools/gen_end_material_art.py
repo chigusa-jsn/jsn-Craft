@@ -91,14 +91,68 @@ def shard():
     for (x, y), c in pts.items(): im.putpixel((x, y), PUR[c])
     return im
 
+def tear():
+    """虚ろの涙：紫に光るしずく"""
+    im = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    for y in range(2, 15):
+        for x in range(2, 14):
+            if y < 8:
+                w = (y - 2) * 0.75
+                if abs(x - 7.5) > w: continue
+            else:
+                if (x - 7.5) ** 2 + (y - 9.5) ** 2 > 4.6 ** 2: continue
+            d = ((x - 6) ** 2 + (y - 9) ** 2) ** 0.5
+            c = 4 if d < 1.2 else 3 if d < 2.6 else 2 if d < 3.8 else 1
+            if x >= 10 and y >= 11: c = max(0, c - 1)
+            im.putpixel((x, y), PUR[c])
+    for x, y in ((6, 7), (6, 8)): im.putpixel((x, y), PUR[4])
+    for x, y in ((12, 2), (13, 3), (2, 5)): im.putpixel((x, y), PUR[3])
+    return im
+
+def feather():
+    """常世の羽根：白と金の羽根、ふちが淡い紫"""
+    im = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    W = [hx("#8a7ab8"), hx("#c8c0e8"), hx("#eeeaff"), hx("#ffffff")]
+    G = [hx("#a07820"), hx("#e0b840"), hx("#fff0a0")]
+    for t in range(13):
+        sx, sy = 3 + t * 0.78, 13 - t * 0.9
+        wid = 2.6 if 2 <= t <= 10 else 1.5
+        for k in range(-4, 5):
+            fx, fy = sx + k * 0.55, sy + k * 0.55
+            if abs(k * 0.55) > wid: continue
+            x, y = int(round(fx)), int(round(fy))
+            if 0 <= x < 16 and 0 <= y < 16:
+                c = 0 if abs(k * 0.55) > wid - 0.7 else (3 if k < 0 else 2)
+                im.putpixel((x, y), W[c])
+    for t in range(14):
+        x, y = int(round(2 + t * 0.85)), int(round(14 - t * 0.95))
+        if 0 <= x < 16 and 0 <= y < 16: im.putpixel((x, y), G[1] if t > 1 else G[0])
+    im.putpixel((12, 2), G[2]); im.putpixel((8, 6), G[2])
+    return im
+
+def seal():
+    """封印：虚ろ石に金の円と紫の印"""
+    im = stone()
+    G = [hx("#a07820"), hx("#e0b840"), hx("#fff0a0")]
+    for y in range(16):
+        for x in range(16):
+            d = ((x - 7.5) ** 2 + (y - 7.5) ** 2) ** 0.5
+            if 5.6 <= d <= 6.6: im.putpixel((x, y), G[1] if (x + y) % 3 else G[2])
+            elif d < 1.6: im.putpixel((x, y), PUR[4])
+            elif d < 3.0 and (x == 7 or x == 8 or y == 7 or y == 8): im.putpixel((x, y), PUR[3])
+    for x in range(16): im.putpixel((x, 0), G[0]); im.putpixel((x, 15), G[0])
+    for y in range(16): im.putpixel((0, y), G[0]); im.putpixel((15, y), G[0])
+    return im
+
 if __name__ == "__main__":
     root = sys.argv[1]
     b, i = os.path.join(root, "textures/block"), os.path.join(root, "textures/item")
     os.makedirs(b, exist_ok=True); os.makedirs(i, exist_ok=True)
     ore().save(f"{b}/utsuro_ore.png"); stone().save(f"{b}/utsuro_stone.png"); cluster().save(f"{b}/utsuro_cluster.png")
     raw().save(f"{i}/raw_utsuro.png"); ingot().save(f"{i}/utsuro_silver_ingot.png"); shard().save(f"{i}/utsuro_shard.png")
+    tear().save(f"{i}/utsuro_tear.png"); feather().save(f"{i}/tokoyo_feather.png"); seal().save(f"{b}/end_seal.png")
     if "--preview" in sys.argv:
-        ims = [ore(), stone(), cluster(), raw(), ingot(), shard()]
-        sh = Image.new("RGBA", (6 * 136, 136), (40, 44, 52, 255))
+        ims = [ore(), stone(), cluster(), raw(), ingot(), shard(), tear(), feather(), seal()]
+        sh = Image.new("RGBA", (len(ims) * 136, 136), (40, 44, 52, 255))
         for k, im in enumerate(ims): sh.alpha_composite(im.resize((128, 128), Image.NEAREST), (k * 136 + 4, 4))
         sh.save(sys.argv[sys.argv.index("--preview") + 1])

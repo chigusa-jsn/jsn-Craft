@@ -38,6 +38,15 @@ public final class ModEnd {
     public static final DeferredItem<Item> RAW_UTSURO = item("raw_utsuro", Rarity.UNCOMMON);
     public static final DeferredItem<Item> UTSURO_INGOT = item("utsuro_silver_ingot", Rarity.RARE);
     public static final DeferredItem<Item> UTSURO_SHARD = item("utsuro_shard", Rarity.UNCOMMON);
+    /** 虚ろの涙（新しい敵が落とす）・常世の羽根（中ボスとボスが落とす） */
+    public static final DeferredItem<Item> UTSURO_TEAR = item("utsuro_tear", Rarity.RARE);
+    public static final DeferredItem<Item> TOKOYO_FEATHER = item("tokoyo_feather", Rarity.EPIC);
+
+    /** 封印：近くにプレイヤーが来ると、一度だけ中ボス・ボスが現れる（建物の中に置く。こわせない） */
+    public static final DeferredBlock<EndSealBlock> SEAL = ModCooking.BLOCKS.register("end_seal", () -> new EndSealBlock(
+            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE).strength(-1F, 3600000F).noLootTable().lightLevel(s -> 12)));
+    public static final java.util.function.Supplier<net.minecraft.world.level.block.entity.BlockEntityType<EndSealBlockEntity>> SEAL_BE =
+            ModCooking.BLOCK_ENTITIES.register("end_seal", () -> net.minecraft.world.level.block.entity.BlockEntityType.Builder.of(EndSealBlockEntity::new, SEAL.get()).build(null));
 
     private static <B extends Block> DeferredBlock<B> block(String name, java.util.function.Supplier<B> sup) {
         DeferredBlock<B> b = ModCooking.BLOCKS.register(name, sup);
