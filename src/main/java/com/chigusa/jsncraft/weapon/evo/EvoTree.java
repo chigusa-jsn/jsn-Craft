@@ -99,6 +99,32 @@ public final class EvoTree {
         };
     }
 
+    /**
+     * どの武器でも、その段階で追加でいるもの：
+     * 鍛冶型（2・3・4・6・7段目）、エンドの虚晶（5・6段目）、虚ろの涙（6・7段目）、常世の羽根（7段目）
+     */
+    public static List<Need> common(int tier) {
+        List<Need> l = new ArrayList<>();
+        switch (tier) {
+            case 2 -> l.add(new Need("jsn_craft:job_template_2", 1));
+            case 3 -> l.add(new Need("jsn_craft:job_template_3", 1));
+            case 4 -> l.add(new Need("minecraft:netherite_upgrade_smithing_template", 1));
+            case 5 -> l.add(new Need("jsn_craft:utsuro_shard", 4));
+            case 6 -> {
+                l.add(new Need("jsn_craft:moon_silver_template", 1));
+                l.add(new Need("jsn_craft:utsuro_shard", 6));
+                l.add(new Need("jsn_craft:utsuro_tear", 3));
+            }
+            case 7 -> {
+                l.add(new Need("jsn_craft:star_silver_template", 1));
+                l.add(new Need("jsn_craft:utsuro_tear", 4));
+                l.add(new Need("jsn_craft:tokoyo_feather", 1));
+            }
+            default -> { }
+        }
+        return l;
+    }
+
     public static final Map<String, Node> NODES = new LinkedHashMap<>();
     public static final String START = "stone_katana";
 
@@ -108,7 +134,7 @@ public final class EvoTree {
         List<Need> needs = new ArrayList<>();
         Need o = ore(tier);
         if (o != null) needs.add(o);
-        if (tier == 5 || tier == 6) needs.add(new Need("jsn_craft:utsuro_shard", tier == 5 ? 4 : 6));   // エンドの虚晶
+        needs.addAll(common(tier));
         needs.addAll(List.of(extra));
         NODES.put(id, new Node(cur, id, name, tier, parent, e, gou, k, needs));
     }
@@ -272,6 +298,7 @@ public final class EvoTree {
             if (s != null) {
                 needs = new ArrayList<>();
                 needs.add(ore(k.tier()));
+                needs.addAll(common(k.tier()));
                 needs.addAll(s);
             }
             NODES.put(prefix + SUFFIX[i], new Node(w, prefix + SUFFIX[i], names[i], k.tier(), parent, k.elem(), k.gou(), k.kind(), needs));

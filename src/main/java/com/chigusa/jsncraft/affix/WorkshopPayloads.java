@@ -20,7 +20,7 @@ public final class WorkshopPayloads {
         }
     }
 
-    /** 本人 → サーバー：操作（0 鑑定 / 1 かけら / 2 振り直し(arg=何番目) / 3 格上げ / 4 作る(item) / 5 更新） */
+    /** 本人 → サーバー：操作（0 鑑定 / 1 かけら / 2 振り直し(arg=何番目) / 3 格上げ / 4 作る(item) / 5 更新 / 6 作るタブの表示 / 7 まとめて鑑定） */
     public record Action(int action, int arg, String item) implements CustomPacketPayload {
         public static final Type<Action> TYPE = new Type<>(JsnCraft.id("workshop_action"));
         public static final StreamCodec<RegistryFriendlyByteBuf, Action> STREAM_CODEC = StreamCodec.composite(

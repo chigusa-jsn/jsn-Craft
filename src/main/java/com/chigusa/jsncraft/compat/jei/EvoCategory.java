@@ -22,7 +22,7 @@ import net.minecraft.world.item.ItemStack;
 /** JEI の「進化台」：左に元の武器、まん中に素材（3列×2段）、右に進化先。まだ作ったことのない武器は「？？？」 */
 public class EvoCategory implements IRecipeCategory<EvoRecipe> {
     public static final RecipeType<EvoRecipe> TYPE = RecipeType.create(JsnCraft.MODID, "evolution", EvoRecipe.class);
-    private static final int W = 170, H = 60;
+    private static final int W = 190, H = 60;
     private final IDrawable icon, slot, arrow, blank;
 
     public EvoCategory(IGuiHelper gui) {
@@ -66,10 +66,10 @@ public class EvoCategory implements IRecipeCategory<EvoRecipe> {
     public void setRecipe(IRecipeLayoutBuilder b, EvoRecipe r, IFocusGroup focuses) {
         if (!r.from().isEmpty())
             b.addSlot(RecipeIngredientRole.INPUT, 2, 10).setBackground(slot, -1, -1).addItemStack(r.from());
-        for (int i = 0; i < Math.min(6, r.materials().size()); i++)
-            b.addSlot(RecipeIngredientRole.INPUT, 26 + (i % 3) * 18, 1 + (i / 3) * 18).setBackground(slot, -1, -1).addItemStacks(r.materials().get(i));
+        for (int i = 0; i < Math.min(8, r.materials().size()); i++)
+            b.addSlot(RecipeIngredientRole.INPUT, 26 + (i % 4) * 18, 1 + (i / 4) * 18).setBackground(slot, -1, -1).addItemStacks(r.materials().get(i));
         if (!r.to().isEmpty())
-            b.addSlot(RecipeIngredientRole.OUTPUT, 112, 10).setBackground(slot, -1, -1).addItemStack(r.to());
+            b.addSlot(RecipeIngredientRole.OUTPUT, 132, 10).setBackground(slot, -1, -1).addItemStack(r.to());
     }
 
     private static void unknownBox(GuiGraphics g, int x, int y) {
@@ -83,8 +83,8 @@ public class EvoCategory implements IRecipeCategory<EvoRecipe> {
     public void draw(EvoRecipe r, IRecipeSlotsView view, GuiGraphics g, double mx, double my) {
         Font font = Minecraft.getInstance().font;
         if (r.from().isEmpty()) unknownBox(g, 2, 10);
-        if (r.to().isEmpty()) unknownBox(g, 112, 10);
-        arrow.draw(g, 84, 10);
+        if (r.to().isEmpty()) unknownBox(g, 132, 10);
+        arrow.draw(g, 102, 10);
         EvoTree.Node n = r.node();
         String kind = switch (n.kind()) {
             case MU -> "無";

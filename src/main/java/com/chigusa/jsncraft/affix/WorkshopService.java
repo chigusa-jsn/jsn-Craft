@@ -109,12 +109,84 @@ public final class WorkshopService {
             case 2 -> reroll(p, arg);
             case 3 -> upgrade(p);
             case 4 -> craft(p, item);
+            case 7 -> appraiseAll(p);
             default -> null;
         };
         send(p, false, msg);
     }
 
     // ---------------- 操作 ----------------
+
+    /** まとめて鑑定のときは、1個ずつの音を鳴らさない（レジェンドだけは知らせる） */
+    private static boolean bulk;
+    private static int lastRarity = -1;
+
+    /** その物が未鑑定か（未鑑定の箱・未鑑定の職業装備） */
+    private static boolean unidentified(ItemStack s) {
+        if (s.isEmpty()) return false;
+        if (s.getItem() instanceof UnidentifiedItem) return true;
+        return Affixes.gearOf(s.getItem()) != null && Affixes.isUnidentified(s);
+    }
+
+    private static int costOf(ItemStack s) {
+        if (s.getItem() instanceof UnidentifiedItem) return UnidentifiedItem.cost(UnidentifiedItem.info(s)) * s.getCount();
+        Affixes.Gear g = Affixes.gearOf(s.getItem());
+        return g == null ? 0 : appraiseCost(g.tier()) * s.getCount();
+    }
+
+    /** 持ち物（身につけている物はのぞく）の未鑑定を、数と合計のお金で */
+    private static int[] unidentifiedTotal(ServerPlayer p) {
+        int n = 0, cost = 0;
+        Inventory inv = p.getInventory();
+        for (int i = 0; i < 36; i++) {
+            ItemStack s = inv.getItem(i);
+            if (!unidentified(s)) continue;
+            n += s.getCount();
+            cost += costOf(s);
+        }
+        return new int[]{n, cost};
+    }
+
+    /** 持ち物の未鑑定をまとめて鑑定する（お金がなくなったらそこで止まる） */
+    private static String appraiseAll(ServerPlayer p) {
+        Inventory inv = p.getInventory();
+        Integer keep = SELECTED.get(p.getUUID());
+        int done = 0;
+        int[] byRarity = new int[Affixes.RARITY_NAME.length];
+        boolean broke = false;
+        bulk = true;
+        try {
+            outer:
+            for (int i = 0; i < 36; i++) {
+                for (int guard = 0; guard < 64 && unidentified(inv.getItem(i)); guard++) {
+                    SELECTED.put(p.getUUID(), i);
+                    lastRarity = -1;
+                    String m = appraise(p);
+                    if (lastRarity < 0) {
+                        if (m != null && m.contains("お金")) { broke = true; break outer; }
+                        break;
+                    }
+                    done++;
+                    byRarity[lastRarity]++;
+                }
+            }
+        } finally {
+            bulk = false;
+        }
+        if (keep != null) SELECTED.put(p.getUUID(), keep); else SELECTED.remove(p.getUUID());
+        if (done == 0) return broke ? "§cお金が足りない" : "§c持ち物に未鑑定の装備がないよ";
+        int best = 0;
+        StringBuilder sb = new StringBuilder();
+        for (int r = byRarity.length - 1; r >= 0; r--) {
+            if (byRarity[r] == 0) continue;
+            if (best == 0) best = r;
+            if (sb.length() > 0) sb.append("・");
+            sb.append(Affixes.RARITY_NAME[r]).append(byRarity[r]);
+        }
+        var level = p.serverLevel();
+        level.playSound(null, p.blockPosition(), best >= 3 ? SoundEvents.UI_TOAST_CHALLENGE_COMPLETE : SoundEvents.SMITHING_TABLE_USE, SoundSource.PLAYERS, 1F, 1.1F);
+        return "§a" + done + "個 鑑定した！（" + sb + "）" + (broke ? "§c お金が足りなくて途中で止めた" : "");
+    }
 
     private static String appraise(ServerPlayer p) {
         ItemStack s = target(p);
@@ -132,6 +204,7 @@ public final class WorkshopService {
             give(p, gear);
             selectSame(p, like);
             celebrate(p, gear, r, "鑑定");
+            lastRarity = r;
             return "§a鑑定した！ → " + gear.getHoverName().getString() + "（" + Affixes.RARITY_NAME[r] + "）";
         }
         Affixes.Gear g = Affixes.gearOf(s.getItem());
@@ -140,6 +213,7 @@ public final class WorkshopService {
         int r = Affixes.rollWithPity(p, Affixes.weightsFor(s));
         Affixes.write(s, Affixes.roll(p.getRandom(), g.kind(), r));
         celebrate(p, s, r, "鑑定");
+        lastRarity = r;
         return "§a鑑定した！ → " + Affixes.RARITY_NAME[r];
     }
 
@@ -294,7 +368,9 @@ public final class WorkshopService {
 
     private static void celebrate(ServerPlayer p, ItemStack s, int r, String what) {
         var level = p.serverLevel();
-        if (r >= 3) level.playSound(null, p.blockPosition(), SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundSource.PLAYERS, 1F, r == 4 ? 0.9F : 1.3F);
+        if (bulk && r < Affixes.LEGEND) return;   // まとめて鑑定：音は最後に1回。レジェンドだけはみんなに知らせる
+        if (bulk) { }
+        else if (r >= 3) level.playSound(null, p.blockPosition(), SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundSource.PLAYERS, 1F, r == 4 ? 0.9F : 1.3F);
         else level.playSound(null, p.blockPosition(), SoundEvents.SMITHING_TABLE_USE, SoundSource.PLAYERS, 1F, 1F);
         if (r == Affixes.LEGEND) {
             Component c = Component.literal("◆ " + p.getName().getString() + " が" + what + "で ").withStyle(ChatFormatting.GOLD)
@@ -347,6 +423,9 @@ public final class WorkshopService {
         ItemStack s = target(p);
         Affixes.Gear g = Affixes.gearOf(s.getItem());
         o.addProperty("shards", count(p));
+        int[] un = unidentifiedTotal(p);
+        o.addProperty("bulkN", un[0]);
+        o.addProperty("bulkCost", un[1]);
         int sel = slot(p);
         o.addProperty("slot", sel);
         JsonArray list = new JsonArray();

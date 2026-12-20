@@ -20,7 +20,8 @@ public class TemplateItem extends Item {
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext ctx, List<Component> lines, TooltipFlag flag) {
         lines.add(Component.literal(desc).withStyle(ChatFormatting.GRAY));
-        lines.add(Component.literal("鍛冶台：鍛冶型＋職業武器＋素材 → 次の段").withStyle(ChatFormatting.BLUE));
+        lines.add(Component.literal("鍛冶台：鍛冶型＋職業防具＋素材 → 次の段").withStyle(ChatFormatting.BLUE));
+        lines.add(Component.literal("進化台：武器の進化の素材にもなる").withStyle(ChatFormatting.BLUE));
         lines.add(Component.literal("魔紋・強化（+）・エンチャントは引き継ぐ").withStyle(ChatFormatting.DARK_GRAY));
     }
 }

@@ -75,7 +75,17 @@ public class WorkshopScreen extends Screen {
             scroll = 0;
             rebuild();
         }).bounds(left + 110, top + 20, 60, 16).build()).active = tab != 1;
-        if (tab == 0) buildHeld();
+        if (tab == 0) {
+            int bn = state.has("bulkN") ? state.get("bulkN").getAsInt() : 0;
+            if (bn > 0) {   // 持ち物の未鑑定をまとめて鑑定
+                Button bb = addRenderableWidget(Button.builder(Component.literal("まとめて鑑定 " + bn + "個"), b -> act(7, 0, null))
+                        .bounds(left + 6, top + 176, 100, 16).build());
+                bb.setTooltip(net.minecraft.client.gui.components.Tooltip.create(Component.literal(
+                        "持ち物の未鑑定を全部鑑定する\n合計 " + com.chigusa.jsncraft.casino.Money.text(state.get("bulkCost").getAsInt())
+                                + "\n（身につけている物はそのまま。お金が足りなくなったら止まる）")));
+            }
+            buildHeld();
+        }
         else buildCraft();
     }
 

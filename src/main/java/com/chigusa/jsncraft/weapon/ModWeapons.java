@@ -45,15 +45,15 @@ public final class ModWeapons {
 
     /** 2段目・3段目の鍛冶型（作業台で作れる） */
     public static final DeferredItem<TemplateItem> TEMPLATE_2 = ModEntities.ITEMS.register("job_template_2",
-            () -> new TemplateItem(new Item.Properties(), "職業武器 1段目 → 2段目"));
+            () -> new TemplateItem(new Item.Properties(), "職業防具 1段目 → 2段目／武器の2段目の進化"));
     public static final DeferredItem<TemplateItem> TEMPLATE_3 = ModEntities.ITEMS.register("job_template_3",
-            () -> new TemplateItem(new Item.Properties().rarity(Rarity.UNCOMMON), "職業武器 2段目 → 3段目"));
+            () -> new TemplateItem(new Item.Properties().rarity(Rarity.UNCOMMON), "職業防具 2段目 → 3段目／武器の3段目の進化"));
     /** 4段目はバニラの「ネザライト強化」の鍛冶型 */
     /** 5段目・6段目（強敵や宝箱から。素材で複製できる） */
     public static final DeferredItem<TemplateItem> TEMPLATE_MOON = ModEntities.ITEMS.register("moon_silver_template",
-            () -> new TemplateItem(new Item.Properties().rarity(Rarity.RARE), "職業武器 ネザライト → 月銀"));
+            () -> new TemplateItem(new Item.Properties().rarity(Rarity.RARE), "職業防具 ネザライト → 月銀／武器の6段目の進化"));
     public static final DeferredItem<TemplateItem> TEMPLATE_STAR = ModEntities.ITEMS.register("star_silver_template",
-            () -> new TemplateItem(new Item.Properties().rarity(Rarity.EPIC).fireResistant(), "職業武器 月銀 → 星銀"));
+            () -> new TemplateItem(new Item.Properties().rarity(Rarity.EPIC).fireResistant(), "職業防具 月銀 → 星銀／武器の7段目の進化"));
 
     public static final List<DeferredItem<TemplateItem>> TEMPLATES = List.of(TEMPLATE_2, TEMPLATE_3, TEMPLATE_MOON, TEMPLATE_STAR);
 

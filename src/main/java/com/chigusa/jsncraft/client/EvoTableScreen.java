@@ -27,7 +27,7 @@ import java.util.List;
 
 /** 進化台の画面：左上に武器、下に鉱石と素材。右に進める先（作ったことのないものは「？？？」） */
 public class EvoTableScreen extends AbstractContainerScreen<EvoTableMenu> {
-    private static final int LX = 40, LY = 18, LW = 188, ROW = 22, ROWS = 3;
+    private static final int LX = 40, LY = 18, LW = 236, ROW = 22, ROWS = 3;
     private Button go;
     private EvoTree.Choices choices = new EvoTree.Choices(List.of(), false);
     private ItemStack last = ItemStack.EMPTY;
@@ -35,9 +35,9 @@ public class EvoTableScreen extends AbstractContainerScreen<EvoTableMenu> {
 
     public EvoTableScreen(EvoTableMenu menu, Inventory inv, Component title) {
         super(menu, inv, title);
-        imageWidth = 232;
+        imageWidth = 280;
         imageHeight = 222;
-        inventoryLabelX = 35;
+        inventoryLabelX = 59;
         inventoryLabelY = 129;
     }
 
@@ -45,7 +45,7 @@ public class EvoTableScreen extends AbstractContainerScreen<EvoTableMenu> {
     protected void init() {
         super.init();
         go = addRenderableWidget(Button.builder(Component.literal("進化する"), b -> click())
-                .bounds(leftPos + 128, topPos + 90, 96, 20).build());
+                .bounds(leftPos + 168, topPos + 90, 100, 20).build());
     }
 
     private void click() {
@@ -174,7 +174,7 @@ public class EvoTableScreen extends AbstractContainerScreen<EvoTableMenu> {
             g.fill(x + LX + LW - 2, y + LY + by, x + LX + LW, y + LY + by + bar, 0xFFE0C090);
         }
         for (Slot s : menu.slots) {
-            int c = s.index == 0 ? 0xFFE0B060 : s.index <= 6 ? 0xFF806040 : 0xFF3A3A42;
+            int c = s.index == 0 ? 0xFFE0B060 : s.index <= 8 ? 0xFF806040 : 0xFF3A3A42;
             g.fill(x + s.x - 1, y + s.y - 1, x + s.x + 17, y + s.y + 17, c);
             g.fill(x + s.x, y + s.y, x + s.x + 16, y + s.y + 16, 0xFF8B8B8B);
         }
@@ -188,7 +188,7 @@ public class EvoTableScreen extends AbstractContainerScreen<EvoTableMenu> {
         g.drawString(font, "§7鉱石と素材（どの欄でもOK）", 12, 81, 0xFFFFFF, false);
         List<EvoTree.Node> list = choices.list();
         if (list.isEmpty()) {
-            String s = menu.weapon().isEmpty() ? "§7左上に武器を置いてね（刀・大盾・騎士剣・三叉槍）" : "§7この武器はここでは進化できない";
+            String s = menu.weapon().isEmpty() ? "§7左上に武器を置いてね" : "§7この武器はここでは進化できない";
             g.drawString(font, s, LX + 4, LY + 6, 0xFFFFFF, false);
         }
         for (int r = 0; r < ROWS; r++) {

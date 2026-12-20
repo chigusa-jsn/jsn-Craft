@@ -156,7 +156,7 @@ public final class EvoTable {
 
     // ---------------- 必要なものの数え方 ----------------
 
-    /** 素材の欄（1〜6）に、その物が何個あるか */
+    /** 素材の欄（1〜8）に、その物が何個あるか */
     public static int count(List<ItemStack> mats, Item item) {
         int n = 0;
         for (ItemStack s : mats) if (!s.isEmpty() && s.is(item)) n += s.getCount();
@@ -189,7 +189,7 @@ public final class EvoTable {
             for (EvoTree.Need need : to.needs()) {
                 Item it = need.resolve();
                 int left = need.count();
-                for (int i = 1; i <= 6 && left > 0; i++) {
+                for (int i = 1; i <= 8 && left > 0; i++) {
                     ItemStack s = menu.getSlot(i).getItem();
                     if (s.isEmpty() || !s.is(it)) continue;
                     int take = Math.min(left, s.getCount());

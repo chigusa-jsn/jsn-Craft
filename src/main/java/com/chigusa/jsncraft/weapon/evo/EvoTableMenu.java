@@ -16,12 +16,12 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * 進化台の画面。欄 0 = 武器、1〜6 = 鉱石と素材（どの欄に入れてもよい）。
+ * 進化台の画面。欄 0 = 武器、1〜8 = 鉱石と素材（どの欄に入れてもよい）。
  * data 0・1：選べる先のうち「作ったことがある」もの（8個ずつのビット）。ボタン id = 選べる先の番号。
  */
 public class EvoTableMenu extends AbstractContainerMenu {
     public static final int WX = 14, WY = 26, MX = 12, MY = 92;
-    private final Container container = new SimpleContainer(7) {
+    private final Container container = new SimpleContainer(9) {
         @Override
         public void setChanged() {
             super.setChanged();
@@ -65,9 +65,9 @@ public class EvoTableMenu extends AbstractContainerMenu {
                 return 1;
             }
         });
-        for (int i = 0; i < 6; i++) addSlot(new Slot(container, 1 + i, MX + i * 18, MY));
-        for (int r = 0; r < 3; r++) for (int c = 0; c < 9; c++) addSlot(new Slot(inv, c + r * 9 + 9, 35 + c * 18, 140 + r * 18));
-        for (int c = 0; c < 9; c++) addSlot(new Slot(inv, c, 35 + c * 18, 198));
+        for (int i = 0; i < 8; i++) addSlot(new Slot(container, 1 + i, MX + i * 18, MY));
+        for (int r = 0; r < 3; r++) for (int c = 0; c < 9; c++) addSlot(new Slot(inv, c + r * 9 + 9, 59 + c * 18, 140 + r * 18));
+        for (int c = 0; c < 9; c++) addSlot(new Slot(inv, c, 59 + c * 18, 198));
         addDataSlots(data);
     }
 
@@ -77,7 +77,7 @@ public class EvoTableMenu extends AbstractContainerMenu {
 
     public List<ItemStack> materials() {
         List<ItemStack> out = new ArrayList<>();
-        for (int i = 1; i <= 6; i++) out.add(slots.get(i).getItem());
+        for (int i = 1; i <= 8; i++) out.add(slots.get(i).getItem());
         return out;
     }
 
@@ -102,12 +102,12 @@ public class EvoTableMenu extends AbstractContainerMenu {
         if (!slot.hasItem()) return ItemStack.EMPTY;
         ItemStack stack = slot.getItem();
         ItemStack copy = stack.copy();
-        if (index < 7) {
-            if (!moveItemStackTo(stack, 7, slots.size(), true)) return ItemStack.EMPTY;
+        if (index < 9) {
+            if (!moveItemStackTo(stack, 9, slots.size(), true)) return ItemStack.EMPTY;
         } else if (!slots.get(0).hasItem() && (!EvoTree.choices(stack).list().isEmpty())) {
             slots.get(0).setByPlayer(stack.split(1));
         } else {
-            if (!moveItemStackTo(stack, 1, 7, false)) return ItemStack.EMPTY;
+            if (!moveItemStackTo(stack, 1, 9, false)) return ItemStack.EMPTY;
         }
         if (stack.isEmpty()) slot.set(ItemStack.EMPTY);
         else slot.setChanged();
