@@ -68,10 +68,12 @@ public final class GearProduction {
 
     /** 生産の段階（見た目の段階。三叉槍は海神＝3から） */
     public static int tierOf(Item item) {
+        // 刀は分岐ツリーへ：工房で作れるのは石刀と、2段目の野太刀・小太刀だけ（前の鉄の刀〜星銀の刀は作れない）
+        if (item instanceof com.chigusa.jsncraft.weapon.evo.EvoKatanaItem k) return k.node().tier() == 2 ? 2 : 0;
         for (var e : WEAPONS.entrySet()) {
             List<? extends DeferredItem<?>> list = e.getKey();
             for (int i = 0; i < list.size(); i++)
-                if (list.get(i).get() == item) return list == ModWeapons.SEA_TRIDENTS ? i + 3 : i + 1;
+                if (list.get(i).get() == item) return list == ModWeapons.KATANAS && i > 0 ? 0 : list == ModWeapons.SEA_TRIDENTS ? i + 3 : i + 1;
         }
         if (item instanceof JobArmorItem a) return a.tier;
         return 0;
@@ -101,6 +103,7 @@ public final class GearProduction {
         double mul = 1;
         for (var e : WEAPONS.entrySet())
             for (DeferredItem<?> d : e.getKey()) if (d.get() == item) spec = e.getValue()[tier - 2];
+        if (item instanceof com.chigusa.jsncraft.weapon.evo.EvoKatanaItem) spec = WEAPONS.get(ModWeapons.KATANAS)[0];
         if (item instanceof JobArmorItem a) {
             String[] s = ARMOR.get(a.style);
             spec = s == null ? null : s[tier - 2];
