@@ -128,6 +128,7 @@ public class JewelryItem extends Item implements ICurioItem {
         if (unique != null) {
             tip.add(Component.literal("特別な" + kind.name()).withStyle(ChatFormatting.LIGHT_PURPLE));
             if (!unique.specialText().isEmpty()) tip.add(Component.literal("✦" + unique.specialText()).withStyle(ChatFormatting.GOLD));
+            statLines(stack, tip);
             return;
         }
         JewelData d = data(stack);
@@ -139,6 +140,32 @@ public class JewelryItem extends Item implements ICurioItem {
             sb.append(g == null ? "◇空き" : "◆" + g.name());
         }
         tip.add(Component.literal(sb.toString()).withStyle(ChatFormatting.AQUA));
+        statLines(stack, tip);
+    }
+
+    /** 身につけると上がる能力を、1行ずつ（同じ能力はまとめる） */
+    private void statLines(ItemStack stack, List<Component> tip) {
+        Map<String, double[]> sums = new LinkedHashMap<>();
+        Map<String, Jewels.Stat> keys = new LinkedHashMap<>();
+        for (var e : stats(stack)) {
+            Jewels.Stat st = e.getKey();
+            String key = st.label() + "|" + st.percent();
+            sums.computeIfAbsent(key, k -> new double[1])[0] += st.amount() * e.getValue();
+            keys.putIfAbsent(key, st);
+        }
+        if (sums.isEmpty()) return;
+        tip.add(Component.literal("身につけると：").withStyle(ChatFormatting.GRAY));
+        for (var e : sums.entrySet()) {
+            Jewels.Stat st = keys.get(e.getKey());
+            double v = e.getValue()[0];
+            String num = st.percent() ? fmt(v * 100) + "%" : fmt(v);
+            tip.add(Component.literal(" " + (v >= 0 ? "+" : "") + num + " " + st.label()).withStyle(v >= 0 ? ChatFormatting.BLUE : ChatFormatting.RED));
+        }
+    }
+
+    private static String fmt(double v) {
+        double r = Math.round(v * 10) / 10.0;
+        return r == Math.floor(r) ? String.valueOf((long) r) : String.valueOf(r);
     }
 
     @Override
