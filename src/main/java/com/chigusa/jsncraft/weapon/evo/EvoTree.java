@@ -72,11 +72,11 @@ public final class EvoTree {
     /** その段階の鉱石 */
     public static Need ore(int tier) {
         return switch (tier) {
-            case 2 -> new Need("minecraft:iron_ingot", 3);
-            case 3 -> new Need("minecraft:diamond", 2);
-            case 4 -> new Need("minecraft:netherite_ingot", 1);
-            case 5 -> new Need("minecraft:shulker_shell", 2);   // エンドの新素材ができるまでの代わり
-            case 6 -> new Need("jsn_craft:moon_silver_ingot", 2);
+            case 2 -> new Need("minecraft:iron_ingot", 5);
+            case 3 -> new Need("minecraft:diamond", 5);
+            case 4 -> new Need("minecraft:netherite_ingot", 4);
+            case 5 -> new Need("minecraft:shulker_shell", 4);   // エンドの新素材ができるまでの代わり
+            case 6 -> new Need("jsn_craft:moon_silver_ingot", 3);
             case 7 -> new Need("jsn_craft:star_silver_ingot", 2);
             default -> null;
         };
