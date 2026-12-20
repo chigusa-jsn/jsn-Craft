@@ -18,11 +18,19 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
-/** 封印の中身：呼び出すモブ（jsnboss の id）と、近づく距離 */
+/**
+ * 封印の中身：呼び出すモブ（jsnboss の id）と、近づく距離。
+ * 出したボスが倒される（いなくなる）と、30分たってからまた出せるようになる。
+ */
 public class EndSealBlockEntity extends BlockEntity {
+    /** 倒されてから、また出るまで（30分） */
+    public static final long COOLDOWN = 20L * 60 * 30;
     private String mob = "";
     private int range = 10;
     private int up = 1;
+    /** 今出ているボス（いなければ null）と、また出せるようになる時刻（ゲームの時間） */
+    private java.util.UUID boss;
+    private long readyAt;
 
     public EndSealBlockEntity(BlockPos pos, BlockState state) {
         super(ModEnd.SEAL_BE.get(), pos, state);
@@ -39,6 +47,21 @@ public class EndSealBlockEntity extends BlockEntity {
     public static void serverTick(Level level, BlockPos pos, BlockState state, EndSealBlockEntity be) {
         if (level.getGameTime() % 20 != 7 || be.mob.isEmpty() || !(level instanceof ServerLevel sl)) return;
         if (level.getDifficulty() == net.minecraft.world.Difficulty.PEACEFUL) return;
+        long now = level.getGameTime();
+        if (be.boss != null) {   // まだ戦っている
+            Entity cur = sl.getEntity(be.boss);
+            if (cur != null && cur.isAlive()) return;
+            be.boss = null;
+            be.readyAt = now + COOLDOWN;
+            be.setChanged();
+        }
+        if (now < be.readyAt) {   // 力をためているところ：近くの人に残りの時間を出す
+            if (now % 60 == 7) for (ServerPlayer p : sl.players())
+                if (!p.isSpectator() && p.blockPosition().closerThan(pos, be.range))
+                    p.displayClientMessage(Component.literal("§8封印は力をためている… あと " + ((be.readyAt - now) / 1200 + 1) + " 分"), true);
+            return;
+        }
+        if (now % 40 == 7) sl.sendParticles(ParticleTypes.REVERSE_PORTAL, pos.getX() + 0.5, pos.getY() + 1.2, pos.getZ() + 0.5, 6, 0.3, 0.4, 0.3, 0.02);
         ServerPlayer near = null;
         for (ServerPlayer p : sl.players())
             if (!p.isSpectator() && !p.isCreative() && p.blockPosition().closerThan(pos, be.range)) { near = p; break; }
@@ -58,7 +81,8 @@ public class EndSealBlockEntity extends BlockEntity {
         for (ServerPlayer p : sl.players())
             if (p.blockPosition().closerThan(pos, 40))
                 p.displayClientMessage(Component.literal("封印がとけた… 「" + e.getDisplayName().getString() + "」があらわれた！").withStyle(ChatFormatting.LIGHT_PURPLE), true);
-        level.setBlock(pos, ModEnd.UTSURO_STONE.get().defaultBlockState(), 3);
+        be.boss = e.getUUID();
+        be.setChanged();
     }
 
     @Override
@@ -67,6 +91,8 @@ public class EndSealBlockEntity extends BlockEntity {
         tag.putString("mob", mob);
         tag.putInt("range", range);
         tag.putInt("up", up);
+        if (boss != null) tag.putUUID("boss", boss);
+        tag.putLong("readyAt", readyAt);
     }
 
     @Override
@@ -75,5 +101,7 @@ public class EndSealBlockEntity extends BlockEntity {
         mob = tag.getString("mob");
         range = tag.contains("range") ? tag.getInt("range") : 10;
         up = tag.contains("up") ? tag.getInt("up") : 1;
+        boss = tag.hasUUID("boss") ? tag.getUUID("boss") : null;
+        readyAt = tag.getLong("readyAt");
     }
 }

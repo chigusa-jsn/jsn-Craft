@@ -30,7 +30,7 @@ public class EndStructure extends Structure {
     /** 建物の半分の幅（島がこれだけ広くないと建てない） */
     static int half(String kind) {
         return switch (kind) {
-            case "pagoda" -> 9;
+            case "pagoda" -> 15;
             case "fort" -> 12;
             case "garden" -> 7;
             case "grove" -> 12;

@@ -35,7 +35,7 @@ public class EndPiece extends StructurePiece {
     private final String kind;
     private final long seed;
 
-    static final int PAGODA_FLOORS = 5, PAGODA_FH = 7;
+    static final int PAGODA_FLOORS = 5, PAGODA_FH = 9;
     private static final int FOUNDATION = 16;
 
     public EndPiece(BlockPos origin, String kind, long seed) {
@@ -58,7 +58,7 @@ public class EndPiece extends StructurePiece {
     private static BoundingBox box(BlockPos o, String kind) {
         int h = EndStructure.half(kind) + 3;
         int top = switch (kind) {
-            case "pagoda" -> PAGODA_FLOORS * PAGODA_FH + 14;
+            case "pagoda" -> PAGODA_FLOORS * PAGODA_FH + 22;
             case "fort" -> 12;
             case "garden" -> 12;
             case "grove" -> 16;
@@ -306,13 +306,15 @@ public class EndPiece extends StructurePiece {
     private void pagoda(RandomSource r) {
         int cx = origin.getX(), y0 = origin.getY(), cz = origin.getZ();
         // 基壇
-        for (int dx = -9; dx <= 9; dx++)
-            for (int dz = -9; dz <= 9; dz++) {
+        int base = 15;
+        for (int dx = -base; dx <= base; dx++)
+            for (int dz = -base; dz <= base; dz++) {
                 foundation(cx + dx, cz + dz, y0, BRICK);
-                put(cx + dx, y0, cz + dz, (Math.abs(dx) == 9 || Math.abs(dz) == 9) ? Blocks.END_STONE_BRICK_SLAB.defaultBlockState() : BRICK);
+                put(cx + dx, y0, cz + dz, (Math.abs(dx) == base || Math.abs(dz) == base) ? Blocks.END_STONE_BRICK_SLAB.defaultBlockState() : BRICK);
                 fill(cx + dx, y0 + 1, cz + dz, cx + dx, y0 + 3, cz + dz, AIR);
             }
-        int[] half = {6, 5, 5, 4, 4};
+        // 各階の広さ（まん中から壁まで）。ボスと戦えるように広め
+        int[] half = {11, 10, 10, 9, 9};
         int top = y0 + 1 + PAGODA_FLOORS * PAGODA_FH;
         for (int f = 0; f < PAGODA_FLOORS; f++) {
             int w = half[f], yb = y0 + 1 + f * PAGODA_FH;
@@ -327,7 +329,8 @@ public class EndPiece extends StructurePiece {
                     for (int y = yb + 1; y < yb + PAGODA_FH; y++) {
                         if (!edge) { put(x, y, z, AIR); continue; }
                         boolean corner = Math.abs(dx) == w && Math.abs(dz) == w;
-                        boolean window = !corner && y >= yb + 2 && y <= yb + 3 && (Math.abs(dx) <= 1 || Math.abs(dz) <= 1);
+                        int along = Math.abs(Math.abs(dx) == w ? dz : dx);   // 壁にそって、まん中から何マス目か
+                        boolean window = !corner && y >= yb + 2 && y <= yb + 4 && (along <= 1 || along % 4 == 0 && along < w - 1);
                         put(x, y, z, corner ? PILLAR : window ? Blocks.PURPLE_STAINED_GLASS_PANE.defaultBlockState()
                                 : y == yb + PAGODA_FH - 1 ? PURPUR : BRICK);
                     }
@@ -348,20 +351,20 @@ public class EndPiece extends StructurePiece {
                 put(cx + 1, y, cz, ladder());
             }
             // 明かりと宝箱
-            put(cx - w + 1, yb + PAGODA_FH - 2, cz - w + 1, lantern(true));
-            put(cx + w - 1, yb + PAGODA_FH - 2, cz + w - 1, lantern(true));
-            put(cx - 2, yb, cz - 2, glow());
-            put(cx + 2, yb, cz + 2, glow());
+            for (int[] c : new int[][]{{-1, -1}, {1, 1}, {-1, 1}, {1, -1}})
+                put(cx + c[0] * (w - 1), yb + PAGODA_FH - 2, cz + c[1] * (w - 1), lantern(true));
+            for (int[] c : new int[][]{{-4, -4}, {4, 4}, {-4, 4}, {4, -4}, {0, -6}, {0, 6}, {-6, 0}, {6, 0}})
+                put(cx + c[0], yb, cz + c[1], glow());
             chest(fr, cx - w + 1, yb + 1, cz - w + 1, Direction.SOUTH, f == PAGODA_FLOORS - 1 ? "end_tower_top" : "end_tower_floor");
             // 3階：中ボス「大灯籠」、5階（いちばん上）：ボス「常世の守り人」
-            if (f == 2) seal(cx - 2, yb, cz + 2, "oo_tourou", 5, 1);
-            if (f == PAGODA_FLOORS - 1) seal(cx - 2, yb, cz + 2, "tokoyo_mamoribito", 5, 1);
+            if (f == 2) seal(cx - 4, yb, cz + 4, "oo_tourou", 8, 1);
+            if (f == PAGODA_FLOORS - 1) seal(cx - 4, yb, cz + 4, "tokoyo_mamoribito", 8, 1);
         }
         // 入口（南）
         fill(cx - 1, y0 + 2, cz + half[0], cx + 1, y0 + 4, cz + half[0], AIR);
-        torii(cx, y0 + 1, cz + 8, 2, 5);
-        stoneLantern(cx - 4, y0 + 1, cz + 8);
-        stoneLantern(cx + 4, y0 + 1, cz + 8);
+        torii(cx, y0 + 1, cz + 14, 2, 5);
+        stoneLantern(cx - 4, y0 + 1, cz + 14);
+        stoneLantern(cx + 4, y0 + 1, cz + 14);
         // 屋根と相輪
         int w = half[PAGODA_FLOORS - 1];
         for (int k = 0; k <= w; k++) fill(cx - w + k, top + k, cz - w + k, cx + w - k, top + k, cz + w - k, k == w ? PURPUR : slab(false));
