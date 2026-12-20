@@ -151,6 +151,22 @@ public class EvoTableScreen extends AbstractContainerScreen<EvoTableMenu> {
                 g.fill(x + LX + 4, ry + 3, x + LX + 20, ry + 19, 0xFF3A3A3A);
                 g.drawCenteredString(font, "?", x + LX + 12, ry + 7, 0xFFAAAAAA);
             }
+            if (!choices.migrate()) {   // 必要なものを絵で（そろっていれば緑の枠、足りなければ赤の枠）
+                List<EvoTree.Need> needs = list.get(i).needs();
+                for (int k = 0; k < needs.size(); k++) {
+                    EvoTree.Need nd = needs.get(k);
+                    Item it = nd.resolve();
+                    int have = EvoTable.count(menu.materials(), it);
+                    int ix = x + LX + LW - 6 - 19 * (needs.size() - k), iy = ry + 2;
+                    g.fill(ix - 1, iy - 1, ix + 17, iy + 17, have >= nd.count() ? 0xFF40A040 : 0xFFB03030);
+                    g.fill(ix, iy, ix + 16, iy + 16, 0xFF1A140C);
+                    if (it != Items.AIR) {
+                        ItemStack show = new ItemStack(it);
+                        g.renderItem(show, ix, iy);
+                        g.renderItemDecorations(font, show, ix, iy, (have >= nd.count() ? "§a" : "§c") + nd.count());
+                    }
+                }
+            }
         }
         if (list.size() > ROWS) {
             int h = ROW * ROWS, bar = Math.max(8, h * ROWS / list.size());
@@ -175,7 +191,6 @@ public class EvoTableScreen extends AbstractContainerScreen<EvoTableMenu> {
             String s = menu.weapon().isEmpty() ? "§7左上に刀を置いてね" : "§7この武器はここでは進化できない";
             g.drawString(font, s, LX + 4, LY + 6, 0xFFFFFF, false);
         }
-        List<ItemStack> mats = menu.materials();
         for (int r = 0; r < ROWS; r++) {
             int i = scroll + r;
             if (i >= list.size()) break;
@@ -184,22 +199,11 @@ public class EvoTableScreen extends AbstractContainerScreen<EvoTableMenu> {
             boolean vis = visible(i);
             String name = vis ? n.name() : "？？？";
             g.drawString(font, name, LX + 24, ry + 3, vis ? 0xFFFFF0D8 : 0xFF9A9A9A, false);
-            String t = tag(n);
-            g.drawString(font, t, LX + LW - 6 - font.width(t), ry + 3, elemColor(n.elem()), false);
-            String need;
-            if (choices.migrate()) need = "§a前の刀から乗り換え（無料）";
-            else {
-                StringBuilder sb = new StringBuilder();
-                for (EvoTree.Need nd : n.needs()) {
-                    Item it = nd.resolve();
-                    int have = EvoTable.count(mats, it);
-                    String nm = it == Items.AIR ? "（なし）" : it.getDescription().getString();
-                    if (sb.length() > 0) sb.append(" ");
-                    sb.append(have >= nd.count() ? "§a" : "§c").append(nm).append("×").append(nd.count());
-                }
-                need = sb.length() == 0 ? "§7素材なし" : sb.toString();
+            g.drawString(font, tag(n), LX + 24, ry + 12, elemColor(n.elem()), false);
+            if (choices.migrate()) {
+                String f = "§a無料で乗り換え";
+                g.drawString(font, f, LX + LW - 6 - font.width(f), ry + 7, 0xFFFFFF, false);
             }
-            g.drawString(font, font.plainSubstrByWidth(need, LW - 28), LX + 24, ry + 12, 0xFFFFFF, false);
         }
     }
 

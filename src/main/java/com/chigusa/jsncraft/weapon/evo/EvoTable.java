@@ -137,6 +137,7 @@ public final class EvoTable {
         }
         ItemStack result = weapon.transmuteCopy(target, 1);   // 魔紋・強化・エンチャントはそのまま
         result.remove(DataComponents.DAMAGE);                  // 進化したら新品に
+        com.chigusa.jsncraft.smithing.SmithData.fixName(result);   // 「+7 野太刀」の名前を新しい刀の名前に
         menu.getSlot(0).set(result);
         boolean first = !known(p, to.id());
         learn(p, to.id());
