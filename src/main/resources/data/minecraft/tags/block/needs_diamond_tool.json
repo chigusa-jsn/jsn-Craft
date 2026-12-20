@@ -2,6 +2,7 @@
   "replace": false,
   "values": [
     "jsn_craft:silence_crystal_ore",
-    "jsn_craft:meteorite"
+    "jsn_craft:meteorite",
+    "jsn_craft:utsuro_ore"
   ]
 }

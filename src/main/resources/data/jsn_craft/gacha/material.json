@@ -397,6 +397,11 @@
         "item": "minecraft:snow_block",
         "count": 8,
         "weight": 1
+      },
+      {
+        "item": "jsn_craft:utsuro_shard",
+        "count": 4,
+        "weight": 1
       }
     ],
     [
@@ -518,6 +523,11 @@
       {
         "item": "minecraft:blue_ice",
         "count": 3,
+        "weight": 1
+      },
+      {
+        "item": "jsn_craft:raw_utsuro",
+        "count": 2,
         "weight": 1
       }
     ],
@@ -656,6 +666,11 @@
         "item": "jsnboss:shadow_blade_shard",
         "count": 2,
         "weight": 0.5
+      },
+      {
+        "item": "jsn_craft:utsuro_silver_ingot",
+        "count": 2,
+        "weight": 1
       }
     ],
     [

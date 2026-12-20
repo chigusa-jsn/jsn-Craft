@@ -33,6 +33,7 @@ public class JsnCraft {
         com.chigusa.jsncraft.jewelry.ModJewelry.init(); // 細工台と宝石・装飾品
         com.chigusa.jsncraft.ranch.ModRanch.init(); // エサ箱と畜産物
         com.chigusa.jsncraft.weapon.ModWeapons.init(); // 職業武器と鍛冶型
+        com.chigusa.jsncraft.endworld.ModEnd.init(); // エンドの新しい素材（虚銀・虚晶）
         com.chigusa.jsncraft.weapon.evo.EvoTable.init(); // 進化台と刀の分岐ツリー
         com.chigusa.jsncraft.beast.ModBeasts.init(); // 獣使いの相棒
         com.chigusa.jsncraft.armor.ModArmor.init(); // 戦闘職の服

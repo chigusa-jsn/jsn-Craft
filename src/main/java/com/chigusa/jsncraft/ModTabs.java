@@ -216,6 +216,7 @@ public final class ModTabs {
                 all(out, com.chigusa.jsncraft.weapon.evo.EvoTable.HOLY_STAFFS);
                 all(out, com.chigusa.jsncraft.weapon.ModWeapons.KATANAS);
                 out.accept(com.chigusa.jsncraft.weapon.evo.EvoTable.TABLE_ITEM.get());
+                all(out, com.chigusa.jsncraft.endworld.ModEnd.TAB);
                 all(out, com.chigusa.jsncraft.weapon.evo.EvoTable.KATANAS);
                 all(out, com.chigusa.jsncraft.weapon.ModWeapons.JOB_SWORDS);
                 all(out, com.chigusa.jsncraft.weapon.evo.EvoTable.SWORDS);

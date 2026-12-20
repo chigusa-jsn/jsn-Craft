@@ -1979,5 +1979,11 @@
   "item.jsn_craft.jholy_j7_wind": "級長戸辺",
   "item.jsn_craft.jholy_j7_thunder": "天神",
   "item.jsn_craft.jholy_j7_mu": "薬師",
-  "item.jsn_craft.jholy_j7_kiwami": "七星"
+  "item.jsn_craft.jholy_j7_kiwami": "七星",
+  "block.jsn_craft.utsuro_ore": "Utsuro Silver Ore",
+  "block.jsn_craft.utsuro_stone": "Utsuro Stone",
+  "block.jsn_craft.utsuro_cluster": "Utsuro Crystal Cluster",
+  "item.jsn_craft.raw_utsuro": "Raw Utsuro Silver",
+  "item.jsn_craft.utsuro_silver_ingot": "Utsuro Silver Ingot",
+  "item.jsn_craft.utsuro_shard": "Utsuro Shard"
 }

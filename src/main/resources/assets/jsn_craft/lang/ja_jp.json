@@ -1979,5 +1979,11 @@
   "item.jsn_craft.jholy_j7_wind": "級長戸辺",
   "item.jsn_craft.jholy_j7_thunder": "天神",
   "item.jsn_craft.jholy_j7_mu": "薬師",
-  "item.jsn_craft.jholy_j7_kiwami": "七星"
+  "item.jsn_craft.jholy_j7_kiwami": "七星",
+  "block.jsn_craft.utsuro_ore": "虚銀の鉱石",
+  "block.jsn_craft.utsuro_stone": "虚ろ石",
+  "block.jsn_craft.utsuro_cluster": "虚晶の結晶",
+  "item.jsn_craft.raw_utsuro": "虚銀の原石",
+  "item.jsn_craft.utsuro_silver_ingot": "虚銀インゴット",
+  "item.jsn_craft.utsuro_shard": "虚晶のかけら"
 }

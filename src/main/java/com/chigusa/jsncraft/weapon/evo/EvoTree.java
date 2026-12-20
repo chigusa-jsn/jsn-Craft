@@ -92,7 +92,7 @@ public final class EvoTree {
             case 2 -> new Need("minecraft:iron_ingot", 5);
             case 3 -> new Need("minecraft:diamond", 5);
             case 4 -> new Need("minecraft:netherite_ingot", 3);
-            case 5 -> new Need("minecraft:shulker_shell", 4);   // エンドの新素材ができるまでの代わり
+            case 5 -> new Need("jsn_craft:utsuro_silver_ingot", 3);   // エンドの外側の島の虚銀
             case 6 -> new Need("jsn_craft:moon_silver_ingot", 3);
             case 7 -> new Need("jsn_craft:star_silver_ingot", 2);
             default -> null;
@@ -108,6 +108,7 @@ public final class EvoTree {
         List<Need> needs = new ArrayList<>();
         Need o = ore(tier);
         if (o != null) needs.add(o);
+        if (tier == 5 || tier == 6) needs.add(new Need("jsn_craft:utsuro_shard", tier == 5 ? 4 : 6));   // エンドの虚晶
         needs.addAll(List.of(extra));
         NODES.put(id, new Node(cur, id, name, tier, parent, e, gou, k, needs));
     }

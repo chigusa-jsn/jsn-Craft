@@ -47,6 +47,9 @@
     "jsn_craft:race_monitor",
     "jsn_craft:crane_game",
     "jsn_craft:moon_ward",
-    "jsn_craft:evolution_table"
+    "jsn_craft:evolution_table",
+    "jsn_craft:utsuro_ore",
+    "jsn_craft:utsuro_stone",
+    "jsn_craft:utsuro_cluster"
   ]
 }
