@@ -14,7 +14,7 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * 武器の分岐ツリー。刀・大盾・騎士剣は7段階・最終12本、三叉槍は3段目からの短いツリー（最終5本）。
+ * 武器の分岐ツリー。刀・大盾・騎士剣・大斧・槍・短剣は7段階・最終12本、三叉槍は3段目からの短いツリー（最終5本）。
  * 1 石刀 → 2 野太刀（剛）／小太刀（迅）→ 3 属性か無 → 4 … → 5 エンドで目覚める・極める → 6 → 7。
  * 進化に要るもの：ひとつ前の刀 ＋ その段階の鉱石 ＋ 属性の素材（無はいらない）。
  */
@@ -24,7 +24,8 @@ public final class EvoTree {
 
     /** 武器の種類。start はツリーのはじまり（今ある武器） */
     public enum W {
-        KATANA("刀", "stone_katana"), SHIELD("大盾", "wood_tower_shield"), SWORD("騎士剣", "stone_job_sword"), TRIDENT("三叉槍", "sea_trident");
+        KATANA("刀", "stone_katana"), SHIELD("大盾", "wood_tower_shield"), SWORD("騎士剣", "stone_job_sword"), TRIDENT("三叉槍", "sea_trident"),
+        AXE("大斧", "stone_job_axe"), SPEAR("槍", "stone_spear"), DAGGER("短剣", "stone_dagger");
         public final String label, start;
         W(String label, String start) { this.label = label; this.start = start; }
     }
@@ -190,6 +191,24 @@ public final class EvoTree {
             "レーヴァテイン", "エクスカリバー", "グラム", "ダインスレイフ", "デュランダル", "アロンダイト",
             "フラガラッハ", "アイスブランド", "ティルフィング", "カラドボルグ", "ジョワユーズ", "クラウ・ソラス"};
 
+    private static final String[] AXE_NAMES = {
+            "戦斧", "手斧", "焔斧", "鉄斧", "潮斧", "投げ斧", "業火斧", "岩砕斧", "大鉞", "渦斧", "旋風斧", "双斧",
+            "炎斧", "陽光斧", "地割り", "首狩り", "古斧", "破斧", "波斧", "氷斧", "疾風斧", "雷斧", "狩人の斧", "双鬼",
+            "紅蓮斧", "天斧", "山砕き", "鬼斧", "仁王斧", "羅刹", "蒼斧", "霜斧", "嵐斧", "鳴神斧", "山姥", "修羅",
+            "火之迦具土", "天手力男", "月砕き", "酒呑童子", "金剛力士", "鬼神", "蛟", "氷鬼", "野分", "雷電", "大天狗", "阿修羅"};
+
+    private static final String[] SPEAR_NAMES = {
+            "十文字槍", "短槍", "焔槍", "鉄槍", "水槍", "素槍", "炎槍", "岩槍", "大身槍", "流水槍", "風槍", "管槍",
+            "火尖槍", "光槍", "地突き", "黒槍", "古槍", "覇槍", "波槍", "氷槍", "疾風槍", "雷槍", "鋭槍", "閃槍",
+            "紅焔槍", "聖槍", "岩貫き", "呪槍", "名槍", "天槍", "蒼竜槍", "氷柱槍", "嵐槍", "稲妻槍", "名もなき槍", "神槍",
+            "朱雀", "天沼矛", "御手杵", "玄武", "日本号", "天逆鉾", "青龍", "垂氷", "白虎", "麒麟", "蜻蛉切", "人間無骨"};
+
+    private static final String[] DAGGER_NAMES = {
+            "山刀", "苦無", "焔刃", "鉈", "水刃", "小柄", "火刃", "岩刃", "厚刃", "流刃", "風刃", "寸鉄",
+            "火走り", "光刃", "土竜", "闇刃", "古短刀", "鬼牙", "雫", "氷刃", "疾風刃", "雷刃", "影刃", "無音",
+            "業火刃", "陽炎", "岩牙", "黒爪", "守り刀", "骨刃", "水月", "氷牙", "旋風", "紫電", "隠れ刃", "刹那",
+            "火車", "八咫烏", "土蜘蛛", "鵺", "宝刀", "骨喰", "水虎", "雪女", "鎌鼬", "雷獣", "影法師", "無影"};
+
     /** 刀のツリーを写して、ほかの武器のツリーを作る。swap は素材を差しかえるところ（suffix → 素材） */
     private static void copyTree(W w, String prefix, String startName, String[] names, Map<String, List<Need>> swap) {
         NODES.put(w.start, new Node(w, w.start, startName, 1, null, Elem.NONE, true, Kind.START, List.of()));
@@ -216,6 +235,20 @@ public final class EvoTree {
         copyTree(W.SWORD, "ksword_", "石の騎士剣", SWORD_NAMES, Map.of(
                 "j2", List.of(m("gold_ingot", 5)),
                 "j3_mu", List.of(m("quartz", 8))));
+        copyTree(W.AXE, "jaxe_", "石の大斧", AXE_NAMES, Map.of(
+                "j2", List.of(m("flint", 8)),
+                "g3_mu", List.of(m("iron_block", 1), m("oak_log", 16)),
+                "j3_mu", List.of(m("flint", 16))));
+        copyTree(W.SPEAR, "jspear_", "石の槍", SPEAR_NAMES, Map.of(
+                "g2", List.of(m("iron_block", 1), m("stick", 8)),
+                "j2", List.of(m("bamboo", 16)),
+                "j3_mu", List.of(m("bamboo", 32))));
+        copyTree(W.DAGGER, "jdagger_", "石の短剣", DAGGER_NAMES, Map.of(
+                "g2", List.of(m("iron_ingot", 5), m("leather", 4)),
+                "j2", List.of(m("spider_eye", 4)),
+                "g3_mu", List.of(m("iron_ingot", 8)),
+                "j3_mu", List.of(m("spider_eye", 8)),
+                "j4_mu", List.of(m("fermented_spider_eye", 4))));
 
         // ---------------- 三叉槍：海神の三叉槍（3段目）から ----------------
         cur = W.TRIDENT;
@@ -251,6 +284,11 @@ public final class EvoTree {
             OLD.put("jsn_craft:" + mats[i] + "_katana", new Old(W.KATANA, tiers[i]));
             OLD.put("jsn_craft:" + mats[i] + "_tower_shield", new Old(W.SHIELD, tiers[i]));
             OLD.put("jsn_craft:" + mats[i] + "_job_sword", new Old(W.SWORD, tiers[i]));
+        }
+        for (int i = 0; i < mats.length; i++) {
+            OLD.put("jsn_craft:" + mats[i] + "_job_axe", new Old(W.AXE, tiers[i]));
+            OLD.put("jsn_craft:" + (i == 1 ? "prismarine" : mats[i]) + "_spear", new Old(W.SPEAR, tiers[i]));
+            OLD.put("jsn_craft:" + mats[i] + "_dagger", new Old(W.DAGGER, tiers[i]));
         }
         OLD.put("jsn_craft:netherite_sea_trident", new Old(W.TRIDENT, 4));
         OLD.put("jsn_craft:moon_silver_sea_trident", new Old(W.TRIDENT, 6));

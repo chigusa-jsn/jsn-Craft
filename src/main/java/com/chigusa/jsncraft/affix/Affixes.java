@@ -177,7 +177,9 @@ public final class Affixes {
             ArmorStyle st = switch (n.w()) {
                 case KATANA -> ArmorStyle.WARRIOR;
                 case SHIELD, SWORD -> ArmorStyle.SHIELD_KNIGHT;
-                case TRIDENT -> ArmorStyle.LANCER;
+                case TRIDENT, SPEAR -> ArmorStyle.LANCER;
+                case AXE -> ArmorStyle.AXEMAN;
+                case DAGGER -> ArmorStyle.ASSASSIN;
             };
             out.add(new Gear(k.get(), t <= 4 ? t : t - 1, st, "W"));
         }
@@ -248,6 +250,9 @@ public final class Affixes {
             case SHIELD -> ModWeapons.TOWER_SHIELDS;
             case SWORD -> ModWeapons.JOB_SWORDS;
             case TRIDENT -> ModWeapons.SEA_TRIDENTS;
+            case AXE -> ModWeapons.JOB_AXES;
+            case SPEAR -> ModWeapons.SPEARS;
+            case DAGGER -> ModWeapons.DAGGERS;
         };
     }
 

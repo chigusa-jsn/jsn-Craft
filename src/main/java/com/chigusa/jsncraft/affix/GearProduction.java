@@ -77,7 +77,8 @@ public final class GearProduction {
         }
         for (var e : WEAPONS.entrySet()) {
             List<? extends DeferredItem<?>> list = e.getKey();
-            boolean evo = list == ModWeapons.KATANAS || list == ModWeapons.TOWER_SHIELDS || list == ModWeapons.JOB_SWORDS || list == ModWeapons.SEA_TRIDENTS;
+            boolean evo = list == ModWeapons.KATANAS || list == ModWeapons.TOWER_SHIELDS || list == ModWeapons.JOB_SWORDS || list == ModWeapons.SEA_TRIDENTS
+                    || list == ModWeapons.JOB_AXES || list == ModWeapons.SPEARS || list == ModWeapons.DAGGERS;
             for (int i = 0; i < list.size(); i++)
                 if (list.get(i).get() == item) return evo && i > 0 ? 0 : list == ModWeapons.SEA_TRIDENTS ? i + 3 : i + 1;
         }
@@ -115,6 +116,9 @@ public final class GearProduction {
                 case SHIELD -> ModWeapons.TOWER_SHIELDS;
                 case SWORD -> ModWeapons.JOB_SWORDS;
                 case TRIDENT -> ModWeapons.SEA_TRIDENTS;
+                case AXE -> ModWeapons.JOB_AXES;
+                case SPEAR -> ModWeapons.SPEARS;
+                case DAGGER -> ModWeapons.DAGGERS;
             });
             spec = w == null ? null : w[tier - 2];
         }

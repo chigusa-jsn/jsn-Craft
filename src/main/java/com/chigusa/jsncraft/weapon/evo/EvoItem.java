@@ -35,6 +35,18 @@ public interface EvoItem {
                 double r = EvoShieldItem.reflect(n);
                 yield "防御力 +" + (int) s.armor() + "・受けるダメージ -" + Math.round(s.dr() * 100) + "%" + (r > 0 ? "・反撃 " + Math.round(r * 100) + "%" : "");
             }
+            case AXE -> {
+                var s = EvoAxeItem.spec(n);
+                yield "攻撃力 " + s.damage() + "・攻撃速度 " + String.format("%.2f", s.speed());
+            }
+            case SPEAR -> {
+                var s = EvoSpearItem.spec(n);
+                yield "攻撃力 " + s.damage() + "・攻撃速度 " + String.format("%.2f", s.speed());
+            }
+            case DAGGER -> {
+                var s = EvoDaggerItem.spec(n);
+                yield "攻撃力 " + s.damage() + "・攻撃速度 " + String.format("%.2f", s.speed());
+            }
             case TRIDENT -> {
                 var s = EvoTridentItem.spec(n);
                 yield "攻撃力 " + s.melee() + "・投げ ×" + s.throwMult();

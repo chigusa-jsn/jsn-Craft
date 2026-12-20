@@ -20,10 +20,10 @@
     },
     {
       "type": "deliver_item",
-      "target": "jsn_craft:iron_dagger",
+      "target": "#jsn_craft:daggers/tier_2",
       "count": 1,
       "label": {
-        "text": "鉄の短剣 を納品"
+        "text": "2段目の短剣 を納品"
       }
     }
   ]

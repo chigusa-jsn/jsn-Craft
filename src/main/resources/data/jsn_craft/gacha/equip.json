@@ -596,7 +596,17 @@
       {
         "item": "jsn_craft:iron_job_axe",
         "count": 1,
-        "weight": 1
+        "weight": 0.02
+      },
+      {
+        "item": "jsn_craft:jaxe_g2",
+        "count": 1,
+        "weight": 0.5
+      },
+      {
+        "item": "jsn_craft:jaxe_j2",
+        "count": 1,
+        "weight": 0.5
       },
       {
         "item": "jsn_craft:bone_job_axe",
@@ -726,7 +736,17 @@
       {
         "item": "jsn_craft:iron_spear",
         "count": 1,
-        "weight": 1
+        "weight": 0.02
+      },
+      {
+        "item": "jsn_craft:jspear_g2",
+        "count": 1,
+        "weight": 0.5
+      },
+      {
+        "item": "jsn_craft:jspear_j2",
+        "count": 1,
+        "weight": 0.5
       },
       {
         "item": "jsn_craft:bone_spear",
@@ -776,7 +796,17 @@
       {
         "item": "jsn_craft:iron_dagger",
         "count": 1,
-        "weight": 1
+        "weight": 0.02
+      },
+      {
+        "item": "jsn_craft:jdagger_g2",
+        "count": 1,
+        "weight": 0.5
+      },
+      {
+        "item": "jsn_craft:jdagger_j2",
+        "count": 1,
+        "weight": 0.5
       },
       {
         "item": "jsn_craft:bone_dagger",
@@ -1298,7 +1328,27 @@
       {
         "item": "jsn_craft:diamond_job_axe",
         "count": 1,
-        "weight": 1
+        "weight": 0.02
+      },
+      {
+        "item": "jsn_craft:jaxe_g3_fire",
+        "count": 1,
+        "weight": 0.25
+      },
+      {
+        "item": "jsn_craft:jaxe_g3_mu",
+        "count": 1,
+        "weight": 0.25
+      },
+      {
+        "item": "jsn_craft:jaxe_j3_water",
+        "count": 1,
+        "weight": 0.25
+      },
+      {
+        "item": "jsn_craft:jaxe_j3_mu",
+        "count": 1,
+        "weight": 0.25
       },
       {
         "item": "jsn_craft:blaze_job_axe",
@@ -1508,7 +1558,27 @@
       {
         "item": "jsn_craft:prismarine_spear",
         "count": 1,
-        "weight": 1
+        "weight": 0.02
+      },
+      {
+        "item": "jsn_craft:jspear_g3_fire",
+        "count": 1,
+        "weight": 0.25
+      },
+      {
+        "item": "jsn_craft:jspear_g3_mu",
+        "count": 1,
+        "weight": 0.25
+      },
+      {
+        "item": "jsn_craft:jspear_j3_water",
+        "count": 1,
+        "weight": 0.25
+      },
+      {
+        "item": "jsn_craft:jspear_j3_mu",
+        "count": 1,
+        "weight": 0.25
       },
       {
         "item": "jsn_craft:obsidian_spear",
@@ -1568,7 +1638,27 @@
       {
         "item": "jsn_craft:diamond_dagger",
         "count": 1,
-        "weight": 1
+        "weight": 0.02
+      },
+      {
+        "item": "jsn_craft:jdagger_g3_fire",
+        "count": 1,
+        "weight": 0.25
+      },
+      {
+        "item": "jsn_craft:jdagger_g3_mu",
+        "count": 1,
+        "weight": 0.25
+      },
+      {
+        "item": "jsn_craft:jdagger_j3_water",
+        "count": 1,
+        "weight": 0.25
+      },
+      {
+        "item": "jsn_craft:jdagger_j3_mu",
+        "count": 1,
+        "weight": 0.25
       },
       {
         "item": "jsn_craft:blaze_dagger",
@@ -2185,7 +2275,97 @@
       {
         "item": "jsn_craft:netherite_job_axe",
         "count": 1,
-        "weight": 1
+        "weight": 0.02
+      },
+      {
+        "item": "jsn_craft:jaxe_g4_fire",
+        "count": 1,
+        "weight": 0.1667
+      },
+      {
+        "item": "jsn_craft:jaxe_g4_earth",
+        "count": 1,
+        "weight": 0.1667
+      },
+      {
+        "item": "jsn_craft:jaxe_g4_mu",
+        "count": 1,
+        "weight": 0.1667
+      },
+      {
+        "item": "jsn_craft:jaxe_j4_water",
+        "count": 1,
+        "weight": 0.1667
+      },
+      {
+        "item": "jsn_craft:jaxe_j4_wind",
+        "count": 1,
+        "weight": 0.1667
+      },
+      {
+        "item": "jsn_craft:jaxe_j4_mu",
+        "count": 1,
+        "weight": 0.1667
+      },
+      {
+        "item": "jsn_craft:jaxe_g5_fire",
+        "count": 1,
+        "weight": 0.0833
+      },
+      {
+        "item": "jsn_craft:jaxe_g5_light",
+        "count": 1,
+        "weight": 0.0833
+      },
+      {
+        "item": "jsn_craft:jaxe_g5_earth",
+        "count": 1,
+        "weight": 0.0833
+      },
+      {
+        "item": "jsn_craft:jaxe_g5_dark",
+        "count": 1,
+        "weight": 0.0833
+      },
+      {
+        "item": "jsn_craft:jaxe_g5_mu",
+        "count": 1,
+        "weight": 0.0833
+      },
+      {
+        "item": "jsn_craft:jaxe_g5_kiwami",
+        "count": 1,
+        "weight": 0.0833
+      },
+      {
+        "item": "jsn_craft:jaxe_j5_water",
+        "count": 1,
+        "weight": 0.0833
+      },
+      {
+        "item": "jsn_craft:jaxe_j5_ice",
+        "count": 1,
+        "weight": 0.0833
+      },
+      {
+        "item": "jsn_craft:jaxe_j5_wind",
+        "count": 1,
+        "weight": 0.0833
+      },
+      {
+        "item": "jsn_craft:jaxe_j5_thunder",
+        "count": 1,
+        "weight": 0.0833
+      },
+      {
+        "item": "jsn_craft:jaxe_j5_mu",
+        "count": 1,
+        "weight": 0.0833
+      },
+      {
+        "item": "jsn_craft:jaxe_j5_kiwami",
+        "count": 1,
+        "weight": 0.0833
       },
       {
         "item": "jsn_craft:netherite_job_sword",
@@ -2475,7 +2655,97 @@
       {
         "item": "jsn_craft:netherite_spear",
         "count": 1,
-        "weight": 1
+        "weight": 0.02
+      },
+      {
+        "item": "jsn_craft:jspear_g4_fire",
+        "count": 1,
+        "weight": 0.1667
+      },
+      {
+        "item": "jsn_craft:jspear_g4_earth",
+        "count": 1,
+        "weight": 0.1667
+      },
+      {
+        "item": "jsn_craft:jspear_g4_mu",
+        "count": 1,
+        "weight": 0.1667
+      },
+      {
+        "item": "jsn_craft:jspear_j4_water",
+        "count": 1,
+        "weight": 0.1667
+      },
+      {
+        "item": "jsn_craft:jspear_j4_wind",
+        "count": 1,
+        "weight": 0.1667
+      },
+      {
+        "item": "jsn_craft:jspear_j4_mu",
+        "count": 1,
+        "weight": 0.1667
+      },
+      {
+        "item": "jsn_craft:jspear_g5_fire",
+        "count": 1,
+        "weight": 0.0833
+      },
+      {
+        "item": "jsn_craft:jspear_g5_light",
+        "count": 1,
+        "weight": 0.0833
+      },
+      {
+        "item": "jsn_craft:jspear_g5_earth",
+        "count": 1,
+        "weight": 0.0833
+      },
+      {
+        "item": "jsn_craft:jspear_g5_dark",
+        "count": 1,
+        "weight": 0.0833
+      },
+      {
+        "item": "jsn_craft:jspear_g5_mu",
+        "count": 1,
+        "weight": 0.0833
+      },
+      {
+        "item": "jsn_craft:jspear_g5_kiwami",
+        "count": 1,
+        "weight": 0.0833
+      },
+      {
+        "item": "jsn_craft:jspear_j5_water",
+        "count": 1,
+        "weight": 0.0833
+      },
+      {
+        "item": "jsn_craft:jspear_j5_ice",
+        "count": 1,
+        "weight": 0.0833
+      },
+      {
+        "item": "jsn_craft:jspear_j5_wind",
+        "count": 1,
+        "weight": 0.0833
+      },
+      {
+        "item": "jsn_craft:jspear_j5_thunder",
+        "count": 1,
+        "weight": 0.0833
+      },
+      {
+        "item": "jsn_craft:jspear_j5_mu",
+        "count": 1,
+        "weight": 0.0833
+      },
+      {
+        "item": "jsn_craft:jspear_j5_kiwami",
+        "count": 1,
+        "weight": 0.0833
       },
       {
         "item": "jsn_craft:netherite_sea_trident",
@@ -2515,7 +2785,97 @@
       {
         "item": "jsn_craft:netherite_dagger",
         "count": 1,
-        "weight": 1
+        "weight": 0.02
+      },
+      {
+        "item": "jsn_craft:jdagger_g4_fire",
+        "count": 1,
+        "weight": 0.1667
+      },
+      {
+        "item": "jsn_craft:jdagger_g4_earth",
+        "count": 1,
+        "weight": 0.1667
+      },
+      {
+        "item": "jsn_craft:jdagger_g4_mu",
+        "count": 1,
+        "weight": 0.1667
+      },
+      {
+        "item": "jsn_craft:jdagger_j4_water",
+        "count": 1,
+        "weight": 0.1667
+      },
+      {
+        "item": "jsn_craft:jdagger_j4_wind",
+        "count": 1,
+        "weight": 0.1667
+      },
+      {
+        "item": "jsn_craft:jdagger_j4_mu",
+        "count": 1,
+        "weight": 0.1667
+      },
+      {
+        "item": "jsn_craft:jdagger_g5_fire",
+        "count": 1,
+        "weight": 0.0833
+      },
+      {
+        "item": "jsn_craft:jdagger_g5_light",
+        "count": 1,
+        "weight": 0.0833
+      },
+      {
+        "item": "jsn_craft:jdagger_g5_earth",
+        "count": 1,
+        "weight": 0.0833
+      },
+      {
+        "item": "jsn_craft:jdagger_g5_dark",
+        "count": 1,
+        "weight": 0.0833
+      },
+      {
+        "item": "jsn_craft:jdagger_g5_mu",
+        "count": 1,
+        "weight": 0.0833
+      },
+      {
+        "item": "jsn_craft:jdagger_g5_kiwami",
+        "count": 1,
+        "weight": 0.0833
+      },
+      {
+        "item": "jsn_craft:jdagger_j5_water",
+        "count": 1,
+        "weight": 0.0833
+      },
+      {
+        "item": "jsn_craft:jdagger_j5_ice",
+        "count": 1,
+        "weight": 0.0833
+      },
+      {
+        "item": "jsn_craft:jdagger_j5_wind",
+        "count": 1,
+        "weight": 0.0833
+      },
+      {
+        "item": "jsn_craft:jdagger_j5_thunder",
+        "count": 1,
+        "weight": 0.0833
+      },
+      {
+        "item": "jsn_craft:jdagger_j5_mu",
+        "count": 1,
+        "weight": 0.0833
+      },
+      {
+        "item": "jsn_craft:jdagger_j5_kiwami",
+        "count": 1,
+        "weight": 0.0833
       },
       {
         "item": "jsn_craft:netherite_whip",
@@ -2922,7 +3282,67 @@
       {
         "item": "jsn_craft:moon_silver_job_axe",
         "count": 1,
-        "weight": 1
+        "weight": 0.02
+      },
+      {
+        "item": "jsn_craft:jaxe_g6_fire",
+        "count": 1,
+        "weight": 0.0833
+      },
+      {
+        "item": "jsn_craft:jaxe_g6_light",
+        "count": 1,
+        "weight": 0.0833
+      },
+      {
+        "item": "jsn_craft:jaxe_g6_earth",
+        "count": 1,
+        "weight": 0.0833
+      },
+      {
+        "item": "jsn_craft:jaxe_g6_dark",
+        "count": 1,
+        "weight": 0.0833
+      },
+      {
+        "item": "jsn_craft:jaxe_g6_mu",
+        "count": 1,
+        "weight": 0.0833
+      },
+      {
+        "item": "jsn_craft:jaxe_g6_kiwami",
+        "count": 1,
+        "weight": 0.0833
+      },
+      {
+        "item": "jsn_craft:jaxe_j6_water",
+        "count": 1,
+        "weight": 0.0833
+      },
+      {
+        "item": "jsn_craft:jaxe_j6_ice",
+        "count": 1,
+        "weight": 0.0833
+      },
+      {
+        "item": "jsn_craft:jaxe_j6_wind",
+        "count": 1,
+        "weight": 0.0833
+      },
+      {
+        "item": "jsn_craft:jaxe_j6_thunder",
+        "count": 1,
+        "weight": 0.0833
+      },
+      {
+        "item": "jsn_craft:jaxe_j6_mu",
+        "count": 1,
+        "weight": 0.0833
+      },
+      {
+        "item": "jsn_craft:jaxe_j6_kiwami",
+        "count": 1,
+        "weight": 0.0833
       },
       {
         "item": "jsn_craft:moon_silver_job_sword",
@@ -3122,7 +3542,67 @@
       {
         "item": "jsn_craft:moon_silver_spear",
         "count": 1,
-        "weight": 1
+        "weight": 0.02
+      },
+      {
+        "item": "jsn_craft:jspear_g6_fire",
+        "count": 1,
+        "weight": 0.0833
+      },
+      {
+        "item": "jsn_craft:jspear_g6_light",
+        "count": 1,
+        "weight": 0.0833
+      },
+      {
+        "item": "jsn_craft:jspear_g6_earth",
+        "count": 1,
+        "weight": 0.0833
+      },
+      {
+        "item": "jsn_craft:jspear_g6_dark",
+        "count": 1,
+        "weight": 0.0833
+      },
+      {
+        "item": "jsn_craft:jspear_g6_mu",
+        "count": 1,
+        "weight": 0.0833
+      },
+      {
+        "item": "jsn_craft:jspear_g6_kiwami",
+        "count": 1,
+        "weight": 0.0833
+      },
+      {
+        "item": "jsn_craft:jspear_j6_water",
+        "count": 1,
+        "weight": 0.0833
+      },
+      {
+        "item": "jsn_craft:jspear_j6_ice",
+        "count": 1,
+        "weight": 0.0833
+      },
+      {
+        "item": "jsn_craft:jspear_j6_wind",
+        "count": 1,
+        "weight": 0.0833
+      },
+      {
+        "item": "jsn_craft:jspear_j6_thunder",
+        "count": 1,
+        "weight": 0.0833
+      },
+      {
+        "item": "jsn_craft:jspear_j6_mu",
+        "count": 1,
+        "weight": 0.0833
+      },
+      {
+        "item": "jsn_craft:jspear_j6_kiwami",
+        "count": 1,
+        "weight": 0.0833
       },
       {
         "item": "jsn_craft:moon_silver_sea_trident",
@@ -3157,7 +3637,67 @@
       {
         "item": "jsn_craft:moon_silver_dagger",
         "count": 1,
-        "weight": 1
+        "weight": 0.02
+      },
+      {
+        "item": "jsn_craft:jdagger_g6_fire",
+        "count": 1,
+        "weight": 0.0833
+      },
+      {
+        "item": "jsn_craft:jdagger_g6_light",
+        "count": 1,
+        "weight": 0.0833
+      },
+      {
+        "item": "jsn_craft:jdagger_g6_earth",
+        "count": 1,
+        "weight": 0.0833
+      },
+      {
+        "item": "jsn_craft:jdagger_g6_dark",
+        "count": 1,
+        "weight": 0.0833
+      },
+      {
+        "item": "jsn_craft:jdagger_g6_mu",
+        "count": 1,
+        "weight": 0.0833
+      },
+      {
+        "item": "jsn_craft:jdagger_g6_kiwami",
+        "count": 1,
+        "weight": 0.0833
+      },
+      {
+        "item": "jsn_craft:jdagger_j6_water",
+        "count": 1,
+        "weight": 0.0833
+      },
+      {
+        "item": "jsn_craft:jdagger_j6_ice",
+        "count": 1,
+        "weight": 0.0833
+      },
+      {
+        "item": "jsn_craft:jdagger_j6_wind",
+        "count": 1,
+        "weight": 0.0833
+      },
+      {
+        "item": "jsn_craft:jdagger_j6_thunder",
+        "count": 1,
+        "weight": 0.0833
+      },
+      {
+        "item": "jsn_craft:jdagger_j6_mu",
+        "count": 1,
+        "weight": 0.0833
+      },
+      {
+        "item": "jsn_craft:jdagger_j6_kiwami",
+        "count": 1,
+        "weight": 0.0833
       },
       {
         "item": "jsn_craft:moon_silver_whip",
@@ -3192,7 +3732,67 @@
       {
         "item": "jsn_craft:star_silver_job_axe",
         "count": 1,
-        "weight": 1
+        "weight": 0.02
+      },
+      {
+        "item": "jsn_craft:jaxe_g7_fire",
+        "count": 1,
+        "weight": 0.0833
+      },
+      {
+        "item": "jsn_craft:jaxe_g7_light",
+        "count": 1,
+        "weight": 0.0833
+      },
+      {
+        "item": "jsn_craft:jaxe_g7_earth",
+        "count": 1,
+        "weight": 0.0833
+      },
+      {
+        "item": "jsn_craft:jaxe_g7_dark",
+        "count": 1,
+        "weight": 0.0833
+      },
+      {
+        "item": "jsn_craft:jaxe_g7_mu",
+        "count": 1,
+        "weight": 0.0833
+      },
+      {
+        "item": "jsn_craft:jaxe_g7_kiwami",
+        "count": 1,
+        "weight": 0.0833
+      },
+      {
+        "item": "jsn_craft:jaxe_j7_water",
+        "count": 1,
+        "weight": 0.0833
+      },
+      {
+        "item": "jsn_craft:jaxe_j7_ice",
+        "count": 1,
+        "weight": 0.0833
+      },
+      {
+        "item": "jsn_craft:jaxe_j7_wind",
+        "count": 1,
+        "weight": 0.0833
+      },
+      {
+        "item": "jsn_craft:jaxe_j7_thunder",
+        "count": 1,
+        "weight": 0.0833
+      },
+      {
+        "item": "jsn_craft:jaxe_j7_mu",
+        "count": 1,
+        "weight": 0.0833
+      },
+      {
+        "item": "jsn_craft:jaxe_j7_kiwami",
+        "count": 1,
+        "weight": 0.0833
       },
       {
         "item": "jsn_craft:star_silver_job_sword",
@@ -3392,7 +3992,67 @@
       {
         "item": "jsn_craft:star_silver_spear",
         "count": 1,
-        "weight": 1
+        "weight": 0.02
+      },
+      {
+        "item": "jsn_craft:jspear_g7_fire",
+        "count": 1,
+        "weight": 0.0833
+      },
+      {
+        "item": "jsn_craft:jspear_g7_light",
+        "count": 1,
+        "weight": 0.0833
+      },
+      {
+        "item": "jsn_craft:jspear_g7_earth",
+        "count": 1,
+        "weight": 0.0833
+      },
+      {
+        "item": "jsn_craft:jspear_g7_dark",
+        "count": 1,
+        "weight": 0.0833
+      },
+      {
+        "item": "jsn_craft:jspear_g7_mu",
+        "count": 1,
+        "weight": 0.0833
+      },
+      {
+        "item": "jsn_craft:jspear_g7_kiwami",
+        "count": 1,
+        "weight": 0.0833
+      },
+      {
+        "item": "jsn_craft:jspear_j7_water",
+        "count": 1,
+        "weight": 0.0833
+      },
+      {
+        "item": "jsn_craft:jspear_j7_ice",
+        "count": 1,
+        "weight": 0.0833
+      },
+      {
+        "item": "jsn_craft:jspear_j7_wind",
+        "count": 1,
+        "weight": 0.0833
+      },
+      {
+        "item": "jsn_craft:jspear_j7_thunder",
+        "count": 1,
+        "weight": 0.0833
+      },
+      {
+        "item": "jsn_craft:jspear_j7_mu",
+        "count": 1,
+        "weight": 0.0833
+      },
+      {
+        "item": "jsn_craft:jspear_j7_kiwami",
+        "count": 1,
+        "weight": 0.0833
       },
       {
         "item": "jsn_craft:star_silver_sea_trident",
@@ -3427,7 +4087,67 @@
       {
         "item": "jsn_craft:star_silver_dagger",
         "count": 1,
-        "weight": 1
+        "weight": 0.02
+      },
+      {
+        "item": "jsn_craft:jdagger_g7_fire",
+        "count": 1,
+        "weight": 0.0833
+      },
+      {
+        "item": "jsn_craft:jdagger_g7_light",
+        "count": 1,
+        "weight": 0.0833
+      },
+      {
+        "item": "jsn_craft:jdagger_g7_earth",
+        "count": 1,
+        "weight": 0.0833
+      },
+      {
+        "item": "jsn_craft:jdagger_g7_dark",
+        "count": 1,
+        "weight": 0.0833
+      },
+      {
+        "item": "jsn_craft:jdagger_g7_mu",
+        "count": 1,
+        "weight": 0.0833
+      },
+      {
+        "item": "jsn_craft:jdagger_g7_kiwami",
+        "count": 1,
+        "weight": 0.0833
+      },
+      {
+        "item": "jsn_craft:jdagger_j7_water",
+        "count": 1,
+        "weight": 0.0833
+      },
+      {
+        "item": "jsn_craft:jdagger_j7_ice",
+        "count": 1,
+        "weight": 0.0833
+      },
+      {
+        "item": "jsn_craft:jdagger_j7_wind",
+        "count": 1,
+        "weight": 0.0833
+      },
+      {
+        "item": "jsn_craft:jdagger_j7_thunder",
+        "count": 1,
+        "weight": 0.0833
+      },
+      {
+        "item": "jsn_craft:jdagger_j7_mu",
+        "count": 1,
+        "weight": 0.0833
+      },
+      {
+        "item": "jsn_craft:jdagger_j7_kiwami",
+        "count": 1,
+        "weight": 0.0833
       },
       {
         "item": "jsn_craft:star_silver_whip",

@@ -20,10 +20,10 @@
     },
     {
       "type": "deliver_item",
-      "target": "jsn_craft:netherite_spear",
+      "target": "#jsn_craft:spears/tier_4",
       "count": 1,
       "label": {
-        "text": "ネザライトの槍 を納品"
+        "text": "4段目の槍 を納品"
       }
     }
   ]

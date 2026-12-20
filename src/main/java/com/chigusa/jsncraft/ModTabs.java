@@ -219,12 +219,15 @@ public final class ModTabs {
                 all(out, com.chigusa.jsncraft.weapon.ModWeapons.TOWER_SHIELDS);
                 all(out, com.chigusa.jsncraft.weapon.evo.EvoTable.SHIELDS);
                 all(out, com.chigusa.jsncraft.weapon.ModWeapons.JOB_AXES);
+                all(out, com.chigusa.jsncraft.weapon.evo.EvoTable.AXES);
                 all(out, com.chigusa.jsncraft.weapon.ModWeapons.JOB_BOWS);
                 all(out, com.chigusa.jsncraft.weapon.ModWeapons.SPEARS);
+                all(out, com.chigusa.jsncraft.weapon.evo.EvoTable.SPEARS);
                 all(out, com.chigusa.jsncraft.weapon.ModWeapons.SEA_TRIDENTS);
                 all(out, com.chigusa.jsncraft.weapon.evo.EvoTable.TRIDENTS);
                 all(out, com.chigusa.jsncraft.weapon.ModWeapons.GAUNTLETS);
                 all(out, com.chigusa.jsncraft.weapon.ModWeapons.DAGGERS);
+                all(out, com.chigusa.jsncraft.weapon.evo.EvoTable.DAGGERS);
                 all(out, com.chigusa.jsncraft.weapon.ModWeapons.WHIPS);
                 all(out, com.chigusa.jsncraft.weapon.ModWeapons.CARDS);
                 all(out, com.chigusa.jsncraft.armor.ModArmor.ITEMS);

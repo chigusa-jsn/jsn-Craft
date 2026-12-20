@@ -46,6 +46,9 @@ public final class EvoTable {
     public static final List<DeferredItem<EvoShieldItem>> SHIELDS = new ArrayList<>();
     public static final List<DeferredItem<EvoSwordItem>> SWORDS = new ArrayList<>();
     public static final List<DeferredItem<EvoTridentItem>> TRIDENTS = new ArrayList<>();
+    public static final List<DeferredItem<EvoAxeItem>> AXES = new ArrayList<>();
+    public static final List<DeferredItem<EvoSpearItem>> SPEARS = new ArrayList<>();
+    public static final List<DeferredItem<EvoDaggerItem>> DAGGERS = new ArrayList<>();
     /** 分岐ツリーの武器ぜんぶ */
     public static final List<DeferredItem<? extends Item>> ALL = new ArrayList<>();
 
@@ -57,12 +60,18 @@ public final class EvoTable {
                 case SHIELD -> SHIELDS.add(ModEntities.ITEMS.register(n.id(), () -> new EvoShieldItem(n)));
                 case SWORD -> SWORDS.add(ModEntities.ITEMS.register(n.id(), () -> new EvoSwordItem(n)));
                 case TRIDENT -> TRIDENTS.add(ModEntities.ITEMS.register(n.id(), () -> new EvoTridentItem(n)));
+                case AXE -> AXES.add(ModEntities.ITEMS.register(n.id(), () -> new EvoAxeItem(n)));
+                case SPEAR -> SPEARS.add(ModEntities.ITEMS.register(n.id(), () -> new EvoSpearItem(n)));
+                case DAGGER -> DAGGERS.add(ModEntities.ITEMS.register(n.id(), () -> new EvoDaggerItem(n)));
             }
         }
         ALL.addAll(KATANAS);
         ALL.addAll(SHIELDS);
         ALL.addAll(SWORDS);
         ALL.addAll(TRIDENTS);
+        ALL.addAll(AXES);
+        ALL.addAll(SPEARS);
+        ALL.addAll(DAGGERS);
     }
 
     /** 同じ武器・同じ段階の分岐ツリーの武器 */

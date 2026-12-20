@@ -68,6 +68,7 @@ public class DaggerItem extends TieredItem {
         lines.add(Component.literal("暗殺者の短剣（" + spec.tier() + "段目）・逆手持ち").withStyle(ChatFormatting.DARK_PURPLE));
         lines.add(Component.literal("持つとスキルのダメージ +" + Math.round(spec.skill() * 100) + "%").withStyle(ChatFormatting.BLUE));
         lines.add(Component.literal("両手に持つと二刀流：左右交互に切りつけ、左の短剣の力も乗る").withStyle(ChatFormatting.BLUE));
-        if (spec.tier() < 6) lines.add(Component.literal("鍛冶台で鍛冶型を使うと次の段へ（魔紋と強化はそのまま）").withStyle(ChatFormatting.DARK_GRAY));
+        if (spec.tier() == 1) lines.add(Component.literal("進化台で次の短剣へ（魔紋と強化はそのまま）").withStyle(ChatFormatting.DARK_GRAY));
+        else lines.add(Component.literal("進化台で、新しい短剣（同じ段階）に無料で乗り換えできる").withStyle(ChatFormatting.DARK_GRAY));
     }
 }

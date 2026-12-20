@@ -71,6 +71,7 @@ public class JobSpearItem extends TieredItem {
     public void appendHoverText(ItemStack stack, TooltipContext ctx, List<Component> lines, TooltipFlag flag) {
         lines.add(Component.literal("槍兵の槍（" + spec.tier() + "段目）").withStyle(ChatFormatting.DARK_AQUA));
         lines.add(Component.literal("リーチ +" + REACH + "ブロック・持つとスキルのダメージ +" + Math.round(spec.skill() * 100) + "%").withStyle(ChatFormatting.BLUE));
-        if (spec.tier() < 6) lines.add(Component.literal("鍛冶台で鍛冶型を使うと次の段へ（魔紋と強化はそのまま）").withStyle(ChatFormatting.DARK_GRAY));
+        if (spec.tier() == 1) lines.add(Component.literal("進化台で次の槍へ（魔紋と強化はそのまま）").withStyle(ChatFormatting.DARK_GRAY));
+        else lines.add(Component.literal("進化台で、新しい槍（同じ段階）に無料で乗り換えできる").withStyle(ChatFormatting.DARK_GRAY));
     }
 }
