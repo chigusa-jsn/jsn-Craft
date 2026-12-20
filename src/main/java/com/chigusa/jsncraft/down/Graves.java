@@ -72,6 +72,7 @@ public final class Graves {
             ItemStack s = inv.getItem(i);
             if (s.isEmpty()) continue;
             if (EnchantmentHelper.has(s, EnchantmentEffectComponents.PREVENT_EQUIPMENT_DROP)) continue;   // 消滅の呪い
+            if (keepOnDeath(s)) continue;   // スマホは墓に入れない（jsn-Phone が生き返ったときに戻す）
             items.put("inv:" + i, s.copy());
         }
         for (Map.Entry<String, ItemStack> c : CuriosKeep.takeAll(p).entrySet()) {
@@ -86,7 +87,7 @@ public final class Graves {
             for (Map.Entry<String, ItemStack> c : items.entrySet()) if (c.getKey().startsWith("curio:")) p.drop(c.getValue(), true, false);
             return;
         }
-        inv.clearContent();
+        for (int i = 0; i < inv.getContainerSize(); i++) if (!keepOnDeath(inv.getItem(i))) inv.setItem(i, ItemStack.EMPTY);
         BlockState state = ModGraves.GRAVE.get().defaultBlockState().setValue(GraveBlock.FACING, p.getDirection().getOpposite());
         level.setBlock(at, state, 3);
         if (level.getBlockEntity(at) instanceof GraveBlockEntity be) {
@@ -97,6 +98,11 @@ public final class Graves {
         p.sendSystemMessage(Component.literal("✝ 墓ができました：").withStyle(ChatFormatting.GRAY)
                 .append(Component.literal(at.getX() + ", " + at.getY() + ", " + at.getZ() + "（" + dimName(level.dimension()) + "）").withStyle(ChatFormatting.WHITE))
                 .append(Component.literal("　持ち物と経験値は墓の中。右クリックで全部戻ります").withStyle(ChatFormatting.GRAY)));
+    }
+
+    /** 墓に入れずに持ち主のところへ残すもの（スマホ） */
+    public static boolean keepOnDeath(ItemStack s) {
+        return !s.isEmpty() && net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(s.getItem()).toString().equals("jsn_phone:smartphone");
     }
 
     @SubscribeEvent

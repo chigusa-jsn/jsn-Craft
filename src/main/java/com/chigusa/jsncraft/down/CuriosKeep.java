@@ -63,7 +63,7 @@ public final class CuriosKeep {
                 if (h == null) continue;
                 for (int i = 0; i < h.getSlots(); i++) {
                     ItemStack s = h.getStackInSlot(i);
-                    if (s.isEmpty()) continue;
+                    if (s.isEmpty() || Graves.keepOnDeath(s)) continue;   // スマホは枠に残す
                     out.put(e.getKey() + ":" + i + ":" + k, s.copy());
                     h.setStackInSlot(i, ItemStack.EMPTY);
                 }
