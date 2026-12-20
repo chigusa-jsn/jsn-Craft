@@ -210,13 +210,13 @@ public final class Affixes {
         List<Gear> pool = new ArrayList<>();
         boolean fav = favor != null && r.nextFloat() < 0.3F;
         for (Gear g : gear()) {
-            if (!g.kind().equals(kind) || g.tier() < lo || g.tier() > hi) continue;
+            if (!g.kind().equals(kind) || g.tier() < lo || g.tier() > hi || !droppable(g)) continue;
             if (fav && g.style() != favor) continue;
             pool.add(g);
         }
-        if (pool.isEmpty()) for (Gear g : gear()) if (g.kind().equals(kind) && g.tier() >= lo && g.tier() <= hi) pool.add(g);
+        if (pool.isEmpty()) for (Gear g : gear()) if (g.kind().equals(kind) && g.tier() >= lo && g.tier() <= hi && droppable(g)) pool.add(g);
         if (pool.isEmpty()) return ItemStack.EMPTY;
-        return new ItemStack(pool.get(r.nextInt(pool.size())).item());
+        return new ItemStack(resolve(r, pool.get(r.nextInt(pool.size()))));
     }
 
     /** ランダムな職業装備（段階 lo〜hi）。favor の職業だけ 30% で出やすく */
@@ -224,15 +224,36 @@ public final class Affixes {
         List<Gear> pool = new ArrayList<>();
         boolean fav = favor != null && r.nextFloat() < 0.3F;
         for (Gear g : gear()) {
-            if (g.tier() < lo || g.tier() > hi) continue;
+            if (g.tier() < lo || g.tier() > hi || !droppable(g)) continue;
             if (fav && g.style() != favor) continue;
             pool.add(g);
         }
-        if (pool.isEmpty()) for (Gear g : gear()) if (g.tier() >= lo && g.tier() <= hi) pool.add(g);
+        if (pool.isEmpty()) for (Gear g : gear()) if (g.tier() >= lo && g.tier() <= hi && droppable(g)) pool.add(g);
         if (pool.isEmpty()) return ItemStack.EMPTY;
-        ItemStack s = new ItemStack(pool.get(r.nextInt(pool.size())).item());
+        ItemStack s = new ItemStack(resolve(r, pool.get(r.nextInt(pool.size()))));
         setUnidentified(s);
         return s;
+    }
+
+    /**
+     * 拾える・鑑定で出る装備か。前の鉄の刀〜星銀の刀は出ない（刀は分岐ツリーへ）。
+     * 分岐ツリーの刀は本数が多いので、その段階の「代表の1本」だけを抽選に入れ、当たったら同じ段階の刀からランダムに選ぶ。
+     */
+    private static boolean droppable(Gear g) {
+        if (g.item() instanceof com.chigusa.jsncraft.weapon.KatanaItem && !(g.item() instanceof com.chigusa.jsncraft.weapon.evo.EvoKatanaItem))
+            return ModWeapons.KATANAS.get(0).get() == g.item();   // 石刀だけ
+        if (g.item() instanceof com.chigusa.jsncraft.weapon.evo.EvoKatanaItem k) {
+            for (var d : com.chigusa.jsncraft.weapon.evo.EvoTable.KATANAS)
+                if (d.get().node().tier() == k.node().tier()) return d.get() == g.item();   // 段階ごとの先頭だけ
+        }
+        return true;
+    }
+
+    private static net.minecraft.world.item.Item resolve(RandomSource r, Gear g) {
+        if (!(g.item() instanceof com.chigusa.jsncraft.weapon.evo.EvoKatanaItem k)) return g.item();
+        List<net.minecraft.world.item.Item> same = new ArrayList<>();
+        for (var d : com.chigusa.jsncraft.weapon.evo.EvoTable.KATANAS) if (d.get().node().tier() == k.node().tier()) same.add(d.get());
+        return same.get(r.nextInt(same.size()));
     }
 
     // ---------------- 読み書き ----------------
