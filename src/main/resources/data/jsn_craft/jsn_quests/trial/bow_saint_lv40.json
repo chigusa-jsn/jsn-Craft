@@ -20,10 +20,10 @@
     },
     {
       "type": "deliver_item",
-      "target": "jsn_craft:blaze_job_bow",
+      "target": "#jsn_craft:job_bows/tier_3",
       "count": 1,
       "label": {
-        "text": "ブレイズの長弓 を納品"
+        "text": "3段目の長弓 を納品"
       }
     }
   ]

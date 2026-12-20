@@ -55,17 +55,27 @@ public final class EvoEffects {
         if (src.getDirectEntity() instanceof ServerPlayer p) {
             if (p.getMainHandItem().isEmpty())   // 素手：はめている籠手
                 return com.chigusa.jsncraft.weapon.GauntletItem.equipped(p).getItem() instanceof EvoGauntletItem g ? g.node() : null;
-            return p.getMainHandItem().getItem() instanceof EvoItem k && !(k instanceof EvoShieldItem) && !(k instanceof EvoGauntletItem) ? k.node() : null;
+            return p.getMainHandItem().getItem() instanceof EvoItem k && !(k instanceof EvoShieldItem) && !(k instanceof EvoGauntletItem)
+                    && !(k instanceof EvoMagic) && !(k instanceof EvoBowItem) ? k.node() : null;
         }
         if (src.getDirectEntity() instanceof net.minecraft.world.entity.projectile.ThrownTrident tr && tr.getOwner() instanceof ServerPlayer)
             return tr.getPickupItemStackOrigin().getItem() instanceof EvoItem k ? k.node() : null;
+        if (src.getDirectEntity() instanceof net.minecraft.world.entity.projectile.AbstractArrow ar && ar.getOwner() instanceof ServerPlayer
+                && ar.getWeaponItem() != null)   // 分岐ツリーの長弓で撃った矢
+            return ar.getWeaponItem().getItem() instanceof EvoBowItem b ? b.node() : null;
         return null;
     }
 
-    /** 当たる前：光のアンデッド特効 */
+    /** 当たる前：光のアンデッド特効・魔法の武器の同じ属性の魔法 */
     @SubscribeEvent
     public static void onIncoming(LivingIncomingDamageEvent e) {
-        if (BUSY.get() || !(e.getSource().getEntity() instanceof ServerPlayer)) return;
+        if (BUSY.get() || !(e.getSource().getEntity() instanceof ServerPlayer pl)) return;
+        MageSpells.Elem cast = com.chigusa.jsncraft.combat.Affinity.currentMagic();
+        if (cast != null && cast != MageSpells.Elem.NONE && pl.getMainHandItem().getItem() instanceof EvoMagic m
+                && EvoMagic.elem(m.node()) == cast) {
+            e.setAmount(e.getAmount() * (float) (1 + EvoMagic.boost(m.node())));
+            return;
+        }
         EvoTree.Node n = weapon(e.getSource());
         if (n == null || n.elem() != MageSpells.Elem.LIGHT || n.kind() == EvoTree.Kind.START) return;
         if (e.getEntity().getType().is(EntityTypeTags.UNDEAD)) e.setAmount(e.getAmount() * 1.25F);

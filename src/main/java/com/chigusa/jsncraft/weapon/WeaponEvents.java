@@ -44,6 +44,7 @@ public final class WeaponEvents {
         ItemStack stack = event.getItemStack();
         // 分岐ツリーの武器（迅・極）：会心率（大盾は左手なので無し）
         if (stack.getItem() instanceof com.chigusa.jsncraft.weapon.evo.EvoItem evo && !(stack.getItem() instanceof TowerShieldItem)
+                && !(stack.getItem() instanceof com.chigusa.jsncraft.weapon.evo.EvoMagic)
                 && !(stack.getItem() instanceof com.chigusa.jsncraft.weapon.GauntletItem) && evo.node().crit() > 0)
             event.addModifier(ModAttributes.CRIT_CHANCE, new AttributeModifier(JsnCraft.id("evo/crit"), evo.node().crit(),
                     AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND);
@@ -106,6 +107,9 @@ public final class WeaponEvents {
                 AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND);
         event.addModifier(ModAttributes.MAX_MANA, new AttributeModifier(JsnCraft.id("staff/mana"), t.mana(),
                 AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND);
+        if (staff instanceof com.chigusa.jsncraft.weapon.evo.EvoMagic em && com.chigusa.jsncraft.weapon.evo.EvoMagic.heal(em.node()) > 0)
+            event.addModifier(ModAttributes.HEALING_POWER, new AttributeModifier(JsnCraft.id("staff/heal"), com.chigusa.jsncraft.weapon.evo.EvoMagic.heal(em.node()),
+                    AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND);
     }
 
     // ================= 宝箱 =================

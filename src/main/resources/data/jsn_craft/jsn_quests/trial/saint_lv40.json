@@ -20,10 +20,10 @@
     },
     {
       "type": "deliver_item",
-      "target": "jsn_craft:crystal_holy_staff",
+      "target": "#jsn_craft:holy_staffs/tier_3",
       "count": 1,
       "label": {
-        "text": "聖水晶の聖杖 を納品"
+        "text": "3段目の聖杖 を納品"
       }
     }
   ]

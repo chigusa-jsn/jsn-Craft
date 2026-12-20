@@ -31,10 +31,13 @@ public final class ManaBolt {
         DustParticleOptions dust = new DustParticleOptions(new Vector3f(((c >> 16) & 255) / 255F, ((c >> 8) & 255) / 255F, (c & 255) / 255F), 1.3F);
         ServerLevel level = player.serverLevel();
         level.playSound(null, player.getX(), player.getEyeY(), player.getZ(), SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.PLAYERS, 0.8F, 1.6F + t.tier() * 0.05F);
-        step(player, start, look.scale(SPEED), t.bolt(), dust, LIFE);
+        com.chigusa.jsncraft.magic.MageSpells.Elem el = staff instanceof com.chigusa.jsncraft.weapon.evo.EvoMagic em
+                ? com.chigusa.jsncraft.weapon.evo.EvoMagic.elem(em.node()) : com.chigusa.jsncraft.magic.MageSpells.Elem.NONE;
+        step(player, start, look.scale(SPEED), t.bolt(), dust, LIFE, el);
     }
 
-    private static void step(ServerPlayer player, Vec3 pos, Vec3 vel, float damage, DustParticleOptions dust, int life) {
+    private static void step(ServerPlayer player, Vec3 pos, Vec3 vel, float damage, DustParticleOptions dust, int life,
+                             com.chigusa.jsncraft.magic.MageSpells.Elem el) {
         if (!player.isAlive() || player.isRemoved()) return;
         ServerLevel level = player.serverLevel();
         Vec3 next = pos.add(vel);
@@ -51,7 +54,9 @@ public final class ManaBolt {
         level.sendParticles(ParticleTypes.END_ROD, end.x, end.y, end.z, 1, 0.03, 0.03, 0.03, 0.005);
 
         if (eh != null && eh.getEntity() instanceof LivingEntity target) {
-            com.chigusa.jsncraft.combat.Affinity.magic(com.chigusa.jsncraft.magic.MageSpells.Elem.NONE, () -> SkillEffects.hit(player, target, damage));
+            if (el == com.chigusa.jsncraft.magic.MageSpells.Elem.NONE)
+                com.chigusa.jsncraft.combat.Affinity.magic(el, () -> SkillEffects.hit(player, target, damage));
+            else com.chigusa.jsncraft.magic.MageSpells.magicHit(player, target, damage, el);   // 属性の弾：組み合わせ技も出る
             Vec3 push = vel.normalize().scale(0.25);
             target.push(push.x, 0.08, push.z);
             target.hurtMarked = true;
@@ -67,7 +72,7 @@ public final class ManaBolt {
             burst(level, next, dust);
             return;
         }
-        SkillEffects.later(player, 1, () -> step(player, next, vel, damage, dust, life - 1));
+        SkillEffects.later(player, 1, () -> step(player, next, vel, damage, dust, life - 1, el));
     }
 
     private static void burst(ServerLevel level, Vec3 p, DustParticleOptions dust) {

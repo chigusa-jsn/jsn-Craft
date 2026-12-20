@@ -52,6 +52,10 @@ public final class EvoTable {
     public static final List<DeferredItem<EvoGauntletItem>> GAUNTLETS = new ArrayList<>();
     public static final List<DeferredItem<EvoWhipItem>> WHIPS = new ArrayList<>();
     public static final List<DeferredItem<EvoCardsItem>> CARDS = new ArrayList<>();
+    public static final List<DeferredItem<EvoBowItem>> BOWS = new ArrayList<>();
+    public static final List<DeferredItem<EvoStaffItem>> STAFFS = new ArrayList<>();
+    public static final List<DeferredItem<EvoGrimoireItem>> GRIMOIRES = new ArrayList<>();
+    public static final List<DeferredItem<EvoHolyStaffItem>> HOLY_STAFFS = new ArrayList<>();
     /** 分岐ツリーの武器ぜんぶ */
     public static final List<DeferredItem<? extends Item>> ALL = new ArrayList<>();
 
@@ -69,6 +73,10 @@ public final class EvoTable {
                 case GAUNTLET -> GAUNTLETS.add(ModEntities.ITEMS.register(n.id(), () -> new EvoGauntletItem(n)));
                 case WHIP -> WHIPS.add(ModEntities.ITEMS.register(n.id(), () -> new EvoWhipItem(n)));
                 case CARDS -> CARDS.add(ModEntities.ITEMS.register(n.id(), () -> new EvoCardsItem(n)));
+                case BOW -> BOWS.add(ModEntities.ITEMS.register(n.id(), () -> new EvoBowItem(n)));
+                case STAFF -> STAFFS.add(ModEntities.ITEMS.register(n.id(), () -> new EvoStaffItem(n)));
+                case GRIMOIRE -> GRIMOIRES.add(ModEntities.ITEMS.register(n.id(), () -> new EvoGrimoireItem(n)));
+                case HOLY -> HOLY_STAFFS.add(ModEntities.ITEMS.register(n.id(), () -> new EvoHolyStaffItem(n)));
             }
         }
         ALL.addAll(KATANAS);
@@ -81,6 +89,10 @@ public final class EvoTable {
         ALL.addAll(GAUNTLETS);
         ALL.addAll(WHIPS);
         ALL.addAll(CARDS);
+        ALL.addAll(BOWS);
+        ALL.addAll(STAFFS);
+        ALL.addAll(GRIMOIRES);
+        ALL.addAll(HOLY_STAFFS);
     }
 
     /** 同じ武器・同じ段階の分岐ツリーの武器 */

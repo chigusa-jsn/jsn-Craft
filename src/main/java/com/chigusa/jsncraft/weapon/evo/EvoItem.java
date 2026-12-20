@@ -59,6 +59,15 @@ public interface EvoItem {
                 var s = EvoCardsItem.spec(n);
                 yield "攻撃力 " + s.damage() + "・運 +" + s.luck();
             }
+            case BOW -> {
+                var s = EvoBowItem.spec(n);
+                yield "矢のダメージ ×" + s.damage() + "・矢の速さ ×" + s.speed();
+            }
+            case STAFF, GRIMOIRE, HOLY -> {
+                var s = EvoMagic.tier(n);
+                yield "魔法の威力 +" + Math.round(s.magic() * 100) + "%・最大マナ +" + s.mana()
+                        + (EvoMagic.boost(n) > 0 ? "・" + com.chigusa.jsncraft.combat.Affinity.name(EvoMagic.elem(n)) + "の魔法 +" + Math.round(EvoMagic.boost(n) * 100) + "%" : "");
+            }
             case TRIDENT -> {
                 var s = EvoTridentItem.spec(n);
                 yield "攻撃力 " + s.melee() + "・投げ ×" + s.throwMult();

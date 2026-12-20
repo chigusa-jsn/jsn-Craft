@@ -183,6 +183,10 @@ public final class Affixes {
                 case GAUNTLET -> ArmorStyle.BRAWLER;
                 case WHIP -> ArmorStyle.BEAST;
                 case CARDS -> ArmorStyle.GAMBLER;
+                case BOW -> ArmorStyle.ARCHER;
+                case STAFF -> ArmorStyle.MAGE;
+                case GRIMOIRE -> ArmorStyle.ELEMENTALIST;
+                case HOLY -> ArmorStyle.HEALER;
             };
             out.add(new Gear(k.get(), t <= 4 ? t : t - 1, st, "W"));
         }
@@ -259,6 +263,10 @@ public final class Affixes {
             case GAUNTLET -> ModWeapons.GAUNTLETS;
             case WHIP -> ModWeapons.WHIPS;
             case CARDS -> ModWeapons.CARDS;
+            case BOW -> ModWeapons.JOB_BOWS;
+            case STAFF -> ModWeapons.STAFFS;
+            case GRIMOIRE -> ModWeapons.GRIMOIRES;
+            case HOLY -> ModWeapons.HOLY_STAFFS;
         };
     }
 

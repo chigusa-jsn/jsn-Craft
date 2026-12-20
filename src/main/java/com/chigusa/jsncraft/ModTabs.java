@@ -206,11 +206,14 @@ public final class ModTabs {
             () -> new ItemStack(com.chigusa.jsncraft.weapon.ModWeapons.STAFFS.get(5).get()), out -> {
                 all(out, com.chigusa.jsncraft.weapon.ModWeapons.TEMPLATES);
                 all(out, com.chigusa.jsncraft.weapon.ModWeapons.STAFFS);
+                all(out, com.chigusa.jsncraft.weapon.evo.EvoTable.STAFFS);
                 out.accept(com.chigusa.jsncraft.weapon.ModWeapons.SPIRIT_STONE.get());
                 all(out, com.chigusa.jsncraft.weapon.ModWeapons.GRIMOIRES);
+                all(out, com.chigusa.jsncraft.weapon.evo.EvoTable.GRIMOIRES);
                 out.accept(com.chigusa.jsncraft.weapon.ModWeapons.SILVER_INGOT.get());
                 out.accept(com.chigusa.jsncraft.weapon.ModWeapons.HOLY_CRYSTAL.get());
                 all(out, com.chigusa.jsncraft.weapon.ModWeapons.HOLY_STAFFS);
+                all(out, com.chigusa.jsncraft.weapon.evo.EvoTable.HOLY_STAFFS);
                 all(out, com.chigusa.jsncraft.weapon.ModWeapons.KATANAS);
                 out.accept(com.chigusa.jsncraft.weapon.evo.EvoTable.TABLE_ITEM.get());
                 all(out, com.chigusa.jsncraft.weapon.evo.EvoTable.KATANAS);
@@ -221,6 +224,7 @@ public final class ModTabs {
                 all(out, com.chigusa.jsncraft.weapon.ModWeapons.JOB_AXES);
                 all(out, com.chigusa.jsncraft.weapon.evo.EvoTable.AXES);
                 all(out, com.chigusa.jsncraft.weapon.ModWeapons.JOB_BOWS);
+                all(out, com.chigusa.jsncraft.weapon.evo.EvoTable.BOWS);
                 all(out, com.chigusa.jsncraft.weapon.ModWeapons.SPEARS);
                 all(out, com.chigusa.jsncraft.weapon.evo.EvoTable.SPEARS);
                 all(out, com.chigusa.jsncraft.weapon.ModWeapons.SEA_TRIDENTS);

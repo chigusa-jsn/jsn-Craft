@@ -18,11 +18,14 @@ public final class WeaponClient {
     @SubscribeEvent
     public static void onClientSetup(FMLClientSetupEvent event) {
         event.enqueueWork(() -> {
-            for (var bow : ModWeapons.JOB_BOWS) {
-                ItemProperties.register(bow.get(), ResourceLocation.withDefaultNamespace("pull"), (stack, level, entity, seed) ->
+            java.util.List<net.minecraft.world.item.Item> bows = new java.util.ArrayList<>();
+            for (var b : ModWeapons.JOB_BOWS) bows.add(b.get());
+            for (var b : com.chigusa.jsncraft.weapon.evo.EvoTable.BOWS) bows.add(b.get());
+            for (var bow : bows) {
+                ItemProperties.register(bow, ResourceLocation.withDefaultNamespace("pull"), (stack, level, entity, seed) ->
                         entity == null || entity.getUseItem() != stack ? 0.0F
                                 : (stack.getUseDuration(entity) - entity.getUseItemRemainingTicks()) / 20.0F);
-                ItemProperties.register(bow.get(), ResourceLocation.withDefaultNamespace("pulling"), (stack, level, entity, seed) ->
+                ItemProperties.register(bow, ResourceLocation.withDefaultNamespace("pulling"), (stack, level, entity, seed) ->
                         entity != null && entity.isUsingItem() && entity.getUseItem() == stack ? 1.0F : 0.0F);
             }
             for (var shield : com.chigusa.jsncraft.weapon.evo.EvoTable.SHIELDS) {

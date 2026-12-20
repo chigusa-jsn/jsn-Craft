@@ -54,6 +54,11 @@ public final class Affinity {
     /** 今のダメージの相性：1=弱点、-1=いまひとつ、0=ふつう（ダメージの数字の色に使う） */
     public static final ThreadLocal<Integer> RESULT = ThreadLocal.withInitial(() -> 0);
 
+    /** 今当てている魔法の属性（魔法でなければ null） */
+    public static Elem currentMagic() {
+        return MAGIC.get();
+    }
+
     /** 魔法の攻撃として当てる */
     public static void magic(Elem el, Runnable hit) {
         Elem prev = MAGIC.get();

@@ -61,6 +61,7 @@ public class JobBowItem extends BowItem {
         lines.add(Component.literal("射手の長弓（" + spec.tier() + "段目）").withStyle(ChatFormatting.GREEN));
         lines.add(Component.literal("矢のダメージ ×" + spec.damage() + "・矢の速さ ×" + spec.speed()).withStyle(ChatFormatting.BLUE));
         lines.add(Component.literal("持つとスキルのダメージ +" + Math.round(spec.skill() * 100) + "%").withStyle(ChatFormatting.BLUE));
-        if (spec.tier() < 6) lines.add(Component.literal("鍛冶台で鍛冶型を使うと次の段へ（魔紋と強化はそのまま）").withStyle(ChatFormatting.DARK_GRAY));
+        if (spec.tier() == 1) lines.add(Component.literal("進化台で次の長弓へ（魔紋と強化はそのまま）").withStyle(ChatFormatting.DARK_GRAY));
+        else lines.add(Component.literal("進化台で、新しい長弓（同じ段階）に無料で乗り換えできる").withStyle(ChatFormatting.DARK_GRAY));
     }
 }

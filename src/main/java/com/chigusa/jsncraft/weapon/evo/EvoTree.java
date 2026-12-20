@@ -26,7 +26,13 @@ public final class EvoTree {
     public enum W {
         KATANA("刀", "stone_katana"), SHIELD("大盾", "wood_tower_shield"), SWORD("騎士剣", "stone_job_sword"), TRIDENT("三叉槍", "sea_trident"),
         AXE("大斧", "stone_job_axe"), SPEAR("槍", "stone_spear"), DAGGER("短剣", "stone_dagger"),
-        GAUNTLET("籠手", "leather_gauntlets"), WHIP("鞭", "leather_whip"), CARDS("勝負札", "paper_cards");
+        GAUNTLET("籠手", "leather_gauntlets"), WHIP("鞭", "leather_whip"), CARDS("勝負札", "paper_cards"),
+        BOW("長弓", "wood_job_bow"), STAFF("杖", "wood_staff"), GRIMOIRE("魔導書", "old_grimoire"), HOLY("聖杖", "wood_holy_staff");
+
+        /** 魔法の武器（杖・魔導書・聖杖） */
+        public boolean magic() {
+            return this == STAFF || this == GRIMOIRE || this == HOLY;
+        }
         public final String label, start;
         W(String label, String start) { this.label = label; this.start = start; }
     }
@@ -228,6 +234,32 @@ public final class EvoTree {
             "紅札", "明光札", "鹿札", "闇札", "盃札", "王札", "波札", "月札", "燕札", "稲妻札", "坊主", "奥の手",
             "赤短", "鳳凰", "猪鹿蝶", "雨四光", "三光", "五光", "青短", "月氷花", "月見桜", "鬼札", "こいこい", "花鳥風月"};
 
+    private static final String[] BOW_NAMES = {
+            "大弓", "短弓", "焔弓", "剛弓", "水弓", "疾弓", "紅弓", "岩弓", "強弓", "潮弓", "風弓", "連弓",
+            "炎弓", "光弓", "地鳴弓", "闇弓", "古弓", "覇弓", "波弓", "氷弓", "疾風弓", "雷弓", "狩弓", "閃弓",
+            "紅蓮弓", "天弓", "山穿ち", "冥弓", "名弓", "神弓", "蒼弓", "霜弓", "嵐弓", "鳴弓", "千里弓", "天穿ち",
+            "天鹿児弓", "天之麻迦古弓", "生弓矢", "破魔弓", "重籐弓", "天羽々矢", "水破", "月弓", "梓弓", "雷上動", "扇落とし", "百発百中"};
+
+    private static final String[] STAFF_NAMES = {
+            "長杖", "短杖", "焔杖", "魔杖", "水杖", "輝杖", "紅杖", "岩杖", "賢杖", "潮杖", "風杖", "白杖",
+            "炎帝杖", "陽杖", "地母杖", "冥杖", "古杖", "星杖", "波杖", "氷杖", "嵐杖", "雷杖", "銀杖", "星詠み",
+            "紅蓮杖", "日輪杖", "大地杖", "魔王杖", "賢者の杖", "星導", "蒼海杖", "氷華杖", "天風杖", "雷霆杖", "白銀杖", "星読み",
+            "アンタレス", "シリウス", "アルデバラン", "アルゴル", "カノープス", "ポラリス",
+            "フォーマルハウト", "スピカ", "デネブ", "アルタイル", "プロキオン", "プレアデス"};
+
+    private static final String[] GRIMOIRE_NAMES = {
+            "禁書", "写本", "火の書", "古書", "水の書", "詩の書", "炎の書", "土の書", "賢者の書", "泉の書", "風の書", "星の書",
+            "火精の書", "光精の書", "地精の書", "影の書", "魔導の書", "根源の書", "水精の書", "氷精の書", "風精の書", "雷精の書", "森の書", "時の書",
+            "炎霊典", "光霊典", "地霊典", "影霊典", "大魔典", "原典", "水霊典", "氷霊典", "風霊典", "雷霊典", "精霊典", "時霊典",
+            "サラマンダー", "ウィル・オ・ウィスプ", "ノーム", "シェイド", "マクスウェル", "オリジン",
+            "ウンディーネ", "セルシウス", "シルフ", "ヴォルト", "ドリアード", "ゼクンドゥス"};
+
+    private static final String[] HOLY_NAMES = {
+            "錫杖", "御幣", "浄火杖", "法杖", "清水杖", "祈杖", "聖火杖", "霊山杖", "法輪杖", "泉杖", "祓杖", "祝杖",
+            "護摩杖", "光明杖", "霊峰杖", "鎮魂杖", "慈悲杖", "星祈杖", "禊杖", "雪華杖", "神風杖", "神鳴杖", "癒杖", "星詠杖",
+            "不滅の灯", "後光", "霊峰", "鎮魂", "慈雨", "星の巫女", "清流", "雪華", "神風", "神鳴", "祝詞", "星祭",
+            "烏枢沙摩", "大日如来", "地蔵", "月読", "観音", "妙見", "弁財天", "月光菩薩", "級長戸辺", "天神", "薬師", "七星"};
+
     /** 刀のツリーを写して、ほかの武器のツリーを作る。swap は素材を差しかえるところ（suffix → 素材） */
     private static void copyTree(W w, String prefix, String startName, String[] names, Map<String, List<Need>> swap) {
         NODES.put(w.start, new Node(w, w.start, startName, 1, null, Elem.NONE, true, Kind.START, List.of()));
@@ -279,6 +311,30 @@ public final class EvoTree {
                 "g3_mu", List.of(m("paper", 16), m("green_dye", 4)),
                 "j3_mu", List.of(m("paper", 16), m("sugar", 8)),
                 "j4_mu", List.of(m("paper", 16), m("pink_dye", 4))));
+        copyTree(W.BOW, "jbow_", "木の長弓", BOW_NAMES, Map.of(
+                "g2", List.of(m("bone", 8), m("string", 4)),
+                "j2", List.of(m("feather", 8), m("string", 4)),
+                "g3_mu", List.of(m("bone_block", 3)),
+                "j3_mu", List.of(m("arrow", 32)),
+                "j4_mu", List.of(m("spectral_arrow", 16))));
+        copyTree(W.STAFF, "jstaff_", "木の杖", STAFF_NAMES, Map.of(
+                "g2", List.of(m("amethyst_shard", 8)),
+                "j2", List.of(m("lapis_lazuli", 8)),
+                "g3_mu", List.of(m("jsn_craft:crystal", 6)),
+                "j3_mu", List.of(m("glowstone_dust", 8)),
+                "j4_mu", List.of(m("ender_eye", 2))));
+        copyTree(W.GRIMOIRE, "jgrim_", "古びた魔導書", GRIMOIRE_NAMES, Map.of(
+                "g2", List.of(m("book", 3), m("jsn_craft:mandrake", 4)),
+                "j2", List.of(m("book", 3), m("ink_sac", 4)),
+                "g3_mu", List.of(m("jsn_craft:spirit_stone", 4)),
+                "j3_mu", List.of(m("writable_book", 1), m("feather", 4)),
+                "j4_mu", List.of(m("ender_eye", 2))));
+        copyTree(W.HOLY, "jholy_", "木の聖杖", HOLY_NAMES, Map.of(
+                "g2", List.of(m("jsn_craft:silver_ingot", 6)),
+                "j2", List.of(m("paper", 8), m("white_wool", 4)),
+                "g3_mu", List.of(m("jsn_craft:holy_crystal", 4)),
+                "j3_mu", List.of(m("honey_bottle", 3)),
+                "j4_mu", List.of(m("golden_apple", 1))));
         copyTree(W.DAGGER, "jdagger_", "石の短剣", DAGGER_NAMES, Map.of(
                 "g2", List.of(m("iron_ingot", 5), m("leather", 4)),
                 "j2", List.of(m("spider_eye", 4)),
@@ -331,6 +387,11 @@ public final class EvoTree {
             OLD.put("jsn_craft:" + (i == 1 ? "bone" : mats[i]) + "_whip", new Old(W.WHIP, tiers[i]));
             OLD.put("jsn_craft:" + (i == 0 ? "iron" : i == 1 ? "gold" : mats[i]) + "_cards", new Old(W.CARDS, tiers[i]));
         }
+        String[][] magic = {{"bone", "blaze", "_job_bow"}, {"crystal", "orb", "_staff"}, {"mandrake", "spirit", "_grimoire"}, {"silver", "crystal", "_holy_staff"}};
+        W[] mw = {W.BOW, W.STAFF, W.GRIMOIRE, W.HOLY};
+        for (int k = 0; k < magic.length; k++)
+            for (int i = 0; i < mats.length; i++)
+                OLD.put("jsn_craft:" + (i == 0 ? magic[k][0] : i == 1 ? magic[k][1] : mats[i]) + magic[k][2], new Old(mw[k], tiers[i]));
         OLD.put("jsn_craft:netherite_sea_trident", new Old(W.TRIDENT, 4));
         OLD.put("jsn_craft:moon_silver_sea_trident", new Old(W.TRIDENT, 6));
         OLD.put("jsn_craft:star_silver_sea_trident", new Old(W.TRIDENT, 7));

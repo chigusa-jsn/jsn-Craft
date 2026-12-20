@@ -119,9 +119,9 @@ public class StaffItem extends Item {
         lines.add(Component.literal(kindLabel() + "（" + tier.tier() + "段目）").withStyle(ChatFormatting.DARK_PURPLE));
         lines.add(Component.literal("右クリック：" + boltLabel() + "（ダメージ " + fmt(tier.bolt()) + "・マナ " + fmt(BOLT_MANA) + "）").withStyle(ChatFormatting.AQUA));
         lines.add(Component.literal("持つと 魔法の威力 +" + Math.round(tier.magic() * 100) + "%・最大マナ +" + tier.mana()).withStyle(ChatFormatting.BLUE));
-        if (tier.tier() < 6) {
-            lines.add(Component.literal("鍛冶台で鍛冶型を使うと次の段へ（魔紋と強化はそのまま）").withStyle(ChatFormatting.DARK_GRAY));
-        }
+        String w = isGrimoire() ? "魔導書" : isHolyStaff() ? "聖杖" : "杖";
+        if (tier.tier() == 1) lines.add(Component.literal("進化台で次の" + w + "へ（魔紋と強化はそのまま）").withStyle(ChatFormatting.DARK_GRAY));
+        else lines.add(Component.literal("進化台で、新しい" + w + "（同じ段階）に無料で乗り換えできる").withStyle(ChatFormatting.DARK_GRAY));
     }
 
     private static String fmt(float v) {
