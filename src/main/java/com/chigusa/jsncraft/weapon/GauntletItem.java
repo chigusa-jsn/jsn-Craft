@@ -82,7 +82,8 @@ public class GauntletItem extends Item implements ICurioItem {
         lines.add(Component.literal("素手のパンチ +" + spec.punch() + "・スキルのダメージ +" + Math.round(spec.skill() * 100) + "%"
                 + (spec.armor() > 0 ? "・防御力 +" + (int) spec.armor() : "")).withStyle(ChatFormatting.BLUE));
         lines.add(Component.literal("素手で殴ると、左右の拳が交互に出る").withStyle(ChatFormatting.BLUE));
-        if (spec.tier() < 6) lines.add(Component.literal("鍛冶台で鍛冶型を使うと次の段へ").withStyle(ChatFormatting.DARK_GRAY));
+        if (spec.tier() == 1) lines.add(Component.literal("進化台で次の籠手へ（魔紋と強化はそのまま）").withStyle(ChatFormatting.DARK_GRAY));
+        else lines.add(Component.literal("進化台で、新しい籠手（同じ段階）に無料で乗り換えできる").withStyle(ChatFormatting.DARK_GRAY));
     }
 
     /** エンチャント台でもエンチャントできるように */

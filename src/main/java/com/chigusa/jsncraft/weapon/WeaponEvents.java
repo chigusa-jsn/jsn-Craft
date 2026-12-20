@@ -43,7 +43,8 @@ public final class WeaponEvents {
     public static void onModifiers(ItemAttributeModifierEvent event) {
         ItemStack stack = event.getItemStack();
         // 分岐ツリーの武器（迅・極）：会心率（大盾は左手なので無し）
-        if (stack.getItem() instanceof com.chigusa.jsncraft.weapon.evo.EvoItem evo && !(stack.getItem() instanceof TowerShieldItem) && evo.node().crit() > 0)
+        if (stack.getItem() instanceof com.chigusa.jsncraft.weapon.evo.EvoItem evo && !(stack.getItem() instanceof TowerShieldItem)
+                && !(stack.getItem() instanceof com.chigusa.jsncraft.weapon.GauntletItem) && evo.node().crit() > 0)
             event.addModifier(ModAttributes.CRIT_CHANCE, new AttributeModifier(JsnCraft.id("evo/crit"), evo.node().crit(),
                     AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND);
         if (stack.getItem() instanceof JobAxeItem axe) {

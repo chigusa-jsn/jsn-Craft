@@ -20,10 +20,10 @@
     },
     {
       "type": "deliver_item",
-      "target": "jsn_craft:moon_silver_whip",
+      "target": "#jsn_craft:whips/tier_6",
       "count": 1,
       "label": {
-        "text": "月銀の鞭 を納品"
+        "text": "6段目の鞭 を納品"
       }
     }
   ]

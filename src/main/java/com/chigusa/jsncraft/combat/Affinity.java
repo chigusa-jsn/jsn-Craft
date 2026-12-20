@@ -178,7 +178,8 @@ public final class Affinity {
             el = m;
         } else {
             kind = Kind.PHYS;
-            el = src.getDirectEntity() == p ? weaponElem(p.getMainHandItem()) : Elem.NONE;
+            el = src.getDirectEntity() == p ? weaponElem(p.getMainHandItem().isEmpty()
+                    ? com.chigusa.jsncraft.weapon.GauntletItem.equipped(p) : p.getMainHandItem()) : Elem.NONE;
         }
 
         float mult = 1F;

@@ -20,10 +20,10 @@
     },
     {
       "type": "deliver_item",
-      "target": "jsn_craft:obsidian_gauntlets",
+      "target": "#jsn_craft:gauntlets/tier_3",
       "count": 1,
       "label": {
-        "text": "黒曜石の籠手 を納品"
+        "text": "3段目の籠手 を納品"
       }
     }
   ]

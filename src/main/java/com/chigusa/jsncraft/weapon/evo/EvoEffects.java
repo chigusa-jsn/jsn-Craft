@@ -52,8 +52,11 @@ public final class EvoEffects {
 
     /** 当てた武器：手に持った武器か、投げた三叉槍（大盾は防いだときだけなので、ここでは使わない） */
     private static EvoTree.Node weapon(net.minecraft.world.damagesource.DamageSource src) {
-        if (src.getDirectEntity() instanceof ServerPlayer p)
-            return p.getMainHandItem().getItem() instanceof EvoItem k && !(k instanceof EvoShieldItem) ? k.node() : null;
+        if (src.getDirectEntity() instanceof ServerPlayer p) {
+            if (p.getMainHandItem().isEmpty())   // 素手：はめている籠手
+                return com.chigusa.jsncraft.weapon.GauntletItem.equipped(p).getItem() instanceof EvoGauntletItem g ? g.node() : null;
+            return p.getMainHandItem().getItem() instanceof EvoItem k && !(k instanceof EvoShieldItem) && !(k instanceof EvoGauntletItem) ? k.node() : null;
+        }
         if (src.getDirectEntity() instanceof net.minecraft.world.entity.projectile.ThrownTrident tr && tr.getOwner() instanceof ServerPlayer)
             return tr.getPickupItemStackOrigin().getItem() instanceof EvoItem k ? k.node() : null;
         return null;

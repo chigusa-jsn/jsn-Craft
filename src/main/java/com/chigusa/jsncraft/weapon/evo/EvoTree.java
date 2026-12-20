@@ -25,7 +25,8 @@ public final class EvoTree {
     /** 武器の種類。start はツリーのはじまり（今ある武器） */
     public enum W {
         KATANA("刀", "stone_katana"), SHIELD("大盾", "wood_tower_shield"), SWORD("騎士剣", "stone_job_sword"), TRIDENT("三叉槍", "sea_trident"),
-        AXE("大斧", "stone_job_axe"), SPEAR("槍", "stone_spear"), DAGGER("短剣", "stone_dagger");
+        AXE("大斧", "stone_job_axe"), SPEAR("槍", "stone_spear"), DAGGER("短剣", "stone_dagger"),
+        GAUNTLET("籠手", "leather_gauntlets"), WHIP("鞭", "leather_whip"), CARDS("勝負札", "paper_cards");
         public final String label, start;
         W(String label, String start) { this.label = label; this.start = start; }
     }
@@ -209,6 +210,24 @@ public final class EvoTree {
             "業火刃", "陽炎", "岩牙", "黒爪", "守り刀", "骨刃", "水月", "氷牙", "旋風", "紫電", "隠れ刃", "刹那",
             "火車", "八咫烏", "土蜘蛛", "鵺", "宝刀", "骨喰", "水虎", "雪女", "鎌鼬", "雷獣", "影法師", "無影"};
 
+    private static final String[] GAUNTLET_NAMES = {
+            "鉄拳", "手甲", "炎拳", "剛拳", "流拳", "疾拳", "爆炎拳", "岩拳", "金剛拳", "渦拳", "旋風拳", "迅拳",
+            "烈火拳", "光拳", "砕岩拳", "魔拳", "鉄塊", "覇拳", "激流拳", "氷拳", "疾風拳", "雷拳", "連拳", "閃拳",
+            "紅蓮拳", "天拳", "震拳", "鬼拳", "仁王拳", "修羅拳", "蒼拳", "凍拳", "嵐拳", "迅雷拳", "百裂拳", "無拳",
+            "火天", "日天", "地天", "閻魔天", "羅王天", "帝釈天", "水天", "月天", "風天", "伊舎那天", "梵天", "羅刹天"};
+
+    private static final String[] WHIP_NAMES = {
+            "鎖鞭", "長鞭", "火縄鞭", "鉄鎖", "水鞭", "蔓鞭", "炎鎖", "岩鎖", "重鎖", "潮鞭", "風鞭", "獣革鞭",
+            "火蛇", "光鎖", "大地の鎖", "呪鎖", "古鎖", "覇鎖", "水蛇", "氷鞭", "疾風鞭", "雷鞭", "獣王鞭", "閃鞭",
+            "炎蛇", "天の鎖", "地縛", "冥鎖", "縛鎖", "天鎖", "渦蛇", "氷蛇", "風蛇", "雷蛇", "百獣", "獣神",
+            "火龍", "鳳凰", "大百足", "八岐大蛇", "狛犬", "九尾", "蛟龍", "白蛇", "天馬", "雷鳥", "獏", "白澤"};
+
+    private static final String[] CARDS_NAMES = {
+            "花札", "かるた", "紅葉札", "松札", "青札", "早札", "牡丹札", "萩札", "桐札", "菖蒲札", "藤札", "梅札",
+            "炎札", "光札", "猪札", "雨札", "菊札", "大札", "水札", "雪札", "風札", "雷札", "芒札", "切り札",
+            "紅札", "明光札", "鹿札", "闇札", "盃札", "王札", "波札", "月札", "燕札", "稲妻札", "坊主", "奥の手",
+            "赤短", "鳳凰", "猪鹿蝶", "雨四光", "三光", "五光", "青短", "月氷花", "月見桜", "鬼札", "こいこい", "花鳥風月"};
+
     /** 刀のツリーを写して、ほかの武器のツリーを作る。swap は素材を差しかえるところ（suffix → 素材） */
     private static void copyTree(W w, String prefix, String startName, String[] names, Map<String, List<Need>> swap) {
         NODES.put(w.start, new Node(w, w.start, startName, 1, null, Elem.NONE, true, Kind.START, List.of()));
@@ -243,6 +262,23 @@ public final class EvoTree {
                 "g2", List.of(m("iron_block", 1), m("stick", 8)),
                 "j2", List.of(m("bamboo", 16)),
                 "j3_mu", List.of(m("bamboo", 32))));
+        copyTree(W.GAUNTLET, "gaunt_", "革の籠手", GAUNTLET_NAMES, Map.of(
+                "g2", List.of(m("iron_block", 1), m("leather", 4)),
+                "j2", List.of(m("leather", 8)),
+                "g3_mu", List.of(m("obsidian", 8)),
+                "j3_mu", List.of(m("rabbit_hide", 6))));
+        copyTree(W.WHIP, "jwhip_", "革の鞭", WHIP_NAMES, Map.of(
+                "g2", List.of(m("chain", 6)),
+                "j2", List.of(m("leather", 8), m("string", 8)),
+                "g3_mu", List.of(m("chain", 12)),
+                "j3_mu", List.of(m("vine", 16)),
+                "j4_mu", List.of(m("rabbit_hide", 8), m("leather", 8))));
+        copyTree(W.CARDS, "jcards_", "紙の勝負札", CARDS_NAMES, Map.of(
+                "g2", List.of(m("paper", 16), m("red_dye", 4)),
+                "j2", List.of(m("paper", 16), m("blue_dye", 4)),
+                "g3_mu", List.of(m("paper", 16), m("green_dye", 4)),
+                "j3_mu", List.of(m("paper", 16), m("sugar", 8)),
+                "j4_mu", List.of(m("paper", 16), m("pink_dye", 4))));
         copyTree(W.DAGGER, "jdagger_", "石の短剣", DAGGER_NAMES, Map.of(
                 "g2", List.of(m("iron_ingot", 5), m("leather", 4)),
                 "j2", List.of(m("spider_eye", 4)),
@@ -289,6 +325,11 @@ public final class EvoTree {
             OLD.put("jsn_craft:" + mats[i] + "_job_axe", new Old(W.AXE, tiers[i]));
             OLD.put("jsn_craft:" + (i == 1 ? "prismarine" : mats[i]) + "_spear", new Old(W.SPEAR, tiers[i]));
             OLD.put("jsn_craft:" + mats[i] + "_dagger", new Old(W.DAGGER, tiers[i]));
+        }
+        for (int i = 0; i < mats.length; i++) {
+            OLD.put("jsn_craft:" + (i == 1 ? "obsidian" : mats[i]) + "_gauntlets", new Old(W.GAUNTLET, tiers[i]));
+            OLD.put("jsn_craft:" + (i == 1 ? "bone" : mats[i]) + "_whip", new Old(W.WHIP, tiers[i]));
+            OLD.put("jsn_craft:" + (i == 0 ? "iron" : i == 1 ? "gold" : mats[i]) + "_cards", new Old(W.CARDS, tiers[i]));
         }
         OLD.put("jsn_craft:netherite_sea_trident", new Old(W.TRIDENT, 4));
         OLD.put("jsn_craft:moon_silver_sea_trident", new Old(W.TRIDENT, 6));

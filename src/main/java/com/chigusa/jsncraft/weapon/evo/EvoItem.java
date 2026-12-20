@@ -47,6 +47,18 @@ public interface EvoItem {
                 var s = EvoDaggerItem.spec(n);
                 yield "攻撃力 " + s.damage() + "・攻撃速度 " + String.format("%.2f", s.speed());
             }
+            case GAUNTLET -> {
+                var s = EvoGauntletItem.spec(n);
+                yield "パンチ +" + s.punch() + (s.armor() > 0 ? "・防御力 +" + (int) s.armor() : "");
+            }
+            case WHIP -> {
+                var s = EvoWhipItem.spec(n);
+                yield "攻撃力 " + s.damage() + "・リーチ +" + s.reach();
+            }
+            case CARDS -> {
+                var s = EvoCardsItem.spec(n);
+                yield "攻撃力 " + s.damage() + "・運 +" + s.luck();
+            }
             case TRIDENT -> {
                 var s = EvoTridentItem.spec(n);
                 yield "攻撃力 " + s.melee() + "・投げ ×" + s.throwMult();

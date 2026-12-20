@@ -180,6 +180,9 @@ public final class Affixes {
                 case TRIDENT, SPEAR -> ArmorStyle.LANCER;
                 case AXE -> ArmorStyle.AXEMAN;
                 case DAGGER -> ArmorStyle.ASSASSIN;
+                case GAUNTLET -> ArmorStyle.BRAWLER;
+                case WHIP -> ArmorStyle.BEAST;
+                case CARDS -> ArmorStyle.GAMBLER;
             };
             out.add(new Gear(k.get(), t <= 4 ? t : t - 1, st, "W"));
         }
@@ -253,6 +256,9 @@ public final class Affixes {
             case AXE -> ModWeapons.JOB_AXES;
             case SPEAR -> ModWeapons.SPEARS;
             case DAGGER -> ModWeapons.DAGGERS;
+            case GAUNTLET -> ModWeapons.GAUNTLETS;
+            case WHIP -> ModWeapons.WHIPS;
+            case CARDS -> ModWeapons.CARDS;
         };
     }
 

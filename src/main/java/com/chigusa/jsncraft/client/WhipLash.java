@@ -46,6 +46,20 @@ public final class WhipLash {
 
     /** 鞭の色（段ごと）：［濃い色, 明るい色］ */
     private static int[] colors(AbstractClientPlayer p) {
+        if (p.getMainHandItem().getItem() instanceof com.chigusa.jsncraft.weapon.evo.EvoWhipItem ew) {   // 分岐ツリーの鞭：属性の色
+            return switch (ew.node().elem()) {
+                case FIRE -> new int[]{0x6a1408, 0xff7a30};
+                case LIGHT -> new int[]{0x8a7020, 0xfff0a0};
+                case EARTH -> new int[]{0x3a2814, 0xc09060};
+                case DARK -> new int[]{0x14081e, 0xa070e0};
+                case WATER -> new int[]{0x0c3060, 0x60b0ff};
+                case ICE -> new int[]{0x4a7a9a, 0xe8f8ff};
+                case WIND -> new int[]{0x145a3c, 0x80f0c0};
+                case THUNDER -> new int[]{0x6a5408, 0xfff060};
+                default -> ew.node().kind() == com.chigusa.jsncraft.weapon.evo.EvoTree.Kind.KIWAMI ? new int[]{0x1a0a0a, 0xff4040}
+                        : ew.node().gou() ? new int[]{0x2a2a30, 0xb8b8c8} : new int[]{0x3a2010, 0xb07440};
+            };
+        }
         if (p.getMainHandItem().getItem() instanceof WhipItem w) {
             return switch (w.spec().tier()) {
                 case 2 -> new int[]{0x2a2420, 0x6a6a72};

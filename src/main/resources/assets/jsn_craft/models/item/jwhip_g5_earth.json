@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "jsn_craft:item/weapon/jwhip_g5_earth"
+  }
+}

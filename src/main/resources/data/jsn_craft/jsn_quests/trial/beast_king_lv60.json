@@ -20,10 +20,10 @@
     },
     {
       "type": "deliver_item",
-      "target": "jsn_craft:netherite_whip",
+      "target": "#jsn_craft:whips/tier_4",
       "count": 1,
       "label": {
-        "text": "ネザライトの鞭 を納品"
+        "text": "4段目の鞭 を納品"
       }
     }
   ]

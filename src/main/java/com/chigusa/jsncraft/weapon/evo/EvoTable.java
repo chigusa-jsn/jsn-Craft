@@ -49,6 +49,9 @@ public final class EvoTable {
     public static final List<DeferredItem<EvoAxeItem>> AXES = new ArrayList<>();
     public static final List<DeferredItem<EvoSpearItem>> SPEARS = new ArrayList<>();
     public static final List<DeferredItem<EvoDaggerItem>> DAGGERS = new ArrayList<>();
+    public static final List<DeferredItem<EvoGauntletItem>> GAUNTLETS = new ArrayList<>();
+    public static final List<DeferredItem<EvoWhipItem>> WHIPS = new ArrayList<>();
+    public static final List<DeferredItem<EvoCardsItem>> CARDS = new ArrayList<>();
     /** 分岐ツリーの武器ぜんぶ */
     public static final List<DeferredItem<? extends Item>> ALL = new ArrayList<>();
 
@@ -63,6 +66,9 @@ public final class EvoTable {
                 case AXE -> AXES.add(ModEntities.ITEMS.register(n.id(), () -> new EvoAxeItem(n)));
                 case SPEAR -> SPEARS.add(ModEntities.ITEMS.register(n.id(), () -> new EvoSpearItem(n)));
                 case DAGGER -> DAGGERS.add(ModEntities.ITEMS.register(n.id(), () -> new EvoDaggerItem(n)));
+                case GAUNTLET -> GAUNTLETS.add(ModEntities.ITEMS.register(n.id(), () -> new EvoGauntletItem(n)));
+                case WHIP -> WHIPS.add(ModEntities.ITEMS.register(n.id(), () -> new EvoWhipItem(n)));
+                case CARDS -> CARDS.add(ModEntities.ITEMS.register(n.id(), () -> new EvoCardsItem(n)));
             }
         }
         ALL.addAll(KATANAS);
@@ -72,6 +78,9 @@ public final class EvoTable {
         ALL.addAll(AXES);
         ALL.addAll(SPEARS);
         ALL.addAll(DAGGERS);
+        ALL.addAll(GAUNTLETS);
+        ALL.addAll(WHIPS);
+        ALL.addAll(CARDS);
     }
 
     /** 同じ武器・同じ段階の分岐ツリーの武器 */
