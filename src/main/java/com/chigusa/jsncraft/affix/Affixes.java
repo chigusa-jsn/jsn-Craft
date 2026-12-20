@@ -251,6 +251,9 @@ public final class Affixes {
 
     private static net.minecraft.world.item.Item resolve(RandomSource r, Gear g) {
         if (!(g.item() instanceof com.chigusa.jsncraft.weapon.evo.EvoKatanaItem k)) return g.item();
+        // ごくまれに、前の刀（同じ段階の好きな刀と交換できる「当たり」）
+        int oldIdx = switch (k.node().tier()) { case 2 -> 1; case 3 -> 2; case 4 -> 3; case 6 -> 4; case 7 -> 5; default -> -1; };
+        if (oldIdx > 0 && r.nextFloat() < 0.03F) return ModWeapons.KATANAS.get(oldIdx).get();
         List<net.minecraft.world.item.Item> same = new ArrayList<>();
         for (var d : com.chigusa.jsncraft.weapon.evo.EvoTable.KATANAS) if (d.get().node().tier() == k.node().tier()) same.add(d.get());
         return same.get(r.nextInt(same.size()));

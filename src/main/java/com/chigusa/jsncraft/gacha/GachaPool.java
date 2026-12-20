@@ -24,7 +24,7 @@ public final class GachaPool {
     public static final String[] SHORT = {"N", "R", "SR", "UR", "LR"};
     public static final int[] COLOR = {0xFFB0B0B0, 0xFF50A0F0, 0xFFC060F0, 0xFFF0B030, 0xFFFF5070};
 
-    record Entry(String kind, String id, int count, int weight) {}
+    record Entry(String kind, String id, int count, double weight) {}
 
     public double[] rates = {60, 28, 9, 2.5, 0.5};
     public int pity = 100, price = 10;
@@ -55,7 +55,7 @@ public final class GachaPool {
                     List<Entry> list = new ArrayList<>();
                     for (JsonElement ee : te.getAsJsonArray()) {
                         JsonObject e = ee.getAsJsonObject();
-                        int w = e.has("weight") ? e.get("weight").getAsInt() : 1;
+                        double w = e.has("weight") ? e.get("weight").getAsDouble() : 1;
                         if (e.has("item")) {
                             String id = e.get("item").getAsString();
                             ResourceLocation rl = ResourceLocation.tryParse(id);
@@ -98,9 +98,9 @@ public final class GachaPool {
         for (int t = rarity; t >= 0; t--) {
             List<Entry> list = tiers.get(t);
             if (list.isEmpty()) continue;
-            int sum = 0;
+            double sum = 0;
             for (Entry e : list) sum += e.weight();
-            int x = r.nextInt(Math.max(1, sum));
+            double x = r.nextDouble() * sum;
             for (Entry e : list) {
                 x -= e.weight();
                 if (x < 0) return make(e);

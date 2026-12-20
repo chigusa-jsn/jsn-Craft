@@ -367,6 +367,36 @@
         "item": "jsn_craft:opal",
         "count": 1,
         "weight": 1
+      },
+      {
+        "item": "jsn_craft:gear_shard",
+        "count": 3,
+        "weight": 1
+      },
+      {
+        "item": "minecraft:magma_cream",
+        "count": 3,
+        "weight": 1
+      },
+      {
+        "item": "minecraft:prismarine_crystals",
+        "count": 4,
+        "weight": 1
+      },
+      {
+        "item": "minecraft:phantom_membrane",
+        "count": 2,
+        "weight": 1
+      },
+      {
+        "item": "minecraft:crying_obsidian",
+        "count": 3,
+        "weight": 1
+      },
+      {
+        "item": "minecraft:snow_block",
+        "count": 8,
+        "weight": 1
       }
     ],
     [
@@ -454,6 +484,41 @@
         "item": "jsn_craft:job_template_2",
         "count": 1,
         "weight": 1
+      },
+      {
+        "item": "jsn_craft:gear_shard",
+        "count": 8,
+        "weight": 1
+      },
+      {
+        "item": "minecraft:breeze_rod",
+        "count": 2,
+        "weight": 1
+      },
+      {
+        "item": "minecraft:nautilus_shell",
+        "count": 2,
+        "weight": 1
+      },
+      {
+        "item": "minecraft:blaze_powder",
+        "count": 4,
+        "weight": 1
+      },
+      {
+        "item": "minecraft:echo_shard",
+        "count": 1,
+        "weight": 1
+      },
+      {
+        "item": "minecraft:lightning_rod",
+        "count": 2,
+        "weight": 1
+      },
+      {
+        "item": "minecraft:blue_ice",
+        "count": 3,
+        "weight": 1
       }
     ],
     [
@@ -511,6 +576,86 @@
         "item": "jsn_craft:oblivion_orb",
         "count": 1,
         "weight": 1
+      },
+      {
+        "item": "jsn_craft:gear_shard",
+        "count": 20,
+        "weight": 1
+      },
+      {
+        "item": "jsn_craft:fire_ward_stone",
+        "count": 2,
+        "weight": 1
+      },
+      {
+        "item": "jsn_craft:blast_ward_stone",
+        "count": 2,
+        "weight": 1
+      },
+      {
+        "item": "jsn_craft:moonlight_drop",
+        "count": 2,
+        "weight": 1
+      },
+      {
+        "item": "jsnboss:crimson_shard",
+        "count": 2,
+        "weight": 0.5
+      },
+      {
+        "item": "jsnboss:foxfire_shard",
+        "count": 2,
+        "weight": 0.5
+      },
+      {
+        "item": "jsnboss:boulder_shard",
+        "count": 2,
+        "weight": 0.5
+      },
+      {
+        "item": "jsnboss:abyss_shard",
+        "count": 2,
+        "weight": 0.5
+      },
+      {
+        "item": "jsnboss:tidal_shard",
+        "count": 2,
+        "weight": 0.5
+      },
+      {
+        "item": "jsnboss:frostbloom_shard",
+        "count": 2,
+        "weight": 0.5
+      },
+      {
+        "item": "jsnboss:nightwing_shard",
+        "count": 2,
+        "weight": 0.5
+      },
+      {
+        "item": "jsnboss:void_shard",
+        "count": 2,
+        "weight": 0.5
+      },
+      {
+        "item": "jsnboss:spore_shard",
+        "count": 2,
+        "weight": 0.5
+      },
+      {
+        "item": "jsnboss:venom_shard",
+        "count": 2,
+        "weight": 0.5
+      },
+      {
+        "item": "jsnboss:mecha_shard",
+        "count": 2,
+        "weight": 0.5
+      },
+      {
+        "item": "jsnboss:shadow_blade_shard",
+        "count": 2,
+        "weight": 0.5
       }
     ],
     [
@@ -553,6 +698,71 @@
         "item": "jsn_craft:elixir_recall",
         "count": 3,
         "weight": 1
+      },
+      {
+        "item": "jsn_craft:gear_shard",
+        "count": 50,
+        "weight": 1
+      },
+      {
+        "item": "jsnboss:crimson_core",
+        "count": 1,
+        "weight": 0.25
+      },
+      {
+        "item": "jsnboss:foxfire_core",
+        "count": 1,
+        "weight": 0.25
+      },
+      {
+        "item": "jsnboss:boulder_core",
+        "count": 1,
+        "weight": 0.25
+      },
+      {
+        "item": "jsnboss:abyss_core",
+        "count": 1,
+        "weight": 0.25
+      },
+      {
+        "item": "jsnboss:tidal_core",
+        "count": 1,
+        "weight": 0.25
+      },
+      {
+        "item": "jsnboss:frostbloom_core",
+        "count": 1,
+        "weight": 0.25
+      },
+      {
+        "item": "jsnboss:nightwing_core",
+        "count": 1,
+        "weight": 0.25
+      },
+      {
+        "item": "jsnboss:void_core",
+        "count": 1,
+        "weight": 0.25
+      },
+      {
+        "item": "jsnboss:spore_core",
+        "count": 1,
+        "weight": 0.25
+      },
+      {
+        "item": "jsnboss:venom_core",
+        "count": 1,
+        "weight": 0.25
+      },
+      {
+        "item": "jsnboss:mecha_core",
+        "count": 1,
+        "weight": 0.25
+      },
+      {
+        "item": "jsnboss:shadow_blade_core",
+        "count": 1,
+        "weight": 0.25
       }
     ]
   ]
