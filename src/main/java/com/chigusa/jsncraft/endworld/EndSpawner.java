@@ -44,7 +44,7 @@ public final class EndSpawner {
 
     private static boolean inBuilding(ServerLevel level, BlockPos pos) {
         return level.structureManager().getStructureWithPieceAt(pos,
-                h -> h.value() instanceof EndStructure es && (es.kind().equals("fort") || es.kind().equals("pagoda"))).isValid();
+                h -> h.value() instanceof EndStructure es && (es.kind.equals("fort") || es.kind.equals("pagoda"))).isValid();
     }
 
     private static boolean trySpawn(ServerLevel level, ServerPlayer p, RandomSource r, boolean inside) {
