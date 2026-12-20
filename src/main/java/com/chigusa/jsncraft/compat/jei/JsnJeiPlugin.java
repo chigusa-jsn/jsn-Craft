@@ -192,7 +192,8 @@ public class JsnJeiPlugin implements IModPlugin {
         List<ItemStack> hide = new ArrayList<>(), show = new ArrayList<>();
         for (var d : com.chigusa.jsncraft.weapon.evo.EvoTable.ALL) {
             Item it = d.get();
-            boolean k = known.contains(d.getId().getPath());
+            // 進化した武器は JEI の一覧には出さない（職業メニューの武器図鑑で見る）。はじめの武器だけ出す
+            boolean k = it instanceof com.chigusa.jsncraft.weapon.evo.EvoItem ei && ei.node().kind() == com.chigusa.jsncraft.weapon.evo.EvoTree.Kind.START;
             if (!k && hiddenEvo.add(it)) hide.add(new ItemStack(it));
             if (k && hiddenEvo.remove(it)) show.add(new ItemStack(it));
         }
