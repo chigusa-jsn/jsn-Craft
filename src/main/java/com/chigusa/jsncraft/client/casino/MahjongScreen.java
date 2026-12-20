@@ -12,7 +12,11 @@ import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
 
-/** 麻雀卓：自分はいつも下。手牌をクリックで捨てる。 */
+/**
+ * 麻雀卓：自分はいつも下。手牌をクリックで捨てる。
+ * 雀魂のように、まん中の箱のまわりに4人の河（6枚ずつ）を、それぞれの人の向きで並べる。
+ * 名前は、スキンの顔の下に。
+ */
 public class MahjongScreen extends MiniGameScreen {
     private static final int TW = 18, TH = 25, SW = 11, SH = 15;
     private CompoundTag st;
@@ -181,7 +185,7 @@ public class MahjongScreen extends MiniGameScreen {
     /** 自分の手牌の位置（i 番目、drawn は少しあける） */
     private int handX(int i, int n, boolean hasDrawn) {
         int total = n * TW + (hasDrawn ? TW + 6 : 0);
-        return left + (w - total) / 2 - 30 + i * TW + (hasDrawn && i == n ? 6 : 0);
+        return left + (w - total) / 2 + i * TW + (hasDrawn && i == n ? 6 : 0);
     }
 
     private int handY() {
@@ -231,23 +235,76 @@ public class MahjongScreen extends MiniGameScreen {
     }
 
     // ---------------- 本体 ----------------
-    /** 河（捨て牌）を描く。dir：0=下 1=右 2=上 3=左 */
+    /** まん中の箱の半分の大きさ */
+    private static final int BOX = 38;
+
+    /** 牌を、まん中を軸に回して描く（rot：0=そのまま 1=右の人 2=向かいの人 3=左の人）。x, y は回したあとの左上 */
+    private void tileRot(GuiGraphics g, int x, int y, int k, int tint, int rot) {
+        boolean side = rot % 2 == 1;
+        int fw = side ? SH : SW, fh = side ? SW : SH;
+        g.pose().pushPose();
+        g.pose().translate(x + fw / 2F, y + fh / 2F, 0);
+        g.pose().mulPose(com.mojang.math.Axis.ZP.rotationDegrees(-90 * rot));
+        g.pose().translate(-SW / 2F, -SH / 2F, 0);
+        tile(g, 0, 0, SW, SH, k, tint);
+        g.pose().popPose();
+    }
+
+    /** 河（捨て牌）を描く。dir：0=下（自分） 1=右 2=上 3=左。6枚ずつ、その人から見て左から右へ、手前から奥へ */
     private void river(GuiGraphics g, CompoundTag s, int dir, int cx, int cy, boolean lastIsHot) {
         int[] rv = s.getIntArray("river"), rf = s.getIntArray("rflags");
-        int cols = 6;
-        int bw = cols * SW, rows = Math.max(1, (rv.length + cols - 1) / cols);
-        int x0, y0;
-        switch (dir) {
-            case 0 -> { x0 = cx - bw / 2; y0 = cy + 34; }
-            case 2 -> { x0 = cx - bw / 2; y0 = cy - 34 - rows * SH; }
-            case 1 -> { x0 = cx + 50; y0 = cy - 30; }
-            default -> { x0 = cx - 50 - bw; y0 = cy - 30; }
-        }
+        int half = 3 * SW;
         for (int q = 0; q < rv.length; q++) {
-            int x = x0 + (q % cols) * SW, y = y0 + (q / cols) * SH;
+            int c = q % 6, row = q / 6;
+            int x, y;
+            switch (dir) {
+                case 0 -> { x = cx - half + c * SW; y = cy + BOX + 2 + row * SH; }
+                case 1 -> { x = cx + BOX + 2 + row * SH; y = cy + half - (c + 1) * SW; }
+                case 2 -> { x = cx + half - (c + 1) * SW; y = cy - BOX - 2 - (row + 1) * SH; }
+                default -> { x = cx - BOX - 2 - (row + 1) * SH; y = cy - half + c * SW; }
+            }
             int tint = (rf[q] & 2) != 0 ? 0xFFC8C0B0 : (rf[q] & 1) != 0 ? 0xFFF0D890 : 0;
             if (lastIsHot && q == rv.length - 1) tint = 0xFFFFE070;
-            tile(g, x, y, SW, SH, rv[q], tint);
+            tileRot(g, x, y, rv[q], tint, dir);
+        }
+    }
+
+    /** その人の顔（スキン）。CPU はかんたんな顔 */
+    private void face(GuiGraphics g, CompoundTag s, int x, int y, int size) {
+        g.fill(x - 1, y - 1, x + size + 1, y + size + 1, 0xFF101010);
+        var conn = net.minecraft.client.Minecraft.getInstance().getConnection();
+        var info = s.getBoolean("cpu") || conn == null ? null : conn.getPlayerInfo(s.getString("name"));
+        if (info != null) {
+            net.minecraft.client.gui.components.PlayerFaceRenderer.draw(g, info.getSkin(), x, y, size);
+            return;
+        }
+        g.fill(x, y, x + size, y + size, s.getBoolean("cpu") ? 0xFF5A6A80 : 0xFF6A5A4A);
+        int e = size / 4;
+        g.fill(x + e, y + e + 1, x + e * 2 - 1, y + e * 2, 0xFFE0F0FF);
+        g.fill(x + e * 2 + 1, y + e + 1, x + e * 3, y + e * 2, 0xFFE0F0FF);
+        g.fill(x + e, y + e * 3 - 1, x + e * 3, y + e * 3, 0xFF202020);
+    }
+
+    /** 1人ぶんの札：顔、その下に名前と点数 */
+    private void plate(GuiGraphics g, CompoundTag s, int i, int x, int y, boolean me, int turn, int dealer, int phase) {
+        int fw = 64;
+        boolean playing = phase != MahjongTableBlockEntity.WAITING;
+        if (i == turn && playing) g.fill(x - 2, y - 2, x + fw + 2, y + 52, ticks / 6 % 2 == 0 ? 0x80F0D040 : 0x40F0D040);
+        face(g, s, x + (fw - 24) / 2, y, 24);
+        if (i == dealer && playing) {
+            g.fill(x + fw - 14, y, x + fw, y + 11, 0xFFC03030);
+            g.drawString(font, "親", x + fw - 13, y + 2, 0xFFFFFF, false);
+        }
+        if (playing) {
+            g.fill(x, y, x + 12, y + 11, 0xFF203020);
+            g.drawString(font, MjRules.HONOR[s.getInt("wind") - 27], x + 2, y + 2, 0xFFFFFF, false);
+        }
+        String name = font.plainSubstrByWidth(s.getString("name"), fw + 20);
+        g.drawCenteredString(font, (me ? "§b" : "§f") + name, x + fw / 2, y + 27, 0xFFFFFF);
+        g.drawCenteredString(font, "§e" + s.getInt("points"), x + fw / 2, y + 37, 0xFFFFFF);
+        if (s.getBoolean("riichi")) {
+            g.fill(x + fw / 2 - 16, y + 48, x + fw / 2 + 16, y + 51, 0xFFF0F0F0);
+            g.fill(x + fw / 2 - 1, y + 48, x + fw / 2 + 1, y + 51, 0xFFC02020);
         }
     }
 
@@ -275,45 +332,43 @@ public class MahjongScreen extends MiniGameScreen {
             return;
         }
         int me = st.getInt("me"), phase = st.getInt("phase"), turn = st.getInt("turn"), dealer = st.getInt("dealer");
-        int cx = left + w / 2 - 30, cy = top + 104;
-        // まんなかの情報
-        g.fill(cx - 44, cy - 30, cx + 44, cy + 30, 0xFF0A3622);
-        g.renderOutline(cx - 44, cy - 30, 88, 60, 0xFFE6B836);
+        int cx = left + w / 2, cy = top + 110;
+        // まんなかの箱
+        g.fill(cx - BOX, cy - BOX, cx + BOX, cy + BOX, 0xFF0A3622);
+        g.renderOutline(cx - BOX, cy - BOX, BOX * 2, BOX * 2, 0xFFE6B836);
         if (phase != MahjongTableBlockEntity.WAITING) {
-            g.drawCenteredString(font, "§f東" + (Math.min(3, st.getInt("kyoku")) + 1) + "局 §7" + st.getInt("honba") + "本場", cx, cy - 26, 0xFFFFFF);
-            g.drawCenteredString(font, "§7のこり §f" + st.getInt("left"), cx, cy - 15, 0xFFFFFF);
+            g.drawCenteredString(font, "§f東" + (Math.min(3, st.getInt("kyoku")) + 1) + "局", cx, cy - 32, 0xFFFFFF);
+            g.drawCenteredString(font, "§7" + st.getInt("honba") + "本場 のこり§f" + st.getInt("left"), cx, cy - 21, 0xFFFFFF);
             int[] dora = st.getIntArray("dora");
-            g.drawString(font, "§7ドラ", cx - 40, cy + 2, 0xFFFFFF);
-            for (int q = 0; q < dora.length; q++) tile(g, cx - 18 + q * SW, cy - 1, SW, SH, dora[q], 0);
-            if (st.getInt("sticks") > 0) g.drawCenteredString(font, "§fリーチ棒 ×" + st.getInt("sticks"), cx, cy + 18, 0xFFFFFF);
+            g.drawCenteredString(font, "§7ドラ", cx, cy - 8, 0xFFFFFF);
+            int dx = cx - dora.length * SW / 2;
+            for (int q = 0; q < dora.length; q++) tile(g, dx + q * SW, cy + 3, SW, SH, dora[q], 0);
+            if (st.getInt("sticks") > 0) g.drawCenteredString(font, "§fリーチ棒×" + st.getInt("sticks"), cx, cy + 22, 0xFFFFFF);
         } else g.drawCenteredString(font, "§7座って「開始！」", cx, cy - 4, 0xFFFFFF);
         // 4人
         for (int i = 0; i < MahjongTableBlockEntity.SEATS; i++) {
             int dir = me >= 0 ? (i - me + 4) % 4 : i;
             CompoundTag s = seat(i);
+            int[] pp = platePos(dir, cx, cy);
             if (!s.contains("name")) {
-                int[] lp = labelPos(dir, cx, cy);
-                g.drawCenteredString(font, "§8空き席", lp[0], lp[1], 0xFFFFFF);
+                g.drawCenteredString(font, "§8空き席", pp[0] + 32, pp[1] + 20, 0xFFFFFF);
                 continue;
             }
             boolean hot = st.getInt("sub") == MahjongTableBlockEntity.CALLS && st.getInt("lastFrom") == i;
             river(g, s, dir, cx, cy, hot);
-            int[] lp = labelPos(dir, cx, cy);
-            String wind = phase == MahjongTableBlockEntity.WAITING ? "" : MjRules.HONOR[s.getInt("wind") - 27];
-            String name = (i == turn ? "§e▶" : "") + (i == dealer && phase != MahjongTableBlockEntity.WAITING ? "§c[親]" : "") + "§f" + wind + " "
-                    + (i == me ? "§b" : "§f") + s.getString("name");
-            String pts = "§e" + s.getInt("points") + (s.getBoolean("riichi") ? " §c§lリーチ" : "");
+            plate(g, s, i, pp[0], pp[1], i == me, turn, dealer, phase);
             int[] md = s.getIntArray("melds");
-            if (dir == 2) {
-                g.drawCenteredString(font, name + "  " + pts, lp[0], lp[1], 0xFFFFFF);
-                if (md.length > 0) melds(g, md, cx + 40, top + 24);
-            } else {
-                g.drawCenteredString(font, name, lp[0], lp[1], 0xFFFFFF);
-                g.drawCenteredString(font, pts, lp[0], lp[1] + 10, 0xFFFFFF);
-                if (dir == 1 && md.length > 0) melds(g, md, cx + 50, cy + 62);
-                if (dir == 3 && md.length > 0) melds(g, md, left + 14, cy + 62);
+            if (md.length > 0 && dir != 0) {
+                int mw = meldWidth(md);
+                switch (dir) {
+                    case 1 -> melds(g, md, left + w - 8 - mw, pp[1] - 20);
+                    case 2 -> melds(g, md, cx - 44 - mw, top + 10);
+                    default -> melds(g, md, left + 8, pp[1] - 20);
+                }
             }
         }
+        String chips = "チップ：§e" + CasinoUi.fmt(CasinoClient.chips);
+        g.drawString(font, chips, left + w - 8 - font.width(chips), top + 6, 0xFFFFFF);
         // 自分の手牌
         if (me >= 0 && phase != MahjongTableBlockEntity.WAITING) {
             CompoundTag s = seat(me);
@@ -338,31 +393,32 @@ public class MahjongScreen extends MiniGameScreen {
             if (md.length > 0) melds(g, md, handX(hand.length, hand.length, hasDrawn) + (hasDrawn ? TW + 8 : 6), handY() + TH - SH);
             if (myDiscardTurn()) {
                 int t = st.getInt("timer");
-                g.drawString(font, riichiMode ? "§eリーチする牌をえらんでね" : "§f捨てる牌をクリック §7(" + (t / 20) + "秒)", left + 104, handY() - 13, 0xFFFFFF);
-            } else if (st.contains("options")) g.drawString(font, "§e" + MjRules.name(st.getInt("lastDiscard")) + " が出た！ §7(" + st.getInt("timer") / 20 + "秒)", left + 104, handY() - 13, 0xFFFFFF);
+                String hint = riichiMode ? "§eリーチする牌をえらんでね" : "§f捨てる牌をクリック §7(" + (t / 20) + "秒)";
+                g.drawString(font, hint, left + w - 8 - font.width(hint), handY() - 13, 0xFFFFFF);
+            } else if (st.contains("options")) {
+                String hint = "§e" + MjRules.name(st.getInt("lastDiscard")) + " が出た！ §7(" + st.getInt("timer") / 20 + "秒)";
+                g.drawString(font, hint, left + w - 8 - font.width(hint), handY() - 13, 0xFFFFFF);
+            }
         }
-        // 右：流れ
-        ListTag log = st.getList("log", Tag.TAG_STRING);
-        int lx = left + w - 112, ly = top + 12;
-        g.fill(lx - 4, ly - 4, left + w - 8, ly + 8 * 10 + 2, 0x60000000);
-        for (int k = 0; k < log.size(); k++) {
-            String line = log.getString(k);
-            if (font.width(line) > 104) line = font.plainSubstrByWidth(line, 100) + "…";
-            g.drawString(font, "§7" + line, lx, ly + k * 10, 0xFFFFFF);
-        }
-        g.drawString(font, "チップ：§e" + CasinoUi.fmt(CasinoClient.chips), lx, ly + 86, 0xFFFFFF);
         // 結果
         if (st.contains("result") && (phase == MahjongTableBlockEntity.HAND_END || phase == MahjongTableBlockEntity.GAME_END)) result(g, st.getCompound("result"), me);
         super.render(g, mx, my, pt);
     }
 
-    private int[] labelPos(int dir, int cx, int cy) {
+    /** 札（顔と名前）の左上。自分は左下、ほかの人はそれぞれの河の外がわ */
+    private int[] platePos(int dir, int cx, int cy) {
         return switch (dir) {
-            case 0 -> new int[]{left + 52, top + h - 84};
-            case 1 -> new int[]{cx + 84, cy + 38};
-            case 2 -> new int[]{cx, top + 9};
-            default -> new int[]{cx - 84, cy + 38};
+            case 0 -> new int[]{left + 8, top + h - 112};
+            case 1 -> new int[]{left + w - 76, cy - 30};
+            case 2 -> new int[]{cx + 44, top + 8};
+            default -> new int[]{left + 12, cy - 30};
         };
+    }
+
+    private static int meldWidth(int[] md) {
+        int wsum = 0;
+        for (int q = 0; q + 1 < md.length; q += 2) wsum += (md[q] >= 2 ? 4 : 3) * SW + 3;
+        return wsum;
     }
 
     private void result(GuiGraphics g, CompoundTag r, int me) {
