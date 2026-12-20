@@ -118,6 +118,94 @@ public final class DexPages {
         if (tip != null) g.renderComponentTooltip(font, tip, mx, my);
     }
 
+    // ------------------------------------------------------------ 武器図鑑（分岐ツリーの武器。進化台で作ったものが登録される）
+
+    /** 武器ごとに行をかえて並べる。null は空きマス */
+    private static List<com.chigusa.jsncraft.weapon.evo.EvoTree.Node> weaponCells(int cols) {
+        List<com.chigusa.jsncraft.weapon.evo.EvoTree.Node> out = new ArrayList<>();
+        for (var w : com.chigusa.jsncraft.weapon.evo.EvoTree.W.values()) {
+            int n = 0;
+            for (var node : com.chigusa.jsncraft.weapon.evo.EvoTree.NODES.values()) {
+                if (node.w() != w) continue;
+                out.add(node);
+                n++;
+            }
+            while (n % cols != 0) { out.add(null); n++; }
+        }
+        return out;
+    }
+
+    public static int weaponRows(int cols) {
+        return weaponCells(cols).size() / Math.max(1, cols);
+    }
+
+    private static boolean known(com.chigusa.jsncraft.weapon.evo.EvoTree.Node n) {
+        return n.kind() == com.chigusa.jsncraft.weapon.evo.EvoTree.Kind.START
+                || com.chigusa.jsncraft.network.EvoKnownPayload.client.contains(n.id());
+    }
+
+    private static int elemColor(com.chigusa.jsncraft.magic.MageSpells.Elem e) {
+        return switch (e) {
+            case FIRE -> 0xFFE05030; case WATER -> 0xFF3080E0; case ICE -> 0xFF90D8F0; case WIND -> 0xFF40C090;
+            case THUNDER -> 0xFFE0C020; case EARTH -> 0xFFA07040; case LIGHT -> 0xFFF0E090; case DARK -> 0xFF8050C0; case STAR -> 0xFFE8C8FF;
+            default -> 0xFF707078;
+        };
+    }
+
+    public static void renderWeapons(GuiGraphics g, Font font, int mx, int my, int left, int top, int panelW, int panelH,
+                                     int cols, int visible, int scroll, int maxScroll) {
+        var all = com.chigusa.jsncraft.weapon.evo.EvoTree.NODES.values();
+        int total = 0, have = 0;
+        for (var n : all) {
+            if (n.kind() == com.chigusa.jsncraft.weapon.evo.EvoTree.Kind.START) continue;
+            total++;
+            if (known(n)) have++;
+        }
+        int pct = total == 0 ? 0 : have * 100 / total;
+        g.drawString(font, Component.literal("武器図鑑  " + have + " / " + total + "（" + pct + "%）").withStyle(ChatFormatting.GOLD), left + 10, top + 30, 0xFFFFFF);
+        g.drawString(font, "§8進化台で作ると登録される。1行目のはじめが元の武器", left + 140, top + 30, 0xFFFFFF, false);
+        List<com.chigusa.jsncraft.weapon.evo.EvoTree.Node> cells = weaponCells(cols);
+        int gx = left + (panelW - cols * CELL) / 2, gy = top + 44;
+        List<Component> tip = null;
+        for (int i = 0; i < cells.size(); i++) {
+            int row = i / cols - scroll;
+            if (row < 0 || row >= visible) continue;
+            var n = cells.get(i);
+            if (n == null) continue;
+            int cx = gx + (i % cols) * CELL, cy = gy + row * CELL;
+            boolean got = known(n);
+            boolean start = n.kind() == com.chigusa.jsncraft.weapon.evo.EvoTree.Kind.START;
+            g.fill(cx, cy, cx + CELL - 2, cy + CELL - 2, start ? 0xFFC8A050 : got ? elemColor(n.elem()) : 0xFF3A3A44);
+            g.fill(cx + 1, cy + 1, cx + CELL - 3, cy + CELL - 3, got ? 0xFF2A2420 : 0xFF151520);
+            ItemStack icon = new ItemStack(BuiltInRegistries.ITEM.get(com.chigusa.jsncraft.JsnCraft.id(n.id())));
+            if (got) g.renderItem(icon, cx + 1, cy + 1);
+            else g.drawCenteredString(font, "?", cx + (CELL - 2) / 2, cy + 5, 0x666677);
+            if (mx >= cx && mx < cx + CELL - 2 && my >= cy && my < cy + CELL - 2) {
+                tip = new ArrayList<>();
+                String kind = switch (n.kind()) {
+                    case MU -> "・無"; case KIWAMI -> "・極";
+                    case ELEM -> "・" + com.chigusa.jsncraft.combat.Affinity.name(n.elem());
+                    default -> "";
+                };
+                String place = n.w().label + "（" + n.tier() + "段目" + (n.style().isEmpty() ? "" : "・" + n.style()) + kind + "）";
+                if (got) {
+                    tip.add(Component.literal(n.name()).withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD));
+                    tip.add(Component.literal(place).withStyle(ChatFormatting.DARK_AQUA));
+                    tip.add(Component.literal(com.chigusa.jsncraft.weapon.evo.EvoItem.stats(n)).withStyle(ChatFormatting.BLUE));
+                    String eff = com.chigusa.jsncraft.weapon.evo.EvoEffects.describe(n);
+                    if (eff != null) tip.add(Component.literal(eff).withStyle(ChatFormatting.GOLD));
+                } else {
+                    tip.add(Component.literal("？？？").withStyle(ChatFormatting.DARK_GRAY));
+                    tip.add(Component.literal(place).withStyle(ChatFormatting.GRAY));
+                }
+                var parent = n.parent() == null ? null : com.chigusa.jsncraft.weapon.evo.EvoTree.NODES.get(n.parent());
+                if (parent != null) tip.add(Component.literal("進化の元：" + (known(parent) ? parent.name() : "？？？")).withStyle(ChatFormatting.GRAY));
+            }
+        }
+        if (maxScroll > 0) g.drawString(font, "↕ " + (scroll + 1) + "/" + (maxScroll + 1), left + panelW - 40, top + panelH - 12, 0x888899);
+        if (tip != null) g.renderComponentTooltip(font, tip, mx, my);
+    }
+
     private static String fmt(float v) {
         return Math.abs(v - Math.round(v)) < 0.01 ? String.valueOf(Math.round(v)) : String.format("%.1f", v);
     }

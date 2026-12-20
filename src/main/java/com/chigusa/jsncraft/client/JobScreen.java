@@ -114,6 +114,8 @@ public class JobScreen extends Screen {
                 .bounds(left + 70, dy, 56, 13).build());
         figDexBtn = addRenderableWidget(Button.builder(Component.literal("フィギュア"), b -> { dexMode = 3; dexScroll = 0; })
                 .bounds(left + 128, dy, 56, 13).build());
+        weaponDexBtn = addRenderableWidget(Button.builder(Component.literal("武器"), b -> { dexMode = 4; dexScroll = 0; })
+                .bounds(left + 186, dy, 32, 13).build());
 
         // 肩書の変更（ステータスタブ）
         titleBtn = addRenderableWidget(Button.builder(Component.literal("肩書を変更"), b -> titleMenu = !titleMenu)
@@ -177,7 +179,7 @@ public class JobScreen extends Screen {
         lastMouseX = mouseX;
         lastMouseY = mouseY;
         titleBtn.visible = tab == TAB_STATUS;
-        Button[] dexBtns = {fishDexBtn, dishDexBtn, monDexBtn, figDexBtn};
+        Button[] dexBtns = {fishDexBtn, dishDexBtn, monDexBtn, figDexBtn, weaponDexBtn};
         for (int i = 0; i < dexBtns.length; i++) {
             dexBtns[i].visible = tab == TAB_DEX;
             dexBtns[i].active = dexMode != i;
@@ -1148,9 +1150,9 @@ public class JobScreen extends Screen {
 
     private static final int DEX_CELL = 20;
     private int dexScroll;
-    /** 図鑑タブ：0 魚 / 1 料理 / 2 モンスター / 3 フィギュア */
+    /** 図鑑タブ：0 魚 / 1 料理 / 2 モンスター / 3 フィギュア / 4 武器 */
     private static int dexMode;
-    private Button fishDexBtn, dishDexBtn, monDexBtn, figDexBtn;
+    private Button fishDexBtn, dishDexBtn, monDexBtn, figDexBtn, weaponDexBtn;
 
     private int dexCols() {
         return Math.max(1, (panelW - 20) / DEX_CELL);
@@ -1161,6 +1163,7 @@ public class JobScreen extends Screen {
     }
 
     private int dexMaxScroll() {
+        if (dexMode == 4) return Math.max(0, DexPages.weaponRows(dexCols()) - dexVisibleRows());
         int size = switch (dexMode) {
             case 1 -> DishDexPayload.client.entries().size();
             case 2 -> com.chigusa.jsncraft.network.MonsterDexPayload.client.monsters().size();
@@ -1172,6 +1175,11 @@ public class JobScreen extends Screen {
     }
 
     private void renderDex(GuiGraphics g, int mouseX, int mouseY) {
+        if (dexMode == 4) {
+            DexPages.renderWeapons(g, font, mouseX, mouseY, left, top, panelW, panelH, dexCols(), dexVisibleRows(),
+                    dexScroll = Math.min(dexScroll, dexMaxScroll()), dexMaxScroll());
+            return;
+        }
         if (dexMode == 1) {
             renderDishDex(g, mouseX, mouseY);
             return;
