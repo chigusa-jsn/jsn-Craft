@@ -20,10 +20,10 @@
     },
     {
       "type": "deliver_item",
-      "target": "jsn_craft:iron_tower_shield",
+      "target": "#jsn_craft:tower_shields/tier_2",
       "count": 1,
       "label": {
-        "text": "鉄の大盾 を納品"
+        "text": "2段目の大盾（鉄壁・刃返し） を納品"
       }
     }
   ]

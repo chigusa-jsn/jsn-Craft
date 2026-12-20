@@ -52,6 +52,7 @@ public class SeaTridentItem extends TridentItem {
         lines.add(Component.literal("海神の三叉槍（" + spec.tier() + "段目）").withStyle(ChatFormatting.AQUA));
         lines.add(Component.literal("投げたときのダメージ ×" + spec.throwMult() + "、当たると敵を濡らす").withStyle(ChatFormatting.BLUE));
         lines.add(Component.literal("雨の中で当てると雷が落ちる").withStyle(ChatFormatting.BLUE));
-        if (spec.tier() < 4) lines.add(Component.literal("鍛冶台で鍛冶型を使うと次の段へ").withStyle(ChatFormatting.DARK_GRAY));
+        if (spec.tier() == 1) lines.add(Component.literal("進化台で次の三叉槍へ（魔紋と強化はそのまま）").withStyle(ChatFormatting.DARK_GRAY));
+        else lines.add(Component.literal("進化台で、新しい三叉槍（同じ段階）に無料で乗り換えできる").withStyle(ChatFormatting.DARK_GRAY));
     }
 }

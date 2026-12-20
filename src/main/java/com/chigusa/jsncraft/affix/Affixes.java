@@ -171,9 +171,15 @@ public final class Affixes {
         weapons(out, ModWeapons.JOB_AXES, ArmorStyle.AXEMAN);
         weapons(out, ModWeapons.JOB_SWORDS, ArmorStyle.SHIELD_KNIGHT);   // 騎士剣は盾騎士の武器
         weapons(out, ModWeapons.KATANAS, ArmorStyle.WARRIOR);
-        for (var k : com.chigusa.jsncraft.weapon.evo.EvoTable.KATANAS) {   // 分岐ツリーの刀（7段階 → 防具の6段階に合わせる）
-            int t = k.get().node().tier();
-            out.add(new Gear(k.get(), t <= 4 ? t : t - 1, ArmorStyle.WARRIOR, "W"));
+        for (var k : com.chigusa.jsncraft.weapon.evo.EvoTable.ALL) {   // 分岐ツリーの武器（7段階 → 防具の6段階に合わせる）
+            var n = ((com.chigusa.jsncraft.weapon.evo.EvoItem) k.get()).node();
+            int t = n.tier();
+            ArmorStyle st = switch (n.w()) {
+                case KATANA -> ArmorStyle.WARRIOR;
+                case SHIELD, SWORD -> ArmorStyle.SHIELD_KNIGHT;
+                case TRIDENT -> ArmorStyle.LANCER;
+            };
+            out.add(new Gear(k.get(), t <= 4 ? t : t - 1, st, "W"));
         }
         weapons(out, ModWeapons.JOB_BOWS, ArmorStyle.ARCHER);
         weapons(out, ModWeapons.TOWER_SHIELDS, ArmorStyle.SHIELD_KNIGHT);
@@ -235,27 +241,42 @@ public final class Affixes {
         return s;
     }
 
+    /** 分岐ツリーへ移った、前の武器の並び（先頭は今もツリーのはじまり） */
+    private static List<? extends DeferredItem<?>> oldList(com.chigusa.jsncraft.weapon.evo.EvoTree.W w) {
+        return switch (w) {
+            case KATANA -> ModWeapons.KATANAS;
+            case SHIELD -> ModWeapons.TOWER_SHIELDS;
+            case SWORD -> ModWeapons.JOB_SWORDS;
+            case TRIDENT -> ModWeapons.SEA_TRIDENTS;
+        };
+    }
+
     /**
-     * 拾える・鑑定で出る装備か。前の鉄の刀〜星銀の刀は出ない（刀は分岐ツリーへ）。
-     * 分岐ツリーの刀は本数が多いので、その段階の「代表の1本」だけを抽選に入れ、当たったら同じ段階の刀からランダムに選ぶ。
+     * 拾える・鑑定で出る装備か。前の鉄〜星銀の刀・大盾・騎士剣・三叉槍は出ない（分岐ツリーへ）。
+     * 分岐ツリーの武器は本数が多いので、その段階の「代表の1本」だけを抽選に入れ、当たったら同じ段階の武器からランダムに選ぶ。
      */
     private static boolean droppable(Gear g) {
-        if (g.item() instanceof com.chigusa.jsncraft.weapon.KatanaItem && !(g.item() instanceof com.chigusa.jsncraft.weapon.evo.EvoKatanaItem))
-            return ModWeapons.KATANAS.get(0).get() == g.item();   // 石刀だけ
-        if (g.item() instanceof com.chigusa.jsncraft.weapon.evo.EvoKatanaItem k) {
-            for (var d : com.chigusa.jsncraft.weapon.evo.EvoTable.KATANAS)
-                if (d.get().node().tier() == k.node().tier()) return d.get() == g.item();   // 段階ごとの先頭だけ
+        if (g.item() instanceof com.chigusa.jsncraft.weapon.evo.EvoItem k) {
+            var same = com.chigusa.jsncraft.weapon.evo.EvoTable.sameTier(k.node().w(), k.node().tier());
+            return !same.isEmpty() && same.get(0) == g.item();   // 段階ごとの先頭だけ
+        }
+        for (var w : com.chigusa.jsncraft.weapon.evo.EvoTree.W.values()) {
+            var list = oldList(w);
+            for (int i = 1; i < list.size(); i++) if (list.get(i).get() == g.item()) return false;
         }
         return true;
     }
 
     private static net.minecraft.world.item.Item resolve(RandomSource r, Gear g) {
-        if (!(g.item() instanceof com.chigusa.jsncraft.weapon.evo.EvoKatanaItem k)) return g.item();
-        // ごくまれに、前の刀（同じ段階の好きな刀と交換できる「当たり」）
-        int oldIdx = switch (k.node().tier()) { case 2 -> 1; case 3 -> 2; case 4 -> 3; case 6 -> 4; case 7 -> 5; default -> -1; };
-        if (oldIdx > 0 && r.nextFloat() < 0.03F) return ModWeapons.KATANAS.get(oldIdx).get();
-        List<net.minecraft.world.item.Item> same = new ArrayList<>();
-        for (var d : com.chigusa.jsncraft.weapon.evo.EvoTable.KATANAS) if (d.get().node().tier() == k.node().tier()) same.add(d.get());
+        if (!(g.item() instanceof com.chigusa.jsncraft.weapon.evo.EvoItem k)) return g.item();
+        var n = k.node();
+        // ごくまれに、前の武器（同じ段階の好きな武器と交換できる「当たり」）
+        var list = oldList(n.w());
+        for (int i = 1; i < list.size(); i++) {
+            var old = com.chigusa.jsncraft.weapon.evo.EvoTree.OLD.get(net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(list.get(i).get()).toString());
+            if (old != null && old.tier() == n.tier() && r.nextFloat() < 0.03F) return list.get(i).get();
+        }
+        List<net.minecraft.world.item.Item> same = com.chigusa.jsncraft.weapon.evo.EvoTable.sameTier(n.w(), n.tier());
         return same.get(r.nextInt(same.size()));
     }
 

@@ -37,18 +37,39 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * 進化台：武器を置いて、鉱石と素材で次の武器へ進化させる（今は刀の分岐ツリー）。
+ * 進化台：武器を置いて、鉱石と素材で次の武器へ進化させる（刀・大盾・騎士剣・三叉槍の分岐ツリー）。
  * まだ自分が作ったことのない武器の名前は「？？？」（ほかの人が作っても自分には見えない）。
  */
 public final class EvoTable {
 
     public static final List<DeferredItem<EvoKatanaItem>> KATANAS = new ArrayList<>();
+    public static final List<DeferredItem<EvoShieldItem>> SHIELDS = new ArrayList<>();
+    public static final List<DeferredItem<EvoSwordItem>> SWORDS = new ArrayList<>();
+    public static final List<DeferredItem<EvoTridentItem>> TRIDENTS = new ArrayList<>();
+    /** 分岐ツリーの武器ぜんぶ */
+    public static final List<DeferredItem<? extends Item>> ALL = new ArrayList<>();
 
     static {
         for (EvoTree.Node n : EvoTree.NODES.values()) {
-            if (n.kind() == EvoTree.Kind.START) continue;   // 石刀は今の石の刀
-            KATANAS.add(ModEntities.ITEMS.register(n.id(), () -> new EvoKatanaItem(n)));
+            if (n.kind() == EvoTree.Kind.START) continue;   // はじまりは今ある武器（石刀・木の大盾・石の騎士剣・海神の三叉槍）
+            switch (n.w()) {
+                case KATANA -> KATANAS.add(ModEntities.ITEMS.register(n.id(), () -> new EvoKatanaItem(n)));
+                case SHIELD -> SHIELDS.add(ModEntities.ITEMS.register(n.id(), () -> new EvoShieldItem(n)));
+                case SWORD -> SWORDS.add(ModEntities.ITEMS.register(n.id(), () -> new EvoSwordItem(n)));
+                case TRIDENT -> TRIDENTS.add(ModEntities.ITEMS.register(n.id(), () -> new EvoTridentItem(n)));
+            }
         }
+        ALL.addAll(KATANAS);
+        ALL.addAll(SHIELDS);
+        ALL.addAll(SWORDS);
+        ALL.addAll(TRIDENTS);
+    }
+
+    /** 同じ武器・同じ段階の分岐ツリーの武器 */
+    public static List<Item> sameTier(EvoTree.W w, int tier) {
+        List<Item> out = new ArrayList<>();
+        for (var d : ALL) if (d.get() instanceof EvoItem e && e.node().w() == w && e.node().tier() == tier) out.add(d.get());
+        return out;
     }
 
     public static final DeferredBlock<TableBlock> TABLE = ModCooking.BLOCKS.register("evolution_table",
@@ -150,7 +171,7 @@ public final class EvoTable {
         });
         p.sendSystemMessage(Component.literal(ch.migrate() ? "⚒ 乗り換え：" : "⚒ 進化：").withStyle(ChatFormatting.GOLD)
                 .append(Component.literal("「" + to.name() + "」").withStyle(ChatFormatting.YELLOW, ChatFormatting.BOLD))
-                .append(Component.literal(first ? "　（新しい刀を見つけた！）" : "").withStyle(ChatFormatting.AQUA)));
+                .append(Component.literal(first ? "　（新しい" + to.w().label + "を見つけた！）" : "").withStyle(ChatFormatting.AQUA)));
         menu.broadcastChanges();
         return true;
     }

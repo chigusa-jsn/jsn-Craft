@@ -215,11 +215,14 @@ public final class ModTabs {
                 out.accept(com.chigusa.jsncraft.weapon.evo.EvoTable.TABLE_ITEM.get());
                 all(out, com.chigusa.jsncraft.weapon.evo.EvoTable.KATANAS);
                 all(out, com.chigusa.jsncraft.weapon.ModWeapons.JOB_SWORDS);
+                all(out, com.chigusa.jsncraft.weapon.evo.EvoTable.SWORDS);
                 all(out, com.chigusa.jsncraft.weapon.ModWeapons.TOWER_SHIELDS);
+                all(out, com.chigusa.jsncraft.weapon.evo.EvoTable.SHIELDS);
                 all(out, com.chigusa.jsncraft.weapon.ModWeapons.JOB_AXES);
                 all(out, com.chigusa.jsncraft.weapon.ModWeapons.JOB_BOWS);
                 all(out, com.chigusa.jsncraft.weapon.ModWeapons.SPEARS);
                 all(out, com.chigusa.jsncraft.weapon.ModWeapons.SEA_TRIDENTS);
+                all(out, com.chigusa.jsncraft.weapon.evo.EvoTable.TRIDENTS);
                 all(out, com.chigusa.jsncraft.weapon.ModWeapons.GAUNTLETS);
                 all(out, com.chigusa.jsncraft.weapon.ModWeapons.DAGGERS);
                 all(out, com.chigusa.jsncraft.weapon.ModWeapons.WHIPS);

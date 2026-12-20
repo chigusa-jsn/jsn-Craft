@@ -14,13 +14,20 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * 刀の分岐ツリー（7段階・最終12本）。
+ * 武器の分岐ツリー。刀・大盾・騎士剣は7段階・最終12本、三叉槍は3段目からの短いツリー（最終5本）。
  * 1 石刀 → 2 野太刀（剛）／小太刀（迅）→ 3 属性か無 → 4 … → 5 エンドで目覚める・極める → 6 → 7。
  * 進化に要るもの：ひとつ前の刀 ＋ その段階の鉱石 ＋ 属性の素材（無はいらない）。
  */
 public final class EvoTree {
 
     public enum Kind { START, BASE, ELEM, MU, KIWAMI }
+
+    /** 武器の種類。start はツリーのはじまり（今ある武器） */
+    public enum W {
+        KATANA("刀", "stone_katana"), SHIELD("大盾", "wood_tower_shield"), SWORD("騎士剣", "stone_job_sword"), TRIDENT("三叉槍", "sea_trident");
+        public final String label, start;
+        W(String label, String start) { this.label = label; this.start = start; }
+    }
 
     public record Need(String item, int count) {
         public Item resolve() {
@@ -29,7 +36,7 @@ public final class EvoTree {
         }
     }
 
-    public record Node(String id, String name, int tier, String parent, Elem elem, boolean gou, Kind kind, List<Need> needs) {
+    public record Node(W w, String id, String name, int tier, String parent, Elem elem, boolean gou, Kind kind, List<Need> needs) {
         public int damage() {
             int d = new int[]{0, 5, 6, 7, 8, 9, 10, 11}[tier];
             if (gou) d += 1;
@@ -47,7 +54,7 @@ public final class EvoTree {
         /** 会心の出やすさ（迅と極） */
         public double crit() {
             double c = 0;
-            if (tier >= 2 && !gou) c += 0.04 + 0.01 * tier;
+            if (kind != Kind.START && !gou) c += 0.04 + 0.01 * tier;
             if (kind == Kind.KIWAMI) c += 0.06;
             return c;
         }
@@ -65,7 +72,9 @@ public final class EvoTree {
         }
 
         public String style() {
-            return tier < 2 ? "" : gou ? "剛" : "迅";
+            if (kind == Kind.START) return "";
+            if (w == W.SHIELD) return gou ? "堅" : "反";
+            return gou ? "剛" : "迅";
         }
     }
 
@@ -85,12 +94,14 @@ public final class EvoTree {
     public static final Map<String, Node> NODES = new LinkedHashMap<>();
     public static final String START = "stone_katana";
 
+    private static W cur = W.KATANA;
+
     private static void n(String id, String name, int tier, String parent, Elem e, boolean gou, Kind k, Need... extra) {
         List<Need> needs = new ArrayList<>();
         Need o = ore(tier);
         if (o != null) needs.add(o);
         needs.addAll(List.of(extra));
-        NODES.put(id, new Node(id, name, tier, parent, e, gou, k, needs));
+        NODES.put(id, new Node(cur, id, name, tier, parent, e, gou, k, needs));
     }
 
     private static Need m(String item, int count) {
@@ -98,7 +109,7 @@ public final class EvoTree {
     }
 
     static {
-        NODES.put(START, new Node(START, "石刀", 1, null, Elem.NONE, true, Kind.START, List.of()));
+        NODES.put(START, new Node(W.KATANA, START, "石刀", 1, null, Elem.NONE, true, Kind.START, List.of()));
         n("katana_g2", "野太刀", 2, "stone_katana", Elem.NONE, true, Kind.BASE, m("iron_block", 1));
         n("katana_j2", "小太刀", 2, "stone_katana", Elem.NONE, false, Kind.BASE, m("feather", 5));
 
@@ -157,10 +168,94 @@ public final class EvoTree {
         n("katana_j7_kiwami", "明鏡止水", 7, "katana_j6_kiwami", Elem.NONE, false, Kind.KIWAMI, m("jsnboss:shadow_blade_core", 1), m("jsnboss:shadow_blade_shard", 5), m("jsnboss:fallen_shard", 3));
     }
 
-    /** 前の刀（鉄の刀〜星銀の刀）の、新しいツリーでの段階。乗り換えは無料 */
-    private static final Map<String, Integer> OLD = Map.of(
-            "jsn_craft:iron_katana", 2, "jsn_craft:diamond_katana", 3, "jsn_craft:netherite_katana", 4,
-            "jsn_craft:moon_silver_katana", 6, "jsn_craft:star_silver_katana", 7);
+    // ---------------- 大盾・騎士剣：刀と同じ形のツリー ----------------
+
+    /** 刀のツリーの並び（katana_ を取ったもの）の順の名前 */
+    private static final String[] SUFFIX = {
+            "g2", "j2", "g3_fire", "g3_mu", "j3_water", "j3_mu", "g4_fire", "g4_earth", "g4_mu", "j4_water", "j4_wind", "j4_mu",
+            "g5_fire", "g5_light", "g5_earth", "g5_dark", "g5_mu", "g5_kiwami", "j5_water", "j5_ice", "j5_wind", "j5_thunder", "j5_mu", "j5_kiwami",
+            "g6_fire", "g6_light", "g6_earth", "g6_dark", "g6_mu", "g6_kiwami", "j6_water", "j6_ice", "j6_wind", "j6_thunder", "j6_mu", "j6_kiwami",
+            "g7_fire", "g7_light", "g7_earth", "g7_dark", "g7_mu", "g7_kiwami", "j7_water", "j7_ice", "j7_wind", "j7_thunder", "j7_mu", "j7_kiwami"};
+
+    private static final String[] SHIELD_NAMES = {
+            "鉄壁", "刃返し", "炎陣", "岩城", "水鏡盾", "迎撃", "紅蓮壁", "不動", "鋼城", "渦潮", "旋風盾", "返し刃",
+            "火焔城", "陽光盾", "金剛壁", "黒曜壁", "古城壁", "鬼瓦", "激流", "氷壁", "風車", "雷鼓", "円盾", "反天",
+            "炎帝の盾", "日輪", "山岳", "冥府門", "鉄の門", "金城鉄壁", "海門", "霜華盾", "嵐壁", "鳴雷盾", "鏡面", "逆鱗",
+            "迦楼羅", "八咫鏡", "須弥山", "常闇", "天守", "難攻不落", "綿津見", "氷輪", "風神", "雷神", "八方睨み", "天邪鬼"};
+
+    private static final String[] SWORD_NAMES = {
+            "両手剣", "細剣", "焔剣", "鋼剣", "水剣", "銀剣", "紅炎剣", "地竜剣", "重鋼剣", "流水剣", "風刃剣", "白銀剣",
+            "炎帝剣", "光輝剣", "大地剣", "魔剣", "古剣", "覇剣", "激流剣", "氷剣", "疾風剣", "雷光剣", "名もなき剣", "閃剣",
+            "灼熱剣", "聖剣", "巌剣", "冥剣", "勇者の剣", "王者の剣", "海王剣", "氷華剣", "天空剣", "轟雷剣", "騎士王の剣", "天剣",
+            "レーヴァテイン", "エクスカリバー", "グラム", "ダインスレイフ", "デュランダル", "アロンダイト",
+            "フラガラッハ", "アイスブランド", "ティルフィング", "カラドボルグ", "ジョワユーズ", "クラウ・ソラス"};
+
+    /** 刀のツリーを写して、ほかの武器のツリーを作る。swap は素材を差しかえるところ（suffix → 素材） */
+    private static void copyTree(W w, String prefix, String startName, String[] names, Map<String, List<Need>> swap) {
+        NODES.put(w.start, new Node(w, w.start, startName, 1, null, Elem.NONE, true, Kind.START, List.of()));
+        for (int i = 0; i < SUFFIX.length; i++) {
+            Node k = NODES.get("katana_" + SUFFIX[i]);
+            String parent = k.parent().equals(START) ? w.start : prefix + k.parent().substring(7);
+            List<Need> needs = k.needs();
+            List<Need> s = swap.get(SUFFIX[i]);
+            if (s != null) {
+                needs = new ArrayList<>();
+                needs.add(ore(k.tier()));
+                needs.addAll(s);
+            }
+            NODES.put(prefix + SUFFIX[i], new Node(w, prefix + SUFFIX[i], names[i], k.tier(), parent, k.elem(), k.gou(), k.kind(), needs));
+        }
+    }
+
+    static {
+        copyTree(W.SHIELD, "tshield_", "木の大盾", SHIELD_NAMES, Map.of(
+                "j2", List.of(m("copper_ingot", 8)),
+                "g3_mu", List.of(m("stone_bricks", 16)),
+                "j3_mu", List.of(m("arrow", 16)),
+                "j4_mu", List.of(m("cactus", 8))));
+        copyTree(W.SWORD, "ksword_", "石の騎士剣", SWORD_NAMES, Map.of(
+                "j2", List.of(m("gold_ingot", 5)),
+                "j3_mu", List.of(m("quartz", 8))));
+
+        // ---------------- 三叉槍：海神の三叉槍（3段目）から ----------------
+        cur = W.TRIDENT;
+        NODES.put(W.TRIDENT.start, new Node(W.TRIDENT, W.TRIDENT.start, "海神の三叉槍", 3, null, Elem.WATER, true, Kind.START, List.of()));
+        n("trident_g4", "怒涛", 4, "sea_trident", Elem.WATER, true, Kind.BASE, m("prismarine_crystals", 8), m("heart_of_the_sea", 1));
+        n("trident_j4", "潮騒", 4, "sea_trident", Elem.WATER, false, Kind.BASE, m("prismarine_shard", 8), m("nautilus_shell", 2));
+        n("trident_g5_water", "大渦", 5, "trident_g4", Elem.WATER, true, Kind.ELEM, m("nautilus_shell", 3), m("jsnboss:tidal_shard", 3));
+        n("trident_g5_thunder", "雷鳴槍", 5, "trident_g4", Elem.THUNDER, true, Kind.ELEM, m("lightning_rod", 3), m("jsnboss:void_shard", 3));
+        n("trident_j5_ice", "氷河", 5, "trident_j4", Elem.ICE, false, Kind.ELEM, m("snow_block", 5), m("jsnboss:frostbloom_shard", 3));
+        n("trident_j5_mu", "凪", 5, "trident_j4", Elem.NONE, false, Kind.MU, m("jsnboss:venom_shard", 3));
+        n("trident_g6_water", "海嘯", 6, "trident_g5_water", Elem.WATER, true, Kind.ELEM, m("heart_of_the_sea", 1), m("nautilus_shell", 3), m("jsnboss:tidal_shard", 5));
+        n("trident_g6_thunder", "天雷", 6, "trident_g5_thunder", Elem.THUNDER, true, Kind.ELEM, m("lightning_rod", 5), m("copper_block", 3), m("jsnboss:void_shard", 5));
+        n("trident_j6_ice", "流氷", 6, "trident_j5_ice", Elem.ICE, false, Kind.ELEM, m("blue_ice", 3), m("snow_block", 5), m("jsnboss:frostbloom_shard", 5));
+        n("trident_j6_mu", "満潮", 6, "trident_j5_mu", Elem.NONE, false, Kind.MU, m("jsnboss:venom_shard", 5), m("prismarine_crystals", 8));
+        n("trident_j6_kiwami", "海皇", 6, "trident_j5_mu", Elem.NONE, false, Kind.KIWAMI, m("jsnboss:shadow_blade_shard", 5), m("heart_of_the_sea", 1), m("ender_pearl", 5));
+        n("trident_g7_water", "ネプチューン", 7, "trident_g6_water", Elem.WATER, true, Kind.ELEM, m("jsnboss:tidal_core", 1), m("heart_of_the_sea", 1), m("jsnboss:tidal_shard", 5));
+        n("trident_g7_thunder", "ケラウノス", 7, "trident_g6_thunder", Elem.THUNDER, true, Kind.ELEM, m("jsnboss:void_core", 1), m("lightning_rod", 5), m("jsnboss:void_shard", 5));
+        n("trident_j7_ice", "ニヴルヘイム", 7, "trident_j6_ice", Elem.ICE, false, Kind.ELEM, m("jsnboss:frostbloom_core", 1), m("blue_ice", 5), m("jsnboss:frostbloom_shard", 5));
+        n("trident_j7_mu", "大海原", 7, "trident_j6_mu", Elem.NONE, false, Kind.MU, m("jsnboss:venom_core", 1), m("jsnboss:venom_shard", 5));
+        n("trident_j7_kiwami", "リヴァイアサン", 7, "trident_j6_kiwami", Elem.NONE, false, Kind.KIWAMI, m("jsnboss:shadow_blade_core", 1), m("jsnboss:shadow_blade_shard", 5), m("jsnboss:fallen_shard", 3));
+        cur = W.KATANA;
+    }
+
+    /** 前の武器（鉄〜星銀）の、新しいツリーでの段階。乗り換えは無料 */
+    public record Old(W w, int tier) {}
+
+    public static final Map<String, Old> OLD = new java.util.HashMap<>();
+
+    static {
+        String[] mats = {"iron", "diamond", "netherite", "moon_silver", "star_silver"};
+        int[] tiers = {2, 3, 4, 6, 7};
+        for (int i = 0; i < mats.length; i++) {
+            OLD.put("jsn_craft:" + mats[i] + "_katana", new Old(W.KATANA, tiers[i]));
+            OLD.put("jsn_craft:" + mats[i] + "_tower_shield", new Old(W.SHIELD, tiers[i]));
+            OLD.put("jsn_craft:" + mats[i] + "_job_sword", new Old(W.SWORD, tiers[i]));
+        }
+        OLD.put("jsn_craft:netherite_sea_trident", new Old(W.TRIDENT, 4));
+        OLD.put("jsn_craft:moon_silver_sea_trident", new Old(W.TRIDENT, 6));
+        OLD.put("jsn_craft:star_silver_sea_trident", new Old(W.TRIDENT, 7));
+    }
 
     /** 進化台に置いた刀から選べる先。migrate=true なら前の刀からの乗り換え（無料） */
     public record Choices(List<Node> list, boolean migrate) {}
@@ -168,10 +263,10 @@ public final class EvoTree {
     public static Choices choices(ItemStack stack) {
         if (stack.isEmpty()) return new Choices(List.of(), false);
         String key = BuiltInRegistries.ITEM.getKey(stack.getItem()).toString();
-        Integer oldTier = OLD.get(key);
-        if (oldTier != null) {
+        Old old = OLD.get(key);
+        if (old != null) {
             List<Node> out = new ArrayList<>();
-            for (Node n : NODES.values()) if (n.tier() == oldTier) out.add(n);
+            for (Node n : NODES.values()) if (n.w() == old.w() && n.tier() == old.tier() && n.kind() != Kind.START) out.add(n);
             return new Choices(out, true);
         }
         String id = key.startsWith("jsn_craft:") ? key.substring(10) : null;

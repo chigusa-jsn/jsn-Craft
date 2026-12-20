@@ -50,28 +50,61 @@ public final class EvoEffects {
         };
     }
 
-    private static EvoTree.Node held(ServerPlayer p) {
-        return p.getMainHandItem().getItem() instanceof EvoKatanaItem k ? k.node() : null;
+    /** 当てた武器：手に持った武器か、投げた三叉槍（大盾は防いだときだけなので、ここでは使わない） */
+    private static EvoTree.Node weapon(net.minecraft.world.damagesource.DamageSource src) {
+        if (src.getDirectEntity() instanceof ServerPlayer p)
+            return p.getMainHandItem().getItem() instanceof EvoItem k && !(k instanceof EvoShieldItem) ? k.node() : null;
+        if (src.getDirectEntity() instanceof net.minecraft.world.entity.projectile.ThrownTrident tr && tr.getOwner() instanceof ServerPlayer)
+            return tr.getPickupItemStackOrigin().getItem() instanceof EvoItem k ? k.node() : null;
+        return null;
     }
 
     /** 当たる前：光のアンデッド特効 */
     @SubscribeEvent
     public static void onIncoming(LivingIncomingDamageEvent e) {
-        if (BUSY.get() || !(e.getSource().getDirectEntity() instanceof ServerPlayer p)) return;
-        EvoTree.Node n = held(p);
-        if (n == null || n.elem() != MageSpells.Elem.LIGHT) return;
+        if (BUSY.get() || !(e.getSource().getEntity() instanceof ServerPlayer)) return;
+        EvoTree.Node n = weapon(e.getSource());
+        if (n == null || n.elem() != MageSpells.Elem.LIGHT || n.kind() == EvoTree.Kind.START) return;
         if (e.getEntity().getType().is(EntityTypeTags.UNDEAD)) e.setAmount(e.getAmount() * 1.25F);
     }
 
     /** 当たったあと：属性の効果 */
     @SubscribeEvent
     public static void onHit(LivingDamageEvent.Post e) {
-        if (BUSY.get() || !(e.getSource().getDirectEntity() instanceof ServerPlayer p)) return;
-        LivingEntity t = e.getEntity();
+        if (BUSY.get() || !(e.getSource().getEntity() instanceof ServerPlayer p)) return;
+        EvoTree.Node n = weapon(e.getSource());
+        if (n == null || n.kind() == EvoTree.Kind.START) return;
+        apply(p, e.getEntity(), n, e.getNewDamage());
+    }
+
+    /** 大盾で防いだとき：相手に属性の効果、反の盾はダメージを返す */
+    @SubscribeEvent
+    public static void onBlock(net.neoforged.neoforge.event.entity.living.LivingShieldBlockEvent e) {
+        if (BUSY.get() || !(e.getEntity() instanceof ServerPlayer p) || !e.getBlocked()) return;
+        if (!(p.getUseItem().getItem() instanceof EvoShieldItem sh)) return;
+        if (!(e.getDamageSource().getEntity() instanceof LivingEntity attacker) || attacker == p || !SkillEffects.isEnemy(p, attacker)) return;
+        if (e.getDamageSource().is(net.minecraft.world.damagesource.DamageTypes.THORNS)) return;
+        EvoTree.Node n = sh.node();
+        float blocked = e.getBlockedDamage();
+        if (blocked <= 0) return;
+        double r = EvoShieldItem.reflect(n);
+        BUSY.set(true);
+        try {
+            if (r > 0) {
+                SkillEffects.hit(p, attacker, blocked * (float) r);
+                if (p.level() instanceof ServerLevel level)
+                    level.sendParticles(ParticleTypes.CRIT, attacker.getX(), attacker.getY() + attacker.getBbHeight() / 2, attacker.getZ(), 8, 0.3, 0.3, 0.3, 0.2);
+            }
+        } finally {
+            BUSY.set(false);
+        }
+        apply(p, attacker, n, blocked * 0.6F);
+    }
+
+    /** 属性の効果（dmg は「当てたダメージ」。吸収・かまいたち・落雷の強さに使う） */
+    private static void apply(ServerPlayer p, LivingEntity t, EvoTree.Node n, float dmg) {
         if (t == p || !(t.level() instanceof ServerLevel level)) return;
-        EvoTree.Node n = held(p);
-        if (n == null || n.elem() == MageSpells.Elem.NONE || !SkillEffects.isEnemy(p, t)) return;
-        float dmg = e.getNewDamage();
+        if (n.elem() == MageSpells.Elem.NONE || !SkillEffects.isEnemy(p, t)) return;
         double c = chance(n);
         boolean proc = p.getRandom().nextDouble() < c;
         BUSY.set(true);

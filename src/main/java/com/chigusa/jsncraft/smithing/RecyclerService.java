@@ -64,7 +64,7 @@ public final class RecyclerService {
         if (got != null) return got;
         CACHE.put(item, Map.of());   // 輪になったレシピで止まらないように
         Map<Item, Double> out = find(level, rm, item);
-        if (item instanceof com.chigusa.jsncraft.weapon.evo.EvoKatanaItem evo) {   // 分岐ツリーの刀：その段の鉱石と素材
+        if (item instanceof com.chigusa.jsncraft.weapon.evo.EvoItem evo) {   // 分岐ツリーの武器：その段の鉱石と素材
             Map<Item, Double> m = new java.util.LinkedHashMap<>();
             for (var nd : evo.node().needs()) {
                 Item it = nd.resolve();

@@ -188,7 +188,7 @@ public class EvoTableScreen extends AbstractContainerScreen<EvoTableMenu> {
         g.drawString(font, "§7鉱石と素材（どの欄でもOK）", 12, 81, 0xFFFFFF, false);
         List<EvoTree.Node> list = choices.list();
         if (list.isEmpty()) {
-            String s = menu.weapon().isEmpty() ? "§7左上に刀を置いてね" : "§7この武器はここでは進化できない";
+            String s = menu.weapon().isEmpty() ? "§7左上に武器を置いてね（刀・大盾・騎士剣・三叉槍）" : "§7この武器はここでは進化できない";
             g.drawString(font, s, LX + 4, LY + 6, 0xFFFFFF, false);
         }
         for (int r = 0; r < ROWS; r++) {
@@ -222,12 +222,12 @@ public class EvoTableScreen extends AbstractContainerScreen<EvoTableMenu> {
                 lines.add(Component.literal(vis ? n.name() : "？？？"));
                 lines.add(Component.literal("§7" + n.tier() + "段目・" + tag(n)));
                 if (vis) {
-                    lines.add(Component.literal("§9攻撃力 " + n.damage() + "・攻撃速度 " + String.format("%.2f", n.speed())));
+                    lines.add(Component.literal("§9" + com.chigusa.jsncraft.weapon.evo.EvoItem.stats(n)));
                     if (n.crit() > 0) lines.add(Component.literal("§9会心率 +" + Math.round(n.crit() * 100) + "%"));
                     String eff = EvoEffects.describe(n);
-                    if (eff != null) lines.add(Component.literal("§6" + eff));
+                    if (eff != null) lines.add(Component.literal("§6" + (n.w() == EvoTree.W.SHIELD ? "防いだとき→" : "") + eff));
                 } else {
-                    lines.add(Component.literal("§8まだ作ったことがない刀"));
+                    lines.add(Component.literal("§8まだ作ったことがない" + n.w().label));
                     lines.add(Component.literal("§8素材をそろえて置くと、名前が見える"));
                 }
                 if (!choices.migrate()) for (EvoTree.Need nd : n.needs()) {

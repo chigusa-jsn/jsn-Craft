@@ -4,6 +4,22 @@
     "jsn_craft:sea_trident",
     "jsn_craft:netherite_sea_trident",
     "jsn_craft:moon_silver_sea_trident",
-    "jsn_craft:star_silver_sea_trident"
+    "jsn_craft:star_silver_sea_trident",
+    "jsn_craft:trident_g4",
+    "jsn_craft:trident_j4",
+    "jsn_craft:trident_g5_water",
+    "jsn_craft:trident_g5_thunder",
+    "jsn_craft:trident_j5_ice",
+    "jsn_craft:trident_j5_mu",
+    "jsn_craft:trident_g6_water",
+    "jsn_craft:trident_g6_thunder",
+    "jsn_craft:trident_j6_ice",
+    "jsn_craft:trident_j6_mu",
+    "jsn_craft:trident_j6_kiwami",
+    "jsn_craft:trident_g7_water",
+    "jsn_craft:trident_g7_thunder",
+    "jsn_craft:trident_j7_ice",
+    "jsn_craft:trident_j7_mu",
+    "jsn_craft:trident_j7_kiwami"
   ]
 }

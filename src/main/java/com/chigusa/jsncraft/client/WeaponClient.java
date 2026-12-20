@@ -25,6 +25,10 @@ public final class WeaponClient {
                 ItemProperties.register(bow.get(), ResourceLocation.withDefaultNamespace("pulling"), (stack, level, entity, seed) ->
                         entity != null && entity.isUsingItem() && entity.getUseItem() == stack ? 1.0F : 0.0F);
             }
+            for (var shield : com.chigusa.jsncraft.weapon.evo.EvoTable.SHIELDS) {
+                ItemProperties.register(shield.get(), ResourceLocation.withDefaultNamespace("blocking"), (stack, level, entity, seed) ->
+                        entity != null && entity.isUsingItem() && entity.getUseItem() == stack ? 1.0F : 0.0F);
+            }
             for (var shield : ModWeapons.TOWER_SHIELDS) {
                 ItemProperties.register(shield.get(), ResourceLocation.withDefaultNamespace("blocking"), (stack, level, entity, seed) ->
                         entity != null && entity.isUsingItem() && entity.getUseItem() == stack ? 1.0F : 0.0F);
@@ -44,6 +48,7 @@ public final class WeaponClient {
             }
         };
         event.registerItem(ext, ModWeapons.TOWER_SHIELDS.stream().map(h -> (net.minecraft.world.item.Item) h.get()).toArray(net.minecraft.world.item.Item[]::new));
+        event.registerItem(ext, com.chigusa.jsncraft.weapon.evo.EvoTable.SHIELDS.stream().map(h -> (net.minecraft.world.item.Item) h.get()).toArray(net.minecraft.world.item.Item[]::new));
     }
 
     private WeaponClient() {}
