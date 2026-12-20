@@ -2037,5 +2037,8 @@
   "item.jsn_craft.gambler_7_chest": "Star Silver Gambler Tailcoat",
   "item.jsn_craft.gambler_7_legs": "Star Silver Gambler Slacks",
   "item.jsn_craft.gambler_7_feet": "Star Silver Gambler Shoes",
-  "item.jsn_craft.utsuro_silver_template": "Utsuro Silver Smithing Template"
+  "item.jsn_craft.utsuro_silver_template": "Utsuro Silver Smithing Template",
+  "item.jsn_craft.casino_chip_10000": "Casino Chip (10000)",
+  "item.jsn_craft.casino_chip_100000": "Casino Chip (100000)",
+  "block.jsn_craft.chohan_table": "Cho-Han Table"
 }

@@ -16,6 +16,8 @@ import net.neoforged.neoforge.network.PacketDistributor;
 /** チンチロ対戦の卓：まんなかにどんぶり、下に4つの席、右に流れ */
 public class ChinchiroTableScreen extends Screen {
     private static final int W = 340, H = 236;
+    /** えらんでいるかけ金（BETS の番号） */
+    private static int betIdx = 2;
     private static final String[] PHASE = {"待ち", "子がかける時間", "親がふる", "子がふる", "精算"};
     private final BlockPos pos;
     private ChinchiroPayloads.State st;
@@ -88,12 +90,14 @@ public class ChinchiroTableScreen extends Screen {
                 addRenderableWidget(Button.builder(Component.literal("CPUを入れる"), b -> act(6, 0)).bounds(x + 94, y, 76, 20).build());
                 addRenderableWidget(Button.builder(Component.literal("CPUを帰す"), b -> act(7, 0)).bounds(x + 174, y, 70, 20).build());
             }
-            if (canBet) {
-                int bx = x;
-                for (int b : ChinchiroTableBlockEntity.BETS) {
-                    addRenderableWidget(Button.builder(Component.literal("§e" + b + "枚"), btn -> act(4, b)).bounds(bx, y, 56, 20).build());
-                    bx += 60;
-                }
+            if (canBet) {   // かける枚数をえらんで（左右の矢印）、「かける」
+                int[] bets = ChinchiroTableBlockEntity.BETS;
+                betIdx = Math.floorMod(betIdx, bets.length);
+                addRenderableWidget(Button.builder(Component.literal("◀"), b -> { betIdx--; buttonsKey = ""; rebuild(); }).bounds(x, y, 20, 20).build());
+                addRenderableWidget(Button.builder(Component.literal("§e" + bets[betIdx] + "枚"), b -> { betIdx++; buttonsKey = ""; rebuild(); }).bounds(x + 22, y, 70, 20).build());
+                addRenderableWidget(Button.builder(Component.literal("▶"), b -> { betIdx++; buttonsKey = ""; rebuild(); }).bounds(x + 94, y, 20, 20).build());
+                int amount = bets[betIdx];
+                addRenderableWidget(Button.builder(Component.literal("§a§lかける"), b -> act(4, amount)).bounds(x + 118, y, 70, 20).build());
             }
             if (myTurn) addRenderableWidget(Button.builder(Component.literal("§6§lふる！"), b -> act(5, 0)).bounds(x, y, 120, 20).build());
             addRenderableWidget(Button.builder(Component.literal("立つ"), b -> act(2, 0)).bounds(left + W - 60, y, 50, 20).build());

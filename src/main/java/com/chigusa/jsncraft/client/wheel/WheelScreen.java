@@ -15,7 +15,7 @@ import net.neoforged.neoforge.network.PacketDistributor;
 /** ビッグホイールのかけ台：1・3・5・10・20 のどれかにチップをかける。みんな同じ1回にかける */
 public class WheelScreen extends Screen {
     private static final int W = 280, H = 190;
-    private static final int[] AMOUNTS = {1, 5, 10, 50, 100};
+    private static final int[] AMOUNTS = {1, 5, 10, 50, 100, 500, 1000, 5000, 10000, 50000};
     private final BlockPos terminal;
     private WheelPayloads.State state;
     private int left, top, ticks, amountIdx = 1;

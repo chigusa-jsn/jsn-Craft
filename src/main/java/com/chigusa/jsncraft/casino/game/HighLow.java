@@ -17,7 +17,7 @@ import java.util.concurrent.ConcurrentHashMap;
  * 最大5連勝、または かけの10倍 に届いたら自動で受け取り。いつでも途中で受け取れる。
  */
 public final class HighLow {
-    public static final int[] BETS = {1, 5, 10, 50, 100, 500, 1000};
+    public static final int[] BETS = {1, 5, 10, 50, 100, 500, 1000, 5000, 10000, 50000};
     public static final int MAX_WINS = 5, CAP = 10;
     public static final double PAYBACK = 0.92;
 

@@ -46,6 +46,7 @@ public class JsnCraft {
         com.chigusa.jsncraft.npc.FestivalFoods.init(); // 屋台の食べ物
         com.chigusa.jsncraft.festival.ModFestival.init(); // 縁日の遊び屋台
         com.chigusa.jsncraft.chinchiro.ModChinchiro.init(); // チンチロ対戦
+        com.chigusa.jsncraft.chohan.ModChohan.init(); // 丁半博打
         com.chigusa.jsncraft.armor.ModArmor.MATERIALS.register(modEventBus);
         com.chigusa.jsncraft.down.ModGraves.init(); // 墓
         com.chigusa.jsncraft.affix.ModAffix.init(); // ハクスラ装備（かけら・工房の親方）

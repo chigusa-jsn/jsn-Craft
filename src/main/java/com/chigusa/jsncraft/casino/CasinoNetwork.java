@@ -20,6 +20,12 @@ public final class CasinoNetwork {
                 }));
         r.playToClient(com.chigusa.jsncraft.chinchiro.ChinchiroPayloads.State.TYPE, com.chigusa.jsncraft.chinchiro.ChinchiroPayloads.State.STREAM_CODEC,
                 (p, c) -> c.enqueueWork(() -> com.chigusa.jsncraft.client.chinchiro.ChinchiroTableScreen.onState(p)));
+        r.playToServer(com.chigusa.jsncraft.chohan.ChohanPayloads.Act.TYPE, com.chigusa.jsncraft.chohan.ChohanPayloads.Act.STREAM_CODEC,
+                (p, c) -> c.enqueueWork(() -> {
+                    if (c.player() instanceof ServerPlayer sp) com.chigusa.jsncraft.chohan.ChohanService.handle(sp, p);
+                }));
+        r.playToClient(com.chigusa.jsncraft.chohan.ChohanPayloads.State.TYPE, com.chigusa.jsncraft.chohan.ChohanPayloads.State.STREAM_CODEC,
+                (p, c) -> c.enqueueWork(() -> com.chigusa.jsncraft.client.chohan.ChohanScreen.onState(p)));
         r.playToServer(com.chigusa.jsncraft.race.RacePayloads.Bet.TYPE, com.chigusa.jsncraft.race.RacePayloads.Bet.STREAM_CODEC,
                 (p, c) -> c.enqueueWork(() -> {
                     if (c.player() instanceof ServerPlayer sp) com.chigusa.jsncraft.race.RaceService.handle(sp, p);

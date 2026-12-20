@@ -17,7 +17,8 @@ import java.util.List;
 public final class ModCasino {
 
     public static final List<DeferredItem<ChipItem>> CHIPS = List.of(
-            chip(1, Rarity.COMMON), chip(10, Rarity.COMMON), chip(100, Rarity.UNCOMMON), chip(1000, Rarity.RARE));
+            chip(1, Rarity.COMMON), chip(10, Rarity.COMMON), chip(100, Rarity.UNCOMMON), chip(1000, Rarity.RARE),
+            chip(10000, Rarity.EPIC), chip(100000, Rarity.EPIC));
 
     private static DeferredItem<ChipItem> chip(int value, Rarity rarity) {
         return ModEntities.ITEMS.register("casino_chip_" + value, () -> new ChipItem(new Item.Properties().rarity(rarity), value));

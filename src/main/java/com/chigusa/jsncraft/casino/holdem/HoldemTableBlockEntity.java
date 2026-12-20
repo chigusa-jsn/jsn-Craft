@@ -28,7 +28,7 @@ import java.util.UUID;
  */
 public class HoldemTableBlockEntity extends BlockEntity implements CardTable {
     public static final int SEATS = 6, SB = 5, BB = 10, ACT_TICKS = 600, SETTLE_TICKS = 140, START_DELAY = 60, CPU_STACK = 1000;
-    public static final int[] BUYINS = {200, 500, 1000, 2000};
+    public static final int[] BUYINS = {200, 500, 1000, 2000, 5000, 10000, 50000};
     public static final int WAITING = 0, PLAYING = 1, SETTLE = 2;
     public static final String[] STREETS = {"プリフロップ", "フロップ", "ターン", "リバー"};
 

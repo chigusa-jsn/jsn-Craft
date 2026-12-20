@@ -5,7 +5,7 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
 
 /**
- * カジノチップ（1・10・100・1000）を数える・払う・渡す。
+ * カジノチップ（1・10・100・1000・10000・100000）を数える・払う・渡す。
  * スマホの中のチップ（{@link ChipBank}）も合わせて数え、払うときはスマホの中から先に使う。
  */
 public final class Chips {

@@ -25,7 +25,7 @@ import java.util.UUID;
 public class ChinchiroTableBlockEntity extends BlockEntity {
     public static final int WAITING = 0, BETTING = 1, PARENT = 2, CHILD = 3, SETTLE = 4;
     public static final int SEATS = 4, BET_TICKS = 400, ROLL_TICKS = 300, ANIM = 30, SETTLE_TICKS = 120;
-    public static final int[] BETS = {10, 50, 100, 500};
+    public static final int[] BETS = {10, 50, 100, 500, 1000, 5000, 10000, 50000};
 
     public static final class Seat {
         public UUID player;   // null なら CPU

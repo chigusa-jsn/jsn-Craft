@@ -16,7 +16,7 @@ import java.util.List;
 /** かけ台と、近くのビッグホイールをつなぐ */
 public final class WheelService {
     public static final int RANGE = 12;
-    public static final int MAX_BET = 1000;
+    public static final int MAX_BET = 50000;
 
     public static BigWheelBlockEntity find(ServerLevel level, BlockPos terminal) {
         BigWheelBlockEntity best = null;

@@ -14,7 +14,8 @@ def wj(path, obj):
     with open(path, "w", encoding="utf-8") as f: json.dump(obj, f, ensure_ascii=False, indent=2); f.write("\n")
 
 # ---------------- チップ（16×16） ----------------
-CHIP = {1: ("#f2f2f2", "#3a6ad8"), 10: ("#d83030", "#ffffff"), 100: ("#2a4ad0", "#ffffff"), 1000: ("#1a1a1a", "#e6b836")}
+CHIP = {1: ("#f2f2f2", "#3a6ad8"), 10: ("#d83030", "#ffffff"), 100: ("#2a4ad0", "#ffffff"), 1000: ("#1a1a1a", "#e6b836"),
+        10000: ("#6a2ab8", "#f0d060"), 100000: ("#e8b830", "#fff8e0")}
 for v, (base, stripe) in CHIP.items():
     im = Image.new("RGBA", (16, 16), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
     d.ellipse([1, 2, 14, 14], fill=hx("#1a1018"))                     # ふち（影）
@@ -26,6 +27,10 @@ for v, (base, stripe) in CHIP.items():
     d.ellipse([5, 5, 10, 9], fill=hx(base))
     if v == 1000:
         d.point([(7, 6), (8, 7), (7, 8), (6, 7)], fill=hx("#e6b836"))
+    elif v == 10000:
+        d.point([(7, 6), (8, 7), (7, 8), (6, 7), (7, 7)], fill=hx("#f0d060"))
+    elif v == 100000:   # まん中に赤い宝石
+        d.rectangle([6, 6, 9, 8], fill=hx("#d02040")); d.point([(7, 6)], fill=hx("#ff90a0"))
     else:
         d.point([(7, 7), (8, 7)], fill=hx(stripe))
     d.point([(4, 3), (3, 4)], fill=(255, 255, 255, 200))

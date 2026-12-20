@@ -17,7 +17,7 @@ import net.neoforged.neoforge.network.PacketDistributor;
 /** 競馬の台：出走表（オッズ・単勝・複勝）とレースの中継 */
 public class RaceScreen extends Screen {
     private static final int W = 340, H = 236, ROW = 15;
-    private static final int[] AMOUNTS = {1, 5, 10, 50, 100};
+    private static final int[] AMOUNTS = {1, 5, 10, 50, 100, 500, 1000, 5000, 10000, 50000};
     private final BlockPos terminal;
     private RacePayloads.State st;
     private long receivedAt;

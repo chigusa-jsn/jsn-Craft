@@ -31,7 +31,7 @@ import java.util.UUID;
 @EventBusSubscriber(modid = JsnCraft.MODID)
 public final class RaceService {
     public static final int BETTING = 0, RACING = 1, RESULT = 2;
-    public static final int BET_TICKS = 2400, RESULT_TICKS = 200, MAX_BET = 1000;
+    public static final int BET_TICKS = 2400, RESULT_TICKS = 200, MAX_BET = 50000;
     public static final int WIN = 0, PLACE = 1;
 
     static int raceNo = 1, phase = BETTING;
