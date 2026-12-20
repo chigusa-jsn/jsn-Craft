@@ -601,7 +601,8 @@ public class ForgeScreen extends AbstractContainerScreen<ForgeMenu> {
         tip.add(at, Component.literal(label).withStyle(ChatFormatting.GRAY)
                 .append(Component.literal("■".repeat(filled)).withStyle(col))
                 .append(Component.literal("■".repeat(10 - filled)).withStyle(ChatFormatting.DARK_GRAY))
-                .append(Component.literal(" " + effect).withStyle(col)));
+                .append(Component.literal(" " + effect).withStyle(col))
+                .append(Component.literal("  " + (stack.getMaxDamage() - stack.getDamageValue()) + "/" + stack.getMaxDamage()).withStyle(ChatFormatting.DARK_GRAY)));
     }
 
     /** 特性の説明と、触媒の説明をツールチップに出す */

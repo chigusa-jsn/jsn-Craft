@@ -184,6 +184,7 @@ public final class SkillService {
             com.chigusa.jsncraft.anim.PlayerAnims.skill(player, skill);
         }
 
+        wearWeapon(player, skill);
         ResourceService.tryUseStamina(player, skill.stamina());
         ResourceService.tryUseMana(player, skill.mana());
         d.readyAt.put(id.toString(), now + Math.round(skill.cooldown() * 20));
@@ -274,6 +275,15 @@ public final class SkillService {
                 }
             }
         }
+    }
+
+    /** スキルを使うと、手に持っている武器の耐久も減る（クールタイムが長い大技ほど多く：1〜3） */
+    private static void wearWeapon(ServerPlayer player, SkillDefinition skill) {
+        net.minecraft.world.item.ItemStack w = player.getMainHandItem();
+        if (!com.chigusa.jsncraft.smithing.Durability.isGear(w) || !com.chigusa.jsncraft.smithing.SmithData.kinds(w).contains("W")) return;
+        if (com.chigusa.jsncraft.smithing.Durability.broken(w)) return;
+        int n = skill.cooldown() < 6 ? 1 : skill.cooldown() < 15 ? 2 : 3;
+        w.hurtAndBreak(n, player, net.minecraft.world.entity.EquipmentSlot.MAINHAND);
     }
 
     private static void fail(ServerPlayer player, String msg) {
