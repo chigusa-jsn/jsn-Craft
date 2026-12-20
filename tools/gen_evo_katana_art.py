@@ -12,7 +12,10 @@
 import math, os, sys
 from PIL import Image
 sys.path.insert(0, os.path.dirname(__file__))
-from gen_staff_art import Art, hx, NETH, MOON, GOLD, IRON, NIGHT
+from gen_staff_art import Art, hx, mix, NETH, MOON, GOLD, IRON, NIGHT
+
+FRAMES = 8   # 5段目からは動く絵（8コマ）
+TAU = math.pi * 2
 
 BLADE = {
     "none":    ((hx("#3a3a44"), hx("#a8a8b8"), hx("#e8e8f0")), hx("#ffffff")),
@@ -37,7 +40,7 @@ AZ = (hx("#1a3a7a"), hx("#3a7ae0"), hx("#a0d0ff"))
 END = (hx("#2a1240"), hx("#8a4ac0"), hx("#e0b0ff"))
 
 
-def katana(elem, tier, gou):
+def katana(elem, tier, gou, ph=0.0):
     a = Art()
     blade, hamon = BLADE[elem]
     acc, deep = ACCENT[elem], DEEP[elem]
@@ -59,10 +62,11 @@ def katana(elem, tier, gou):
 
     # ---- 刃の後ろの飾り（オーラ・模様の大きいもの）
     if tier == 7:
+        deep_now = mix(deep, acc, 0.5 + 0.5 * math.sin(TAU * ph))   # オーラが明るくなったり暗くなったり
         a.poly([(x - Nv[0] * 1.4, y - Nv[1] * 1.4) for x, y in back[3:]] + [tip]
-               + [(x + Nv[0] * 1.4, y + Nv[1] * 1.4) for x, y in edge[3:]][::-1], deep)
+               + [(x + Nv[0] * 1.4, y + Nv[1] * 1.4) for x, y in edge[3:]][::-1], deep_now)
     if tier >= 5:
-        motif_back(a, elem, tier, back, acc, deep)
+        motif_back(a, elem, tier, back, acc, deep, ph)
 
     # ---- 刃
     body = back + [tip] + edge[::-1]
@@ -86,9 +90,15 @@ def katana(elem, tier, gou):
             x, y = back[i]
             a.ball(x + Nv[0] * W * 0.25, y + Nv[1] * W * 0.25, 0.7, GOLD[0], GOLD[1], GOLD[2])
     if tier >= 4:
-        motif_front(a, elem, tier, back, edge, acc, deep, W)
-    if tier >= 6:   # 切っ先の光
-        a.star(tip[0] - 1.2, tip[1] + 1.2, 2.6 if tier == 7 else 2.0, 0.6, 4, hx("#ffffff"), rot=0)
+        motif_front(a, elem, tier, back, edge, acc, deep, W, ph)
+    if tier >= 5:   # 刃を流れる光（根元から切っ先へ）
+        k = int(ph * 34) - 2
+        if 2 <= k <= 28:
+            x, y = back[k]
+            a.star(x + Nv[0] * W * 0.45, y + Nv[1] * W * 0.45, 1.8 if tier == 7 else 1.4, 0.45, 4, hx("#ffffff"), rot=0)
+    if tier >= 6:   # 切っ先の光（またたく）
+        r0 = (2.6 if tier == 7 else 2.0) * (0.7 + 0.45 * (0.5 + 0.5 * math.sin(TAU * ph * 2)))
+        a.star(tip[0] - 1.2, tip[1] + 1.2, r0, 0.6, 4, hx("#ffffff"), rot=0)
 
     cx, cy = bx - 1, by + 1
     if tier >= 3:   # 鎺（はばき）
@@ -147,44 +157,52 @@ def tsuba(a, tier, cx, cy, gou, acc, deep):
         a.ball(cx, cy, 2.3, deep, acc, hx("#ffffff"))
 
 
-def motif_back(a, elem, tier, back, acc, deep):
+def motif_back(a, elem, tier, back, acc, deep, ph=0.0):
     """刃の背の側にはみ出す模様"""
     B = (0.7071, 0.7071)
     big = 1.0 if tier == 5 else 1.4 if tier == 6 else 1.8
     idx = (8, 14, 20, 26) if tier >= 6 else (10, 18, 25)
-    for i in idx:
+    for n_, i in enumerate(idx):
         x, y = back[i]
+        wob = 0.6 + 0.75 * (0.5 + 0.5 * math.sin(TAU * (ph + n_ * 0.31)))   # ゆらめき
         if elem == "fire":
-            h = 2.6 * big
+            h = 3.2 * big * wob
             a.poly([(x - 1.2, y + 0.8), (x + B[0] * h + 1.2, y + B[1] * h - 1.6), (x + 1.4, y - 0.6)], deep)
             a.poly([(x - 0.4, y + 0.4), (x + B[0] * h * 0.7 + 0.6, y + B[1] * h * 0.7 - 0.8), (x + 0.8, y - 0.2)], acc)
         elif elem == "ice":
             h = 2.4 * big
             a.poly([(x - 0.9, y), (x + B[0] * h, y + B[1] * h), (x + 0.9, y - 0.2), (x, y - 0.9)], hx("#9ad8ff"))
             a.poly([(x - 0.3, y), (x + B[0] * h * 0.7, y + B[1] * h * 0.7), (x + 0.3, y - 0.2)], hx("#ffffff"))
+            if int(ph * FRAMES + n_ * 3) % FRAMES in (0, 1):   # 結晶がきらっ
+                a.star(x + B[0] * h, y + B[1] * h, 1.4, 0.4, 4, hx("#ffffff"), rot=0)
         elif elem == "earth":
-            s = 1.3 * big
+            s = 1.3 * big * (0.9 + 0.2 * (0.5 + 0.5 * math.sin(TAU * (ph + n_ * 0.4))))
             a.poly([(x - s, y), (x, y - s * 0.6), (x + s * 1.2, y + s * 0.6), (x + s * 0.2, y + s * 1.4)], deep)
             a.poly([(x - s * 0.5, y), (x, y - s * 0.3), (x + s * 0.5, y + s * 0.4)], acc)
         elif elem == "light":
-            h = 3.0 * big
+            h = 3.0 * big * wob
             a.d.line([a.P(x, y), a.P(x + B[0] * h, y + B[1] * h)], fill=acc + (255,), width=int(0.9 * 8))
             a.star(x + B[0] * h, y + B[1] * h, 1.0 * big, 0.35, 4, hx("#ffffff"), rot=0)
         elif elem == "dark":
-            h = 2.8 * big
+            sway = 0.9 * math.sin(TAU * (ph + n_ * 0.25))
+            x, y = x + sway * 0.7071, y - sway * 0.7071
+            h = 2.8 * big * wob
             a.poly([(x - 1, y + 0.6), (x + B[0] * h - 0.8, y + B[1] * h + 0.6), (x + B[0] * h * 0.5 + 1.2, y + B[1] * h * 0.5 - 0.2), (x + 1.2, y - 0.4)], deep)
         elif elem == "kiwami":
-            h = 2.2 * big
+            h = 2.2 * big * wob
             a.poly([(x - 0.8, y + 0.6), (x + B[0] * h, y + B[1] * h), (x + 0.8, y - 0.6)], hx("#c01818"))
-    if elem == "wind":
+    if elem == "wind":   # 渦がまわる
+        rot = ph * 360
         for i in idx[::2]:
             x, y = back[i]
-            a.arc(x + 1.2 * big, y + 1.2 * big, 2.2 * big, 300, 140, 0.9, acc)
-    if elem == "water":
+            a.arc(x + 1.2 * big, y + 1.2 * big, 2.2 * big, 300 + rot, 140 + rot, 0.9, acc)
+    if elem == "water":   # 波が流れる
+        shift = int(ph * 6)
         for i in idx:
+            i = min(29, i + shift)
             x, y = back[i]
             a.arc(x + 1.0 * big, y + 1.0 * big, 1.5 * big, 200, 20, 0.8, acc)
-    if elem == "thunder":
+    if elem == "thunder" and int(ph * FRAMES) in (0, 1, 4):   # 稲妻がピカッ
         for i in idx[::2]:
             x, y = back[i]
             h = 3.0 * big
@@ -192,10 +210,11 @@ def motif_back(a, elem, tier, back, acc, deep):
             a.d.line([a.P(*p) for p in pts], fill=acc + (255,), width=int(0.9 * 8))
 
 
-def motif_front(a, elem, tier, back, edge, acc, deep, W):
+def motif_front(a, elem, tier, back, edge, acc, deep, W, ph=0.0):
     """刃の上の模様"""
     if elem == "water":
-        for i in range(4, 28, 6 if tier < 6 else 4):
+        off = int(ph * (6 if tier < 6 else 4)) if tier >= 5 else 0
+        for i in range(4 + off, 28, 6 if tier < 6 else 4):
             x, y = edge[i]
             a.arc(x + 0.6, y + 0.6, 1.4, 180, 360, 0.7, hx("#ffffff"))
     elif elem == "thunder" and tier >= 5:
@@ -204,15 +223,17 @@ def motif_front(a, elem, tier, back, edge, acc, deep, W):
             x, y = back[i]
             off = W * (0.3 if k % 2 == 0 else 0.7)
             pts.append((x - 0.7071 * off, y - 0.7071 * off))
-        a.d.line([a.P(*p) for p in pts], fill=hx("#ffffff") + (255,), width=int(0.7 * 8))
+        col = hx("#ffffff") if int(ph * FRAMES) in (0, 1, 4) else acc
+        a.d.line([a.P(*p) for p in pts], fill=col + (255,), width=int(0.7 * 8))
     elif elem == "fire" and tier == 4:
         for i in (12, 20):
             x, y = back[i]
             a.ball(x - 1, y - 1, 0.8, deep, acc, hx("#ffffff"))
     elif elem in ("light", "ice"):
-        for i in (9, 17, 24):
+        for n_, i in enumerate((9, 17, 24)):
             x, y = back[i]
-            a.star(x - W * 0.5, y - W * 0.5, 1.2, 0.4, 4, hx("#ffffff"), rot=0)
+            r = 1.2 * (0.6 + 0.6 * (0.5 + 0.5 * math.sin(TAU * (ph + n_ * 0.33)))) if tier >= 5 else 1.2
+            a.star(x - W * 0.5, y - W * 0.5, r, 0.4, 4, hx("#ffffff"), rot=0)
 
 
 def table():
@@ -232,8 +253,22 @@ if __name__ == "__main__":
     out = sys.argv[1]
     os.makedirs(out, exist_ok=True)
     imgs = []
+    import json
     for k, (e, t, g) in table().items():
-        im = katana(e, t, g); im.save(os.path.join(out, k + ".png")); imgs.append(im)
+        mc = os.path.join(out, k + ".png.mcmeta")
+        if t >= 5:   # 動く絵：8コマを縦に並べる
+            frames = [katana(e, t, g, f / FRAMES) for f in range(FRAMES)]
+            strip = Image.new("RGBA", (64, 64 * FRAMES), (0, 0, 0, 0))
+            for f, fr in enumerate(frames): strip.alpha_composite(fr, (0, 64 * f))
+            strip.save(os.path.join(out, k + ".png"))
+            with open(mc, "w") as fp: json.dump({"animation": {"frametime": 2}}, fp)
+            im = frames[0]
+            if "--frames" in sys.argv: imgs.extend(frames); continue
+        else:
+            im = katana(e, t, g); im.save(os.path.join(out, k + ".png"))
+            if os.path.exists(mc): os.remove(mc)
+            if "--frames" in sys.argv: continue
+        imgs.append(im)
     if "--preview" in sys.argv:
         prev = sys.argv[sys.argv.index("--preview") + 1]
         cols = 12
