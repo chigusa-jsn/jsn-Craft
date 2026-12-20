@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "jsn_craft:end_shrine",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 61270011,
+    "spacing": 22,
+    "separation": 8
+  }
+}
