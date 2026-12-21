@@ -121,7 +121,7 @@ public final class StatEvents {
         if (chance <= 0 || player.getRandom().nextDouble() >= chance) return;
         if (com.chigusa.jsncraft.affix.Affixes.sum(player, "chain_crit") > 0) player.getPersistentData().putBoolean("jsn_chain_crit", true);
 
-        double bonus = Math.min(MAX_CRIT_DAMAGE, player.getAttributeValue(ModAttributes.CRIT_DAMAGE));
+        double bonus = Math.min(critDamageCap(player), player.getAttributeValue(ModAttributes.CRIT_DAMAGE));
         event.setAmount((float) (event.getAmount() * (1 + bonus)));
         com.chigusa.jsncraft.skill.HitFlags.CRIT_BONUS.set(bonus);
         player.crit(event.getEntity());
@@ -130,8 +130,15 @@ public final class StatEvents {
                 player.getSoundSource(), 1.0F, 1.0F);
     }
 
-    /** 会心ダメージの上限（＋200% ＝ 3倍） */
-    public static final double MAX_CRIT_DAMAGE = 2.0;
+    /** 会心ダメージの上限：博徒・暗殺者（と、その上位職）は ＋250%、ほかは ＋180% */
+    public static double critDamageCap(ServerPlayer player) {
+        var id = com.chigusa.jsncraft.job.JobService.data(player).getJob(com.chigusa.jsncraft.job.JobType.COMBAT);
+        String j = id == null ? "" : id.getPath();
+        return switch (j) {
+            case "gambler", "high_roller", "assassin", "reaper" -> 2.5;
+            default -> 1.8;
+        };
+    }
 
     /** 会心率の上限：上位職は 85%、それ以外は 75% */
     public static double critCap(ServerPlayer player) {
