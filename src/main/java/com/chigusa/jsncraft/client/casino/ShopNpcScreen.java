@@ -89,6 +89,19 @@ public class ShopNpcScreen extends MiniGameScreen {
         }
     }
 
+    private EditBox qtyBox;
+
+    private int qty() {
+        return Math.max(1, Math.min(999, num(qtyBox, 1)));
+    }
+
+    /** ＋－：シフトを押しながらだと 10 ずつ */
+    private void addQty(int d) {
+        if (qtyBox == null) return;
+        int step = hasShiftDown() ? 10 : 1;
+        qtyBox.setValue(String.valueOf(Math.max(1, Math.min(999, qty() + d * step))));
+    }
+
     private void send(String op) {
         CompoundTag d = new CompoundTag();
         d.putString("op", op);
@@ -117,6 +130,7 @@ public class ShopNpcScreen extends MiniGameScreen {
         String nv = nameBox == null ? st.getString("name") : nameBox.getValue(), kv = skinBox == null ? st.getString("skin") : skinBox.getValue();
         clearWidgets();
         priceBox = stockBox = nameBox = skinBox = null;
+        qtyBox = null;
         addRenderableWidget(Button.builder(Component.literal((sellTab ? "§7" : "§e§l") + "買う"), b -> tab(false)).bounds(left + 10, top + 22, 60, 16).build());
         addRenderableWidget(Button.builder(Component.literal((sellTab ? "§e§l" : "§7") + "売る"), b -> tab(true)).bounds(left + 72, top + 22, 60, 16).build());
         if (op) addRenderableWidget(Button.builder(Component.literal(editing ? "§e編集をおわる" : "§7編集"), b -> {
@@ -169,10 +183,21 @@ public class ShopNpcScreen extends MiniGameScreen {
             return;
         }
         if (selected >= 0) {
-            if (!sellTab) addRenderableWidget(Button.builder(Component.literal("§l買う"), b -> {
-                send("buy");
-                CasinoUi.sound(SoundEvents.UI_BUTTON_CLICK.value(), 1.2F);
-            }).bounds(left + w - 90, y2, 80, 18).build());
+            if (!sellTab) {
+                // 買う数：－／数／＋（1〜999）
+                String qv = qtyBox == null ? "1" : qtyBox.getValue();
+                addRenderableWidget(Button.builder(Component.literal("－"), b -> addQty(-1)).bounds(left + w - 172, y2, 16, 18).build());
+                qtyBox = box(left + w - 154, y2 + 1, 30, qv, "\\d{0,3}", 3);
+                addRenderableWidget(Button.builder(Component.literal("＋"), b -> addQty(1)).bounds(left + w - 122, y2, 16, 18).build());
+                addRenderableWidget(Button.builder(Component.literal("§l買う"), b -> {
+                    CompoundTag d = new CompoundTag();
+                    d.putString("op", "buy");
+                    d.putInt("i", selected);
+                    d.putInt("n", qty());
+                    act(d);
+                    CasinoUi.sound(SoundEvents.UI_BUTTON_CLICK.value(), 1.2F);
+                }).bounds(left + w - 90, y2, 80, 18).build());
+            }
             else {
                 addRenderableWidget(Button.builder(Component.literal("§l1回売る"), b -> send("sell")).bounds(left + w - 172, y2, 80, 18).build());
                 addRenderableWidget(Button.builder(Component.literal("§lまとめて売る"), b -> send("sellAll")).bounds(left + w - 90, y2, 80, 18).build());
@@ -281,6 +306,8 @@ public class ShopNpcScreen extends MiniGameScreen {
             CompoundTag o = offer(selected);
             ItemStack s = items.get(selected);
             g.drawString(font, "§f" + s.getHoverName().getString() + " ×" + s.getCount() + "　" + (sellTab ? "§a買い取り " : "§e") + o.getString("priceText"), left + 10, iy, 0xFFFFFF);
+            if (!sellTab && !editing && qtyBox != null && qty() > 1)   // まとめて買うときの合計
+                g.drawString(font, "§7" + qty() + "回ぶん（" + (s.getCount() * qty()) + "個）：§e" + com.chigusa.jsncraft.casino.Money.text((long) o.getInt("price") * qty()), left + 10, iy + 12, 0xFFFFFF);
         } else if (!editing) g.drawString(font, sellTab ? "§7売りたい品物をえらんでね" : "§7ほしい品物をえらんでね", left + 10, iy, 0xFFFFFF);
         if (editing) {
             g.drawString(font, "§7値段(円)", left + 12, top + h - 41, 0xFFFFFF);

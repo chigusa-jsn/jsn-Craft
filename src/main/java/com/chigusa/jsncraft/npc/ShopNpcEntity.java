@@ -80,7 +80,7 @@ public class ShopNpcEntity extends ReceptionistEntity {
         int i = d.getInt("i");
         boolean isOp = p.hasPermissions(2);
         switch (op) {
-            case "buy" -> buyFromNpc(p, i);
+            case "buy" -> buyFromNpc(p, i, Math.max(1, Math.min(999, d.contains("n") ? d.getInt("n") : 1)));
             case "sell" -> sellToNpc(p, i, false);
             case "sellAll" -> sellToNpc(p, i, true);
             case "setSell", "setBuy" -> {
@@ -145,22 +145,29 @@ public class ShopNpcEntity extends ReceptionistEntity {
         sell.add(o);
     }
 
-    private void buyFromNpc(ServerPlayer p, int i) {
+    /** n 回ぶんまとめて買う（在庫があればその数まで） */
+    private void buyFromNpc(ServerPlayer p, int i, int n) {
         if (i < 0 || i >= sell.size()) return;
         Offer o = sell.get(i);
         if (o.stock == 0) {
             p.displayClientMessage(Component.literal("§c売り切れです"), true);
             return;
         }
-        if (!Money.pay(p, o.price)) {
-            p.displayClientMessage(Component.literal("§cお金が足りません（" + Money.text(o.price) + "）"), true);
+        if (o.stock > 0) n = Math.min(n, o.stock);
+        long total = (long) o.price * n;
+        if (!Money.pay(p, total)) {
+            p.displayClientMessage(Component.literal("§cお金が足りません（" + Money.text(total) + "）"), true);
             return;
         }
-        ItemStack give = o.item.copy();
-        if (!p.getInventory().add(give)) p.drop(give, false);
-        if (o.stock > 0) o.stock--;
+        int items = o.item.getCount() * n;
+        for (int left = items; left > 0; ) {   // スタックの上限ごとに分けて渡す
+            ItemStack give = o.item.copyWithCount(Math.min(left, o.item.getMaxStackSize()));
+            left -= give.getCount();
+            if (!p.getInventory().add(give)) p.drop(give, false);
+        }
+        if (o.stock > 0) o.stock -= n;
         playSound(SoundEvents.VILLAGER_YES, 0.6F, 1.3F);
-        p.displayClientMessage(Component.literal("§a" + o.item.getHoverName().getString() + " ×" + o.item.getCount() + " を買った（" + Money.text(o.price) + "）"), true);
+        p.displayClientMessage(Component.literal("§a" + o.item.getHoverName().getString() + " ×" + items + " を買った（" + Money.text(total) + "）"), true);
     }
 
     static int count(Inventory inv, ItemStack like) {
