@@ -22,7 +22,8 @@ import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 @EventBusSubscriber(modid = JsnCraft.MODID)
 public final class GamblerEvents {
 
-    @SubscribeEvent
+    /** 会心のあとに動く（会心と博徒の強化を、かけ算でなく足し算にするため） */
+    @SubscribeEvent(priority = net.neoforged.bus.api.EventPriority.LOW)
     public static void onDamage(LivingIncomingDamageEvent event) {
         LivingEntity target = event.getEntity();
         long now = target.level().getGameTime();
@@ -83,7 +84,10 @@ public final class GamblerEvents {
         }
         // 重ねがけしても、最大 3倍 まで
         mult = Math.min(mult, MAX_MULT);
-        if (mult != 1) event.setAmount(event.getAmount() * mult);
+        // 会心が出ていたら足し算にする：会心＋50% と 博徒×2 なら、×3 ではなく ×2.5（＝1＋0.5＋1）
+        double cb = com.chigusa.jsncraft.skill.HitFlags.CRIT_BONUS.get();
+        float factor = cb > 0 ? (float) ((mult + cb) / (1 + cb)) : mult;
+        if (factor != 1) event.setAmount(event.getAmount() * factor);
     }
 
     /** 博徒の強化（コイン・オールイン・大勝負・ラッキーセブン・ツキ・ダブルアップ）を全部重ねたときの上限 */

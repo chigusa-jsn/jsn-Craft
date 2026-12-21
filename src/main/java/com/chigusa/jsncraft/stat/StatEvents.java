@@ -121,6 +121,7 @@ public final class StatEvents {
 
         double bonus = player.getAttributeValue(ModAttributes.CRIT_DAMAGE);
         event.setAmount((float) (event.getAmount() * (1 + bonus)));
+        com.chigusa.jsncraft.skill.HitFlags.CRIT_BONUS.set(bonus);
         player.crit(event.getEntity());
         com.chigusa.jsncraft.skill.HitFlags.CRIT.set(true);
         player.level().playSound(null, event.getEntity().blockPosition(), SoundEvents.PLAYER_ATTACK_CRIT,

@@ -19,6 +19,7 @@ public final class CombatFeedback {
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void onIncoming(LivingIncomingDamageEvent event) {
         HitFlags.CRIT.set(false);
+        HitFlags.CRIT_BONUS.set(0.0);
         com.chigusa.jsncraft.combat.Affinity.RESULT.set(0);
     }
 
