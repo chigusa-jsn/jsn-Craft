@@ -192,7 +192,8 @@ public class StallScreen extends MiniGameScreen {
         String name = st.getString("l1").isEmpty() ? st.getString("ownerName") + "の店" : st.getString("l1");
         g.drawString(font, "§6§l🏮 " + name, left + 10, top + 10, 0xFFFFFF);
         long days = st.getLong("left") / StallBlockEntity.DAY_MS, hours = st.getLong("left") / 3_600_000 % 24;
-        g.drawString(font, "§7店主：" + st.getString("ownerName") + "　のこり " + days + "日" + hours + "時間", left + 10, top + 24, 0xFFFFFF);
+        String left2 = st.getLong("left") < 0 ? "管理者の店（期限なし）" : "のこり " + days + "日" + hours + "時間";
+        g.drawString(font, "§7店主：" + st.getString("ownerName") + "　" + left2, left + 10, top + 24, 0xFFFFFF);
         int cap = st.getInt("cap"), hover = cellAt(mx, my);
         for (int i = 0; i < cap; i++) {
             int x = left + 10 + (i % COLS) * CW, y = top + 40 + (i / COLS) * CH;

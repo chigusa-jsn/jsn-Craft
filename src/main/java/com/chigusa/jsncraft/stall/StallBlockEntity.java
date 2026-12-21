@@ -49,6 +49,8 @@ public class StallBlockEntity extends BlockEntity implements CardTable {
     UUID owner;
     String ownerName = "";
     long until;
+    /** OP（管理者）が借りた屋台：何個でも借りられる・家賃なし・期限なし */
+    boolean opShop;
     long earnings;
     final List<Product> products = new ArrayList<>();
     // ---- 看板 ----
@@ -148,6 +150,21 @@ public class StallBlockEntity extends BlockEntity implements CardTable {
     void rent(ServerPlayer p, ServerLevel sl) {
         if (owner != null) return;
         StallBank b = StallBank.get(sl.getServer());
+        if (p.hasPermissions(2)) {   // OP は制限なし
+            owner = p.getUUID();
+            ownerName = p.getName().getString();
+            opShop = true;
+            until = Long.MAX_VALUE;
+            earnings = 0;
+            products.clear();
+            line1 = ownerName + "の店";
+            line2 = "";
+            pixels = new byte[PIX_W * PIX_H];
+            p.displayClientMessage(Component.literal("§a屋台を借りた！（管理者：何個でも・家賃なし・期限なし）"), true);
+            sl.playSound(null, worldPosition, SoundEvents.PLAYER_LEVELUP, SoundSource.BLOCKS, 0.6F, 1.4F);
+            changed();
+            return;
+        }
         String had = b.rented.get(p.getUUID());
         if (had != null && !had.equals(key())) {
             p.displayClientMessage(Component.literal("§c露店は1人1つまでです（もう借りている屋台があります）"), true);
@@ -159,6 +176,7 @@ public class StallBlockEntity extends BlockEntity implements CardTable {
         }
         owner = p.getUUID();
         ownerName = p.getName().getString();
+        opShop = false;
         until = System.currentTimeMillis() + rentDays * DAY_MS;
         earnings = 0;
         products.clear();
@@ -294,6 +312,7 @@ public class StallBlockEntity extends BlockEntity implements CardTable {
         b.setDirty();
         owner = null;
         ownerName = "";
+        opShop = false;
         until = 0;
         earnings = 0;
         products.clear();
@@ -304,7 +323,7 @@ public class StallBlockEntity extends BlockEntity implements CardTable {
     }
 
     void expireIfDue(ServerLevel sl) {
-        if (owner != null && System.currentTimeMillis() > until) evict(sl, "レンタルの期限が来た");
+        if (owner != null && !opShop && System.currentTimeMillis() > until) evict(sl, "レンタルの期限が来た");
     }
 
     public static void serverTick(Level level, BlockPos pos, BlockState state, StallBlockEntity be) {
@@ -325,7 +344,7 @@ public class StallBlockEntity extends BlockEntity implements CardTable {
         t.putBoolean("owner", owner != null && owner.equals(p.getUUID()));
         t.putBoolean("op", p.hasPermissions(2));
         t.putString("ownerName", ownerName);
-        t.putLong("left", owner == null ? 0 : Math.max(0, until - System.currentTimeMillis()));
+        t.putLong("left", owner == null ? 0 : opShop ? -1 : Math.max(0, until - System.currentTimeMillis()));
         t.putInt("rent", rentPrice);
         t.putString("rentText", rentPrice == 0 ? "無料" : Money.text(rentPrice));
         t.putInt("days", rentDays);
@@ -374,6 +393,7 @@ public class StallBlockEntity extends BlockEntity implements CardTable {
             tag.putUUID("owner", owner);
             tag.putString("ownerName", ownerName);
             tag.putLong("until", until);
+            tag.putBoolean("opShop", opShop);
             tag.putLong("earnings", earnings);
         }
         ListTag l = new ListTag();
@@ -396,6 +416,7 @@ public class StallBlockEntity extends BlockEntity implements CardTable {
         owner = tag.hasUUID("owner") ? tag.getUUID("owner") : null;
         ownerName = tag.getString("ownerName");
         until = tag.getLong("until");
+        opShop = tag.getBoolean("opShop");
         earnings = tag.getLong("earnings");
         products.clear();
         for (Tag x : tag.getList("products", Tag.TAG_COMPOUND)) {
