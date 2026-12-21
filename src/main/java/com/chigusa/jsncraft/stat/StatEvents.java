@@ -54,6 +54,7 @@ public final class StatEvents {
         ItemStack tool = player.getMainHandItem();
         if (!tool.isDamageableItem()) return;
         double chance = player.getAttributeValue(ModAttributes.TOOL_DURABILITY);
+        chance = Math.min(chance, critCap(player));
         if (chance <= 0 || player.getRandom().nextDouble() >= chance) return;
         int before = tool.getDamageValue();
         player.getServer().execute(() -> {
@@ -116,16 +117,27 @@ public final class StatEvents {
             chance += com.chigusa.jsncraft.affix.Affixes.sum(player, "chain_crit");
             player.getPersistentData().remove("jsn_chain_crit");
         }
+        chance = Math.min(chance, critCap(player));
         if (chance <= 0 || player.getRandom().nextDouble() >= chance) return;
         if (com.chigusa.jsncraft.affix.Affixes.sum(player, "chain_crit") > 0) player.getPersistentData().putBoolean("jsn_chain_crit", true);
 
-        double bonus = player.getAttributeValue(ModAttributes.CRIT_DAMAGE);
+        double bonus = Math.min(MAX_CRIT_DAMAGE, player.getAttributeValue(ModAttributes.CRIT_DAMAGE));
         event.setAmount((float) (event.getAmount() * (1 + bonus)));
         com.chigusa.jsncraft.skill.HitFlags.CRIT_BONUS.set(bonus);
         player.crit(event.getEntity());
         com.chigusa.jsncraft.skill.HitFlags.CRIT.set(true);
         player.level().playSound(null, event.getEntity().blockPosition(), SoundEvents.PLAYER_ATTACK_CRIT,
                 player.getSoundSource(), 1.0F, 1.0F);
+    }
+
+    /** 会心ダメージの上限（＋200% ＝ 3倍） */
+    public static final double MAX_CRIT_DAMAGE = 2.0;
+
+    /** 会心率の上限：上位職は 85%、それ以外は 75% */
+    public static double critCap(ServerPlayer player) {
+        var id = com.chigusa.jsncraft.job.JobService.data(player).getJob(com.chigusa.jsncraft.job.JobType.COMBAT);
+        var def = id == null ? null : com.chigusa.jsncraft.job.JobManager.INSTANCE.get(id);
+        return def != null && def.tier() == com.chigusa.jsncraft.job.JobTier.ADVANCED ? 0.85 : 0.75;
     }
 
     private StatEvents() {}
