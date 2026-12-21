@@ -63,7 +63,6 @@ public final class Affixes {
     }
     public static final int[] AFFIX_COUNT = {1, 2, 3, 4, 4};
     /** レア度ごとの数値の幅（0〜1 のどこからどこまで） */
-    private static final double[] LO = {0.0, 0.1, 0.3, 0.5, 0.7}, HI = {0.4, 0.6, 0.75, 0.9, 1.0};
     public static final int PITY = 50;
     public static final int LEGEND = 4;
 
@@ -97,7 +96,7 @@ public final class Affixes {
 
     static {
         // 防具
-        a("hp", "最大HP", "minecraft:generic.max_health", ADD, 1, 6, 1, "A", false);
+        a("hp", "最大HP", "minecraft:generic.max_health", ADD, 1, 10, 1, "A", false);
         a("mana", "最大マナ", "jsn_craft:max_mana", ADD, 2, 12, 1, "A", false);
         a("stamina", "最大スタミナ", "jsn_craft:max_stamina", ADD, 2, 12, 1, "A", false);
         a("armor", "防御力", "minecraft:generic.armor", ADD, 0.5, 3, 0.5, "A", false);
@@ -374,8 +373,9 @@ public final class Affixes {
         return p.getPersistentData().getInt("jsn_affix_pity");
     }
 
+    /** 数値はレア度に関係なく、幅の中から完全にランダム（レア度で変わるのは能力の数とレジェンド能力） */
     public static double rollValue(RandomSource r, Affix a, int rarity) {
-        double t = LO[rarity] + (HI[rarity] - LO[rarity]) * r.nextDouble();
+        double t = r.nextDouble();
         double v = a.min() + (a.max() - a.min()) * t;
         double step = a.step();
         v = Math.round(v / step) * step;

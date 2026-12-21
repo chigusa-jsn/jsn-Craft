@@ -84,7 +84,7 @@ public final class Legends {
         // 反射：近接で受けたダメージの一部を返す
         if (e.getEntity() instanceof ServerPlayer p && e.getSource().getDirectEntity() instanceof LivingEntity att
                 && e.getSource().getEntity() == att && att != p && !e.getSource().is(net.minecraft.world.damagesource.DamageTypes.THORNS)) {
-            double th = Affixes.sum(p, "thorns");
+            double th = Math.min(AffixCaps.THORNS, Affixes.sum(p, "thorns"));
             if (th > 0) att.hurt(p.damageSources().thorns(p), (float) (e.getAmount() * th));
         }
     }
