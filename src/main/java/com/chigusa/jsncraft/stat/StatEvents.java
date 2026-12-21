@@ -54,7 +54,6 @@ public final class StatEvents {
         ItemStack tool = player.getMainHandItem();
         if (!tool.isDamageableItem()) return;
         double chance = player.getAttributeValue(ModAttributes.TOOL_DURABILITY);
-        chance = Math.min(chance, critCap(player));
         if (chance <= 0 || player.getRandom().nextDouble() >= chance) return;
         int before = tool.getDamageValue();
         player.getServer().execute(() -> {
