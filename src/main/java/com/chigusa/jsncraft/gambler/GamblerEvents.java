@@ -49,7 +49,8 @@ public final class GamblerEvents {
         // ダブルアップ：次の一撃が2倍か半分
         if (d.getLong(GamblerSkills.DOUBLE_UNTIL) > now) {
             d.remove(GamblerSkills.DOUBLE_UNTIL);
-            boolean win = GamblerSkills.luckyRoll(p, d.getDouble(GamblerSkills.DOUBLE_UNTIL + "_chance"));
+            // 運は関係なし（そのままの確率）
+            boolean win = p.getRandom().nextDouble() < d.getDouble(GamblerSkills.DOUBLE_UNTIL + "_chance");
             mult *= win ? 2 : 0.5F;
             GamblerSkills.say(p, win ? "§6§lダブルアップ成功！ ×2" : "§7ダブルアップ失敗… ×0.5");
             p.level().playSound(null, p.blockPosition(), win ? SoundEvents.PLAYER_LEVELUP : SoundEvents.NOTE_BLOCK_BASS.value(), SoundSource.PLAYERS, 0.7F, 1.4F);
@@ -80,8 +81,13 @@ public final class GamblerEvents {
             p.serverLevel().sendParticles(GamblerSkills.GOLD, target.getX(), target.getY(1.0), target.getZ(), 10, 0.3, 0.3, 0.3, 0.02);
             if (melee) GamblerSkills.say(p, "§eラッキー！");
         }
+        // 重ねがけしても、最大 3倍 まで
+        mult = Math.min(mult, MAX_MULT);
         if (mult != 1) event.setAmount(event.getAmount() * mult);
     }
+
+    /** 博徒の強化（コイン・オールイン・大勝負・ラッキーセブン・ツキ・ダブルアップ）を全部重ねたときの上限 */
+    private static final float MAX_MULT = 3.0F;
 
     private GamblerEvents() {}
 }

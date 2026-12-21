@@ -196,7 +196,8 @@ public final class GamblerSkills {
     /** 運のよさ（幸運）で少し当たりやすくなる */
     static boolean luckyRoll(ServerPlayer p, double base) {
         double luck = p.getAttributeValue(Attributes.LUCK);
-        return p.getRandom().nextDouble() < Math.min(0.9, base + luck * 0.03);
+        // 運1につき +1.5%（前は +3%）。どんなに運が高くても 60% まで
+        return p.getRandom().nextDouble() < Math.min(0.6, base + luck * 0.015);
     }
 
     static int die(ServerPlayer p) {
@@ -296,7 +297,7 @@ public final class GamblerSkills {
     // ================= ダブルアップ：次の一撃が 2倍か、半分か =================
     private static boolean doubleUp(ServerPlayer p, SkillDefinition s) {
         p.getPersistentData().putLong(DOUBLE_UNTIL, p.level().getGameTime() + Math.round(s.duration() * 20));
-        p.getPersistentData().putDouble(DOUBLE_UNTIL + "_chance", Math.min(0.85, s.chance()));
+        p.getPersistentData().putDouble(DOUBLE_UNTIL + "_chance", Math.min(0.7, s.chance()));
         burst(p.serverLevel(), p.position().add(0, 1.2, 0), GOLD, 20, 0.4);
         p.level().playSound(null, p.blockPosition(), SoundEvents.NOTE_BLOCK_BELL.value(), SoundSource.PLAYERS, 1.0F, 1.5F);
         say(p, "§e§lダブルアップ！ §f次の一撃は…？");
