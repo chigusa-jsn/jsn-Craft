@@ -29,6 +29,8 @@ public final class CombatFeedback {
         HitFlags.CRIT.set(false);
         int aff = com.chigusa.jsncraft.combat.Affinity.RESULT.get();
         com.chigusa.jsncraft.combat.Affinity.RESULT.set(0);
+        // ため中に大きなダメージを受けたら、ためが止まる
+        if (event.getEntity() instanceof ServerPlayer hurt && event.getNewDamage() > 0) SkillService.interrupt(hurt, event.getNewDamage());
         if (!(event.getSource().getEntity() instanceof ServerPlayer player)) return;
         LivingEntity victim = event.getEntity();
         if (victim == player || event.getNewDamage() <= 0) return;

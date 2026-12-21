@@ -32,6 +32,9 @@ public class PlayerSkillData {
     /** ため中のスキル（なければ null）と、出る時間 */
     public transient String casting = null;
     public transient long castEnd = 0;
+    /** ため中の魔法のねらい（ため始めに固定）と、止められたときに返すコスト */
+    public transient com.chigusa.jsncraft.magic.MageSpells.Aim castAim;
+    public transient float castMana, castStamina;
     /** 受け流しのかまえ：期限と反撃の強さ */
     public transient long parryUntil = 0;
     public transient double parryPower = 0;

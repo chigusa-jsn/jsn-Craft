@@ -3,7 +3,7 @@
     "text": "アースウォール"
   },
   "description": {
-    "text": "目の前に精霊の岩壁（幅5・高さ3）を10秒出す。出てきた場所の敵は魔導書の精霊弾の0.5倍で突き上げられる。"
+    "text": "2秒詠唱。目の前に精霊の岩壁（幅5・高さ3）を10秒出す。出てきた場所の敵は魔導書の精霊弾の0.5倍で突き上げられる。"
   },
   "icon": "jsn_craft:skill_icon/elementalist/earth_wall",
   "type": "active",
@@ -14,5 +14,6 @@
   "radius": 5,
   "amplifier": 3,
   "duration": 10,
-  "item_icon": "minecraft:mossy_stone_bricks"
+  "item_icon": "minecraft:mossy_stone_bricks",
+  "cast_time": 2.0
 }

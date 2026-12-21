@@ -125,13 +125,20 @@ public final class ClientSkills {
                 nextPage();
                 mc.player.displayClientMessage(Component.literal("スキルページ " + (page + 1) + " / " + pages()).withStyle(ChatFormatting.LIGHT_PURPLE), true);
             }
-            if (!skillMode || mc.player.isSpectator()) return;
+            if (!skillMode || mc.player.isSpectator()) {
+                AimClient.cancel();
+                return;
+            }
             for (int i = 0; i < SLOTS; i++) {
                 KeyMapping key = mc.options.keyHotbarSlots[i];
                 while (key.consumeClick()) {
-                    if (mc.screen == null) PacketDistributor.sendToServer(new SkillPayloads.Cast(onPage(i)));
+                    if (mc.screen != null || AimClient.aiming()) continue;
+                    // ねらいのある魔法は、押している間ねらって、離すと発動（AimClient）
+                    if (!AimClient.begin(i, onPage(i), find(slot(onPage(i)))))
+                        PacketDistributor.sendToServer(new SkillPayloads.Cast(onPage(i)));
                 }
             }
+            AimClient.tick();
         }
 
         @SubscribeEvent

@@ -21,7 +21,8 @@ public final class CastBarHud {
         if (mc.level == null) return;
         name = skill;
         start = mc.level.getGameTime();
-        end = start + ticks;
+        end = ticks < 0 ? start - 10 : start + ticks;   // -1 は「止められた」：すぐ消す
+        if (ticks < 0) com.chigusa.jsncraft.client.AimClient.clearLock();
     }
 
     private static void render(GuiGraphics g, DeltaTracker delta) {

@@ -3,7 +3,7 @@
     "text": "ホーリーバリア"
   },
   "description": {
-    "text": "周り（5ブロック）に8秒間の光の結界。入ってきた敵の矢や火の玉を消し、中の仲間の受けるダメージ -10%。"
+    "text": "2秒詠唱。周り（5ブロック）に8秒間の光の結界。入ってきた敵の矢や火の玉を消し、中の仲間の受けるダメージ -10%。"
   },
   "icon": "jsn_craft:skill_icon/healer/holy_barrier",
   "type": "active",
@@ -13,5 +13,6 @@
   "power": 0.1,
   "radius": 5,
   "duration": 8,
-  "item_icon": "minecraft:shield"
+  "item_icon": "minecraft:shield",
+  "cast_time": 2.0
 }

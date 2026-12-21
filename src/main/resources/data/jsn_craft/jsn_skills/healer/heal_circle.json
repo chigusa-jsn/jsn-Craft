@@ -3,7 +3,7 @@
     "text": "ヒールサークル"
   },
   "description": {
-    "text": "目線の先に癒しの円（4ブロック）を6秒。中の仲間は毎秒回復（聖杖の聖光弾の0.4倍）、魔法の威力も少し上がる。"
+    "text": "2秒詠唱。目線の先に癒しの円（4ブロック）を6秒。中の仲間は毎秒回復（聖杖の聖光弾の0.4倍）、魔法の威力も少し上がる。"
   },
   "icon": "jsn_craft:skill_icon/healer/heal_circle",
   "type": "active",
@@ -13,5 +13,6 @@
   "power": 0.4,
   "radius": 4,
   "duration": 6,
-  "item_icon": "minecraft:sunflower"
+  "item_icon": "minecraft:sunflower",
+  "cast_time": 2.0
 }

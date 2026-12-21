@@ -3,7 +3,7 @@
     "text": "ライトピラー"
   },
   "description": {
-    "text": "目線の先に光の柱（2.5ブロック）を5秒立てる。0.5秒ごと聖杖の聖光弾の0.5倍（アンデッドに2倍）。"
+    "text": "2秒詠唱。目線の先に光の柱（2.5ブロック）を5秒立てる。0.5秒ごと聖杖の聖光弾の0.5倍（アンデッドに2倍）。"
   },
   "icon": "jsn_craft:skill_icon/healer/light_pillar",
   "type": "active",
@@ -13,5 +13,6 @@
   "power": 0.5,
   "radius": 2.5,
   "duration": 5,
-  "item_icon": "minecraft:end_rod"
+  "item_icon": "minecraft:end_rod",
+  "cast_time": 2.0
 }

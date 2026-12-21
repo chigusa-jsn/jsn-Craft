@@ -97,6 +97,8 @@ public final class HolySpells {
 
     /** 目線の先の仲間（いなければ自分） */
     static ServerPlayer lookAlly(ServerPlayer p, double range) {
+        // ねらい表示でえらんだ仲間
+        if (MageSpells.aimedEntity(p, range) instanceof ServerPlayer o && o.level() == p.level()) return o;
         // パーティーの体力表示でえらんだ仲間がいれば、その人
         java.util.UUID sel = com.chigusa.jsncraft.party.PartyManager.SELECTED.get(p.getUUID());
         if (sel != null) {

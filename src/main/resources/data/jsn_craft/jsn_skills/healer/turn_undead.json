@@ -3,7 +3,7 @@
     "text": "ターンアンデッド"
   },
   "description": {
-    "text": "周り（6ブロック）のアンデッドと呪われた敵を祓う。聖杖の聖光弾の1.5倍（アンデッドには2倍）＋燃やす。"
+    "text": "2秒詠唱。周り（6ブロック）のアンデッドと呪われた敵を祓う。聖杖の聖光弾の1.5倍（アンデッドには2倍）＋燃やす。"
   },
   "icon": "jsn_craft:skill_icon/healer/turn_undead",
   "type": "active",
@@ -12,5 +12,6 @@
   "cooldown": 14,
   "power": 1.5,
   "radius": 6,
-  "item_icon": "minecraft:totem_of_undying"
+  "item_icon": "minecraft:totem_of_undying",
+  "cast_time": 2.0
 }

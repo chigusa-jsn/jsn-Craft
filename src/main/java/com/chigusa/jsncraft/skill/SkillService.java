@@ -133,6 +133,11 @@ public final class SkillService {
     }
 
     public static void cast(ServerPlayer player, int slot) {
+        cast(player, slot, null);
+    }
+
+    /** aim：クライアントでねらった場所・相手（なければ null。いつもどおり目線の先） */
+    public static void cast(ServerPlayer player, int slot, com.chigusa.jsncraft.magic.MageSpells.Aim aim) {
         if (player.isDeadOrDying() || player.isSpectator() || com.chigusa.jsncraft.down.Downed.isDowned(player)) return;
         PlayerSkillData d = data(player);
         if (slot < 0 || slot >= usableSlots(player)) return;
@@ -178,9 +183,18 @@ public final class SkillService {
         if (skill.castTime() > 0 && !instantCast(player)) {
             // ため：コストと待ち時間は先に払って、時間がたったら技が出る
             startCast(player, d, id, skill, now);
-        } else if (!SkillEffects.activate(player, skill)) {
-            return; // 使えない場面（対象がいないなど）
+            d.castAim = aim;   // ねらいは、ため始めの場所に固定
+            d.castMana = (float) skill.mana();
+            d.castStamina = (float) skill.stamina();
         } else {
+            com.chigusa.jsncraft.magic.MageSpells.AIM.set(aim);
+            boolean ok;
+            try {
+                ok = SkillEffects.activate(player, skill);
+            } finally {
+                com.chigusa.jsncraft.magic.MageSpells.AIM.remove();
+            }
+            if (!ok) return; // 使えない場面（対象がいないなど）
             com.chigusa.jsncraft.anim.PlayerAnims.skill(player, skill);
         }
 
@@ -245,7 +259,7 @@ public final class SkillService {
         var speed = player.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED);
         if (speed != null) {
             speed.removeModifier(CAST_SLOW);
-            speed.addTransientModifier(new net.minecraft.world.entity.ai.attributes.AttributeModifier(CAST_SLOW, -0.6,
+            speed.addTransientModifier(new net.minecraft.world.entity.ai.attributes.AttributeModifier(CAST_SLOW, -0.3,
                     net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
         }
         com.chigusa.jsncraft.vfx.Vfx.castCircles(player.serverLevel(), player.position(), com.chigusa.jsncraft.vfx.Circle.forSkill(id),
@@ -271,10 +285,38 @@ public final class SkillService {
                     SkillDefinition eff = effective(player, rid, skill);
                     com.chigusa.jsncraft.vfx.Vfx.releaseCircles(player.serverLevel(), player.position(), com.chigusa.jsncraft.vfx.Circle.forSkill(rid),
                             com.chigusa.jsncraft.vfx.Vfx.layers(Math.max(1, Math.round(eff.castTime() * 20))));
-                    if (SkillEffects.activate(player, eff)) com.chigusa.jsncraft.anim.PlayerAnims.skill(player, eff);
+                    com.chigusa.jsncraft.magic.MageSpells.AIM.set(d.castAim);
+                    try {
+                        if (SkillEffects.activate(player, eff)) com.chigusa.jsncraft.anim.PlayerAnims.skill(player, eff);
+                    } finally {
+                        com.chigusa.jsncraft.magic.MageSpells.AIM.remove();
+                        d.castAim = null;
+                    }
                 }
             }
         }
+    }
+
+    /**
+     * ため中に大きなダメージ（最大HPの2割以上）を受けたら、ためが止まる。
+     * 使ったマナとスタミナは返して、クールタイムは3秒だけにする。
+     */
+    public static void interrupt(ServerPlayer player, float damage) {
+        PlayerSkillData d = data(player);
+        if (d.casting == null || damage < player.getMaxHealth() * 0.2F) return;
+        String id = d.casting;
+        d.casting = null;
+        d.castAim = null;
+        var speed = player.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED);
+        if (speed != null) speed.removeModifier(CAST_SLOW);
+        var r = ResourceService.get(player);
+        ResourceService.set(player, Math.min(ResourceService.maxMana(player), r.mana + d.castMana),
+                Math.min(ResourceService.maxStamina(player), r.stamina + d.castStamina));
+        d.readyAt.put(id, player.level().getGameTime() + 60);
+        PacketDistributor.sendToPlayer(player, new com.chigusa.jsncraft.network.CastBarPayload(Component.empty(), -1));
+        player.displayClientMessage(Component.literal("詠唱を止められた！（マナは戻った）").withStyle(ChatFormatting.RED), true);
+        player.level().playSound(null, player.blockPosition(), SoundEvents.GLASS_BREAK, SoundSource.PLAYERS, 0.7F, 1.3F);
+        sync(player);
     }
 
     /** スキルを使うと、手に持っている武器の耐久も減る（クールタイムが長い大技ほど多く：1〜3） */
@@ -372,7 +414,8 @@ public final class SkillService {
                     shownDesc = effectiveText(s, e, SkillBoardService.skillMods(player, u.skill()));
                 }
                 views.add(new SkillView(u.skill().toString(), shownName, shownDesc, s.icon(), s.isActive(), u.level(),
-                        def.name(), jobs.level(jobId) >= u.level(), e.stamina(), e.mana(), e.cooldown()));
+                        def.name(), jobs.level(jobId) >= u.level(), e.stamina(), e.mana(), e.cooldown(),
+                        s.effect(), (float) e.radius(), e.castTime()));
             }
         }
         long now = player.level().getGameTime();

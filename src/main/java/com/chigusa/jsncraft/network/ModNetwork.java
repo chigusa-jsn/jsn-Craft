@@ -76,7 +76,8 @@ public final class ModNetwork {
                 }));
         registrar.playToServer(SkillPayloads.Cast.TYPE, SkillPayloads.Cast.STREAM_CODEC,
                 (p, c) -> c.enqueueWork(() -> {
-                    if (c.player() instanceof ServerPlayer sp) com.chigusa.jsncraft.skill.SkillService.cast(sp, p.slot());
+                    if (c.player() instanceof ServerPlayer sp) com.chigusa.jsncraft.skill.SkillService.cast(sp, p.slot(),
+                            new com.chigusa.jsncraft.magic.MageSpells.Aim(Double.isNaN(p.x()) ? null : new net.minecraft.world.phys.Vec3(p.x(), p.y(), p.z()), p.entity()));
                 }));
         registrar.playToServer(SkillPayloads.Assign.TYPE, SkillPayloads.Assign.STREAM_CODEC,
                 (p, c) -> c.enqueueWork(() -> {

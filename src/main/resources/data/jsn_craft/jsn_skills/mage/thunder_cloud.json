@@ -3,7 +3,7 @@
     "text": "サンダークラウド"
   },
   "description": {
-    "text": "目線の先に雷雲（5ブロック）を6秒。0.75秒ごとに中の敵へ雷（杖のマナ弾の0.9倍）。"
+    "text": "2秒詠唱。目線の先に雷雲（5ブロック）を6秒。0.75秒ごとに中の敵へ雷（杖のマナ弾の0.9倍）。"
   },
   "icon": "jsn_craft:skill_icon/mage/thunder_cloud",
   "type": "active",
@@ -13,5 +13,6 @@
   "power": 0.9,
   "radius": 5,
   "duration": 6,
-  "item_icon": "minecraft:gray_wool"
+  "item_icon": "minecraft:gray_wool",
+  "cast_time": 2.0
 }

@@ -3,7 +3,7 @@
     "text": "メディテーション"
   },
   "description": {
-    "text": "1.5秒集中して、最大マナの40%を回復する。"
+    "text": "2秒詠唱。1.5秒集中して、最大マナの40%を回復する。"
   },
   "icon": "jsn_craft:skill_icon/mage/meditation",
   "type": "active",
@@ -11,6 +11,6 @@
   "mana": 0,
   "cooldown": 60,
   "power": 0.4,
-  "cast_time": 1.5,
+  "cast_time": 2.0,
   "item_icon": "minecraft:amethyst_shard"
 }

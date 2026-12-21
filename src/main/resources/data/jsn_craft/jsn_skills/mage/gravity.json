@@ -3,7 +3,7 @@
     "text": "グラビティ"
   },
   "description": {
-    "text": "目線の先に重力の渦（4ブロック）を3秒。敵を真ん中へ引き寄せ、0.5秒ごと杖のマナ弾の0.4倍。"
+    "text": "2秒詠唱。目線の先に重力の渦（4ブロック）を3秒。敵を真ん中へ引き寄せ、0.5秒ごと杖のマナ弾の0.4倍。"
   },
   "icon": "jsn_craft:skill_icon/mage/gravity",
   "type": "active",
@@ -13,5 +13,6 @@
   "power": 0.4,
   "radius": 4,
   "duration": 3,
-  "item_icon": "minecraft:ender_pearl"
+  "item_icon": "minecraft:ender_pearl",
+  "cast_time": 2.0
 }

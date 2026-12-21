@@ -3,7 +3,7 @@
     "text": "★リバイブ"
   },
   "description": {
-    "text": "3秒詠唱。周り（10ブロック）の仲間に60秒の祈り。ダウンしても一度だけ、その場でHP50%ですぐ起き上がる。"
+    "text": "10秒詠唱。周り（10ブロック）の仲間に60秒の祈り。ダウンしても一度だけ、その場でHP50%ですぐ起き上がる。"
   },
   "icon": "jsn_craft:skill_icon/saint/revive",
   "type": "active",
@@ -13,6 +13,6 @@
   "power": 0.5,
   "radius": 10,
   "duration": 60,
-  "cast_time": 3.0,
+  "cast_time": 10.0,
   "item_icon": "minecraft:totem_of_undying"
 }

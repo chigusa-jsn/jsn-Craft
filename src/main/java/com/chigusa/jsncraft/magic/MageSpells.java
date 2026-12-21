@@ -287,8 +287,31 @@ public final class MageSpells {
         return out;
     }
 
+    /** クライアントでねらった場所・相手（pos は地面の点。なければ null。entity は -1 で無し） */
+    public record Aim(Vec3 pos, int entity) {}
+
+    /** いま発動中の魔法のねらい（SkillService が発動のまわりでセットする） */
+    public static final ThreadLocal<Aim> AIM = new ThreadLocal<>();
+
+    /** ねらった場所（届く範囲なら）。ため中に少し動いても大丈夫なように、ゆとりをもたせる */
+    static Vec3 aimedPos(ServerPlayer p, double range) {
+        Aim a = AIM.get();
+        if (a == null || a.pos() == null) return null;
+        return a.pos().distanceTo(p.getEyePosition()) <= range + 8 ? a.pos() : null;
+    }
+
+    /** ねらった敵・仲間（届く範囲なら） */
+    static net.minecraft.world.entity.Entity aimedEntity(ServerPlayer p, double range) {
+        Aim a = AIM.get();
+        if (a == null || a.entity() < 0) return null;
+        var e = p.level().getEntity(a.entity());
+        return e != null && e.isAlive() && e.distanceTo(p) <= range + 6 ? e : null;
+    }
+
     /** 目線の先の地面（range ブロックまで） */
     static Vec3 groundTarget(ServerPlayer p, double range) {
+        Vec3 aimed = aimedPos(p, range);
+        if (aimed != null) return aimed;
         ServerLevel level = p.serverLevel();
         Vec3 eye = p.getEyePosition();
         BlockHitResult hit = level.clip(new ClipContext(eye, eye.add(p.getLookAngle().scale(range)), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, p));
@@ -303,6 +326,7 @@ public final class MageSpells {
 
     /** 目線の先の敵（なければ前方の近い敵） */
     public static LivingEntity lookTarget(ServerPlayer p, double range) {
+        if (aimedEntity(p, range) instanceof LivingEntity le && SkillEffects.isEnemy(p, le)) return le;
         ServerLevel level = p.serverLevel();
         Vec3 eye = p.getEyePosition();
         Vec3 end = eye.add(p.getLookAngle().scale(range));
@@ -637,8 +661,17 @@ public final class MageSpells {
     private static Vec3 blinkTarget(ServerPlayer p, double range) {
         ServerLevel level = p.serverLevel();
         Vec3 eye = p.getEyePosition();
-        BlockHitResult bh = level.clip(new ClipContext(eye, eye.add(p.getLookAngle().scale(range)), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, p));
-        Vec3 dest = bh.getLocation().subtract(p.getLookAngle().scale(0.7)).subtract(0, p.getEyeHeight(), 0);
+        Vec3 look = p.getLookAngle();
+        Vec3 aimed = aimedPos(p, range);
+        if (aimed != null) {   // ねらった場所の方向へ（そこまで、最大 range）
+            Vec3 to = aimed.add(0, p.getEyeHeight(), 0).subtract(eye);
+            if (to.lengthSqr() > 0.01) {
+                range = Math.min(range, to.length() + 0.7);
+                look = to.normalize();
+            }
+        }
+        BlockHitResult bh = level.clip(new ClipContext(eye, eye.add(look.scale(range)), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, p));
+        Vec3 dest = bh.getLocation().subtract(look.scale(0.7)).subtract(0, p.getEyeHeight(), 0);
         for (int up = 0; up <= 2; up++) {
             Vec3 d = dest.add(0, up, 0);
             if (level.noCollision(p, p.getBoundingBox().move(d.subtract(p.position())))) return d;

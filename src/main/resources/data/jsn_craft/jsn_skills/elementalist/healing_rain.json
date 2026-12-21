@@ -3,7 +3,7 @@
     "text": "ヒーリングレイン"
   },
   "description": {
-    "text": "周り（6ブロック）に8秒間 癒しの雨。自分と仲間は毎秒HPが1回復（回復力で増える）、敵は濡れる。"
+    "text": "2秒詠唱。周り（6ブロック）に8秒間 癒しの雨。自分と仲間は毎秒HPが1回復（回復力で増える）、敵は濡れる。"
   },
   "icon": "jsn_craft:skill_icon/elementalist/healing_rain",
   "type": "active",
@@ -13,5 +13,6 @@
   "power": 1.0,
   "radius": 6,
   "duration": 8,
-  "item_icon": "minecraft:light_blue_dye"
+  "item_icon": "minecraft:light_blue_dye",
+  "cast_time": 2.0
 }

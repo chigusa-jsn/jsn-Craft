@@ -3,7 +3,7 @@
     "text": "★メテオフォール"
   },
   "description": {
-    "text": "3秒詠唱。目線の先（28ブロック）に隕石を落とす。7ブロックの敵に杖のマナ弾の7倍＋燃やして吹き飛ばす。星の刻印のある敵には1.5倍。"
+    "text": "10秒詠唱。目線の先（28ブロック）に隕石を落とす。7ブロックの敵に杖のマナ弾の7倍＋燃やして吹き飛ばす。星の刻印のある敵には1.5倍。"
   },
   "icon": "jsn_craft:skill_icon/archmage/meteor",
   "type": "active",
@@ -12,6 +12,6 @@
   "cooldown": 80,
   "power": 7.0,
   "radius": 7,
-  "cast_time": 3.0,
+  "cast_time": 10.0,
   "item_icon": "minecraft:magma_block"
 }

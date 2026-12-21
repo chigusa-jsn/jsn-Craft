@@ -1404,6 +1404,17 @@ public class JobScreen extends Screen {
                 t.add(v.name().copy().withStyle(ChatFormatting.BOLD));
                 t.add(Component.empty().append(v.jobName()).append(Component.literal(" Lv." + v.level()).withStyle(ChatFormatting.GRAY)));
                 for (var line : font.split(v.description(), 200)) t.add(Component.literal(toStr(line)));
+                // 詠唱・届く距離・広さ（詠唱は、詠唱の速さを入れた今の秒数）
+                StringBuilder aim = new StringBuilder();
+                if (v.castTime() > 0) aim.append("詠唱 ").append(fmtSec(v.castTime())).append("秒　");
+                var spec = com.chigusa.jsncraft.skill.AimSpec.of(v.effect());
+                if (spec != null) {
+                    double reach = spec.reach(v.radius()), size = spec.circle(v.radius());
+                    if (spec.kind() != com.chigusa.jsncraft.skill.AimSpec.Kind.SELF && reach > 0) aim.append("届く距離 ").append(fmtSec((float) reach)).append("ブロック　");
+                    if (size > 0) aim.append(spec.kind() == com.chigusa.jsncraft.skill.AimSpec.Kind.WALL ? "幅 " : "広さ 半径").append(fmtSec((float) size)).append("ブロック");
+                }
+                if (aim.length() > 0) t.add(Component.literal(aim.toString().trim()).withStyle(ChatFormatting.AQUA));
+                if (spec != null && v.learned() && v.active()) t.add(Component.literal("キーを押している間ねらって、離すと発動").withStyle(ChatFormatting.DARK_AQUA));
                 if (!v.learned()) t.add(Component.literal("まだ覚えていません").withStyle(ChatFormatting.RED));
                 else if (v.active()) t.add(Component.literal("クリックでスキルバーにセット").withStyle(ChatFormatting.GREEN));
                 else t.add(Component.literal("覚えている間、常に効果があります").withStyle(ChatFormatting.AQUA));

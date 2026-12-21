@@ -3,7 +3,7 @@
     "text": "ゲイル"
   },
   "description": {
-    "text": "前方（6ブロック）に突風。敵に魔導書の精霊弾の0.8倍、遠くへ吹き飛ばして浮かせる。近くの精霊の岩壁を砕いて「岩の雨」。"
+    "text": "2秒詠唱。前方（6ブロック）に突風。敵に魔導書の精霊弾の0.8倍、遠くへ吹き飛ばして浮かせる。近くの精霊の岩壁を砕いて「岩の雨」。"
   },
   "icon": "jsn_craft:skill_icon/elementalist/gale",
   "type": "active",
@@ -12,5 +12,6 @@
   "cooldown": 10,
   "power": 0.8,
   "radius": 6,
-  "item_icon": "minecraft:wind_charge"
+  "item_icon": "minecraft:wind_charge",
+  "cast_time": 2.0
 }
