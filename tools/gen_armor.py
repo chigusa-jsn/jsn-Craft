@@ -1000,8 +1000,51 @@ def gambler():
               dict(hat="#14143a", band="#e6b836", coat="#1a1a4a", vest="#fff4d0", tie="#e6b836", pants="#101030", shoe="#0a0a20", card="#fff8e0", metal="#f0c840", cape="#14143a", dice="#fff8e0", trim="#e6b836", gem="#ffe060"))
     return C, P
 
+def necromancer():
+    """冥府の死霊使い（軽い・かくし職業）：深いフードと黒い法衣、胸のあばら骨。骨の冠 → 肩のどくろとぼろのマント → 浮かぶ魂の火"""
+    C = []
+    C += [K("armorHead", [-4, 25, -4], [8, 7, 8], "hood", 0.7, tags=("face_hole", "open_bottom")),
+          K("armorHead", [-3.6, 31.4, -1.0], [7.2, 2.0, 6.0], "hood", 0.3, rot=[22, 0, 0], piv=[0, 31.4, 1.0]),
+          K("armorHead", [-1.6, 30.6, 3.6], [3.2, 2.8, 2.4], "hood", 0.1, rot=[40, 0, 0], piv=[0, 31, 4]),
+          K("armorHead", [-3.6, 30.4, -4.9], [7.2, 0.8, 0.4], "bone", t=2),
+          K("armorHead", [-0.7, 30.6, -5.1], [1.4, 1.4, 0.4], "gem", rot=[0, 0, 45], piv=[0, 31.3, -4.9], t=3)]
+    C += both(K("armorHead", [-3.6, 31.0, -4.9], [0.8, 2.4, 0.4], "bone", rot=[0, 0, 12], piv=[-3.2, 31, -4.7], t=3),
+              K("armorHead", [-2.0, 31.2, -4.9], [0.8, 3.2, 0.4], "bone", rot=[0, 0, 6], piv=[-1.6, 31.2, -4.7], t=5),
+              K("armorHead", [-4.6, 31.0, -1.6], [1.0, 3.4, 1.0], "bone", rot=[-12, 0, 28], piv=[-4.1, 31, -1.1], t=4))
+    for i, (x, y) in enumerate(((-6.5, 34.0), (6.5, 34.0), (0.0, 37.5))):
+        C.append(K("armorHead", [x - 0.9, y - 0.9, 1.0], [1.8, 1.8, 1.8], "soul", rot=[45, 45, 0], piv=[x, y, 1.9], t=6))
+    C += [K("armorBody", [-4, 12, -2], [8, 12, 4], "robe", 0.5, tags=("front",)),
+          K("armorBody", [-4.6, 20.4, -2.9], [9.2, 3.6, 5.8], "mantle", 0.1, tags=("hem",)),
+          K("armorBody", [-4, 11.6, -2], [8, 1.8, 4], "belt", 0.8),
+          K("armorBody", [-2.2, 1.6, -3.0], [4.4, 10.4, 0.4], "tabard", 0, rot=[-4, 0, 0], piv=[0, 12, -2.9], tags=("hem", "torn")),
+          K("armorBody", [-0.5, 13.2, -3.2], [1.0, 7.4, 0.5], "bone", t=2),
+          K("armorBody", [-0.9, 12.4, -3.4], [1.8, 1.8, 0.4], "gem", rot=[0, 0, 45], piv=[0, 13.3, -3.2], t=4),
+          K("armorBody", [-4.6, 1.0, 2.8], [9.2, 20, 0.5], "cape", 0, rot=[6, 0, 0], piv=[0, 21, 2.8], tags=("hem", "torn"), t=3)]
+    for k, yy in enumerate((19.0, 17.2, 15.4)):   # あばら骨
+        w = 3.2 - k * 0.3
+        C += both(K("armorBody", [-0.6 - w, yy, -3.1], [w, 0.7, 0.4], "bone", rot=[0, 0, -10], piv=[-0.6, yy + 0.35, -2.9], t=2))
+    C += both(K("armorRightArm", [-8, 15, -2], [4, 9, 4], "robe", 0.45),
+              K("armorRightArm", [-9, 10.8, -3], [6, 4.6, 6], "robe", 0.1, tags=("hem", "torn")),
+              K("armorRightArm", [-9.0, 21.6, -3.0], [5.2, 1.0, 6.0], "bone", 0.1, rot=[0, 0, 12], piv=[-6, 22, 0], t=3),
+              K("armorRightArm", [-8.6, 22.6, -1.4], [2.8, 2.6, 2.8], "skull", 0, t=4),
+              K("armorRightArm", [-8.5, 23.4, -1.55], [0.8, 0.8, 0.3], "soul", t=4),
+              K("armorRightArm", [-7.1, 23.4, -1.55], [0.8, 0.8, 0.3], "soul", t=4),
+              K("armorRightArm", [-9.4, 17.0, -2.4], [1.0, 4.4, 1.0], "bone", rot=[0, 0, 18], piv=[-8.8, 21, -1.9], t=5))
+    C += both(K("armorRightLeg", [-3.9, 3, -2], [4, 9, 4], "robe", 0.7),
+              K("armorRightLeg", [-4.9, 0.3, -2.9], [5.8, 5.2, 5.8], "robe", 0.25, tags=("hem", "torn")))
+    C += both(K("armorRightBoot", [-3.9, 0, -2], [4, 2.4, 4], "boot", 0.45),
+              K("armorRightBoot", [-4.1, 1.6, -2.6], [4.2, 0.8, 1.0], "bone", 0.3, t=2))
+    common = dict(skull="#e8e0cc")
+    P = tiers(dict(hood="#3a3440", robe="#403848", mantle="#2e2a34", cape="#2a2630", tabard="#4a4250", belt="#2a2018", boot="#2a2018", bone="#d8ccb0", soul="#8ad8c8", trim="#8a8070", gem="#8ad8c8", gem_from=9, **common),
+              dict(hood="#2a2438", robe="#30283e", mantle="#221c30", cape="#1e1a2a", tabard="#4a3a5a", belt="#1a1418", boot="#1a1418", bone="#ece4d0", soul="#70f0d8", trim="#c8c0a8", gem="#70f0d8", **common),
+              dict(hood="#1e2a34", robe="#22303c", mantle="#18242e", cape="#142028", tabard="#1e4a50", belt="#101418", boot="#101418", bone="#f0ead8", soul="#60ffe8", trim="#a0f0e0", gem="#60ffe8", **common),
+              dict(hood="#1e1a1e", robe="#241e22", mantle="#2a1614", cape="#3a1210", tabard="#4a1a14", belt="#120e10", boot="#120e10", bone="#e8d8c0", soul="#ff7a40", trim="#c04020", gem="#ff6a30", **common),
+              dict(hood="#c8d0e4", robe="#b8c2dc", mantle="#a4b0d4", cape="#8a98c4", tabard="#5a6aa0", belt="#3a4a80", boot="#3a4a80", bone="#ffffff", soul="#cfe8ff", trim="#7d94d0", gem="#cfe0ff", **common),
+              dict(hood="#10102a", robe="#14142e", mantle="#1a1236", cape="#0e0a24", tabard="#2a1a4a", belt="#0a0a1e", boot="#0a0a1e", bone="#f4ecd0", soul="#80fff0", trim="#e6b836", gem="#80fff0", **common))
+    return C, P
+
 STYLES = {"mage": mage, "warrior": warrior, "axeman": axeman, "archer": archer, "lancer": lancer, "shield_knight": shield_knight,
-          "beast": beast, "brawler": brawler, "elementalist": elementalist, "healer": healer, "assassin": assassin, "gambler": gambler}
+          "beast": beast, "brawler": brawler, "elementalist": elementalist, "healer": healer, "assassin": assassin, "gambler": gambler, "necro": necromancer}
 
 if __name__ == "__main__":
     names = sys.argv[1:] or list(STYLES)

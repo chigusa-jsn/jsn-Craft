@@ -133,7 +133,22 @@ public enum ArmorStyle {
                     ArmorItem.Type.CHESTPLATE, new Bonus(ModAttributes.SKILL_DAMAGE, 0.015, "技のダメージ", true),
                     ArmorItem.Type.LEGGINGS, new Bonus(net.minecraft.world.entity.ai.attributes.Attributes.LUCK, 0.5, "運（幸運）", false),
                     ArmorItem.Type.BOOTS, new Bonus(ModAttributes.COOLDOWN_REDUCTION, 0.008, "クールタイム短縮", true)),
-            List.of(new Bonus(net.minecraft.world.entity.ai.attributes.Attributes.LUCK, 1, "運（幸運）", false), new Bonus(ModAttributes.CRIT_DAMAGE, 0.05, "会心のダメージ", true)));
+            List.of(new Bonus(net.minecraft.world.entity.ai.attributes.Attributes.LUCK, 1, "運（幸運）", false), new Bonus(ModAttributes.CRIT_DAMAGE, 0.05, "会心のダメージ", true))),
+    NECRO("necro", "冥府の死霊使い", Set.of("necromancer"), Weight.LIGHT,
+            new String[]{"見習い", "骨", "魂", "ネザライト", "虚銀", "月銀", "星銀"},
+            Map.of(ArmorItem.Type.HELMET, "死霊使いのずきん", ArmorItem.Type.CHESTPLATE, "死霊使いの法衣", ArmorItem.Type.LEGGINGS, "死霊使いのすそ", ArmorItem.Type.BOOTS, "死霊使いの靴"),
+            "minecraft:black_wool",
+            new String[]{"minecraft:bone_block", "minecraft:soul_lantern"},
+            Map.of(ArmorItem.Type.HELMET, new Bonus(ModAttributes.SKILL_DAMAGE, 0.015, "技のダメージ", true),
+                    ArmorItem.Type.CHESTPLATE, new Bonus(ModAttributes.MAX_MANA, 5, "最大マナ", false),
+                    ArmorItem.Type.LEGGINGS, new Bonus(ModAttributes.MANA_REGEN, 0.15, "マナの回復", false),
+                    ArmorItem.Type.BOOTS, new Bonus(ModAttributes.COOLDOWN_REDUCTION, 0.008, "クールタイム短縮", true)),
+            List.of(new Bonus(ModAttributes.SKILL_DAMAGE, 0.03, "技のダメージ", true), new Bonus(ModAttributes.LIFESTEAL, 0.01, "吸血", true)));
+
+    /** かくし職業の服（解放した人にしか見えない・工房で作れない・宝箱に出ない） */
+    public boolean secret() {
+        return this == NECRO;
+    }
 
     /** 能力：amount × 段階 だけ上がる */
     public record Bonus(Holder<Attribute> attribute, double perTier, String name, boolean percent) {

@@ -39,7 +39,13 @@
       }
     ],
     "unlock_text": "…契約は成された。死者たちは、あなたに従う",
-    "gift": "jsn_craft:rusty_scythe"
+    "gift": "jsn_craft:rusty_scythe",
+    "first_gift": [
+      "jsn_craft:necro_1_head",
+      "jsn_craft:necro_1_chest",
+      "jsn_craft:necro_1_legs",
+      "jsn_craft:necro_1_feet"
+    ]
   },
   "xp": [
     {

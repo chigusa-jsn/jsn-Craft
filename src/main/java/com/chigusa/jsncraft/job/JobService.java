@@ -130,6 +130,7 @@ public final class JobService {
         Component unlockErr = Trials.checkUnlock(player, data, jobId, def);   // 上級職の解放の試練
         if (unlockErr != null) return unlockErr;
         data.setJob(def.type(), jobId);
+        com.chigusa.jsncraft.secret.Secrets.onFirstChange(player, jobId, def);   // かくし職業：初めての転職でもらえる物
         com.chigusa.jsncraft.compat.PhoneBridge.news(player, player.getName().getString() + " が「" + def.name().getString() + "」に転職した！", "level");
         data.progress(jobId); // 初めてならLv.1で作られる
         SkillBoardService.applyBonuses(player); // 前の職業のボードはお休み、新しい職業のボードを反映

@@ -128,11 +128,18 @@ public class WorkshopScreen extends Screen {
     private void buildCraft() {
         String cur = state.has("craftStyle") ? state.get("craftStyle").getAsString() : "";
         int tier = state.has("craftTier") ? state.get("craftTier").getAsInt() : 1;
-        int bw = (W - 16) / 6;
-        for (int i = 0; i < JOBS.length; i++) {
-            String id = JOBS[i][0];
-            Button b = addRenderableWidget(Button.builder(Component.literal(JOBS[i][1]), x -> { scroll = 0; act(6, tier, id); })
-                    .bounds(left + 8 + (i % 6) * bw, top + 40 + (i / 6) * 16, bw - 2, 15).build());
+        // ネクロマンサーを解放した人だけ「死霊使い」のボタン（7列にして2行におさめる）
+        String[][] jobs = JOBS;
+        if (state.has("necro") && state.get("necro").getAsBoolean()) {
+            jobs = java.util.Arrays.copyOf(JOBS, JOBS.length + 1);
+            jobs[JOBS.length] = new String[]{"necro", "死霊使い"};
+        }
+        int cols = jobs.length > 12 ? 7 : 6;
+        int bw = (W - 16) / cols;
+        for (int i = 0; i < jobs.length; i++) {
+            String id = jobs[i][0];
+            Button b = addRenderableWidget(Button.builder(Component.literal(jobs[i][1]), x -> { scroll = 0; act(6, tier, id); })
+                    .bounds(left + 8 + (i % cols) * bw, top + 40 + (i / cols) * 16, bw - 2, 15).build());
             b.active = !id.equals(cur);
         }
         for (int t = 1; t <= 4; t++) {

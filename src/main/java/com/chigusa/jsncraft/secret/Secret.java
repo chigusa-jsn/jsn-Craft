@@ -16,13 +16,14 @@ import java.util.Optional;
  *   "job_any": { "jobs": ["jsn_craft:mage", …], "level": 30, "label": "魔法の心得", "reveal_level": 20 },
  *   "whispers": [ { "kills": 30, "text": "…どこかで、死者がささやいている" } ],
  *   "unlock_text": "…契約は成された",
- *   "gift": "jsn_craft:rusty_scythe"                         … 解放したときにもらえる物
+ *   "gift": "jsn_craft:rusty_scythe",                        … 解放したときにもらえる物
+ *   "first_gift": ["jsn_craft:necro_1_head", …]               … 初めてその職業に転職したときにもらえる物
  * }
  * </pre>
  * label は条件の名前。job_any の label は、どれかの職業が reveal_level に届くまで「？？？」で出す。
  */
 public record Secret(Optional<Kill> kill, Optional<ResourceLocation> item, Optional<JobAny> jobAny, List<Whisper> whispers,
-                     String unlockText, Optional<ResourceLocation> gift) {
+                     String unlockText, Optional<ResourceLocation> gift, List<ResourceLocation> firstGift) {
 
     public static final Codec<Secret> CODEC = RecordCodecBuilder.create(i -> i.group(
             Kill.CODEC.optionalFieldOf("kill").forGetter(Secret::kill),
@@ -30,7 +31,8 @@ public record Secret(Optional<Kill> kill, Optional<ResourceLocation> item, Optio
             JobAny.CODEC.optionalFieldOf("job_any").forGetter(Secret::jobAny),
             Whisper.CODEC.listOf().optionalFieldOf("whispers", List.of()).forGetter(Secret::whispers),
             Codec.STRING.optionalFieldOf("unlock_text", "…封印が解かれた").forGetter(Secret::unlockText),
-            ResourceLocation.CODEC.optionalFieldOf("gift").forGetter(Secret::gift)
+            ResourceLocation.CODEC.optionalFieldOf("gift").forGetter(Secret::gift),
+            ResourceLocation.CODEC.listOf().optionalFieldOf("first_gift", List.of()).forGetter(Secret::firstGift)
     ).apply(i, Secret::new));
 
     /** 決まった敵を倒した数。target は "minecraft:zombie" / "#minecraft:undead" / "*" */

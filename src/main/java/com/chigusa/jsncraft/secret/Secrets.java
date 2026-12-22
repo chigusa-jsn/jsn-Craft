@@ -176,6 +176,20 @@ public final class Secrets {
         sync(p);
     }
 
+    /** 初めてそのかくし職業に転職したとき：first_gift を渡す（一度だけ） */
+    public static void onFirstChange(ServerPlayer p, ResourceLocation job, JobDefinition def) {
+        if (def.secret().isEmpty() || def.secret().get().firstGift().isEmpty()) return;
+        if (!data(p).flag("first_gift|" + job)) return;
+        for (ResourceLocation id : def.secret().get().firstGift()) {
+            Item it = BuiltInRegistries.ITEM.get(id);
+            if (it == Items.AIR) continue;
+            ItemStack g = new ItemStack(it);
+            if (!p.getInventory().add(g)) p.drop(g, false);
+        }
+        p.sendSystemMessage(Component.literal("✦ 死者たちから、見習いの装束を受け取った").withStyle(ChatFormatting.DARK_PURPLE));
+        p.playNotifySound(SoundEvents.ARMOR_EQUIP_LEATHER.value(), SoundSource.PLAYERS, 1.0F, 0.7F);
+    }
+
     public static void lock(ServerPlayer p, ResourceLocation job) {
         if (data(p).lock(job.toString())) sync(p);
     }

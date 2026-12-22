@@ -80,9 +80,14 @@ public final class WorkshopService {
 
     private static com.chigusa.jsncraft.armor.ArmorStyle viewStyle(ServerPlayer p) {
         Object[] v = CRAFT_VIEW.get(p.getUUID());
-        if (v != null) return (com.chigusa.jsncraft.armor.ArmorStyle) v[0];
+        if (v != null && styleOk(p, (com.chigusa.jsncraft.armor.ArmorStyle) v[0])) return (com.chigusa.jsncraft.armor.ArmorStyle) v[0];
         var f = AffixDrops.favor(p);
-        return f == null ? com.chigusa.jsncraft.armor.ArmorStyle.values()[0] : f;
+        return f == null || !styleOk(p, f) ? com.chigusa.jsncraft.armor.ArmorStyle.values()[0] : f;
+    }
+
+    /** かくし職業の装備は、解放した人にだけ見せる・作らせる */
+    private static boolean styleOk(ServerPlayer p, com.chigusa.jsncraft.armor.ArmorStyle s) {
+        return s == null || !s.secret() || com.chigusa.jsncraft.secret.Secrets.unlocked(p, com.chigusa.jsncraft.secret.Secrets.NECROMANCER);
     }
 
     private static int viewTier(ServerPlayer p) {
@@ -93,7 +98,7 @@ public final class WorkshopService {
     public static void handle(ServerPlayer p, int action, int arg, String item) {
         if (action == 6) {
             var st = viewStyle(p);
-            for (var x : com.chigusa.jsncraft.armor.ArmorStyle.values()) if (x.id.equals(item)) st = x;
+            for (var x : com.chigusa.jsncraft.armor.ArmorStyle.values()) if (x.id.equals(item) && styleOk(p, x)) st = x;
             CRAFT_VIEW.put(p.getUUID(), new Object[]{st, Math.max(1, Math.min(4, arg))});
             send(p, false, null);
             return;
@@ -283,7 +288,7 @@ public final class WorkshopService {
         ResourceLocation id = ResourceLocation.tryParse(itemId);
         Item item = id == null ? null : BuiltInRegistries.ITEM.get(id);
         Affixes.Gear g = item == null ? null : Affixes.gearOf(item);
-        if (g == null) return "§cその装備は作れない";
+        if (g == null || !styleOk(p, g.style())) return "§cその装備は作れない";
         List<GearProduction.Need> needs = needsFor(p, item);
         if (needs == null) return "§cその装備は作れない";
         int chips = chipsFor(item);
@@ -489,6 +494,7 @@ public final class WorkshopService {
         var style = viewStyle(p);
         int tier = viewTier(p);
         o.addProperty("craftStyle", style.id);
+        o.addProperty("necro", styleOk(p, com.chigusa.jsncraft.armor.ArmorStyle.NECRO));   // 作るタブに「死霊使い」のボタンを出す
         o.addProperty("craftTier", tier);
         List<Item> show = new ArrayList<>(GearProduction.weaponsOf(style, tier));
         show.addAll(GearProduction.armorOf(style, tier));

@@ -49,6 +49,7 @@ public final class GearProduction {
         WEAPONS.put(ModWeapons.GAUNTLETS, new String[]{"minecraft:iron_ingot*6,minecraft:leather*8", "minecraft:obsidian*8,minecraft:iron_ingot*4,minecraft:blaze_powder*6", "minecraft:netherite_ingot*2,minecraft:obsidian*8,minecraft:magma_cream*6"});
         WEAPONS.put(ModWeapons.DAGGERS, new String[]{"minecraft:iron_ingot*6,minecraft:spider_eye*6", "minecraft:diamond*4,minecraft:ender_pearl*4", "minecraft:netherite_ingot*2,minecraft:diamond*4,minecraft:phantom_membrane*6"});
         WEAPONS.put(ModWeapons.WHIPS, new String[]{"minecraft:iron_ingot*6,minecraft:leather*8,minecraft:string*8", "minecraft:bone_block*4,minecraft:leather*8,minecraft:rabbit_hide*4", "minecraft:netherite_ingot*2,minecraft:bone_block*4,minecraft:leather*12"});
+        WEAPONS.put(com.chigusa.jsncraft.weapon.evo.EvoTable.SCYTHES, new String[]{"minecraft:iron_ingot*6,minecraft:bone*12", "minecraft:diamond*4,minecraft:bone_block*4,minecraft:soul_lantern*2", "minecraft:netherite_ingot*2,minecraft:diamond*4,minecraft:wither_skeleton_skull*1"});
         WEAPONS.put(ModWeapons.CARDS, new String[]{"minecraft:iron_ingot*6,minecraft:paper*16", "minecraft:gold_ingot*8,minecraft:paper*16,minecraft:emerald*4", "minecraft:netherite_ingot*2,minecraft:gold_block*2,minecraft:emerald*8"});
 
         // 防具は胴の分。兜・足は6割、脚は8割（ネザライトインゴットだけはどこでも2個）
@@ -63,6 +64,7 @@ public final class GearProduction {
         ARMOR.put(ArmorStyle.ELEMENTALIST, new String[]{"jsn_craft:mandrake*4,minecraft:book*3", "jsn_craft:spirit_stone*4,minecraft:ender_pearl*4", "minecraft:netherite_ingot*2,jsn_craft:spirit_stone*4,minecraft:ghast_tear*1"});
         ARMOR.put(ArmorStyle.HEALER, new String[]{"jsn_craft:silver_ingot*6,#minecraft:wool*8", "jsn_craft:holy_crystal*4,minecraft:gold_ingot*6", "minecraft:netherite_ingot*2,jsn_craft:holy_crystal*4,minecraft:ghast_tear*1"});
         ARMOR.put(ArmorStyle.ASSASSIN, new String[]{"minecraft:iron_ingot*6,#minecraft:wool*6,minecraft:spider_eye*4", "minecraft:diamond*4,minecraft:ender_pearl*4", "minecraft:netherite_ingot*2,minecraft:diamond*4,minecraft:phantom_membrane*4"});
+        ARMOR.put(ArmorStyle.NECRO, new String[]{"minecraft:bone_block*3,#minecraft:wool*6", "minecraft:soul_lantern*2,minecraft:bone_block*4,minecraft:soul_soil*8", "minecraft:netherite_ingot*2,minecraft:wither_skeleton_skull*1,minecraft:soul_lantern*2"});
         ARMOR.put(ArmorStyle.GAMBLER, new String[]{"minecraft:iron_ingot*6,minecraft:paper*12", "minecraft:gold_ingot*8,minecraft:emerald*4", "minecraft:netherite_ingot*2,minecraft:gold_block*2,minecraft:emerald*6"});
     }
 
@@ -128,7 +130,7 @@ public final class GearProduction {
                 case STAFF -> ModWeapons.STAFFS;
                 case GRIMOIRE -> ModWeapons.GRIMOIRES;
                 case HOLY -> ModWeapons.HOLY_STAFFS;
-                case SCYTHE -> null;   // 大鎌（かくし職業）は工房では作れない
+                case SCYTHE -> com.chigusa.jsncraft.weapon.evo.EvoTable.SCYTHES;   // 大鎌（解放した人だけ）
             });
             spec = w == null ? null : w[tier - 2];
         }

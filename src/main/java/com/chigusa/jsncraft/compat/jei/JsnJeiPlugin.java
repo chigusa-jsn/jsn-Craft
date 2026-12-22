@@ -204,10 +204,29 @@ public class JsnJeiPlugin implements IModPlugin {
             if (!k && hiddenEvo.add(it)) hide.add(new ItemStack(it));
             if (k && hiddenEvo.remove(it)) show.add(new ItemStack(it));
         }
-        // 死霊の書：手に入れた人が「なんだこれ？」となるように、解放するまで一覧に出さない
-        Item tome = com.chigusa.jsncraft.necro.ModNecro.TOME.get();
-        if (!necroUnlocked() && hiddenEvo.add(tome)) hide.add(new ItemStack(tome));
-        if (necroUnlocked() && hiddenEvo.remove(tome)) show.add(new ItemStack(tome));
+        // 死霊の書・死霊使いの服：解放するまで一覧に出さない（死霊の書は、手に入れた人が「なんだこれ？」となるように）
+        List<Item> secret = new ArrayList<>();
+        secret.add(com.chigusa.jsncraft.necro.ModNecro.TOME.get());
+        for (var d : com.chigusa.jsncraft.armor.ModArmor.ITEMS) if (d.get().style.secret()) secret.add(d.get());
+        for (Item it : secret) {
+            if (!necroUnlocked() && hiddenEvo.add(it)) hide.add(new ItemStack(it));
+            if (necroUnlocked() && hiddenEvo.remove(it)) show.add(new ItemStack(it));
+        }
+        // 死霊使いの服を鍛冶台で上げるレシピも隠す
+        try {
+            var level = Minecraft.getInstance().level;
+            if (level != null) {
+                List<net.minecraft.world.item.crafting.RecipeHolder<net.minecraft.world.item.crafting.SmithingRecipe>> sm = new ArrayList<>();
+                for (var h : level.getRecipeManager().getAllRecipesFor(net.minecraft.world.item.crafting.RecipeType.SMITHING))
+                    if (h.id().getNamespace().equals(JsnCraft.MODID) && h.id().getPath().startsWith("necro_")) sm.add(h);
+                if (!sm.isEmpty()) {
+                    if (necroUnlocked()) rm.unhideRecipes(RecipeTypes.SMITHING, sm);
+                    else rm.hideRecipes(RecipeTypes.SMITHING, sm);
+                }
+            }
+        } catch (Throwable t) {
+            JsnCraft.LOGGER.warn("JEI：死霊使いの服のレシピを隠せませんでした", t);
+        }
         var im = rt.getIngredientManager();
         if (!hide.isEmpty()) im.removeIngredientsAtRuntime(mezz.jei.api.constants.VanillaTypes.ITEM_STACK, hide);
         if (!show.isEmpty()) im.addIngredientsAtRuntime(mezz.jei.api.constants.VanillaTypes.ITEM_STACK, show);

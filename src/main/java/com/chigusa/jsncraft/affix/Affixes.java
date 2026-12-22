@@ -172,7 +172,6 @@ public final class Affixes {
         weapons(out, ModWeapons.KATANAS, ArmorStyle.WARRIOR);
         for (var k : com.chigusa.jsncraft.weapon.evo.EvoTable.ALL) {   // 分岐ツリーの武器（7段階。防具も7段階）
             var n = ((com.chigusa.jsncraft.weapon.evo.EvoItem) k.get()).node();
-            if (n.w().secret()) continue;   // 大鎌（かくし職業の武器）は工房・宝箱・鑑定には出さない
             int t = n.tier();
             ArmorStyle st = switch (n.w()) {
                 case KATANA -> ArmorStyle.WARRIOR;
@@ -187,7 +186,7 @@ public final class Affixes {
                 case STAFF -> ArmorStyle.MAGE;
                 case GRIMOIRE -> ArmorStyle.ELEMENTALIST;
                 case HOLY -> ArmorStyle.HEALER;
-                case SCYTHE -> ArmorStyle.MAGE;   // ここには来ない（上で飛ばしている）
+                case SCYTHE -> ArmorStyle.NECRO;   // 大鎌：工房で作る・能力付与はできる（宝箱・鑑定には出ない）
             };
             out.add(new Gear(k.get(), t, st, "W"));
         }
@@ -277,6 +276,7 @@ public final class Affixes {
      * 分岐ツリーの武器は本数が多いので、その段階の「代表の1本」だけを抽選に入れ、当たったら同じ段階の武器からランダムに選ぶ。
      */
     private static boolean droppable(Gear g) {
+        if (g.style() != null && g.style().secret()) return false;   // かくし職業の装備は拾えない（秘密がばれないように）
         if (g.item() instanceof com.chigusa.jsncraft.weapon.evo.EvoItem k) {
             var same = com.chigusa.jsncraft.weapon.evo.EvoTable.sameTier(k.node().w(), k.node().tier());
             return !same.isEmpty() && same.get(0) == g.item();   // 段階ごとの先頭だけ

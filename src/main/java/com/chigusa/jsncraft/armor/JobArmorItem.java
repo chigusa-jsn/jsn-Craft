@@ -53,8 +53,29 @@ public class JobArmorItem extends ArmorItem implements GeoItem {
         return cache;
     }
 
+    /** いま見ている画面の人が、この服のかくし職業を解放していないか（クライアントでだけ「？？？」にする） */
+    private boolean hiddenHere() {
+        if (!style.secret() || !net.neoforged.fml.util.thread.EffectiveSide.get().isClient()) return false;
+        return !com.chigusa.jsncraft.secret.SecretSyncPayload.client.contains(com.chigusa.jsncraft.secret.Secrets.NECROMANCER.toString());
+    }
+
+    @Override
+    public Component getName(ItemStack stack) {
+        if (hiddenHere()) return Component.literal("？？？の" + switch (getType()) {
+            case HELMET -> "ずきん";
+            case CHESTPLATE -> "衣";
+            case LEGGINGS -> "すそ";
+            default -> "靴";
+        });
+        return super.getName(stack);
+    }
+
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext ctx, List<Component> lines, TooltipFlag flag) {
+        if (hiddenHere()) {
+            lines.add(Component.literal("…何かの声が聞こえる気がする").withStyle(ChatFormatting.DARK_PURPLE, ChatFormatting.ITALIC));
+            return;
+        }
         lines.add(Component.literal(style.jobName + "の服（" + tier + "段目）").withStyle(ChatFormatting.GOLD));
         lines.add(Component.literal(style.jobName + "で着ると：" + style.pieceBonus.get(getType()).text(tier)).withStyle(ChatFormatting.BLUE));
         StringBuilder sb = new StringBuilder("4つそろえると：");

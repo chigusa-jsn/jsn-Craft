@@ -23,6 +23,9 @@ STYLES = {
     'assassin': dict(ja='', tiers=['見習い', '鉄', 'ダイヤ', 'ネザライト', '虚銀', '月銀', '星銀'], en_t=['Apprentice', 'Iron', 'Diamond', 'Netherite', 'Utsuro Silver', 'Moon Silver', 'Star Silver'], pieces=['暗殺者のずきん', '暗殺者の上着', '暗殺者のズボン', '暗殺者の足布'], en_p=['Assassin Hood', 'Assassin Jacket', 'Assassin Pants', 'Assassin Foot Wraps'], craft='minecraft:black_wool', up=['minecraft:iron_ingot', 'minecraft:diamond']),
     'gambler': dict(ja='', tiers=['見習い', '鉄', '金', 'ネザライト', '虚銀', '月銀', '星銀'], en_t=['Apprentice', 'Iron', 'Gold', 'Netherite', 'Utsuro Silver', 'Moon Silver', 'Star Silver'], pieces=['博徒のシルクハット', '博徒の燕尾服', '博徒のスラックス', '博徒の革靴'], en_p=['Gambler Top Hat', 'Gambler Tailcoat', 'Gambler Slacks', 'Gambler Shoes'], craft='minecraft:purple_wool', up=['minecraft:iron_ingot', 'minecraft:gold_ingot']),
 }
+STYLES['necro'] = dict(ja='', tiers=['見習い', '骨', '魂', 'ネザライト', '虚銀', '月銀', '星銀'], en_t=['Apprentice', 'Bone', 'Soul', 'Netherite', 'Utsuro Silver', 'Moon Silver', 'Star Silver'],
+                       pieces=['死霊使いのずきん', '死霊使いの法衣', '死霊使いのすそ', '死霊使いの靴'], en_p=['Necromancer Hood', 'Necromancer Robe', 'Necromancer Skirt', 'Necromancer Shoes'],
+                       craft=None, up=['minecraft:bone_block', 'minecraft:soul_lantern'])   # かくし職業：1段目は転職のときにもらう（作業台では作れない）
 PIECES = ['head', 'chest', 'legs', 'feet']
 SHAPES = [["XXX", "X X"], ["X X", "XXX", "XXX"], ["XXX", "X X", "X X"], ["X X", "X X"]]
 TPL = [None, 'jsn_craft:job_template_2', 'jsn_craft:job_template_3', 'minecraft:netherite_upgrade_smithing_template',
@@ -46,6 +49,7 @@ for sid, s in STYLES.items():
               {"parent": "minecraft:item/generated", "textures": {"layer0": f"jsn_craft:item/armor/{iid}"}})
             langs['ja_jp'][1][f'item.jsn_craft.{iid}'] = f"{s['tiers'][t-1]}の{s['pieces'][pi]}"
             langs['en_us'][1][f'item.jsn_craft.{iid}'] = f"{s['en_t'][t-1]} {s['en_p'][pi]}"
+            if t == 1 and s['craft'] is None: continue
             if t == 1:
                 w(f'{R}/data/jsn_craft/recipe/{iid}.json', {
                     "type": "minecraft:crafting_shaped", "category": "equipment",
