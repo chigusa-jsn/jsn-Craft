@@ -1,0 +1,16 @@
+{
+  "name": {
+    "text": "生命吸収"
+  },
+  "description": {
+    "text": "ねらった敵（12ブロック）から命を吸う。攻撃力の1.3倍のダメージ。与えた分の半分だけ、自分と近くのしもべが回復。"
+  },
+  "icon": "jsn_craft:skill_icon/necromancer/drain",
+  "type": "active",
+  "effect": "necro_drain",
+  "mana": 12,
+  "cooldown": 8,
+  "power": 1.3,
+  "radius": 12,
+  "item_icon": "minecraft:fermented_spider_eye"
+}

@@ -124,6 +124,7 @@ public final class DexPages {
     private static List<com.chigusa.jsncraft.weapon.evo.EvoTree.Node> weaponCells(int cols) {
         List<com.chigusa.jsncraft.weapon.evo.EvoTree.Node> out = new ArrayList<>();
         for (var w : com.chigusa.jsncraft.weapon.evo.EvoTree.W.values()) {
+            if (!com.chigusa.jsncraft.weapon.evo.EvoTree.allowed(net.minecraft.client.Minecraft.getInstance().player, w)) continue;   // 大鎌は解放した人だけ
             int n = 0;
             for (var node : com.chigusa.jsncraft.weapon.evo.EvoTree.NODES.values()) {
                 if (node.w() != w) continue;

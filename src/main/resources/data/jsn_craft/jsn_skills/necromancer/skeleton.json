@@ -1,0 +1,17 @@
+{
+  "name": {
+    "text": "骸骨兵の召喚"
+  },
+  "description": {
+    "text": "剣を持った骸骨を2体呼ぶ（60秒）。魂の器を覚えると、魂を2つ使って強く呼べる。"
+  },
+  "icon": "jsn_craft:skill_icon/necromancer/skeleton",
+  "type": "active",
+  "effect": "necro_skeleton",
+  "mana": 15,
+  "cooldown": 20,
+  "power": 1.0,
+  "amplifier": 2,
+  "duration": 60,
+  "item_icon": "minecraft:skeleton_skull"
+}

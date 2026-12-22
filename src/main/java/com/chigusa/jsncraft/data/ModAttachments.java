@@ -76,5 +76,13 @@ public final class ModAttachments {
                     .copyOnDeath()
                     .build());
 
+    /** かくし職業（解放した職業・条件の数・墓標・魂）。死んでも消えない。 */
+    public static final Supplier<AttachmentType<com.chigusa.jsncraft.secret.SecretData>> SECRETS = ATTACHMENT_TYPES.register(
+            "secrets",
+            () -> AttachmentType.builder(() -> new com.chigusa.jsncraft.secret.SecretData())
+                    .serialize(com.chigusa.jsncraft.secret.SecretData.CODEC)
+                    .copyOnDeath()
+                    .build());
+
     private ModAttachments() {}
 }

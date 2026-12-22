@@ -276,6 +276,23 @@ public final class Graves {
         return null;
     }
 
+    /** 墓の場所（一覧の1つ）。time は死んだ時刻（ミリ秒） */
+    public record Spot(ResourceKey<Level> dim, BlockPos pos, long time) {}
+
+    /** その人のいちばん新しい墓（なければ null） */
+    public static Spot latest(ServerPlayer p) {
+        ListTag list = p.getPersistentData().getList(LIST_KEY, Tag.TAG_COMPOUND);
+        Spot best = null;
+        for (int i = 0; i < list.size(); i++) {
+            CompoundTag g = list.getCompound(i);
+            ResourceLocation d = ResourceLocation.tryParse(g.getString("dim"));
+            if (d == null) continue;
+            Spot s = new Spot(ResourceKey.create(Registries.DIMENSION, d), new BlockPos(g.getInt("x"), g.getInt("y"), g.getInt("z")), g.getLong("time"));
+            if (best == null || s.time() > best.time()) best = s;
+        }
+        return best;
+    }
+
     // ---------------- 墓の一覧（ウェイポイント） ----------------
 
     private static void addEntry(ServerPlayer p, ResourceKey<Level> dim, BlockPos pos) {

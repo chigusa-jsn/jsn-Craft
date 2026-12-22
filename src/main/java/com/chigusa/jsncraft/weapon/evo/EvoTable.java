@@ -57,12 +57,17 @@ public final class EvoTable {
     public static final List<DeferredItem<EvoStaffItem>> STAFFS = new ArrayList<>();
     public static final List<DeferredItem<EvoGrimoireItem>> GRIMOIRES = new ArrayList<>();
     public static final List<DeferredItem<EvoHolyStaffItem>> HOLY_STAFFS = new ArrayList<>();
+    /** ネクロマンサーの大鎌（はじまりの錆びた大鎌も、ここで作る） */
+    public static final List<DeferredItem<EvoScytheItem>> SCYTHES = new ArrayList<>();
     /** 分岐ツリーの武器ぜんぶ */
     public static final List<DeferredItem<? extends Item>> ALL = new ArrayList<>();
 
     static {
         for (EvoTree.Node n : EvoTree.NODES.values()) {
-            if (n.kind() == EvoTree.Kind.START) continue;   // はじまりは今ある武器（石刀・木の大盾・石の騎士剣・海神の三叉槍）
+            if (n.kind() == EvoTree.Kind.START) {   // はじまりは今ある武器（石刀・木の大盾・石の騎士剣・海神の三叉槍）
+                if (n.w() == EvoTree.W.SCYTHE) SCYTHES.add(ModEntities.ITEMS.register(n.id(), () -> new EvoScytheItem(n)));   // 錆びた大鎌は新しく作る
+                continue;
+            }
             switch (n.w()) {
                 case KATANA -> KATANAS.add(ModEntities.ITEMS.register(n.id(), () -> new EvoKatanaItem(n)));
                 case SHIELD -> SHIELDS.add(ModEntities.ITEMS.register(n.id(), () -> new EvoShieldItem(n)));
@@ -78,6 +83,7 @@ public final class EvoTable {
                 case STAFF -> STAFFS.add(ModEntities.ITEMS.register(n.id(), () -> new EvoStaffItem(n)));
                 case GRIMOIRE -> GRIMOIRES.add(ModEntities.ITEMS.register(n.id(), () -> new EvoGrimoireItem(n)));
                 case HOLY -> HOLY_STAFFS.add(ModEntities.ITEMS.register(n.id(), () -> new EvoHolyStaffItem(n)));
+                case SCYTHE -> SCYTHES.add(ModEntities.ITEMS.register(n.id(), () -> new EvoScytheItem(n)));
             }
         }
         ALL.addAll(KATANAS);
@@ -94,6 +100,7 @@ public final class EvoTable {
         ALL.addAll(STAFFS);
         ALL.addAll(GRIMOIRES);
         ALL.addAll(HOLY_STAFFS);
+        ALL.addAll(SCYTHES);
     }
 
     /** 同じ武器・同じ段階の分岐ツリーの武器 */
@@ -145,7 +152,7 @@ public final class EvoTable {
     /** 作ったことのある武器を本人に送る（JEI・スマホの図鑑用） */
     public static void sendKnown(ServerPlayer p) {
         List<String> ids = new ArrayList<>();
-        for (EvoTree.Node n : EvoTree.NODES.values()) if (n.kind() != EvoTree.Kind.START && known(p, n.id())) ids.add(n.id());
+        for (EvoTree.Node n : EvoTree.NODES.values()) if ((n.kind() != EvoTree.Kind.START || n.w().secret()) && known(p, n.id())) ids.add(n.id());
         net.neoforged.neoforge.network.PacketDistributor.sendToPlayer(p, new com.chigusa.jsncraft.network.EvoKnownPayload(ids));
     }
 
@@ -175,7 +182,7 @@ public final class EvoTable {
     /** 進化する（サーバー）。成功したら true */
     static boolean evolve(ServerPlayer p, EvoTableMenu menu, int index) {
         ItemStack weapon = menu.weapon();
-        EvoTree.Choices ch = EvoTree.choices(weapon);
+        EvoTree.Choices ch = EvoTree.choices(weapon, p);
         if (index < 0 || index >= ch.list().size()) return false;
         EvoTree.Node to = ch.list().get(index);
         List<ItemStack> mats = menu.materials();

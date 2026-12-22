@@ -1,0 +1,13 @@
+{
+  "name": {
+    "text": "不死の契約"
+  },
+  "description": {
+    "text": "しもべがやられても、一度だけHP50%で起き上がる。"
+  },
+  "icon": "jsn_craft:skill_icon/necromancer/undying_pact",
+  "type": "passive",
+  "effect": "necro_undying_pact",
+  "power": 0.5,
+  "item_icon": "minecraft:totem_of_undying"
+}

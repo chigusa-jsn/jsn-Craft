@@ -66,6 +66,7 @@ public final class SkillEffects {
         if (s.effect().startsWith("beast_")) return com.chigusa.jsncraft.beast.BeastSkills.cast(player, s);
         if (s.effect().startsWith("gad_")) return com.chigusa.jsncraft.gadabout.GadaboutSkills.cast(player, s);
         if (s.effect().startsWith("gamble_")) return com.chigusa.jsncraft.gambler.GamblerSkills.cast(player, s);
+        if (s.effect().startsWith("necro_")) return com.chigusa.jsncraft.necro.NecroSkills.cast(player, s);
         return switch (s.effect()) {
             case "sweep" -> sweep(player, s);
             case "dash" -> dash(player, s);

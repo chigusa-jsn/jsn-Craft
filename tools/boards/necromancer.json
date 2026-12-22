@@ -1,0 +1,541 @@
+{
+  "job": "necromancer",
+  "radius": 7,
+  "costs": [
+    1,
+    1,
+    1,
+    [
+      1,
+      2
+    ],
+    2,
+    2,
+    [
+      2,
+      3
+    ]
+  ],
+  "scale": [
+    1.5,
+    1.5,
+    2,
+    2,
+    2.4,
+    2.4,
+    3
+  ],
+  "center": {
+    "name": "死霊使いの心得",
+    "icon": "jsn_craft:rusty_scythe",
+    "cost": 1,
+    "effects": [
+      {
+        "attribute": "jsn_craft:skill_damage",
+        "amount": 0.06
+      },
+      {
+        "attribute": "jsn_craft:max_mana",
+        "amount": 40
+      },
+      {
+        "attribute": "jsn_craft:mana_regen",
+        "amount": 0.8
+      }
+    ]
+  },
+  "sectors": [
+    {
+      "prefix": "sum",
+      "pool": [
+        {
+          "name": "死者の力",
+          "icon": "minecraft:bone",
+          "weight": 3,
+          "effects": [
+            {
+              "attribute": "jsn_craft:skill_damage",
+              "amount": 0.012
+            }
+          ]
+        },
+        {
+          "name": "骸骨兵修練",
+          "icon": "minecraft:skeleton_skull",
+          "weight": 1,
+          "effects": [
+            {
+              "skill": "jsn_craft:necromancer/skeleton",
+              "field": "power_pct",
+              "amount": 0.05
+            }
+          ]
+        },
+        {
+          "name": "弓兵修練",
+          "icon": "minecraft:bow",
+          "weight": 1,
+          "effects": [
+            {
+              "skill": "jsn_craft:necromancer/archer",
+              "field": "power_pct",
+              "amount": 0.05
+            }
+          ]
+        },
+        {
+          "name": "亡霊修練",
+          "icon": "minecraft:phantom_membrane",
+          "weight": 1,
+          "effects": [
+            {
+              "skill": "jsn_craft:necromancer/wraith",
+              "field": "duration",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "name": "騎士修練",
+          "icon": "minecraft:wither_skeleton_skull",
+          "weight": 1,
+          "effects": [
+            {
+              "skill": "jsn_craft:necromancer/knight",
+              "field": "power_pct",
+              "amount": 0.05
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "prefix": "cur",
+      "pool": [
+        {
+          "name": "魔力",
+          "icon": "minecraft:amethyst_shard",
+          "weight": 2,
+          "effects": [
+            {
+              "attribute": "jsn_craft:magic_power",
+              "amount": 0.012
+            }
+          ]
+        },
+        {
+          "name": "魔力容量",
+          "icon": "minecraft:lapis_lazuli",
+          "weight": 2,
+          "effects": [
+            {
+              "attribute": "jsn_craft:max_mana",
+              "amount": 6
+            }
+          ]
+        },
+        {
+          "name": "魔力回復",
+          "icon": "minecraft:glow_berries",
+          "weight": 2,
+          "effects": [
+            {
+              "attribute": "jsn_craft:mana_regen",
+              "amount": 0.1
+            }
+          ]
+        },
+        {
+          "name": "吸収修練",
+          "icon": "minecraft:fermented_spider_eye",
+          "weight": 1,
+          "effects": [
+            {
+              "skill": "jsn_craft:necromancer/drain",
+              "field": "power_pct",
+              "amount": 0.05
+            }
+          ]
+        },
+        {
+          "name": "屍爆修練",
+          "icon": "minecraft:tnt",
+          "weight": 1,
+          "effects": [
+            {
+              "skill": "jsn_craft:necromancer/corpse_blast",
+              "field": "power_pct",
+              "amount": 0.05
+            }
+          ]
+        },
+        {
+          "name": "詠唱",
+          "icon": "minecraft:clock",
+          "weight": 1,
+          "effects": [
+            {
+              "attribute": "jsn_craft:cast_speed",
+              "amount": 0.008
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "prefix": "rep",
+      "pool": [
+        {
+          "name": "鋭刃",
+          "icon": "minecraft:iron_hoe",
+          "weight": 2,
+          "effects": [
+            {
+              "attribute": "minecraft:generic.attack_damage",
+              "amount": 0.3
+            }
+          ]
+        },
+        {
+          "name": "魂刈り修練",
+          "icon": "minecraft:soul_lantern",
+          "weight": 1,
+          "effects": [
+            {
+              "skill": "jsn_craft:necromancer/reap",
+              "field": "power_pct",
+              "amount": 0.05
+            }
+          ]
+        },
+        {
+          "name": "体力",
+          "icon": "minecraft:apple",
+          "weight": 2,
+          "effects": [
+            {
+              "attribute": "minecraft:generic.max_health",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "name": "守り",
+          "icon": "minecraft:shield",
+          "weight": 1,
+          "effects": [
+            {
+              "attribute": "jsn_craft:damage_reduction",
+              "amount": 0.004
+            }
+          ]
+        },
+        {
+          "name": "気力",
+          "icon": "minecraft:bread",
+          "weight": 1,
+          "effects": [
+            {
+              "attribute": "jsn_craft:max_stamina",
+              "amount": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "prefix": "grv",
+      "pool": [
+        {
+          "name": "待ち時間短縮",
+          "icon": "minecraft:clock",
+          "weight": 2,
+          "effects": [
+            {
+              "attribute": "jsn_craft:cooldown_reduction",
+              "amount": 0.005
+            }
+          ]
+        },
+        {
+          "name": "身軽",
+          "icon": "minecraft:sugar",
+          "weight": 1,
+          "effects": [
+            {
+              "attribute": "minecraft:generic.movement_speed",
+              "amount": 0.003
+            }
+          ]
+        },
+        {
+          "name": "自然回復",
+          "icon": "minecraft:golden_carrot",
+          "weight": 1,
+          "effects": [
+            {
+              "attribute": "jsn_craft:hp_regen",
+              "amount": 0.03
+            }
+          ]
+        },
+        {
+          "name": "霧修練",
+          "icon": "minecraft:wither_rose",
+          "weight": 1,
+          "effects": [
+            {
+              "skill": "jsn_craft:necromancer/curse_fog",
+              "field": "duration",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "name": "行進修練",
+          "icon": "minecraft:goat_horn",
+          "weight": 1,
+          "effects": [
+            {
+              "skill": "jsn_craft:necromancer/march",
+              "field": "duration",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "specials": [
+    {
+      "sector": 0,
+      "ring": 3,
+      "offset": 0,
+      "name": "骸骨兵・増員",
+      "icon": "minecraft:skeleton_skull",
+      "cost": 3,
+      "effects": [
+        {
+          "skill": "jsn_craft:necromancer/skeleton",
+          "field": "amplifier",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "sector": 1,
+      "ring": 3,
+      "offset": 0,
+      "name": "呪いの霧奥伝",
+      "icon": "minecraft:wither_rose",
+      "cost": 2,
+      "effects": [
+        {
+          "skill": "jsn_craft:necromancer/curse_fog",
+          "field": "radius",
+          "amount": 1.5
+        }
+      ]
+    },
+    {
+      "sector": 2,
+      "ring": 3,
+      "offset": 0,
+      "name": "魂刈り奥伝",
+      "icon": "minecraft:iron_hoe",
+      "cost": 2,
+      "effects": [
+        {
+          "skill": "jsn_craft:necromancer/reap",
+          "field": "radius",
+          "amount": 1.5
+        }
+      ]
+    },
+    {
+      "sector": 3,
+      "ring": 3,
+      "offset": 0,
+      "name": "墓標・増設",
+      "icon": "minecraft:soul_campfire",
+      "cost": 2,
+      "effects": [
+        {
+          "skill": "jsn_craft:necromancer/grave_mark",
+          "field": "amplifier",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "sector": 0,
+      "ring": 4,
+      "offset": 1,
+      "name": "弓兵・増員",
+      "icon": "minecraft:bow",
+      "cost": 3,
+      "effects": [
+        {
+          "skill": "jsn_craft:necromancer/archer",
+          "field": "amplifier",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "sector": 3,
+      "ring": 4,
+      "offset": 1,
+      "name": "リビングデッド奥伝",
+      "icon": "minecraft:rooted_dirt",
+      "cost": 2,
+      "effects": [
+        {
+          "skill": "jsn_craft:necromancer/living_dead",
+          "field": "cooldown",
+          "amount": -10
+        }
+      ]
+    },
+    {
+      "sector": 0,
+      "ring": 5,
+      "offset": 0,
+      "name": "★冥府の門・極",
+      "icon": "minecraft:crying_obsidian",
+      "cost": 4,
+      "effects": [
+        {
+          "skill": "jsn_craft:necromancer/hell_gate",
+          "field": "amplifier",
+          "amount": 1
+        }
+      ],
+      "big": true,
+      "min_level": 60
+    },
+    {
+      "sector": 1,
+      "ring": 5,
+      "offset": 0,
+      "name": "★骨竜・極",
+      "icon": "minecraft:dragon_head",
+      "cost": 4,
+      "effects": [
+        {
+          "skill": "jsn_craft:necromancer/bone_dragon",
+          "field": "power_pct",
+          "amount": 0.3
+        }
+      ],
+      "big": true,
+      "min_level": 70
+    },
+    {
+      "sector": 2,
+      "ring": 5,
+      "offset": 0,
+      "name": "★死の宣告・極",
+      "icon": "minecraft:bell",
+      "cost": 4,
+      "effects": [
+        {
+          "skill": "jsn_craft:necromancer/death_sentence",
+          "field": "power_pct",
+          "amount": 0.3
+        }
+      ],
+      "big": true,
+      "min_level": 80
+    },
+    {
+      "sector": 3,
+      "ring": 5,
+      "offset": 0,
+      "name": "★不死王・極",
+      "icon": "minecraft:nether_star",
+      "cost": 4,
+      "effects": [
+        {
+          "skill": "jsn_craft:necromancer/lich",
+          "field": "duration",
+          "amount": 8
+        }
+      ],
+      "big": true,
+      "min_level": 90
+    },
+    {
+      "sector": 0,
+      "ring": 6,
+      "offset": 0,
+      "name": "★死者の軍勢",
+      "icon": "minecraft:bone_block",
+      "cost": 6,
+      "effects": [
+        {
+          "attribute": "jsn_craft:skill_damage",
+          "amount": 0.1
+        }
+      ],
+      "big": true,
+      "min_level": 70
+    },
+    {
+      "sector": 1,
+      "ring": 6,
+      "offset": 0,
+      "name": "★無尽の魔力",
+      "icon": "minecraft:heart_of_the_sea",
+      "cost": 6,
+      "effects": [
+        {
+          "attribute": "jsn_craft:max_mana",
+          "amount": 80
+        }
+      ],
+      "big": true,
+      "min_level": 70
+    },
+    {
+      "sector": 2,
+      "ring": 6,
+      "offset": 0,
+      "name": "★死神の鎌",
+      "icon": "minecraft:netherite_hoe",
+      "cost": 6,
+      "effects": [
+        {
+          "attribute": "minecraft:generic.attack_damage",
+          "amount": 2
+        },
+        {
+          "attribute": "jsn_craft:crit_damage",
+          "amount": 0.2
+        }
+      ],
+      "big": true,
+      "min_level": 70
+    },
+    {
+      "sector": 3,
+      "ring": 6,
+      "offset": 0,
+      "name": "★冥府の理",
+      "icon": "minecraft:sculk_catalyst",
+      "cost": 6,
+      "effects": [
+        {
+          "attribute": "jsn_craft:mana_regen",
+          "amount": 3
+        },
+        {
+          "attribute": "jsn_craft:cooldown_reduction",
+          "amount": 0.05
+        }
+      ],
+      "big": true,
+      "min_level": 70
+    }
+  ]
+}

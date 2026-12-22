@@ -42,7 +42,7 @@ public class EvoTableMenu extends AbstractContainerMenu {
         this.data = player instanceof ServerPlayer sp ? new ContainerData() {
             @Override
             public int get(int i) {
-                EvoTree.Choices ch = EvoTree.choices(weapon());
+                EvoTree.Choices ch = EvoTree.choices(weapon(), sp);
                 int mask = 0;
                 for (int k = 0; k < 8; k++) {
                     int idx = i * 8 + k;
@@ -104,7 +104,7 @@ public class EvoTableMenu extends AbstractContainerMenu {
         ItemStack copy = stack.copy();
         if (index < 9) {
             if (!moveItemStackTo(stack, 9, slots.size(), true)) return ItemStack.EMPTY;
-        } else if (!slots.get(0).hasItem() && (!EvoTree.choices(stack).list().isEmpty())) {
+        } else if (!slots.get(0).hasItem() && (!EvoTree.choices(stack, player).list().isEmpty())) {
             slots.get(0).setByPlayer(stack.split(1));
         } else {
             if (!moveItemStackTo(stack, 1, 9, false)) return ItemStack.EMPTY;

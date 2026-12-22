@@ -250,6 +250,7 @@ public final class PhoneBridge {
         JsonObject o = new JsonObject();
         JsonArray ws = new JsonArray();
         for (var w : com.chigusa.jsncraft.weapon.evo.EvoTree.W.values()) {
+            if (!com.chigusa.jsncraft.weapon.evo.EvoTree.allowed(p, w)) continue;   // 大鎌は解放した人だけ
             JsonObject wo = new JsonObject();
             wo.addProperty("label", w.label);
             JsonArray nodes = new JsonArray();

@@ -1,0 +1,17 @@
+{
+  "name": {
+    "text": "死者の行進"
+  },
+  "description": {
+    "text": "しもべ全員が10秒間 速く・強くなり、ねらった敵へ突撃。最初の一撃は＋80%。"
+  },
+  "icon": "jsn_craft:skill_icon/necromancer/march",
+  "type": "active",
+  "effect": "necro_march",
+  "mana": 25,
+  "cooldown": 40,
+  "power": 0.8,
+  "amplifier": 1,
+  "duration": 10,
+  "item_icon": "minecraft:goat_horn"
+}

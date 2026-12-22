@@ -112,7 +112,7 @@ public final class JobService {
     /** 転職。成功したら null、失敗したら理由を返す。 */
     public static Component changeJob(ServerPlayer player, ResourceLocation jobId) {
         JobDefinition def = JobManager.INSTANCE.get(jobId);
-        if (def == null) {
+        if (def == null || !com.chigusa.jsncraft.secret.Secrets.visible(player, jobId, def)) {   // かくし職業は解放するまで「ない」ことにする
             return Component.literal("その職業は存在しません: " + jobId);
         }
         PlayerJobData data = data(player);

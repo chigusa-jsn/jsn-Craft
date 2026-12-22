@@ -1,0 +1,18 @@
+{
+  "name": {
+    "text": "★骨竜の召喚"
+  },
+  "description": {
+    "text": "8秒詠唱。骨の竜を呼ぶ（90秒・しもべ3体ぶん）。空から骨の剣を撃ち、背中に乗って飛べる。"
+  },
+  "icon": "jsn_craft:skill_icon/necromancer/bone_dragon",
+  "type": "active",
+  "effect": "necro_bone_dragon",
+  "mana": 70,
+  "cooldown": 120,
+  "power": 1.0,
+  "amplifier": 1,
+  "duration": 90,
+  "cast_time": 8.0,
+  "item_icon": "minecraft:dragon_head"
+}

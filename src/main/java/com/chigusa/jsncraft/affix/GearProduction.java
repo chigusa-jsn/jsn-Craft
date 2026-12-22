@@ -128,6 +128,7 @@ public final class GearProduction {
                 case STAFF -> ModWeapons.STAFFS;
                 case GRIMOIRE -> ModWeapons.GRIMOIRES;
                 case HOLY -> ModWeapons.HOLY_STAFFS;
+                case SCYTHE -> null;   // 大鎌（かくし職業）は工房では作れない
             });
             spec = w == null ? null : w[tier - 2];
         }

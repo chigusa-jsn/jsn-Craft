@@ -1,0 +1,18 @@
+{
+  "name": {
+    "text": "★死の宣告"
+  },
+  "description": {
+    "text": "8秒詠唱。ねらった敵に死を宣告する。10秒後に攻撃力の10倍（ボスにも効く）。"
+  },
+  "icon": "jsn_craft:skill_icon/necromancer/death_sentence",
+  "type": "active",
+  "effect": "necro_death_sentence",
+  "mana": 50,
+  "cooldown": 60,
+  "power": 10.0,
+  "radius": 24,
+  "duration": 10,
+  "cast_time": 8.0,
+  "item_icon": "minecraft:bell"
+}

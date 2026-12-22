@@ -1,0 +1,3737 @@
+{
+  "name": {
+    "text": "冥府の死霊使い",
+    "color": "dark_aqua"
+  },
+  "type": "combat",
+  "tier": "advanced",
+  "max_level": 100,
+  "skill_points_per_level": 3,
+  "requires": [],
+  "secret": {
+    "kill": {
+      "target": "#minecraft:undead",
+      "count": 100,
+      "label": "アンデッドを倒す"
+    },
+    "item": "jsn_craft:necro_tome",
+    "job_any": {
+      "jobs": [
+        "jsn_craft:mage",
+        "jsn_craft:archmage",
+        "jsn_craft:elementalist",
+        "jsn_craft:spirit_lord",
+        "jsn_craft:healer",
+        "jsn_craft:saint"
+      ],
+      "level": 30,
+      "label": "魔法の心得",
+      "reveal_level": 20
+    },
+    "whispers": [
+      {
+        "kills": 30,
+        "text": "…どこかで、死者がささやいている"
+      },
+      {
+        "kills": 100,
+        "text": "…死者たちが、あなたの名を呼んでいる。古い本が、どこかで待っている"
+      }
+    ],
+    "unlock_text": "…契約は成された。死者たちは、あなたに従う",
+    "gift": "jsn_craft:rusty_scythe"
+  },
+  "xp": [
+    {
+      "action": "kill_entity",
+      "target": "#minecraft:undead",
+      "xp": 20
+    },
+    {
+      "action": "kill_entity",
+      "target": "minecraft:creeper",
+      "xp": 20
+    },
+    {
+      "action": "kill_entity",
+      "target": "minecraft:enderman",
+      "xp": 28
+    },
+    {
+      "action": "kill_entity",
+      "target": "*",
+      "xp": 4
+    }
+  ],
+  "skills": [
+    {
+      "skill": "jsn_craft:necromancer/skeleton",
+      "level": 1
+    },
+    {
+      "skill": "jsn_craft:necromancer/reap",
+      "level": 1
+    },
+    {
+      "skill": "jsn_craft:necromancer/archer",
+      "level": 3
+    },
+    {
+      "skill": "jsn_craft:necromancer/drain",
+      "level": 5
+    },
+    {
+      "skill": "jsn_craft:necromancer/soul_vessel",
+      "level": 8
+    },
+    {
+      "skill": "jsn_craft:necromancer/corpse_blast",
+      "level": 10
+    },
+    {
+      "skill": "jsn_craft:necromancer/curse_fog",
+      "level": 12
+    },
+    {
+      "skill": "jsn_craft:necromancer/wraith",
+      "level": 15
+    },
+    {
+      "skill": "jsn_craft:necromancer/grave_mark",
+      "level": 20
+    },
+    {
+      "skill": "jsn_craft:necromancer/living_dead",
+      "level": 25
+    },
+    {
+      "skill": "jsn_craft:necromancer/undying_pact",
+      "level": 30
+    },
+    {
+      "skill": "jsn_craft:necromancer/march",
+      "level": 35
+    },
+    {
+      "skill": "jsn_craft:necromancer/knight",
+      "level": 40
+    },
+    {
+      "skill": "jsn_craft:necromancer/soul_return",
+      "level": 45
+    },
+    {
+      "skill": "jsn_craft:necromancer/hell_gate",
+      "level": 50
+    },
+    {
+      "skill": "jsn_craft:necromancer/bone_dragon",
+      "level": 60
+    },
+    {
+      "skill": "jsn_craft:necromancer/death_sentence",
+      "level": 70
+    },
+    {
+      "skill": "jsn_craft:necromancer/lich",
+      "level": 80
+    }
+  ],
+  "board_style": "hex",
+  "board": [
+    {
+      "id": "center",
+      "x": 0.0,
+      "y": 0,
+      "name": {
+        "text": "死霊使いの心得"
+      },
+      "icon": "jsn_craft:rusty_scythe",
+      "cost": 1,
+      "links": [],
+      "effects": [
+        {
+          "attribute": "jsn_craft:skill_damage",
+          "amount": 0.06
+        },
+        {
+          "attribute": "jsn_craft:max_mana",
+          "amount": 40
+        },
+        {
+          "attribute": "jsn_craft:mana_regen",
+          "amount": 0.8
+        }
+      ],
+      "start": true
+    },
+    {
+      "id": "sum1_0",
+      "x": -0.5,
+      "y": -1,
+      "name": {
+        "text": "死者の力 I"
+      },
+      "icon": "minecraft:bone",
+      "cost": 1,
+      "links": [
+        "center"
+      ],
+      "effects": [
+        {
+          "attribute": "jsn_craft:skill_damage",
+          "amount": 0.018
+        }
+      ]
+    },
+    {
+      "id": "sum1_1",
+      "x": 0.5,
+      "y": -1,
+      "name": {
+        "text": "骸骨兵修練 I"
+      },
+      "icon": "minecraft:skeleton_skull",
+      "cost": 1,
+      "links": [
+        "sum1_0",
+        "center"
+      ],
+      "effects": [
+        {
+          "skill": "jsn_craft:necromancer/skeleton",
+          "field": "power_pct",
+          "amount": 0.075
+        }
+      ]
+    },
+    {
+      "id": "cur1_0",
+      "x": 1.0,
+      "y": 0,
+      "name": {
+        "text": "魔力 I"
+      },
+      "icon": "minecraft:amethyst_shard",
+      "cost": 1,
+      "links": [
+        "sum1_1",
+        "center"
+      ],
+      "effects": [
+        {
+          "attribute": "jsn_craft:magic_power",
+          "amount": 0.018
+        }
+      ]
+    },
+    {
+      "id": "rep1_0",
+      "x": 0.5,
+      "y": 1,
+      "name": {
+        "text": "鋭刃 I"
+      },
+      "icon": "minecraft:iron_hoe",
+      "cost": 1,
+      "links": [
+        "cur1_0",
+        "center"
+      ],
+      "effects": [
+        {
+          "attribute": "minecraft:generic.attack_damage",
+          "amount": 0.45
+        }
+      ]
+    },
+    {
+      "id": "grv1_0",
+      "x": -0.5,
+      "y": 1,
+      "name": {
+        "text": "待ち時間短縮 I"
+      },
+      "icon": "minecraft:clock",
+      "cost": 1,
+      "links": [
+        "rep1_0",
+        "center"
+      ],
+      "effects": [
+        {
+          "attribute": "jsn_craft:cooldown_reduction",
+          "amount": 0.007
+        }
+      ]
+    },
+    {
+      "id": "grv1_1",
+      "x": -1.0,
+      "y": 0,
+      "name": {
+        "text": "身軽 I"
+      },
+      "icon": "minecraft:sugar",
+      "cost": 1,
+      "links": [
+        "center",
+        "sum1_0",
+        "grv1_0"
+      ],
+      "effects": [
+        {
+          "attribute": "minecraft:generic.movement_speed",
+          "amount": 0.005
+        }
+      ]
+    },
+    {
+      "id": "sum2_0",
+      "x": -1.5,
+      "y": -1,
+      "name": {
+        "text": "弓兵修練 II"
+      },
+      "icon": "minecraft:bow",
+      "cost": 1,
+      "links": [
+        "sum1_0",
+        "grv1_1"
+      ],
+      "effects": [
+        {
+          "skill": "jsn_craft:necromancer/archer",
+          "field": "power_pct",
+          "amount": 0.075
+        }
+      ]
+    },
+    {
+      "id": "sum2_1",
+      "x": -1.0,
+      "y": -2,
+      "name": {
+        "text": "死者の力 II"
+      },
+      "icon": "minecraft:bone",
+      "cost": 1,
+      "links": [
+        "sum2_0",
+        "sum1_0"
+      ],
+      "effects": [
+        {
+          "attribute": "jsn_craft:skill_damage",
+          "amount": 0.018
+        }
+      ]
+    },
+    {
+      "id": "sum2_2",
+      "x": 0.0,
+      "y": -2,
+      "name": {
+        "text": "亡霊修練 II"
+      },
+      "icon": "minecraft:phantom_membrane",
+      "cost": 1,
+      "links": [
+        "sum2_1",
+        "sum1_0",
+        "sum1_1"
+      ],
+      "effects": [
+        {
+          "skill": "jsn_craft:necromancer/wraith",
+          "field": "duration",
+          "amount": 4.5
+        }
+      ]
+    },
+    {
+      "id": "cur2_0",
+      "x": 1.0,
+      "y": -2,
+      "name": {
+        "text": "魔力容量 II"
+      },
+      "icon": "minecraft:lapis_lazuli",
+      "cost": 1,
+      "links": [
+        "sum2_2",
+        "sum1_1"
+      ],
+      "effects": [
+        {
+          "attribute": "jsn_craft:max_mana",
+          "amount": 9.0
+        }
+      ]
+    },
+    {
+      "id": "cur2_1",
+      "x": 1.5,
+      "y": -1,
+      "name": {
+        "text": "魔力回復 II"
+      },
+      "icon": "minecraft:glow_berries",
+      "cost": 1,
+      "links": [
+        "cur2_0",
+        "sum1_1",
+        "cur1_0"
+      ],
+      "effects": [
+        {
+          "attribute": "jsn_craft:mana_regen",
+          "amount": 0.15
+        }
+      ]
+    },
+    {
+      "id": "cur2_2",
+      "x": 2.0,
+      "y": 0,
+      "name": {
+        "text": "吸収修練 II"
+      },
+      "icon": "minecraft:fermented_spider_eye",
+      "cost": 1,
+      "links": [
+        "cur2_1",
+        "cur1_0"
+      ],
+      "effects": [
+        {
+          "skill": "jsn_craft:necromancer/drain",
+          "field": "power_pct",
+          "amount": 0.075
+        }
+      ]
+    },
+    {
+      "id": "rep2_0",
+      "x": 1.5,
+      "y": 1,
+      "name": {
+        "text": "体力 II"
+      },
+      "icon": "minecraft:apple",
+      "cost": 1,
+      "links": [
+        "cur2_2",
+        "cur1_0",
+        "rep1_0"
+      ],
+      "effects": [
+        {
+          "attribute": "minecraft:generic.max_health",
+          "amount": 1.5
+        }
+      ]
+    },
+    {
+      "id": "rep2_1",
+      "x": 1.0,
+      "y": 2,
+      "name": {
+        "text": "魂刈り修練 II"
+      },
+      "icon": "minecraft:soul_lantern",
+      "cost": 1,
+      "links": [
+        "rep2_0",
+        "rep1_0"
+      ],
+      "effects": [
+        {
+          "skill": "jsn_craft:necromancer/reap",
+          "field": "power_pct",
+          "amount": 0.075
+        }
+      ]
+    },
+    {
+      "id": "rep2_2",
+      "x": 0.0,
+      "y": 2,
+      "name": {
+        "text": "守り II"
+      },
+      "icon": "minecraft:shield",
+      "cost": 1,
+      "links": [
+        "rep2_1",
+        "rep1_0",
+        "grv1_0"
+      ],
+      "effects": [
+        {
+          "attribute": "jsn_craft:damage_reduction",
+          "amount": 0.006
+        }
+      ]
+    },
+    {
+      "id": "grv2_0",
+      "x": -1.0,
+      "y": 2,
+      "name": {
+        "text": "自然回復 II"
+      },
+      "icon": "minecraft:golden_carrot",
+      "cost": 1,
+      "links": [
+        "rep2_2",
+        "grv1_0"
+      ],
+      "effects": [
+        {
+          "attribute": "jsn_craft:hp_regen",
+          "amount": 0.045
+        }
+      ]
+    },
+    {
+      "id": "grv2_1",
+      "x": -1.5,
+      "y": 1,
+      "name": {
+        "text": "霧修練 II"
+      },
+      "icon": "minecraft:wither_rose",
+      "cost": 1,
+      "links": [
+        "grv1_0",
+        "grv1_1",
+        "grv2_0"
+      ],
+      "effects": [
+        {
+          "skill": "jsn_craft:necromancer/curse_fog",
+          "field": "duration",
+          "amount": 1.5
+        }
+      ]
+    },
+    {
+      "id": "grv2_2",
+      "x": -2.0,
+      "y": 0,
+      "name": {
+        "text": "行進修練 II"
+      },
+      "icon": "minecraft:goat_horn",
+      "cost": 1,
+      "links": [
+        "grv1_1",
+        "sum2_0",
+        "grv2_1"
+      ],
+      "effects": [
+        {
+          "skill": "jsn_craft:necromancer/march",
+          "field": "duration",
+          "amount": 1.5
+        }
+      ]
+    },
+    {
+      "id": "sum3_0",
+      "x": -2.0,
+      "y": -2,
+      "name": {
+        "text": "騎士修練 III"
+      },
+      "icon": "minecraft:wither_skeleton_skull",
+      "cost": 1,
+      "links": [
+        "sum2_1",
+        "sum2_0"
+      ],
+      "effects": [
+        {
+          "skill": "jsn_craft:necromancer/knight",
+          "field": "power_pct",
+          "amount": 0.1
+        }
+      ]
+    },
+    {
+      "id": "sum3_1",
+      "x": -1.5,
+      "y": -3,
+      "name": {
+        "text": "死者の力 III"
+      },
+      "icon": "minecraft:bone",
+      "cost": 1,
+      "links": [
+        "sum3_0",
+        "sum2_1"
+      ],
+      "effects": [
+        {
+          "attribute": "jsn_craft:skill_damage",
+          "amount": 0.024
+        }
+      ]
+    },
+    {
+      "id": "sum3_2",
+      "x": -0.5,
+      "y": -3,
+      "name": {
+        "text": "骸骨兵・増員"
+      },
+      "icon": "minecraft:skeleton_skull",
+      "cost": 3,
+      "links": [
+        "sum3_1",
+        "sum2_1",
+        "sum2_2"
+      ],
+      "effects": [
+        {
+          "skill": "jsn_craft:necromancer/skeleton",
+          "field": "amplifier",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "id": "sum3_3",
+      "x": 0.5,
+      "y": -3,
+      "name": {
+        "text": "死者の力 III"
+      },
+      "icon": "minecraft:bone",
+      "cost": 1,
+      "links": [
+        "sum3_2",
+        "sum2_2",
+        "cur2_0"
+      ],
+      "effects": [
+        {
+          "attribute": "jsn_craft:skill_damage",
+          "amount": 0.024
+        }
+      ]
+    },
+    {
+      "id": "cur3_0",
+      "x": 1.5,
+      "y": -3,
+      "name": {
+        "text": "屍爆修練 III"
+      },
+      "icon": "minecraft:tnt",
+      "cost": 1,
+      "links": [
+        "sum3_3",
+        "cur2_0"
+      ],
+      "effects": [
+        {
+          "skill": "jsn_craft:necromancer/corpse_blast",
+          "field": "power_pct",
+          "amount": 0.1
+        }
+      ]
+    },
+    {
+      "id": "cur3_1",
+      "x": 2.0,
+      "y": -2,
+      "name": {
+        "text": "詠唱 III"
+      },
+      "icon": "minecraft:clock",
+      "cost": 1,
+      "links": [
+        "cur3_0",
+        "cur2_0",
+        "cur2_1"
+      ],
+      "effects": [
+        {
+          "attribute": "jsn_craft:cast_speed",
+          "amount": 0.016
+        }
+      ]
+    },
+    {
+      "id": "cur3_2",
+      "x": 2.5,
+      "y": -1,
+      "name": {
+        "text": "呪いの霧奥伝"
+      },
+      "icon": "minecraft:wither_rose",
+      "cost": 2,
+      "links": [
+        "cur3_1",
+        "cur2_1",
+        "cur2_2"
+      ],
+      "effects": [
+        {
+          "skill": "jsn_craft:necromancer/curse_fog",
+          "field": "radius",
+          "amount": 1.5
+        }
+      ]
+    },
+    {
+      "id": "cur3_3",
+      "x": 3.0,
+      "y": 0,
+      "name": {
+        "text": "魔力 III"
+      },
+      "icon": "minecraft:amethyst_shard",
+      "cost": 1,
+      "links": [
+        "cur3_2",
+        "cur2_2"
+      ],
+      "effects": [
+        {
+          "attribute": "jsn_craft:magic_power",
+          "amount": 0.024
+        }
+      ]
+    },
+    {
+      "id": "cur3_4",
+      "x": 2.5,
+      "y": 1,
+      "name": {
+        "text": "魔力容量 III"
+      },
+      "icon": "minecraft:lapis_lazuli",
+      "cost": 1,
+      "links": [
+        "cur3_3",
+        "cur2_2",
+        "rep2_0"
+      ],
+      "effects": [
+        {
+          "attribute": "jsn_craft:max_mana",
+          "amount": 12
+        }
+      ]
+    },
+    {
+      "id": "rep3_0",
+      "x": 2.0,
+      "y": 2,
+      "name": {
+        "text": "気力 III"
+      },
+      "icon": "minecraft:bread",
+      "cost": 1,
+      "links": [
+        "cur3_4",
+        "rep2_0",
+        "rep2_1"
+      ],
+      "effects": [
+        {
+          "attribute": "jsn_craft:max_stamina",
+          "amount": 16
+        }
+      ]
+    },
+    {
+      "id": "rep3_1",
+      "x": 1.5,
+      "y": 3,
+      "name": {
+        "text": "鋭刃 III"
+      },
+      "icon": "minecraft:iron_hoe",
+      "cost": 1,
+      "links": [
+        "rep3_0",
+        "rep2_1"
+      ],
+      "effects": [
+        {
+          "attribute": "minecraft:generic.attack_damage",
+          "amount": 0.6
+        }
+      ]
+    },
+    {
+      "id": "rep3_2",
+      "x": 0.5,
+      "y": 3,
+      "name": {
+        "text": "魂刈り奥伝"
+      },
+      "icon": "minecraft:iron_hoe",
+      "cost": 2,
+      "links": [
+        "rep3_1",
+        "rep2_1",
+        "rep2_2"
+      ],
+      "effects": [
+        {
+          "skill": "jsn_craft:necromancer/reap",
+          "field": "radius",
+          "amount": 1.5
+        }
+      ]
+    },
+    {
+      "id": "rep3_3",
+      "x": -0.5,
+      "y": 3,
+      "name": {
+        "text": "体力 III"
+      },
+      "icon": "minecraft:apple",
+      "cost": 1,
+      "links": [
+        "rep3_2",
+        "rep2_2",
+        "grv2_0"
+      ],
+      "effects": [
+        {
+          "attribute": "minecraft:generic.max_health",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "id": "rep3_4",
+      "x": -1.5,
+      "y": 3,
+      "name": {
+        "text": "鋭刃 III"
+      },
+      "icon": "minecraft:iron_hoe",
+      "cost": 1,
+      "links": [
+        "rep3_3",
+        "grv2_0"
+      ],
+      "effects": [
+        {
+          "attribute": "minecraft:generic.attack_damage",
+          "amount": 0.6
+        }
+      ]
+    },
+    {
+      "id": "grv3_0",
+      "x": -2.0,
+      "y": 2,
+      "name": {
+        "text": "待ち時間短縮 III"
+      },
+      "icon": "minecraft:clock",
+      "cost": 1,
+      "links": [
+        "grv2_0",
+        "grv2_1",
+        "rep3_4"
+      ],
+      "effects": [
+        {
+          "attribute": "jsn_craft:cooldown_reduction",
+          "amount": 0.01
+        }
+      ]
+    },
+    {
+      "id": "grv3_1",
+      "x": -2.5,
+      "y": 1,
+      "name": {
+        "text": "待ち時間短縮 III"
+      },
+      "icon": "minecraft:clock",
+      "cost": 1,
+      "links": [
+        "grv2_1",
+        "grv2_2",
+        "grv3_0"
+      ],
+      "effects": [
+        {
+          "attribute": "jsn_craft:cooldown_reduction",
+          "amount": 0.01
+        }
+      ]
+    },
+    {
+      "id": "grv3_2",
+      "x": -3.0,
+      "y": 0,
+      "name": {
+        "text": "墓標・増設"
+      },
+      "icon": "minecraft:soul_campfire",
+      "cost": 2,
+      "links": [
+        "grv2_2",
+        "grv3_1"
+      ],
+      "effects": [
+        {
+          "skill": "jsn_craft:necromancer/grave_mark",
+          "field": "amplifier",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "id": "grv3_3",
+      "x": -2.5,
+      "y": -1,
+      "name": {
+        "text": "身軽 III"
+      },
+      "icon": "minecraft:sugar",
+      "cost": 1,
+      "links": [
+        "sum2_0",
+        "sum3_0",
+        "grv3_2",
+        "grv2_2"
+      ],
+      "effects": [
+        {
+          "attribute": "minecraft:generic.movement_speed",
+          "amount": 0.006
+        }
+      ]
+    },
+    {
+      "id": "sum4_0",
+      "x": -3.0,
+      "y": -2,
+      "name": {
+        "text": "骸骨兵修練 IV"
+      },
+      "icon": "minecraft:skeleton_skull",
+      "cost": 1,
+      "links": [
+        "sum3_0",
+        "grv3_3"
+      ],
+      "effects": [
+        {
+          "skill": "jsn_craft:necromancer/skeleton",
+          "field": "power_pct",
+          "amount": 0.1
+        }
+      ]
+    },
+    {
+      "id": "sum4_1",
+      "x": -2.5,
+      "y": -3,
+      "name": {
+        "text": "弓兵修練 IV"
+      },
+      "icon": "minecraft:bow",
+      "cost": 2,
+      "links": [
+        "sum3_1",
+        "sum4_0",
+        "sum3_0"
+      ],
+      "effects": [
+        {
+          "skill": "jsn_craft:necromancer/archer",
+          "field": "power_pct",
+          "amount": 0.1
+        }
+      ]
+    },
+    {
+      "id": "sum4_2",
+      "x": -2.0,
+      "y": -4,
+      "name": {
+        "text": "死者の力 IV"
+      },
+      "icon": "minecraft:bone",
+      "cost": 1,
+      "links": [
+        "sum4_1",
+        "sum3_1"
+      ],
+      "effects": [
+        {
+          "attribute": "jsn_craft:skill_damage",
+          "amount": 0.024
+        }
+      ]
+    },
+    {
+      "id": "sum4_3",
+      "x": -1.0,
+      "y": -4,
+      "name": {
+        "text": "亡霊修練 IV"
+      },
+      "icon": "minecraft:phantom_membrane",
+      "cost": 2,
+      "links": [
+        "sum4_2",
+        "sum3_1",
+        "sum3_2"
+      ],
+      "effects": [
+        {
+          "skill": "jsn_craft:necromancer/wraith",
+          "field": "duration",
+          "amount": 6
+        }
+      ]
+    },
+    {
+      "id": "sum4_4",
+      "x": 0.0,
+      "y": -4,
+      "name": {
+        "text": "弓兵・増員"
+      },
+      "icon": "minecraft:bow",
+      "cost": 3,
+      "links": [
+        "sum4_3",
+        "sum3_2",
+        "sum3_3"
+      ],
+      "effects": [
+        {
+          "skill": "jsn_craft:necromancer/archer",
+          "field": "amplifier",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "id": "sum4_5",
+      "x": 1.0,
+      "y": -4,
+      "name": {
+        "text": "騎士修練 IV"
+      },
+      "icon": "minecraft:wither_skeleton_skull",
+      "cost": 2,
+      "links": [
+        "sum4_4",
+        "sum3_3",
+        "cur3_0"
+      ],
+      "effects": [
+        {
+          "skill": "jsn_craft:necromancer/knight",
+          "field": "power_pct",
+          "amount": 0.1
+        }
+      ]
+    },
+    {
+      "id": "cur4_0",
+      "x": 2.0,
+      "y": -4,
+      "name": {
+        "text": "魔力回復 IV"
+      },
+      "icon": "minecraft:glow_berries",
+      "cost": 1,
+      "links": [
+        "sum4_5",
+        "cur3_0"
+      ],
+      "effects": [
+        {
+          "attribute": "jsn_craft:mana_regen",
+          "amount": 0.2
+        }
+      ]
+    },
+    {
+      "id": "cur4_1",
+      "x": 2.5,
+      "y": -3,
+      "name": {
+        "text": "魔力 IV"
+      },
+      "icon": "minecraft:amethyst_shard",
+      "cost": 2,
+      "links": [
+        "cur4_0",
+        "cur3_0",
+        "cur3_1"
+      ],
+      "effects": [
+        {
+          "attribute": "jsn_craft:magic_power",
+          "amount": 0.024
+        }
+      ]
+    },
+    {
+      "id": "cur4_2",
+      "x": 3.0,
+      "y": -2,
+      "name": {
+        "text": "魔力容量 IV"
+      },
+      "icon": "minecraft:lapis_lazuli",
+      "cost": 1,
+      "links": [
+        "cur4_1",
+        "cur3_1",
+        "cur3_2"
+      ],
+      "effects": [
+        {
+          "attribute": "jsn_craft:max_mana",
+          "amount": 12
+        }
+      ]
+    },
+    {
+      "id": "cur4_3",
+      "x": 3.5,
+      "y": -1,
+      "name": {
+        "text": "魔力回復 IV"
+      },
+      "icon": "minecraft:glow_berries",
+      "cost": 2,
+      "links": [
+        "cur4_2",
+        "cur3_2",
+        "cur3_3"
+      ],
+      "effects": [
+        {
+          "attribute": "jsn_craft:mana_regen",
+          "amount": 0.2
+        }
+      ]
+    },
+    {
+      "id": "cur4_4",
+      "x": 4.0,
+      "y": 0,
+      "name": {
+        "text": "吸収修練 IV"
+      },
+      "icon": "minecraft:fermented_spider_eye",
+      "cost": 1,
+      "links": [
+        "cur4_3",
+        "cur3_3"
+      ],
+      "effects": [
+        {
+          "skill": "jsn_craft:necromancer/drain",
+          "field": "power_pct",
+          "amount": 0.1
+        }
+      ]
+    },
+    {
+      "id": "cur4_5",
+      "x": 3.5,
+      "y": 1,
+      "name": {
+        "text": "屍爆修練 IV"
+      },
+      "icon": "minecraft:tnt",
+      "cost": 2,
+      "links": [
+        "cur4_4",
+        "cur3_3",
+        "cur3_4"
+      ],
+      "effects": [
+        {
+          "skill": "jsn_craft:necromancer/corpse_blast",
+          "field": "power_pct",
+          "amount": 0.1
+        }
+      ]
+    },
+    {
+      "id": "rep4_0",
+      "x": 3.0,
+      "y": 2,
+      "name": {
+        "text": "体力 IV"
+      },
+      "icon": "minecraft:apple",
+      "cost": 1,
+      "links": [
+        "cur4_5",
+        "cur3_4",
+        "rep3_0"
+      ],
+      "effects": [
+        {
+          "attribute": "minecraft:generic.max_health",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "id": "rep4_1",
+      "x": 2.5,
+      "y": 3,
+      "name": {
+        "text": "魂刈り修練 IV"
+      },
+      "icon": "minecraft:soul_lantern",
+      "cost": 2,
+      "links": [
+        "rep4_0",
+        "rep3_0",
+        "rep3_1"
+      ],
+      "effects": [
+        {
+          "skill": "jsn_craft:necromancer/reap",
+          "field": "power_pct",
+          "amount": 0.1
+        }
+      ]
+    },
+    {
+      "id": "rep4_2",
+      "x": 2.0,
+      "y": 4,
+      "name": {
+        "text": "守り IV"
+      },
+      "icon": "minecraft:shield",
+      "cost": 1,
+      "links": [
+        "rep4_1",
+        "rep3_1"
+      ],
+      "effects": [
+        {
+          "attribute": "jsn_craft:damage_reduction",
+          "amount": 0.008
+        }
+      ]
+    },
+    {
+      "id": "rep4_3",
+      "x": 1.0,
+      "y": 4,
+      "name": {
+        "text": "気力 IV"
+      },
+      "icon": "minecraft:bread",
+      "cost": 2,
+      "links": [
+        "rep4_2",
+        "rep3_1",
+        "rep3_2"
+      ],
+      "effects": [
+        {
+          "attribute": "jsn_craft:max_stamina",
+          "amount": 16
+        }
+      ]
+    },
+    {
+      "id": "rep4_4",
+      "x": 0.0,
+      "y": 4,
+      "name": {
+        "text": "鋭刃 IV"
+      },
+      "icon": "minecraft:iron_hoe",
+      "cost": 1,
+      "links": [
+        "rep4_3",
+        "rep3_2",
+        "rep3_3"
+      ],
+      "effects": [
+        {
+          "attribute": "minecraft:generic.attack_damage",
+          "amount": 0.6
+        }
+      ]
+    },
+    {
+      "id": "rep4_5",
+      "x": -1.0,
+      "y": 4,
+      "name": {
+        "text": "体力 IV"
+      },
+      "icon": "minecraft:apple",
+      "cost": 2,
+      "links": [
+        "rep4_4",
+        "rep3_3",
+        "rep3_4"
+      ],
+      "effects": [
+        {
+          "attribute": "minecraft:generic.max_health",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "id": "grv4_0",
+      "x": -2.0,
+      "y": 4,
+      "name": {
+        "text": "自然回復 IV"
+      },
+      "icon": "minecraft:golden_carrot",
+      "cost": 1,
+      "links": [
+        "rep4_5",
+        "rep3_4"
+      ],
+      "effects": [
+        {
+          "attribute": "jsn_craft:hp_regen",
+          "amount": 0.06
+        }
+      ]
+    },
+    {
+      "id": "grv4_1",
+      "x": -2.5,
+      "y": 3,
+      "name": {
+        "text": "霧修練 IV"
+      },
+      "icon": "minecraft:wither_rose",
+      "cost": 2,
+      "links": [
+        "rep3_4",
+        "grv3_0",
+        "grv4_0"
+      ],
+      "effects": [
+        {
+          "skill": "jsn_craft:necromancer/curse_fog",
+          "field": "duration",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "id": "grv4_2",
+      "x": -3.0,
+      "y": 2,
+      "name": {
+        "text": "行進修練 IV"
+      },
+      "icon": "minecraft:goat_horn",
+      "cost": 1,
+      "links": [
+        "grv3_0",
+        "grv3_1",
+        "grv4_1"
+      ],
+      "effects": [
+        {
+          "skill": "jsn_craft:necromancer/march",
+          "field": "duration",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "id": "grv4_3",
+      "x": -3.5,
+      "y": 1,
+      "name": {
+        "text": "待ち時間短縮 IV"
+      },
+      "icon": "minecraft:clock",
+      "cost": 2,
+      "links": [
+        "grv3_1",
+        "grv3_2",
+        "grv4_2"
+      ],
+      "effects": [
+        {
+          "attribute": "jsn_craft:cooldown_reduction",
+          "amount": 0.01
+        }
+      ]
+    },
+    {
+      "id": "grv4_4",
+      "x": -4.0,
+      "y": 0,
+      "name": {
+        "text": "リビングデッド奥伝"
+      },
+      "icon": "minecraft:rooted_dirt",
+      "cost": 2,
+      "links": [
+        "grv3_2",
+        "grv4_3"
+      ],
+      "effects": [
+        {
+          "skill": "jsn_craft:necromancer/living_dead",
+          "field": "cooldown",
+          "amount": -10
+        }
+      ]
+    },
+    {
+      "id": "grv4_5",
+      "x": -3.5,
+      "y": -1,
+      "name": {
+        "text": "待ち時間短縮 IV"
+      },
+      "icon": "minecraft:clock",
+      "cost": 2,
+      "links": [
+        "grv3_3",
+        "sum4_0",
+        "grv4_4",
+        "grv3_2"
+      ],
+      "effects": [
+        {
+          "attribute": "jsn_craft:cooldown_reduction",
+          "amount": 0.01
+        }
+      ]
+    },
+    {
+      "id": "sum5_0",
+      "x": -3.5,
+      "y": -3,
+      "name": {
+        "text": "死者の力 V"
+      },
+      "icon": "minecraft:bone",
+      "cost": 2,
+      "links": [
+        "sum4_1",
+        "sum4_0"
+      ],
+      "effects": [
+        {
+          "attribute": "jsn_craft:skill_damage",
+          "amount": 0.029
+        }
+      ]
+    },
+    {
+      "id": "sum5_1",
+      "x": -3.0,
+      "y": -4,
+      "name": {
+        "text": "死者の力 V"
+      },
+      "icon": "minecraft:bone",
+      "cost": 2,
+      "links": [
+        "sum4_2",
+        "sum5_0",
+        "sum4_1"
+      ],
+      "effects": [
+        {
+          "attribute": "jsn_craft:skill_damage",
+          "amount": 0.029
+        }
+      ]
+    },
+    {
+      "id": "sum5_2",
+      "x": -2.5,
+      "y": -5,
+      "name": {
+        "text": "骸骨兵修練 V"
+      },
+      "icon": "minecraft:skeleton_skull",
+      "cost": 2,
+      "links": [
+        "sum5_1",
+        "sum4_2"
+      ],
+      "effects": [
+        {
+          "skill": "jsn_craft:necromancer/skeleton",
+          "field": "power_pct",
+          "amount": 0.12
+        }
+      ]
+    },
+    {
+      "id": "sum5_3",
+      "x": -1.5,
+      "y": -5,
+      "name": {
+        "text": "弓兵修練 V"
+      },
+      "icon": "minecraft:bow",
+      "cost": 2,
+      "links": [
+        "sum5_2",
+        "sum4_2",
+        "sum4_3"
+      ],
+      "effects": [
+        {
+          "skill": "jsn_craft:necromancer/archer",
+          "field": "power_pct",
+          "amount": 0.12
+        }
+      ]
+    },
+    {
+      "id": "sum5_4",
+      "x": -0.5,
+      "y": -5,
+      "name": {
+        "text": "★冥府の門・極"
+      },
+      "icon": "minecraft:crying_obsidian",
+      "cost": 4,
+      "links": [
+        "sum5_3",
+        "sum4_3",
+        "sum4_4"
+      ],
+      "effects": [
+        {
+          "skill": "jsn_craft:necromancer/hell_gate",
+          "field": "amplifier",
+          "amount": 1
+        }
+      ],
+      "big": true,
+      "min_level": 60
+    },
+    {
+      "id": "sum5_5",
+      "x": 0.5,
+      "y": -5,
+      "name": {
+        "text": "死者の力 V"
+      },
+      "icon": "minecraft:bone",
+      "cost": 2,
+      "links": [
+        "sum5_4",
+        "sum4_4",
+        "sum4_5"
+      ],
+      "effects": [
+        {
+          "attribute": "jsn_craft:skill_damage",
+          "amount": 0.029
+        }
+      ]
+    },
+    {
+      "id": "sum5_6",
+      "x": 1.5,
+      "y": -5,
+      "name": {
+        "text": "亡霊修練 V"
+      },
+      "icon": "minecraft:phantom_membrane",
+      "cost": 2,
+      "links": [
+        "sum5_5",
+        "sum4_5",
+        "cur4_0"
+      ],
+      "effects": [
+        {
+          "skill": "jsn_craft:necromancer/wraith",
+          "field": "duration",
+          "amount": 7.2
+        }
+      ]
+    },
+    {
+      "id": "sum5_7",
+      "x": 2.5,
+      "y": -5,
+      "name": {
+        "text": "騎士修練 V"
+      },
+      "icon": "minecraft:wither_skeleton_skull",
+      "cost": 2,
+      "links": [
+        "sum5_6",
+        "cur4_0"
+      ],
+      "effects": [
+        {
+          "skill": "jsn_craft:necromancer/knight",
+          "field": "power_pct",
+          "amount": 0.12
+        }
+      ]
+    },
+    {
+      "id": "cur5_0",
+      "x": 3.0,
+      "y": -4,
+      "name": {
+        "text": "詠唱 V"
+      },
+      "icon": "minecraft:clock",
+      "cost": 2,
+      "links": [
+        "sum5_7",
+        "cur4_0",
+        "cur4_1"
+      ],
+      "effects": [
+        {
+          "attribute": "jsn_craft:cast_speed",
+          "amount": 0.019
+        }
+      ]
+    },
+    {
+      "id": "cur5_1",
+      "x": 3.5,
+      "y": -3,
+      "name": {
+        "text": "魔力 V"
+      },
+      "icon": "minecraft:amethyst_shard",
+      "cost": 2,
+      "links": [
+        "cur5_0",
+        "cur4_1",
+        "cur4_2"
+      ],
+      "effects": [
+        {
+          "attribute": "jsn_craft:magic_power",
+          "amount": 0.029
+        }
+      ]
+    },
+    {
+      "id": "cur5_2",
+      "x": 4.0,
+      "y": -2,
+      "name": {
+        "text": "魔力容量 V"
+      },
+      "icon": "minecraft:lapis_lazuli",
+      "cost": 2,
+      "links": [
+        "cur5_1",
+        "cur4_2",
+        "cur4_3"
+      ],
+      "effects": [
+        {
+          "attribute": "jsn_craft:max_mana",
+          "amount": 14.4
+        }
+      ]
+    },
+    {
+      "id": "cur5_3",
+      "x": 4.5,
+      "y": -1,
+      "name": {
+        "text": "★骨竜・極"
+      },
+      "icon": "minecraft:dragon_head",
+      "cost": 4,
+      "links": [
+        "cur5_2",
+        "cur4_3",
+        "cur4_4"
+      ],
+      "effects": [
+        {
+          "skill": "jsn_craft:necromancer/bone_dragon",
+          "field": "power_pct",
+          "amount": 0.3
+        }
+      ],
+      "big": true,
+      "min_level": 70
+    },
+    {
+      "id": "cur5_4",
+      "x": 5.0,
+      "y": 0,
+      "name": {
+        "text": "魔力回復 V"
+      },
+      "icon": "minecraft:glow_berries",
+      "cost": 2,
+      "links": [
+        "cur5_3",
+        "cur4_4"
+      ],
+      "effects": [
+        {
+          "attribute": "jsn_craft:mana_regen",
+          "amount": 0.24
+        }
+      ]
+    },
+    {
+      "id": "cur5_5",
+      "x": 4.5,
+      "y": 1,
+      "name": {
+        "text": "魔力 V"
+      },
+      "icon": "minecraft:amethyst_shard",
+      "cost": 2,
+      "links": [
+        "cur5_4",
+        "cur4_4",
+        "cur4_5"
+      ],
+      "effects": [
+        {
+          "attribute": "jsn_craft:magic_power",
+          "amount": 0.029
+        }
+      ]
+    },
+    {
+      "id": "cur5_6",
+      "x": 4.0,
+      "y": 2,
+      "name": {
+        "text": "魔力容量 V"
+      },
+      "icon": "minecraft:lapis_lazuli",
+      "cost": 2,
+      "links": [
+        "cur5_5",
+        "cur4_5",
+        "rep4_0"
+      ],
+      "effects": [
+        {
+          "attribute": "jsn_craft:max_mana",
+          "amount": 14.4
+        }
+      ]
+    },
+    {
+      "id": "rep5_0",
+      "x": 3.5,
+      "y": 3,
+      "name": {
+        "text": "鋭刃 V"
+      },
+      "icon": "minecraft:iron_hoe",
+      "cost": 2,
+      "links": [
+        "cur5_6",
+        "rep4_0",
+        "rep4_1"
+      ],
+      "effects": [
+        {
+          "attribute": "minecraft:generic.attack_damage",
+          "amount": 0.72
+        }
+      ]
+    },
+    {
+      "id": "rep5_1",
+      "x": 3.0,
+      "y": 4,
+      "name": {
+        "text": "体力 V"
+      },
+      "icon": "minecraft:apple",
+      "cost": 2,
+      "links": [
+        "rep5_0",
+        "rep4_1",
+        "rep4_2"
+      ],
+      "effects": [
+        {
+          "attribute": "minecraft:generic.max_health",
+          "amount": 2.4
+        }
+      ]
+    },
+    {
+      "id": "rep5_2",
+      "x": 2.5,
+      "y": 5,
+      "name": {
+        "text": "魂刈り修練 V"
+      },
+      "icon": "minecraft:soul_lantern",
+      "cost": 2,
+      "links": [
+        "rep5_1",
+        "rep4_2"
+      ],
+      "effects": [
+        {
+          "skill": "jsn_craft:necromancer/reap",
+          "field": "power_pct",
+          "amount": 0.12
+        }
+      ]
+    },
+    {
+      "id": "rep5_3",
+      "x": 1.5,
+      "y": 5,
+      "name": {
+        "text": "★死の宣告・極"
+      },
+      "icon": "minecraft:bell",
+      "cost": 4,
+      "links": [
+        "rep5_2",
+        "rep4_2",
+        "rep4_3"
+      ],
+      "effects": [
+        {
+          "skill": "jsn_craft:necromancer/death_sentence",
+          "field": "power_pct",
+          "amount": 0.3
+        }
+      ],
+      "big": true,
+      "min_level": 80
+    },
+    {
+      "id": "rep5_4",
+      "x": 0.5,
+      "y": 5,
+      "name": {
+        "text": "守り V"
+      },
+      "icon": "minecraft:shield",
+      "cost": 2,
+      "links": [
+        "rep5_3",
+        "rep4_3",
+        "rep4_4"
+      ],
+      "effects": [
+        {
+          "attribute": "jsn_craft:damage_reduction",
+          "amount": 0.01
+        }
+      ]
+    },
+    {
+      "id": "rep5_5",
+      "x": -0.5,
+      "y": 5,
+      "name": {
+        "text": "気力 V"
+      },
+      "icon": "minecraft:bread",
+      "cost": 2,
+      "links": [
+        "rep5_4",
+        "rep4_4",
+        "rep4_5"
+      ],
+      "effects": [
+        {
+          "attribute": "jsn_craft:max_stamina",
+          "amount": 19.2
+        }
+      ]
+    },
+    {
+      "id": "rep5_6",
+      "x": -1.5,
+      "y": 5,
+      "name": {
+        "text": "鋭刃 V"
+      },
+      "icon": "minecraft:iron_hoe",
+      "cost": 2,
+      "links": [
+        "rep5_5",
+        "rep4_5",
+        "grv4_0"
+      ],
+      "effects": [
+        {
+          "attribute": "minecraft:generic.attack_damage",
+          "amount": 0.72
+        }
+      ]
+    },
+    {
+      "id": "grv5_0",
+      "x": -2.5,
+      "y": 5,
+      "name": {
+        "text": "身軽 V"
+      },
+      "icon": "minecraft:sugar",
+      "cost": 2,
+      "links": [
+        "rep5_6",
+        "grv4_0"
+      ],
+      "effects": [
+        {
+          "attribute": "minecraft:generic.movement_speed",
+          "amount": 0.007
+        }
+      ]
+    },
+    {
+      "id": "grv5_1",
+      "x": -3.0,
+      "y": 4,
+      "name": {
+        "text": "自然回復 V"
+      },
+      "icon": "minecraft:golden_carrot",
+      "cost": 2,
+      "links": [
+        "grv4_0",
+        "grv4_1",
+        "grv5_0"
+      ],
+      "effects": [
+        {
+          "attribute": "jsn_craft:hp_regen",
+          "amount": 0.072
+        }
+      ]
+    },
+    {
+      "id": "grv5_2",
+      "x": -3.5,
+      "y": 3,
+      "name": {
+        "text": "霧修練 V"
+      },
+      "icon": "minecraft:wither_rose",
+      "cost": 2,
+      "links": [
+        "grv4_1",
+        "grv4_2",
+        "grv5_1"
+      ],
+      "effects": [
+        {
+          "skill": "jsn_craft:necromancer/curse_fog",
+          "field": "duration",
+          "amount": 2.4
+        }
+      ]
+    },
+    {
+      "id": "grv5_3",
+      "x": -4.0,
+      "y": 2,
+      "name": {
+        "text": "行進修練 V"
+      },
+      "icon": "minecraft:goat_horn",
+      "cost": 2,
+      "links": [
+        "grv4_2",
+        "grv4_3",
+        "grv5_2"
+      ],
+      "effects": [
+        {
+          "skill": "jsn_craft:necromancer/march",
+          "field": "duration",
+          "amount": 2.4
+        }
+      ]
+    },
+    {
+      "id": "grv5_4",
+      "x": -4.5,
+      "y": 1,
+      "name": {
+        "text": "★不死王・極"
+      },
+      "icon": "minecraft:nether_star",
+      "cost": 4,
+      "links": [
+        "grv4_3",
+        "grv4_4",
+        "grv5_3"
+      ],
+      "effects": [
+        {
+          "skill": "jsn_craft:necromancer/lich",
+          "field": "duration",
+          "amount": 8
+        }
+      ],
+      "big": true,
+      "min_level": 90
+    },
+    {
+      "id": "grv5_5",
+      "x": -5.0,
+      "y": 0,
+      "name": {
+        "text": "待ち時間短縮 V"
+      },
+      "icon": "minecraft:clock",
+      "cost": 2,
+      "links": [
+        "grv4_4",
+        "grv5_4"
+      ],
+      "effects": [
+        {
+          "attribute": "jsn_craft:cooldown_reduction",
+          "amount": 0.012
+        }
+      ]
+    },
+    {
+      "id": "grv5_6",
+      "x": -4.5,
+      "y": -1,
+      "name": {
+        "text": "待ち時間短縮 V"
+      },
+      "icon": "minecraft:clock",
+      "cost": 2,
+      "links": [
+        "grv4_5",
+        "grv5_5",
+        "grv4_4"
+      ],
+      "effects": [
+        {
+          "attribute": "jsn_craft:cooldown_reduction",
+          "amount": 0.012
+        }
+      ]
+    },
+    {
+      "id": "grv5_7",
+      "x": -4.0,
+      "y": -2,
+      "name": {
+        "text": "身軽 V"
+      },
+      "icon": "minecraft:sugar",
+      "cost": 2,
+      "links": [
+        "sum4_0",
+        "sum5_0",
+        "grv5_6",
+        "grv4_5"
+      ],
+      "effects": [
+        {
+          "attribute": "minecraft:generic.movement_speed",
+          "amount": 0.007
+        }
+      ]
+    },
+    {
+      "id": "sum6_0",
+      "x": -4.5,
+      "y": -3,
+      "name": {
+        "text": "死者の力 VI"
+      },
+      "icon": "minecraft:bone",
+      "cost": 2,
+      "links": [
+        "sum5_0",
+        "grv5_7"
+      ],
+      "effects": [
+        {
+          "attribute": "jsn_craft:skill_damage",
+          "amount": 0.029
+        }
+      ]
+    },
+    {
+      "id": "sum6_1",
+      "x": -4.0,
+      "y": -4,
+      "name": {
+        "text": "死者の力 VI"
+      },
+      "icon": "minecraft:bone",
+      "cost": 2,
+      "links": [
+        "sum5_1",
+        "sum6_0",
+        "sum5_0"
+      ],
+      "effects": [
+        {
+          "attribute": "jsn_craft:skill_damage",
+          "amount": 0.029
+        }
+      ]
+    },
+    {
+      "id": "sum6_2",
+      "x": -3.5,
+      "y": -5,
+      "name": {
+        "text": "骸骨兵修練 VI"
+      },
+      "icon": "minecraft:skeleton_skull",
+      "cost": 2,
+      "links": [
+        "sum5_2",
+        "sum6_1",
+        "sum5_1"
+      ],
+      "effects": [
+        {
+          "skill": "jsn_craft:necromancer/skeleton",
+          "field": "power_pct",
+          "amount": 0.12
+        }
+      ]
+    },
+    {
+      "id": "sum6_3",
+      "x": -3.0,
+      "y": -6,
+      "name": {
+        "text": "弓兵修練 VI"
+      },
+      "icon": "minecraft:bow",
+      "cost": 2,
+      "links": [
+        "sum6_2",
+        "sum5_2"
+      ],
+      "effects": [
+        {
+          "skill": "jsn_craft:necromancer/archer",
+          "field": "power_pct",
+          "amount": 0.12
+        }
+      ]
+    },
+    {
+      "id": "sum6_4",
+      "x": -2.0,
+      "y": -6,
+      "name": {
+        "text": "★死者の軍勢"
+      },
+      "icon": "minecraft:bone_block",
+      "cost": 6,
+      "links": [
+        "sum6_3",
+        "sum5_2",
+        "sum5_3"
+      ],
+      "effects": [
+        {
+          "attribute": "jsn_craft:skill_damage",
+          "amount": 0.1
+        }
+      ],
+      "big": true,
+      "min_level": 70
+    },
+    {
+      "id": "sum6_5",
+      "x": -1.0,
+      "y": -6,
+      "name": {
+        "text": "死者の力 VI"
+      },
+      "icon": "minecraft:bone",
+      "cost": 2,
+      "links": [
+        "sum6_4",
+        "sum5_3",
+        "sum5_4"
+      ],
+      "effects": [
+        {
+          "attribute": "jsn_craft:skill_damage",
+          "amount": 0.029
+        }
+      ]
+    },
+    {
+      "id": "sum6_6",
+      "x": 0.0,
+      "y": -6,
+      "name": {
+        "text": "亡霊修練 VI"
+      },
+      "icon": "minecraft:phantom_membrane",
+      "cost": 2,
+      "links": [
+        "sum6_5",
+        "sum5_4",
+        "sum5_5"
+      ],
+      "effects": [
+        {
+          "skill": "jsn_craft:necromancer/wraith",
+          "field": "duration",
+          "amount": 7.2
+        }
+      ]
+    },
+    {
+      "id": "sum6_7",
+      "x": 1.0,
+      "y": -6,
+      "name": {
+        "text": "騎士修練 VI"
+      },
+      "icon": "minecraft:wither_skeleton_skull",
+      "cost": 2,
+      "links": [
+        "sum6_6",
+        "sum5_5",
+        "sum5_6"
+      ],
+      "effects": [
+        {
+          "skill": "jsn_craft:necromancer/knight",
+          "field": "power_pct",
+          "amount": 0.12
+        }
+      ]
+    },
+    {
+      "id": "sum6_8",
+      "x": 2.0,
+      "y": -6,
+      "name": {
+        "text": "死者の力 VI"
+      },
+      "icon": "minecraft:bone",
+      "cost": 2,
+      "links": [
+        "sum6_7",
+        "sum5_6",
+        "sum5_7"
+      ],
+      "effects": [
+        {
+          "attribute": "jsn_craft:skill_damage",
+          "amount": 0.029
+        }
+      ]
+    },
+    {
+      "id": "cur6_0",
+      "x": 3.0,
+      "y": -6,
+      "name": {
+        "text": "魔力回復 VI"
+      },
+      "icon": "minecraft:glow_berries",
+      "cost": 2,
+      "links": [
+        "sum6_8",
+        "sum5_7"
+      ],
+      "effects": [
+        {
+          "attribute": "jsn_craft:mana_regen",
+          "amount": 0.24
+        }
+      ]
+    },
+    {
+      "id": "cur6_1",
+      "x": 3.5,
+      "y": -5,
+      "name": {
+        "text": "吸収修練 VI"
+      },
+      "icon": "minecraft:fermented_spider_eye",
+      "cost": 2,
+      "links": [
+        "cur6_0",
+        "sum5_7",
+        "cur5_0"
+      ],
+      "effects": [
+        {
+          "skill": "jsn_craft:necromancer/drain",
+          "field": "power_pct",
+          "amount": 0.12
+        }
+      ]
+    },
+    {
+      "id": "cur6_2",
+      "x": 4.0,
+      "y": -4,
+      "name": {
+        "text": "屍爆修練 VI"
+      },
+      "icon": "minecraft:tnt",
+      "cost": 2,
+      "links": [
+        "cur6_1",
+        "cur5_0",
+        "cur5_1"
+      ],
+      "effects": [
+        {
+          "skill": "jsn_craft:necromancer/corpse_blast",
+          "field": "power_pct",
+          "amount": 0.12
+        }
+      ]
+    },
+    {
+      "id": "cur6_3",
+      "x": 4.5,
+      "y": -3,
+      "name": {
+        "text": "詠唱 VI"
+      },
+      "icon": "minecraft:clock",
+      "cost": 2,
+      "links": [
+        "cur6_2",
+        "cur5_1",
+        "cur5_2"
+      ],
+      "effects": [
+        {
+          "attribute": "jsn_craft:cast_speed",
+          "amount": 0.019
+        }
+      ]
+    },
+    {
+      "id": "cur6_4",
+      "x": 5.0,
+      "y": -2,
+      "name": {
+        "text": "★無尽の魔力"
+      },
+      "icon": "minecraft:heart_of_the_sea",
+      "cost": 6,
+      "links": [
+        "cur6_3",
+        "cur5_2",
+        "cur5_3"
+      ],
+      "effects": [
+        {
+          "attribute": "jsn_craft:max_mana",
+          "amount": 80
+        }
+      ],
+      "big": true,
+      "min_level": 70
+    },
+    {
+      "id": "cur6_5",
+      "x": 5.5,
+      "y": -1,
+      "name": {
+        "text": "魔力 VI"
+      },
+      "icon": "minecraft:amethyst_shard",
+      "cost": 2,
+      "links": [
+        "cur6_4",
+        "cur5_3",
+        "cur5_4"
+      ],
+      "effects": [
+        {
+          "attribute": "jsn_craft:magic_power",
+          "amount": 0.029
+        }
+      ]
+    },
+    {
+      "id": "cur6_6",
+      "x": 6.0,
+      "y": 0,
+      "name": {
+        "text": "魔力容量 VI"
+      },
+      "icon": "minecraft:lapis_lazuli",
+      "cost": 2,
+      "links": [
+        "cur6_5",
+        "cur5_4"
+      ],
+      "effects": [
+        {
+          "attribute": "jsn_craft:max_mana",
+          "amount": 14.4
+        }
+      ]
+    },
+    {
+      "id": "cur6_7",
+      "x": 5.5,
+      "y": 1,
+      "name": {
+        "text": "魔力回復 VI"
+      },
+      "icon": "minecraft:glow_berries",
+      "cost": 2,
+      "links": [
+        "cur6_6",
+        "cur5_4",
+        "cur5_5"
+      ],
+      "effects": [
+        {
+          "attribute": "jsn_craft:mana_regen",
+          "amount": 0.24
+        }
+      ]
+    },
+    {
+      "id": "cur6_8",
+      "x": 5.0,
+      "y": 2,
+      "name": {
+        "text": "魔力 VI"
+      },
+      "icon": "minecraft:amethyst_shard",
+      "cost": 2,
+      "links": [
+        "cur6_7",
+        "cur5_5",
+        "cur5_6"
+      ],
+      "effects": [
+        {
+          "attribute": "jsn_craft:magic_power",
+          "amount": 0.029
+        }
+      ]
+    },
+    {
+      "id": "rep6_0",
+      "x": 4.5,
+      "y": 3,
+      "name": {
+        "text": "体力 VI"
+      },
+      "icon": "minecraft:apple",
+      "cost": 2,
+      "links": [
+        "cur6_8",
+        "cur5_6",
+        "rep5_0"
+      ],
+      "effects": [
+        {
+          "attribute": "minecraft:generic.max_health",
+          "amount": 2.4
+        }
+      ]
+    },
+    {
+      "id": "rep6_1",
+      "x": 4.0,
+      "y": 4,
+      "name": {
+        "text": "鋭刃 VI"
+      },
+      "icon": "minecraft:iron_hoe",
+      "cost": 2,
+      "links": [
+        "rep6_0",
+        "rep5_0",
+        "rep5_1"
+      ],
+      "effects": [
+        {
+          "attribute": "minecraft:generic.attack_damage",
+          "amount": 0.72
+        }
+      ]
+    },
+    {
+      "id": "rep6_2",
+      "x": 3.5,
+      "y": 5,
+      "name": {
+        "text": "体力 VI"
+      },
+      "icon": "minecraft:apple",
+      "cost": 2,
+      "links": [
+        "rep6_1",
+        "rep5_1",
+        "rep5_2"
+      ],
+      "effects": [
+        {
+          "attribute": "minecraft:generic.max_health",
+          "amount": 2.4
+        }
+      ]
+    },
+    {
+      "id": "rep6_3",
+      "x": 3.0,
+      "y": 6,
+      "name": {
+        "text": "魂刈り修練 VI"
+      },
+      "icon": "minecraft:soul_lantern",
+      "cost": 2,
+      "links": [
+        "rep6_2",
+        "rep5_2"
+      ],
+      "effects": [
+        {
+          "skill": "jsn_craft:necromancer/reap",
+          "field": "power_pct",
+          "amount": 0.12
+        }
+      ]
+    },
+    {
+      "id": "rep6_4",
+      "x": 2.0,
+      "y": 6,
+      "name": {
+        "text": "★死神の鎌"
+      },
+      "icon": "minecraft:netherite_hoe",
+      "cost": 6,
+      "links": [
+        "rep6_3",
+        "rep5_2",
+        "rep5_3"
+      ],
+      "effects": [
+        {
+          "attribute": "minecraft:generic.attack_damage",
+          "amount": 2
+        },
+        {
+          "attribute": "jsn_craft:crit_damage",
+          "amount": 0.2
+        }
+      ],
+      "big": true,
+      "min_level": 70
+    },
+    {
+      "id": "rep6_5",
+      "x": 1.0,
+      "y": 6,
+      "name": {
+        "text": "守り VI"
+      },
+      "icon": "minecraft:shield",
+      "cost": 2,
+      "links": [
+        "rep6_4",
+        "rep5_3",
+        "rep5_4"
+      ],
+      "effects": [
+        {
+          "attribute": "jsn_craft:damage_reduction",
+          "amount": 0.01
+        }
+      ]
+    },
+    {
+      "id": "rep6_6",
+      "x": 0.0,
+      "y": 6,
+      "name": {
+        "text": "気力 VI"
+      },
+      "icon": "minecraft:bread",
+      "cost": 2,
+      "links": [
+        "rep6_5",
+        "rep5_4",
+        "rep5_5"
+      ],
+      "effects": [
+        {
+          "attribute": "jsn_craft:max_stamina",
+          "amount": 19.2
+        }
+      ]
+    },
+    {
+      "id": "rep6_7",
+      "x": -1.0,
+      "y": 6,
+      "name": {
+        "text": "鋭刃 VI"
+      },
+      "icon": "minecraft:iron_hoe",
+      "cost": 2,
+      "links": [
+        "rep6_6",
+        "rep5_5",
+        "rep5_6"
+      ],
+      "effects": [
+        {
+          "attribute": "minecraft:generic.attack_damage",
+          "amount": 0.72
+        }
+      ]
+    },
+    {
+      "id": "rep6_8",
+      "x": -2.0,
+      "y": 6,
+      "name": {
+        "text": "体力 VI"
+      },
+      "icon": "minecraft:apple",
+      "cost": 2,
+      "links": [
+        "rep6_7",
+        "rep5_6",
+        "grv5_0"
+      ],
+      "effects": [
+        {
+          "attribute": "minecraft:generic.max_health",
+          "amount": 2.4
+        }
+      ]
+    },
+    {
+      "id": "grv6_0",
+      "x": -3.0,
+      "y": 6,
+      "name": {
+        "text": "自然回復 VI"
+      },
+      "icon": "minecraft:golden_carrot",
+      "cost": 2,
+      "links": [
+        "rep6_8",
+        "grv5_0"
+      ],
+      "effects": [
+        {
+          "attribute": "jsn_craft:hp_regen",
+          "amount": 0.072
+        }
+      ]
+    },
+    {
+      "id": "grv6_1",
+      "x": -3.5,
+      "y": 5,
+      "name": {
+        "text": "霧修練 VI"
+      },
+      "icon": "minecraft:wither_rose",
+      "cost": 2,
+      "links": [
+        "grv5_0",
+        "grv5_1",
+        "grv6_0"
+      ],
+      "effects": [
+        {
+          "skill": "jsn_craft:necromancer/curse_fog",
+          "field": "duration",
+          "amount": 2.4
+        }
+      ]
+    },
+    {
+      "id": "grv6_2",
+      "x": -4.0,
+      "y": 4,
+      "name": {
+        "text": "行進修練 VI"
+      },
+      "icon": "minecraft:goat_horn",
+      "cost": 2,
+      "links": [
+        "grv5_1",
+        "grv5_2",
+        "grv6_1"
+      ],
+      "effects": [
+        {
+          "skill": "jsn_craft:necromancer/march",
+          "field": "duration",
+          "amount": 2.4
+        }
+      ]
+    },
+    {
+      "id": "grv6_3",
+      "x": -4.5,
+      "y": 3,
+      "name": {
+        "text": "待ち時間短縮 VI"
+      },
+      "icon": "minecraft:clock",
+      "cost": 2,
+      "links": [
+        "grv5_2",
+        "grv5_3",
+        "grv6_2"
+      ],
+      "effects": [
+        {
+          "attribute": "jsn_craft:cooldown_reduction",
+          "amount": 0.012
+        }
+      ]
+    },
+    {
+      "id": "grv6_4",
+      "x": -5.0,
+      "y": 2,
+      "name": {
+        "text": "★冥府の理"
+      },
+      "icon": "minecraft:sculk_catalyst",
+      "cost": 6,
+      "links": [
+        "grv5_3",
+        "grv5_4",
+        "grv6_3"
+      ],
+      "effects": [
+        {
+          "attribute": "jsn_craft:mana_regen",
+          "amount": 3
+        },
+        {
+          "attribute": "jsn_craft:cooldown_reduction",
+          "amount": 0.05
+        }
+      ],
+      "big": true,
+      "min_level": 70
+    },
+    {
+      "id": "grv6_5",
+      "x": -5.5,
+      "y": 1,
+      "name": {
+        "text": "待ち時間短縮 VI"
+      },
+      "icon": "minecraft:clock",
+      "cost": 2,
+      "links": [
+        "grv5_4",
+        "grv5_5",
+        "grv6_4"
+      ],
+      "effects": [
+        {
+          "attribute": "jsn_craft:cooldown_reduction",
+          "amount": 0.012
+        }
+      ]
+    },
+    {
+      "id": "grv6_6",
+      "x": -6.0,
+      "y": 0,
+      "name": {
+        "text": "身軽 VI"
+      },
+      "icon": "minecraft:sugar",
+      "cost": 2,
+      "links": [
+        "grv5_5",
+        "grv6_5"
+      ],
+      "effects": [
+        {
+          "attribute": "minecraft:generic.movement_speed",
+          "amount": 0.007
+        }
+      ]
+    },
+    {
+      "id": "grv6_7",
+      "x": -5.5,
+      "y": -1,
+      "name": {
+        "text": "自然回復 VI"
+      },
+      "icon": "minecraft:golden_carrot",
+      "cost": 2,
+      "links": [
+        "grv5_6",
+        "grv6_6",
+        "grv5_5"
+      ],
+      "effects": [
+        {
+          "attribute": "jsn_craft:hp_regen",
+          "amount": 0.072
+        }
+      ]
+    },
+    {
+      "id": "grv6_8",
+      "x": -5.0,
+      "y": -2,
+      "name": {
+        "text": "霧修練 VI"
+      },
+      "icon": "minecraft:wither_rose",
+      "cost": 2,
+      "links": [
+        "grv5_7",
+        "sum6_0",
+        "grv6_7",
+        "grv5_6"
+      ],
+      "effects": [
+        {
+          "skill": "jsn_craft:necromancer/curse_fog",
+          "field": "duration",
+          "amount": 2.4
+        }
+      ]
+    },
+    {
+      "id": "sum7_0",
+      "x": -5.0,
+      "y": -4,
+      "name": {
+        "text": "死者の力 VII"
+      },
+      "icon": "minecraft:bone",
+      "cost": 2,
+      "links": [
+        "sum6_1",
+        "sum6_0"
+      ],
+      "effects": [
+        {
+          "attribute": "jsn_craft:skill_damage",
+          "amount": 0.036
+        }
+      ]
+    },
+    {
+      "id": "sum7_1",
+      "x": -4.5,
+      "y": -5,
+      "name": {
+        "text": "骸骨兵修練 VII"
+      },
+      "icon": "minecraft:skeleton_skull",
+      "cost": 3,
+      "links": [
+        "sum6_2",
+        "sum7_0",
+        "sum6_1"
+      ],
+      "effects": [
+        {
+          "skill": "jsn_craft:necromancer/skeleton",
+          "field": "power_pct",
+          "amount": 0.15
+        }
+      ]
+    },
+    {
+      "id": "sum7_2",
+      "x": -4.0,
+      "y": -6,
+      "name": {
+        "text": "弓兵修練 VII"
+      },
+      "icon": "minecraft:bow",
+      "cost": 2,
+      "links": [
+        "sum6_3",
+        "sum7_1",
+        "sum6_2"
+      ],
+      "effects": [
+        {
+          "skill": "jsn_craft:necromancer/archer",
+          "field": "power_pct",
+          "amount": 0.15
+        }
+      ]
+    },
+    {
+      "id": "sum7_3",
+      "x": -3.5,
+      "y": -7,
+      "name": {
+        "text": "死者の力 VII"
+      },
+      "icon": "minecraft:bone",
+      "cost": 3,
+      "links": [
+        "sum7_2",
+        "sum6_3"
+      ],
+      "effects": [
+        {
+          "attribute": "jsn_craft:skill_damage",
+          "amount": 0.036
+        }
+      ]
+    },
+    {
+      "id": "sum7_4",
+      "x": -2.5,
+      "y": -7,
+      "name": {
+        "text": "亡霊修練 VII"
+      },
+      "icon": "minecraft:phantom_membrane",
+      "cost": 2,
+      "links": [
+        "sum7_3",
+        "sum6_3",
+        "sum6_4"
+      ],
+      "effects": [
+        {
+          "skill": "jsn_craft:necromancer/wraith",
+          "field": "duration",
+          "amount": 9
+        }
+      ]
+    },
+    {
+      "id": "sum7_5",
+      "x": -1.5,
+      "y": -7,
+      "name": {
+        "text": "騎士修練 VII"
+      },
+      "icon": "minecraft:wither_skeleton_skull",
+      "cost": 3,
+      "links": [
+        "sum7_4",
+        "sum6_4",
+        "sum6_5"
+      ],
+      "effects": [
+        {
+          "skill": "jsn_craft:necromancer/knight",
+          "field": "power_pct",
+          "amount": 0.15
+        }
+      ]
+    },
+    {
+      "id": "sum7_6",
+      "x": -0.5,
+      "y": -7,
+      "name": {
+        "text": "死者の力 VII"
+      },
+      "icon": "minecraft:bone",
+      "cost": 2,
+      "links": [
+        "sum7_5",
+        "sum6_5",
+        "sum6_6"
+      ],
+      "effects": [
+        {
+          "attribute": "jsn_craft:skill_damage",
+          "amount": 0.036
+        }
+      ]
+    },
+    {
+      "id": "sum7_7",
+      "x": 0.5,
+      "y": -7,
+      "name": {
+        "text": "死者の力 VII"
+      },
+      "icon": "minecraft:bone",
+      "cost": 3,
+      "links": [
+        "sum7_6",
+        "sum6_6",
+        "sum6_7"
+      ],
+      "effects": [
+        {
+          "attribute": "jsn_craft:skill_damage",
+          "amount": 0.036
+        }
+      ]
+    },
+    {
+      "id": "sum7_8",
+      "x": 1.5,
+      "y": -7,
+      "name": {
+        "text": "骸骨兵修練 VII"
+      },
+      "icon": "minecraft:skeleton_skull",
+      "cost": 2,
+      "links": [
+        "sum7_7",
+        "sum6_7",
+        "sum6_8"
+      ],
+      "effects": [
+        {
+          "skill": "jsn_craft:necromancer/skeleton",
+          "field": "power_pct",
+          "amount": 0.15
+        }
+      ]
+    },
+    {
+      "id": "sum7_9",
+      "x": 2.5,
+      "y": -7,
+      "name": {
+        "text": "弓兵修練 VII"
+      },
+      "icon": "minecraft:bow",
+      "cost": 3,
+      "links": [
+        "sum7_8",
+        "sum6_8",
+        "cur6_0"
+      ],
+      "effects": [
+        {
+          "skill": "jsn_craft:necromancer/archer",
+          "field": "power_pct",
+          "amount": 0.15
+        }
+      ]
+    },
+    {
+      "id": "cur7_0",
+      "x": 3.5,
+      "y": -7,
+      "name": {
+        "text": "魔力容量 VII"
+      },
+      "icon": "minecraft:lapis_lazuli",
+      "cost": 2,
+      "links": [
+        "sum7_9",
+        "cur6_0"
+      ],
+      "effects": [
+        {
+          "attribute": "jsn_craft:max_mana",
+          "amount": 18
+        }
+      ]
+    },
+    {
+      "id": "cur7_1",
+      "x": 4.0,
+      "y": -6,
+      "name": {
+        "text": "魔力回復 VII"
+      },
+      "icon": "minecraft:glow_berries",
+      "cost": 3,
+      "links": [
+        "cur7_0",
+        "cur6_0",
+        "cur6_1"
+      ],
+      "effects": [
+        {
+          "attribute": "jsn_craft:mana_regen",
+          "amount": 0.3
+        }
+      ]
+    },
+    {
+      "id": "cur7_2",
+      "x": 4.5,
+      "y": -5,
+      "name": {
+        "text": "吸収修練 VII"
+      },
+      "icon": "minecraft:fermented_spider_eye",
+      "cost": 2,
+      "links": [
+        "cur7_1",
+        "cur6_1",
+        "cur6_2"
+      ],
+      "effects": [
+        {
+          "skill": "jsn_craft:necromancer/drain",
+          "field": "power_pct",
+          "amount": 0.15
+        }
+      ]
+    },
+    {
+      "id": "cur7_3",
+      "x": 5.0,
+      "y": -4,
+      "name": {
+        "text": "屍爆修練 VII"
+      },
+      "icon": "minecraft:tnt",
+      "cost": 3,
+      "links": [
+        "cur7_2",
+        "cur6_2",
+        "cur6_3"
+      ],
+      "effects": [
+        {
+          "skill": "jsn_craft:necromancer/corpse_blast",
+          "field": "power_pct",
+          "amount": 0.15
+        }
+      ]
+    },
+    {
+      "id": "cur7_4",
+      "x": 5.5,
+      "y": -3,
+      "name": {
+        "text": "詠唱 VII"
+      },
+      "icon": "minecraft:clock",
+      "cost": 2,
+      "links": [
+        "cur7_3",
+        "cur6_3",
+        "cur6_4"
+      ],
+      "effects": [
+        {
+          "attribute": "jsn_craft:cast_speed",
+          "amount": 0.024
+        }
+      ]
+    },
+    {
+      "id": "cur7_5",
+      "x": 6.0,
+      "y": -2,
+      "name": {
+        "text": "魔力 VII"
+      },
+      "icon": "minecraft:amethyst_shard",
+      "cost": 3,
+      "links": [
+        "cur7_4",
+        "cur6_4",
+        "cur6_5"
+      ],
+      "effects": [
+        {
+          "attribute": "jsn_craft:magic_power",
+          "amount": 0.036
+        }
+      ]
+    },
+    {
+      "id": "cur7_6",
+      "x": 6.5,
+      "y": -1,
+      "name": {
+        "text": "魔力容量 VII"
+      },
+      "icon": "minecraft:lapis_lazuli",
+      "cost": 2,
+      "links": [
+        "cur7_5",
+        "cur6_5",
+        "cur6_6"
+      ],
+      "effects": [
+        {
+          "attribute": "jsn_craft:max_mana",
+          "amount": 18
+        }
+      ]
+    },
+    {
+      "id": "cur7_7",
+      "x": 7.0,
+      "y": 0,
+      "name": {
+        "text": "魔力回復 VII"
+      },
+      "icon": "minecraft:glow_berries",
+      "cost": 3,
+      "links": [
+        "cur7_6",
+        "cur6_6"
+      ],
+      "effects": [
+        {
+          "attribute": "jsn_craft:mana_regen",
+          "amount": 0.3
+        }
+      ]
+    },
+    {
+      "id": "cur7_8",
+      "x": 6.5,
+      "y": 1,
+      "name": {
+        "text": "魔力 VII"
+      },
+      "icon": "minecraft:amethyst_shard",
+      "cost": 2,
+      "links": [
+        "cur7_7",
+        "cur6_6",
+        "cur6_7"
+      ],
+      "effects": [
+        {
+          "attribute": "jsn_craft:magic_power",
+          "amount": 0.036
+        }
+      ]
+    },
+    {
+      "id": "cur7_9",
+      "x": 6.0,
+      "y": 2,
+      "name": {
+        "text": "魔力容量 VII"
+      },
+      "icon": "minecraft:lapis_lazuli",
+      "cost": 3,
+      "links": [
+        "cur7_8",
+        "cur6_7",
+        "cur6_8"
+      ],
+      "effects": [
+        {
+          "attribute": "jsn_craft:max_mana",
+          "amount": 18
+        }
+      ]
+    },
+    {
+      "id": "cur7_10",
+      "x": 5.5,
+      "y": 3,
+      "name": {
+        "text": "魔力回復 VII"
+      },
+      "icon": "minecraft:glow_berries",
+      "cost": 2,
+      "links": [
+        "cur7_9",
+        "cur6_8",
+        "rep6_0"
+      ],
+      "effects": [
+        {
+          "attribute": "jsn_craft:mana_regen",
+          "amount": 0.3
+        }
+      ]
+    },
+    {
+      "id": "rep7_0",
+      "x": 5.0,
+      "y": 4,
+      "name": {
+        "text": "鋭刃 VII"
+      },
+      "icon": "minecraft:iron_hoe",
+      "cost": 2,
+      "links": [
+        "cur7_10",
+        "rep6_0",
+        "rep6_1"
+      ],
+      "effects": [
+        {
+          "attribute": "minecraft:generic.attack_damage",
+          "amount": 0.9
+        }
+      ]
+    },
+    {
+      "id": "rep7_1",
+      "x": 4.5,
+      "y": 5,
+      "name": {
+        "text": "体力 VII"
+      },
+      "icon": "minecraft:apple",
+      "cost": 3,
+      "links": [
+        "rep7_0",
+        "rep6_1",
+        "rep6_2"
+      ],
+      "effects": [
+        {
+          "attribute": "minecraft:generic.max_health",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "id": "rep7_2",
+      "x": 4.0,
+      "y": 6,
+      "name": {
+        "text": "魂刈り修練 VII"
+      },
+      "icon": "minecraft:soul_lantern",
+      "cost": 2,
+      "links": [
+        "rep7_1",
+        "rep6_2",
+        "rep6_3"
+      ],
+      "effects": [
+        {
+          "skill": "jsn_craft:necromancer/reap",
+          "field": "power_pct",
+          "amount": 0.15
+        }
+      ]
+    },
+    {
+      "id": "rep7_3",
+      "x": 3.5,
+      "y": 7,
+      "name": {
+        "text": "守り VII"
+      },
+      "icon": "minecraft:shield",
+      "cost": 3,
+      "links": [
+        "rep7_2",
+        "rep6_3"
+      ],
+      "effects": [
+        {
+          "attribute": "jsn_craft:damage_reduction",
+          "amount": 0.012
+        }
+      ]
+    },
+    {
+      "id": "rep7_4",
+      "x": 2.5,
+      "y": 7,
+      "name": {
+        "text": "気力 VII"
+      },
+      "icon": "minecraft:bread",
+      "cost": 2,
+      "links": [
+        "rep7_3",
+        "rep6_3",
+        "rep6_4"
+      ],
+      "effects": [
+        {
+          "attribute": "jsn_craft:max_stamina",
+          "amount": 24
+        }
+      ]
+    },
+    {
+      "id": "rep7_5",
+      "x": 1.5,
+      "y": 7,
+      "name": {
+        "text": "鋭刃 VII"
+      },
+      "icon": "minecraft:iron_hoe",
+      "cost": 3,
+      "links": [
+        "rep7_4",
+        "rep6_4",
+        "rep6_5"
+      ],
+      "effects": [
+        {
+          "attribute": "minecraft:generic.attack_damage",
+          "amount": 0.9
+        }
+      ]
+    },
+    {
+      "id": "rep7_6",
+      "x": 0.5,
+      "y": 7,
+      "name": {
+        "text": "体力 VII"
+      },
+      "icon": "minecraft:apple",
+      "cost": 2,
+      "links": [
+        "rep7_5",
+        "rep6_5",
+        "rep6_6"
+      ],
+      "effects": [
+        {
+          "attribute": "minecraft:generic.max_health",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "id": "rep7_7",
+      "x": -0.5,
+      "y": 7,
+      "name": {
+        "text": "鋭刃 VII"
+      },
+      "icon": "minecraft:iron_hoe",
+      "cost": 3,
+      "links": [
+        "rep7_6",
+        "rep6_6",
+        "rep6_7"
+      ],
+      "effects": [
+        {
+          "attribute": "minecraft:generic.attack_damage",
+          "amount": 0.9
+        }
+      ]
+    },
+    {
+      "id": "rep7_8",
+      "x": -1.5,
+      "y": 7,
+      "name": {
+        "text": "体力 VII"
+      },
+      "icon": "minecraft:apple",
+      "cost": 2,
+      "links": [
+        "rep7_7",
+        "rep6_7",
+        "rep6_8"
+      ],
+      "effects": [
+        {
+          "attribute": "minecraft:generic.max_health",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "id": "rep7_9",
+      "x": -2.5,
+      "y": 7,
+      "name": {
+        "text": "魂刈り修練 VII"
+      },
+      "icon": "minecraft:soul_lantern",
+      "cost": 3,
+      "links": [
+        "rep7_8",
+        "rep6_8",
+        "grv6_0"
+      ],
+      "effects": [
+        {
+          "skill": "jsn_craft:necromancer/reap",
+          "field": "power_pct",
+          "amount": 0.15
+        }
+      ]
+    },
+    {
+      "id": "rep7_10",
+      "x": -3.5,
+      "y": 7,
+      "name": {
+        "text": "守り VII"
+      },
+      "icon": "minecraft:shield",
+      "cost": 2,
+      "links": [
+        "rep7_9",
+        "grv6_0"
+      ],
+      "effects": [
+        {
+          "attribute": "jsn_craft:damage_reduction",
+          "amount": 0.012
+        }
+      ]
+    },
+    {
+      "id": "grv7_0",
+      "x": -4.0,
+      "y": 6,
+      "name": {
+        "text": "行進修練 VII"
+      },
+      "icon": "minecraft:goat_horn",
+      "cost": 2,
+      "links": [
+        "grv6_0",
+        "grv6_1",
+        "rep7_10"
+      ],
+      "effects": [
+        {
+          "skill": "jsn_craft:necromancer/march",
+          "field": "duration",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "id": "grv7_1",
+      "x": -4.5,
+      "y": 5,
+      "name": {
+        "text": "待ち時間短縮 VII"
+      },
+      "icon": "minecraft:clock",
+      "cost": 3,
+      "links": [
+        "grv6_1",
+        "grv6_2",
+        "grv7_0"
+      ],
+      "effects": [
+        {
+          "attribute": "jsn_craft:cooldown_reduction",
+          "amount": 0.015
+        }
+      ]
+    },
+    {
+      "id": "grv7_2",
+      "x": -5.0,
+      "y": 4,
+      "name": {
+        "text": "待ち時間短縮 VII"
+      },
+      "icon": "minecraft:clock",
+      "cost": 2,
+      "links": [
+        "grv6_2",
+        "grv6_3",
+        "grv7_1"
+      ],
+      "effects": [
+        {
+          "attribute": "jsn_craft:cooldown_reduction",
+          "amount": 0.015
+        }
+      ]
+    },
+    {
+      "id": "grv7_3",
+      "x": -5.5,
+      "y": 3,
+      "name": {
+        "text": "身軽 VII"
+      },
+      "icon": "minecraft:sugar",
+      "cost": 3,
+      "links": [
+        "grv6_3",
+        "grv6_4",
+        "grv7_2"
+      ],
+      "effects": [
+        {
+          "attribute": "minecraft:generic.movement_speed",
+          "amount": 0.009
+        }
+      ]
+    },
+    {
+      "id": "grv7_4",
+      "x": -6.0,
+      "y": 2,
+      "name": {
+        "text": "自然回復 VII"
+      },
+      "icon": "minecraft:golden_carrot",
+      "cost": 2,
+      "links": [
+        "grv6_4",
+        "grv6_5",
+        "grv7_3"
+      ],
+      "effects": [
+        {
+          "attribute": "jsn_craft:hp_regen",
+          "amount": 0.09
+        }
+      ]
+    },
+    {
+      "id": "grv7_5",
+      "x": -6.5,
+      "y": 1,
+      "name": {
+        "text": "霧修練 VII"
+      },
+      "icon": "minecraft:wither_rose",
+      "cost": 3,
+      "links": [
+        "grv6_5",
+        "grv6_6",
+        "grv7_4"
+      ],
+      "effects": [
+        {
+          "skill": "jsn_craft:necromancer/curse_fog",
+          "field": "duration",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "id": "grv7_6",
+      "x": -7.0,
+      "y": 0,
+      "name": {
+        "text": "行進修練 VII"
+      },
+      "icon": "minecraft:goat_horn",
+      "cost": 2,
+      "links": [
+        "grv6_6",
+        "grv7_5"
+      ],
+      "effects": [
+        {
+          "skill": "jsn_craft:necromancer/march",
+          "field": "duration",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "id": "grv7_7",
+      "x": -6.5,
+      "y": -1,
+      "name": {
+        "text": "待ち時間短縮 VII"
+      },
+      "icon": "minecraft:clock",
+      "cost": 3,
+      "links": [
+        "grv6_7",
+        "grv7_6",
+        "grv6_6"
+      ],
+      "effects": [
+        {
+          "attribute": "jsn_craft:cooldown_reduction",
+          "amount": 0.015
+        }
+      ]
+    },
+    {
+      "id": "grv7_8",
+      "x": -6.0,
+      "y": -2,
+      "name": {
+        "text": "待ち時間短縮 VII"
+      },
+      "icon": "minecraft:clock",
+      "cost": 2,
+      "links": [
+        "grv6_8",
+        "grv7_7",
+        "grv6_7"
+      ],
+      "effects": [
+        {
+          "attribute": "jsn_craft:cooldown_reduction",
+          "amount": 0.015
+        }
+      ]
+    },
+    {
+      "id": "grv7_9",
+      "x": -5.5,
+      "y": -3,
+      "name": {
+        "text": "身軽 VII"
+      },
+      "icon": "minecraft:sugar",
+      "cost": 3,
+      "links": [
+        "sum6_0",
+        "sum7_0",
+        "grv7_8",
+        "grv6_8"
+      ],
+      "effects": [
+        {
+          "attribute": "minecraft:generic.movement_speed",
+          "amount": 0.009
+        }
+      ]
+    }
+  ]
+}

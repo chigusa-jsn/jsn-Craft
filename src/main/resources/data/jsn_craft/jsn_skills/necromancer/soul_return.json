@@ -1,16 +1,14 @@
 {
   "name": {
-    "text": "ソウルリターン"
+    "text": "墓蘇生"
   },
   "description": {
-    "text": "目線の先の墓から、死んでから5分以内の持ち主をよみがえらせる。持ち物も全部戻り、HP50%で復活する。"
+    "text": "死んでから5分以内の仲間（パーティーがいればパーティーの仲間）に呼びかける。仲間が「よみがえる」を押すと、どこにいてもお墓へ移動して、HP50%で起き上がる（持ち物も戻る）。"
   },
   "icon": "jsn_craft:skill_icon/necromancer/soul_return",
   "type": "active",
-  "effect": "holy_soul_return",
-  "mana": 80,
-  "cooldown": 300,
-  "radius": 6,
-  "cast_time": 3.0,
-  "item_icon": "minecraft:soul_lantern"
+  "effect": "necro_grave_revive",
+  "mana": 40,
+  "cooldown": 120,
+  "item_icon": "minecraft:recovery_compass"
 }

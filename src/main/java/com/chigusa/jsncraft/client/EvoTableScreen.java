@@ -59,7 +59,7 @@ public class EvoTableScreen extends AbstractContainerScreen<EvoTableMenu> {
         ItemStack w = menu.weapon();
         if (!ItemStack.isSameItem(w, last)) {
             last = w.copy();
-            choices = EvoTree.choices(w);
+            choices = EvoTree.choices(w, net.minecraft.client.Minecraft.getInstance().player);
             selected = choices.list().size() == 1 ? 0 : -1;
             scroll = 0;
         }

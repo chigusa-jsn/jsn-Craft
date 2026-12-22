@@ -27,7 +27,13 @@ public final class EvoTree {
         KATANA("刀", "stone_katana"), SHIELD("大盾", "wood_tower_shield"), SWORD("騎士剣", "stone_job_sword"), TRIDENT("三叉槍", "sea_trident"),
         AXE("大斧", "stone_job_axe"), SPEAR("槍", "stone_spear"), DAGGER("短剣", "stone_dagger"),
         GAUNTLET("籠手", "leather_gauntlets"), WHIP("鞭", "leather_whip"), CARDS("勝負札", "paper_cards"),
-        BOW("長弓", "wood_job_bow"), STAFF("杖", "wood_staff"), GRIMOIRE("魔導書", "old_grimoire"), HOLY("聖杖", "wood_holy_staff");
+        BOW("長弓", "wood_job_bow"), STAFF("杖", "wood_staff"), GRIMOIRE("魔導書", "old_grimoire"), HOLY("聖杖", "wood_holy_staff"),
+        SCYTHE("大鎌", "rusty_scythe");
+
+        /** かくし職業の武器（解放した人にしか見えない・進化できない） */
+        public boolean secret() {
+            return this == SCYTHE;
+        }
 
         /** 魔法の武器（杖・魔導書・聖杖） */
         public boolean magic() {
@@ -290,6 +296,13 @@ public final class EvoTree {
             "不滅の灯", "後光", "霊峰", "鎮魂", "慈雨", "星の巫女", "清流", "雪華", "神風", "神鳴", "祝詞", "星祭",
             "烏枢沙摩", "大日如来", "地蔵", "月読", "観音", "妙見", "弁財天", "月光菩薩", "級長戸辺", "天神", "薬師", "七星"};
 
+    /** ネクロマンサー（かくし職業）の大鎌 */
+    private static final String[] SCYTHE_NAMES = {
+            "大鎌", "鎖鎌", "焔鎌", "鉄鎌", "水鎌", "鋭鎌", "業火鎌", "墓守の鎌", "重鎌", "渦鎌", "風切り鎌", "双鎌",
+            "鬼火", "三日月", "骨鎌", "魂刈り", "刈穂", "骸鎌", "霧鎌", "霜鎌", "風鎌", "雷鎌", "隠し鎌", "影鎌",
+            "狐火", "宵月", "屍山", "黄泉送り", "刈り取り", "修羅鎌", "三途", "氷柩", "旋風鎌", "鳴鎌", "夕闇", "朧月",
+            "煉獄", "冥月", "餓者髑髏", "死神", "無常", "閻魔", "奪衣婆", "六花", "凩", "霹靂", "虚無", "冥王"};
+
     /** 刀のツリーを写して、ほかの武器のツリーを作る。swap は素材を差しかえるところ（suffix → 素材） */
     private static void copyTree(W w, String prefix, String startName, String[] names, Map<String, List<Need>> swap) {
         NODES.put(w.start, new Node(w, w.start, startName, 1, null, Elem.NONE, true, Kind.START, List.of()));
@@ -366,6 +379,12 @@ public final class EvoTree {
                 "g3_mu", List.of(m("jsn_craft:holy_crystal", 4)),
                 "j3_mu", List.of(m("honey_bottle", 3)),
                 "j4_mu", List.of(m("golden_apple", 1))));
+        copyTree(W.SCYTHE, "jscythe_", "錆びた大鎌", SCYTHE_NAMES, Map.of(
+                "g2", List.of(m("iron_block", 1), m("bone", 8)),
+                "j2", List.of(m("chain", 4), m("bone", 4)),
+                "g3_mu", List.of(m("bone_block", 4)),
+                "j3_mu", List.of(m("soul_sand", 8)),
+                "j4_mu", List.of(m("ender_pearl", 2), m("soul_soil", 8))));
         copyTree(W.DAGGER, "jdagger_", "石の短剣", DAGGER_NAMES, Map.of(
                 "g2", List.of(m("iron_ingot", 5), m("leather", 4)),
                 "j2", List.of(m("spider_eye", 4)),
@@ -431,7 +450,21 @@ public final class EvoTree {
     /** 進化台に置いた刀から選べる先。migrate=true なら前の刀からの乗り換え（無料） */
     public record Choices(List<Node> list, boolean migrate) {}
 
-    public static Choices choices(ItemStack stack) {
+    /** 大鎌（かくし職業の武器）を扱ってよいか：ネクロマンサーを解放した人だけ */
+    public static boolean allowed(net.minecraft.world.entity.player.Player p, W w) {
+        return !w.secret() || com.chigusa.jsncraft.secret.Secrets.unlocked(p, com.chigusa.jsncraft.secret.Secrets.NECROMANCER);
+    }
+
+    public static Choices choices(ItemStack stack, net.minecraft.world.entity.player.Player p) {
+        if (stack.isEmpty()) return new Choices(List.of(), false);
+        // ネクロマンサーを解放した人：鉄のクワから錆びた大鎌を作れる（大鎌をなくしても大丈夫なように）
+        if (stack.is(Items.IRON_HOE)) return allowed(p, W.SCYTHE) ? new Choices(List.of(NODES.get(W.SCYTHE.start)), false) : new Choices(List.of(), false);
+        Node here = node(stack.getItem());
+        if (here != null && !allowed(p, here.w())) return new Choices(List.of(), false);
+        return choices(stack);
+    }
+
+    private static Choices choices(ItemStack stack) {
         if (stack.isEmpty()) return new Choices(List.of(), false);
         String key = BuiltInRegistries.ITEM.getKey(stack.getItem()).toString();
         Old old = OLD.get(key);

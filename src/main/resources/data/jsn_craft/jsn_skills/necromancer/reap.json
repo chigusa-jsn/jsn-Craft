@@ -1,0 +1,16 @@
+{
+  "name": {
+    "text": "魂刈り"
+  },
+  "description": {
+    "text": "大鎌で前の半分を大きく薙ぐ（4ブロック）。攻撃力の1.6倍＋衰弱。倒した敵からは魂を多めに刈り取る。"
+  },
+  "icon": "jsn_craft:skill_icon/necromancer/reap",
+  "type": "active",
+  "effect": "necro_reap",
+  "stamina": 15,
+  "cooldown": 6,
+  "power": 1.6,
+  "radius": 4,
+  "item_icon": "minecraft:iron_hoe"
+}

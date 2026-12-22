@@ -110,6 +110,7 @@ public final class GameEvents {
             var victim = event.getEntity();
             JobService.onAction(player, rule -> rule.action().equals("kill_entity") && rule.matchesEntity(victim));
             QuestService.onKill(player, victim);
+            com.chigusa.jsncraft.secret.Secrets.onKill(player, victim);   // かくし職業の条件（アンデッドを倒した数など）
             // パーティーの仲間（近く32ブロック）にも、倒したときの職業経験値を
             var party = com.chigusa.jsncraft.party.PartyManager.partyOf(player);
             if (party != null) {

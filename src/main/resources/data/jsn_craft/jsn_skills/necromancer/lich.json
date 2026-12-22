@@ -1,0 +1,16 @@
+{
+  "name": {
+    "text": "★不死王の覚醒"
+  },
+  "description": {
+    "text": "10秒詠唱。20秒間、不死の王になる。しもべの上限が倍（12）、魂が減らない、しもべの攻撃 +50%、受けるダメージ減。"
+  },
+  "icon": "jsn_craft:skill_icon/necromancer/lich",
+  "type": "active",
+  "effect": "necro_lich",
+  "mana": 80,
+  "cooldown": 180,
+  "duration": 20,
+  "cast_time": 10.0,
+  "item_icon": "minecraft:nether_star"
+}

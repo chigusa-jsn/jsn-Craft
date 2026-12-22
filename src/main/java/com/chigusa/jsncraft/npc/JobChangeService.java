@@ -104,6 +104,7 @@ public final class JobChangeService {
         for (Map.Entry<ResourceLocation, JobDefinition> e : JobManager.INSTANCE.all().entrySet()) {
             ResourceLocation id = e.getKey();
             JobDefinition def = e.getValue();
+            if (!com.chigusa.jsncraft.secret.Secrets.visible(player, id, def)) continue;   // かくし職業（解放するまで出さない）
             boolean current = id.equals(data.getJob(def.type()));
             List<Component> reqs = new ArrayList<>();
             boolean ok = true;

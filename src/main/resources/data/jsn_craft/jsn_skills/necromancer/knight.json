@@ -1,0 +1,18 @@
+{
+  "name": {
+    "text": "死霊騎士の召喚"
+  },
+  "description": {
+    "text": "4秒詠唱。大きな剣と盾の死霊騎士を1体呼ぶ（90秒・しもべ2体ぶん）。当てた敵は衰弱する。"
+  },
+  "icon": "jsn_craft:skill_icon/necromancer/knight",
+  "type": "active",
+  "effect": "necro_knight",
+  "mana": 35,
+  "cooldown": 45,
+  "power": 1.0,
+  "amplifier": 1,
+  "duration": 90,
+  "cast_time": 4.0,
+  "item_icon": "minecraft:wither_skeleton_skull"
+}

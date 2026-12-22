@@ -172,6 +172,7 @@ public final class Affixes {
         weapons(out, ModWeapons.KATANAS, ArmorStyle.WARRIOR);
         for (var k : com.chigusa.jsncraft.weapon.evo.EvoTable.ALL) {   // 分岐ツリーの武器（7段階。防具も7段階）
             var n = ((com.chigusa.jsncraft.weapon.evo.EvoItem) k.get()).node();
+            if (n.w().secret()) continue;   // 大鎌（かくし職業の武器）は工房・宝箱・鑑定には出さない
             int t = n.tier();
             ArmorStyle st = switch (n.w()) {
                 case KATANA -> ArmorStyle.WARRIOR;
@@ -186,6 +187,7 @@ public final class Affixes {
                 case STAFF -> ArmorStyle.MAGE;
                 case GRIMOIRE -> ArmorStyle.ELEMENTALIST;
                 case HOLY -> ArmorStyle.HEALER;
+                case SCYTHE -> ArmorStyle.MAGE;   // ここには来ない（上で飛ばしている）
             };
             out.add(new Gear(k.get(), t, st, "W"));
         }
@@ -266,6 +268,7 @@ public final class Affixes {
             case STAFF -> ModWeapons.STAFFS;
             case GRIMOIRE -> ModWeapons.GRIMOIRES;
             case HOLY -> ModWeapons.HOLY_STAFFS;
+            case SCYTHE -> List.of();
         };
     }
 

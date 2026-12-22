@@ -294,7 +294,7 @@ public final class MageSpells {
     public static final ThreadLocal<Aim> AIM = new ThreadLocal<>();
 
     /** ねらった場所（届く範囲なら）。ため中に少し動いても大丈夫なように、ゆとりをもたせる */
-    static Vec3 aimedPos(ServerPlayer p, double range) {
+    public static Vec3 aimedPos(ServerPlayer p, double range) {
         Aim a = AIM.get();
         if (a == null || a.pos() == null) return null;
         return a.pos().distanceTo(p.getEyePosition()) <= range + 8 ? a.pos() : null;
@@ -309,7 +309,7 @@ public final class MageSpells {
     }
 
     /** 目線の先の地面（range ブロックまで） */
-    static Vec3 groundTarget(ServerPlayer p, double range) {
+    public static Vec3 groundTarget(ServerPlayer p, double range) {
         Vec3 aimed = aimedPos(p, range);
         if (aimed != null) return aimed;
         ServerLevel level = p.serverLevel();

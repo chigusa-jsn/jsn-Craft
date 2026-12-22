@@ -1,0 +1,15 @@
+{
+  "name": {
+    "text": "墓標"
+  },
+  "description": {
+    "text": "足もとに自分の墓標を立てる（3つまで。古いものから消える）。墓標のまわり8ブロックでは、しもべの攻撃 +20%。"
+  },
+  "icon": "jsn_craft:skill_icon/necromancer/grave_mark",
+  "type": "active",
+  "effect": "necro_grave_mark",
+  "mana": 10,
+  "cooldown": 10,
+  "amplifier": 3,
+  "item_icon": "minecraft:soul_campfire"
+}

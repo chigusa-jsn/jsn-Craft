@@ -1,0 +1,18 @@
+{
+  "name": {
+    "text": "呪いの霧"
+  },
+  "description": {
+    "text": "2秒詠唱。ねらった場所（4ブロック）に8秒の呪いの霧。中の敵は遅く・弱くなり、毎秒少しずつ削られる。"
+  },
+  "icon": "jsn_craft:skill_icon/necromancer/curse_fog",
+  "type": "active",
+  "effect": "necro_curse_fog",
+  "mana": 20,
+  "cooldown": 18,
+  "power": 0.35,
+  "radius": 4,
+  "duration": 8,
+  "cast_time": 2.0,
+  "item_icon": "minecraft:wither_rose"
+}

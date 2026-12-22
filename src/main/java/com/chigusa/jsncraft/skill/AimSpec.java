@@ -53,7 +53,13 @@ public record AimSpec(Kind kind, double range, double size) {
             Map.entry("holy_resurrection", new AimSpec(Kind.SELF, 0, -1)),
             Map.entry("holy_regen", new AimSpec(Kind.SELF, 0, -1)),
             Map.entry("holy_blessing", new AimSpec(Kind.SELF, 0, -1)),
-            Map.entry("holy_mana_gift", new AimSpec(Kind.SELF, 0, -1)));
+            Map.entry("holy_mana_gift", new AimSpec(Kind.SELF, 0, -1)),
+            Map.entry("necro_drain", new AimSpec(Kind.ENEMY, 0, 0)),
+            Map.entry("necro_corpse_blast", new AimSpec(Kind.GROUND, 20, -1)),
+            Map.entry("necro_curse_fog", new AimSpec(Kind.GROUND, 20, -1)),
+            Map.entry("necro_march", new AimSpec(Kind.ENEMY, 24, 0)),
+            Map.entry("necro_hell_gate", new AimSpec(Kind.GROUND, 20, -1)),
+            Map.entry("necro_death_sentence", new AimSpec(Kind.ENEMY, 24, 0)));
 
     public static AimSpec of(String effect) {
         return effect == null ? null : MAP.get(effect);

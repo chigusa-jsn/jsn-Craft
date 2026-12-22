@@ -98,6 +98,9 @@ public final class WeaponEvents {
         if (stack.getItem() instanceof JobSwordItem sword) {
             event.addModifier(ModAttributes.SKILL_DAMAGE, new AttributeModifier(JsnCraft.id("job_sword/skill"), sword.spec().skill(),
                     AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND);
+            if (sword instanceof com.chigusa.jsncraft.weapon.evo.EvoScytheItem sc)   // 大鎌：しもべを呼ぶマナ
+                event.addModifier(ModAttributes.MAX_MANA, new AttributeModifier(JsnCraft.id("scythe/mana"), com.chigusa.jsncraft.weapon.evo.EvoScytheItem.mana(sc.node()),
+                        AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND);
             return;
         }
         if (!(stack.getItem() instanceof StaffItem staff)) return;

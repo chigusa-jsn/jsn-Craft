@@ -1,0 +1,19 @@
+{
+  "name": {
+    "text": "★冥府の門"
+  },
+  "description": {
+    "text": "8秒詠唱。ねらった場所に冥府の門を開く。10秒のあいだ、骸骨の群れがわき出て戦う（群れはしもべの数に入らない）。"
+  },
+  "icon": "jsn_craft:skill_icon/necromancer/hell_gate",
+  "type": "active",
+  "effect": "necro_hell_gate",
+  "mana": 60,
+  "cooldown": 90,
+  "power": 1.0,
+  "amplifier": 1,
+  "radius": 4,
+  "duration": 10,
+  "cast_time": 8.0,
+  "item_icon": "minecraft:crying_obsidian"
+}

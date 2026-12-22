@@ -1,0 +1,16 @@
+{
+  "name": {
+    "text": "屍爆"
+  },
+  "description": {
+    "text": "ねらった場所にいちばん近いしもべを爆ぜさせる。まわり4ブロックの敵に攻撃力の3倍。"
+  },
+  "icon": "jsn_craft:skill_icon/necromancer/corpse_blast",
+  "type": "active",
+  "effect": "necro_corpse_blast",
+  "mana": 15,
+  "cooldown": 10,
+  "power": 3.0,
+  "radius": 4,
+  "item_icon": "minecraft:tnt"
+}

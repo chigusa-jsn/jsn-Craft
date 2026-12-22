@@ -1,0 +1,14 @@
+{
+  "name": {
+    "text": "リビングデッド"
+  },
+  "description": {
+    "text": "地面に沈んで、えらんだ墓から這い出てくる（墓標・死んだときのお墓）。しゃがんで使うと行き先をえらぶ。"
+  },
+  "icon": "jsn_craft:skill_icon/necromancer/living_dead",
+  "type": "active",
+  "effect": "necro_living_dead",
+  "mana": 20,
+  "cooldown": 30,
+  "item_icon": "minecraft:rooted_dirt"
+}

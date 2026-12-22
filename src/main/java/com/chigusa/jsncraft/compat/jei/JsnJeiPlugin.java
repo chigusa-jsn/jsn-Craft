@@ -157,6 +157,10 @@ public class JsnJeiPlugin implements IModPlugin {
     /** JEI の一覧から隠している分岐ツリーの武器（作ったことがないもの） */
     private static final java.util.Set<Item> hiddenEvo = new java.util.HashSet<>();
 
+    private static boolean necroUnlocked() {
+        return com.chigusa.jsncraft.secret.SecretSyncPayload.client.contains(com.chigusa.jsncraft.secret.Secrets.NECROMANCER.toString());
+    }
+
     private static Item evoItem(String id) {
         return BuiltInRegistries.ITEM.get(JsnCraft.id(id));
     }
@@ -164,8 +168,10 @@ public class JsnJeiPlugin implements IModPlugin {
     private static List<EvoRecipe> evoRecipes() {
         java.util.Set<String> known = com.chigusa.jsncraft.network.EvoKnownPayload.client;
         List<EvoRecipe> out = new ArrayList<>();
+        boolean necro = necroUnlocked();
         for (var n : com.chigusa.jsncraft.weapon.evo.EvoTree.NODES.values()) {
             if (n.parent() == null) continue;
+            if (n.w().secret() && !necro) continue;   // 大鎌（かくし職業）は解放するまで出さない
             var pn = com.chigusa.jsncraft.weapon.evo.EvoTree.NODES.get(n.parent());
             boolean fromKnown = pn == null || pn.kind() == com.chigusa.jsncraft.weapon.evo.EvoTree.Kind.START || known.contains(n.parent());
             ItemStack from = fromKnown ? new ItemStack(evoItem(n.parent())) : ItemStack.EMPTY;
@@ -193,10 +199,15 @@ public class JsnJeiPlugin implements IModPlugin {
         for (var d : com.chigusa.jsncraft.weapon.evo.EvoTable.ALL) {
             Item it = d.get();
             // 進化した武器は JEI の一覧には出さない（職業メニューの武器図鑑で見る）。はじめの武器だけ出す
-            boolean k = it instanceof com.chigusa.jsncraft.weapon.evo.EvoItem ei && ei.node().kind() == com.chigusa.jsncraft.weapon.evo.EvoTree.Kind.START;
+            boolean k = it instanceof com.chigusa.jsncraft.weapon.evo.EvoItem ei && ei.node().kind() == com.chigusa.jsncraft.weapon.evo.EvoTree.Kind.START
+                    && (!ei.node().w().secret() || necroUnlocked());
             if (!k && hiddenEvo.add(it)) hide.add(new ItemStack(it));
             if (k && hiddenEvo.remove(it)) show.add(new ItemStack(it));
         }
+        // 死霊の書：手に入れた人が「なんだこれ？」となるように、解放するまで一覧に出さない
+        Item tome = com.chigusa.jsncraft.necro.ModNecro.TOME.get();
+        if (!necroUnlocked() && hiddenEvo.add(tome)) hide.add(new ItemStack(tome));
+        if (necroUnlocked() && hiddenEvo.remove(tome)) show.add(new ItemStack(tome));
         var im = rt.getIngredientManager();
         if (!hide.isEmpty()) im.removeIngredientsAtRuntime(mezz.jei.api.constants.VanillaTypes.ITEM_STACK, hide);
         if (!show.isEmpty()) im.addIngredientsAtRuntime(mezz.jei.api.constants.VanillaTypes.ITEM_STACK, show);

@@ -126,7 +126,8 @@ public final class PetCommon {
     public static void tick(Mob m) {
         if (m.level().isClientSide || m.tickCount % 20 != 0 || !isPet(m)) return;
         ServerPlayer o = owner(m);
-        if (o == null || beastLevel(o) <= 0 || !o.isAlive()) {
+        int lv = o == null ? 0 : kind(m).startsWith("necro_") ? com.chigusa.jsncraft.necro.NecroMinions.level(o) : beastLevel(o);   // ネクロマンサーのしもべ（骨竜）も同じしくみ
+        if (o == null || lv <= 0 || !o.isAlive() || com.chigusa.jsncraft.necro.NecroMinions.expired(m)) {
             if (m.level() instanceof ServerLevel level)
                 level.sendParticles(net.minecraft.core.particles.ParticleTypes.POOF, m.getX(), m.getY() + 0.5, m.getZ(), 8, 0.3, 0.3, 0.3, 0.02);
             m.discard();

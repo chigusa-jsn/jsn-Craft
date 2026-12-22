@@ -44,6 +44,8 @@ public final class JobCommand {
     private static final SuggestionProvider<CommandSourceStack> SUGGEST_JOBS = (ctx, builder) ->
             SharedSuggestionProvider.suggest(
                     JobManager.INSTANCE.all().keySet().stream()
+                            .filter(id -> ctx.getSource().getPlayer() == null ? !JobManager.INSTANCE.get(id).hidden()
+                                    : com.chigusa.jsncraft.secret.Secrets.visible(ctx.getSource().getPlayer(), id))
                             .map(id -> id.getNamespace().equals(JsnCraft.MODID) ? id.getPath() : id.toString()),
                     builder);
 
@@ -106,8 +108,10 @@ public final class JobCommand {
 
     private static int list(CommandContext<CommandSourceStack> ctx) {
         MutableComponent out = Component.literal("=== 職業一覧 ===").withStyle(ChatFormatting.AQUA);
+        ServerPlayer viewer = ctx.getSource().getPlayer();
         for (Map.Entry<ResourceLocation, JobDefinition> e : JobManager.INSTANCE.all().entrySet()) {
             JobDefinition def = e.getValue();
+            if (viewer == null ? def.hidden() : !com.chigusa.jsncraft.secret.Secrets.visible(viewer, e.getKey(), def)) continue;   // かくし職業
             String shortId = e.getKey().getNamespace().equals(JsnCraft.MODID) ? e.getKey().getPath() : e.getKey().toString();
             out.append(Component.literal("\n[" + def.type().displayName() + "/" + def.tier().displayName() + "] ").withStyle(ChatFormatting.GRAY))
                     .append(def.name().copy())

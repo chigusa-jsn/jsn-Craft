@@ -17,6 +17,8 @@ public final class ModNetwork {
         com.chigusa.jsncraft.casino.CasinoNetwork.register(registrar);
         // サーバー → クライアント
         registrar.playToClient(JobSyncPayload.TYPE, JobSyncPayload.STREAM_CODEC, ModNetwork::handleJobSync);
+        registrar.playToClient(com.chigusa.jsncraft.secret.SecretSyncPayload.TYPE, com.chigusa.jsncraft.secret.SecretSyncPayload.STREAM_CODEC,
+                (p, c) -> c.enqueueWork(() -> com.chigusa.jsncraft.secret.SecretSyncPayload.receive(p)));
         registrar.playToClient(BoardSnapshotPayload.TYPE, BoardSnapshotPayload.STREAM_CODEC, ModNetwork::handleSnapshot);
         registrar.playToClient(ResourceSyncPayload.TYPE, ResourceSyncPayload.STREAM_CODEC, ModNetwork::handleResources);
         registrar.playToClient(GamblerFxPayload.TYPE, GamblerFxPayload.STREAM_CODEC,

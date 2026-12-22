@@ -1,0 +1,13 @@
+{
+  "name": {
+    "text": "魂の器"
+  },
+  "description": {
+    "text": "敵を倒すと魂がたまる（最大10）。しもべを呼ぶとき魂を2つ使って、体力と攻撃が＋30%のしもべを呼ぶ。"
+  },
+  "icon": "jsn_craft:skill_icon/necromancer/soul_vessel",
+  "type": "passive",
+  "effect": "necro_soul_vessel",
+  "power": 0.3,
+  "item_icon": "minecraft:soul_lantern"
+}

@@ -27,7 +27,8 @@ public record JobDefinition(
         int skillPointsPerLevel,
         List<BoardNode> board,
         List<SkillUnlock> skills,
-        String boardStyle
+        String boardStyle,
+        java.util.Optional<com.chigusa.jsncraft.secret.Secret> secret
 ) {
     public static final Codec<JobDefinition> CODEC = RecordCodecBuilder.create(i -> i.group(
             ComponentSerialization.CODEC.fieldOf("name").forGetter(JobDefinition::name),
@@ -39,7 +40,8 @@ public record JobDefinition(
             Codec.intRange(0, 100).optionalFieldOf("skill_points_per_level", 1).forGetter(JobDefinition::skillPointsPerLevel),
             BoardNode.CODEC.listOf().optionalFieldOf("board", List.of()).forGetter(JobDefinition::board),
             SkillUnlock.CODEC.listOf().optionalFieldOf("skills", List.of()).forGetter(JobDefinition::skills),
-            Codec.STRING.optionalFieldOf("board_style", "tree").forGetter(JobDefinition::boardStyle)
+            Codec.STRING.optionalFieldOf("board_style", "tree").forGetter(JobDefinition::boardStyle),
+            com.chigusa.jsncraft.secret.Secret.CODEC.optionalFieldOf("secret").forGetter(JobDefinition::secret)
     ).apply(i, JobDefinition::new));
 
     /** スキルを覚えるレベル。skill は data/<名前空間>/jsn_skills/ のスキルID。 */
@@ -48,6 +50,11 @@ public record JobDefinition(
                 ResourceLocation.CODEC.fieldOf("skill").forGetter(SkillUnlock::skill),
                 Codec.INT.optionalFieldOf("level", 1).forGetter(SkillUnlock::level)
         ).apply(i, SkillUnlock::new));
+    }
+
+    /** かくし職業（条件を満たして解放するまで、一覧にもコマンドにも出ない） */
+    public boolean hidden() {
+        return secret.isPresent();
     }
 
     public java.util.Optional<BoardNode> node(String id) {

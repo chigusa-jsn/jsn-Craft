@@ -36,6 +36,7 @@ public class JsnCraft {
         com.chigusa.jsncraft.endworld.ModEnd.init(); // エンドの新しい素材（虚銀・虚晶）
         com.chigusa.jsncraft.weapon.evo.EvoTable.init(); // 進化台と刀の分岐ツリー
         com.chigusa.jsncraft.beast.ModBeasts.init(); // 獣使いの相棒
+        com.chigusa.jsncraft.necro.ModNecro.init(); // ネクロマンサー（死霊の書・しもべ）
         com.chigusa.jsncraft.armor.ModArmor.init(); // 戦闘職の服
         com.chigusa.jsncraft.casino.ModCasino.init(); // カジノ
         com.chigusa.jsncraft.gacha.ModGacha.init(); // ガチャガチャ

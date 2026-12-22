@@ -68,6 +68,10 @@ public interface EvoItem {
                 yield "魔法の威力 +" + Math.round(s.magic() * 100) + "%・最大マナ +" + s.mana()
                         + (EvoMagic.boost(n) > 0 ? "・" + com.chigusa.jsncraft.combat.Affinity.name(EvoMagic.elem(n)) + "の魔法 +" + Math.round(EvoMagic.boost(n) * 100) + "%" : "");
             }
+            case SCYTHE -> {
+                var s = EvoScytheItem.spec(n);
+                yield "攻撃力 " + s.damage() + "・攻撃速度 " + String.format("%.2f", s.speed()) + "・最大マナ +" + EvoScytheItem.mana(n);
+            }
             case TRIDENT -> {
                 var s = EvoTridentItem.spec(n);
                 yield "攻撃力 " + s.melee() + "・投げ ×" + s.throwMult();
